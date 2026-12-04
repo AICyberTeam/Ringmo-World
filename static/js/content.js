@@ -1,4 +1,4 @@
-// Bilingual website copy and verified publication status.
+// Bilingual RingMoWorld showcase content.
 window.RINGMO_CONTENT = {
   "project": "RingMoWorld",
   "default_language": "en",
@@ -22,8 +22,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "Learning from sparse Earth observations to complete imagery, model change, generate scenes, and reconstruct cities in 3D.",
-      "zh": "从离散遥感观测中学习地表状态与变化，连接影像补全、时序建模、场景生成和城市三维重建。"
+      "en": "Generating data from sparse Earth observations to support remote-sensing interpretation and 3D reconstruction.",
+      "zh": "从稀疏遥感观测中生成所需数据，支撑遥感解译与三维重建。"
     }
   },
   "spatial": {
@@ -48,16 +48,52 @@ window.RINGMO_CONTENT = {
       "zh": "场景生成"
     },
     "body": {
-      "en": "Generate targets in new environments while preserving their structure.",
-      "zh": "保留目标结构，生成适配新环境的遥感场景。"
+      "en": "Specify the target, scene, time, resolution, and modality to generate the required observations.",
+      "zh": "按目标、场景、时相、分辨率和模态组织生成需求。"
     },
     "caption": {
-      "en": "Object insertion and appearance harmonization",
-      "zh": "目标插入与外观融合"
+      "en": "An example: object insertion across scenes",
+      "zh": "跨场景目标插入示例"
     },
     "alt": {
-      "en": "Object insertion and appearance harmonization in a remote-sensing scene",
-      "zh": "遥感场景中的飞机目标插入与外观融合演示"
+      "en": "Aircraft insertion and appearance harmonization in a remote-sensing scene",
+      "zh": "遥感场景中的飞机目标插入与外观融合示例"
+    },
+    "conditionsTitle": {
+      "en": "Generation under Multiple Conditions",
+      "zh": "多条件生成"
+    },
+    "objects": {
+      "en": "200 object instances",
+      "zh": "200 个目标实例"
+    },
+    "scenes": {
+      "en": "50 scenes",
+      "zh": "50 个场景"
+    },
+    "times": {
+      "en": "10 time points",
+      "zh": "10 个时相"
+    },
+    "resolutions": {
+      "en": "3 resolutions",
+      "zh": "3 档分辨率"
+    },
+    "modalities": {
+      "en": "4 modalities",
+      "zh": "4 种模态"
+    },
+    "scaleLabel": {
+      "en": "Estimated production scale",
+      "zh": "生成规模估算"
+    },
+    "scaleNumber": {
+      "en": "1.2 million images",
+      "zh": "120 万张"
+    },
+    "scaleBody": {
+      "en": "About two weeks on one server with 8 A100 GPUs, for the condition combinations shown.",
+      "zh": "按上述条件组合，单台 8 卡 A100 服务器约两周可完成生成。"
     }
   },
   "hefei": {
@@ -66,8 +102,8 @@ window.RINGMO_CONTENT = {
       "zh": "合肥三维重建"
     },
     "body": {
-      "en": "From satellite imagery to urban reconstruction and spatial analysis.",
-      "zh": "从遥感影像生成到城市三维重建与空间分析。"
+      "en": "Explore urban structure and building detail from satellite imagery.",
+      "zh": "从卫星影像重建城市空间，呈现建筑细节。"
     }
   },
   "papers": {
@@ -80,10 +116,6 @@ window.RINGMO_CONTENT = {
         "id": "paper-2",
         "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
         "url": null,
-        "topic": {
-          "en": "State representation, prediction, and generation for remote sensing.",
-          "zh": "遥感状态表征、预测与生成。"
-        },
         "name": "RingMoWorld",
         "status": {
           "en": "IEEE TGRS · Accepted",
@@ -95,10 +127,6 @@ window.RINGMO_CONTENT = {
         "id": "paper-1",
         "title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
         "url": null,
-        "topic": {
-          "en": "Conditional generation from sparse to continuous Earth observations.",
-          "zh": "由稀疏遥感观测到连续观测的条件生成。"
-        },
         "name": "TerraWorld",
         "status": {
           "en": "IEEE GRSM · Accepted",
@@ -110,14 +138,20 @@ window.RINGMO_CONTENT = {
         "id": "paper-3",
         "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
         "url": "https://proceedings.mlr.press/v306/hou26a.html",
-        "topic": {
-          "en": "Physics-aware object insertion in remote-sensing imagery.",
-          "zh": "遥感影像中的物理感知目标插入。"
-        },
         "name": "PDA",
         "status": {
           "en": "ICML 2026",
           "zh": "ICML 2026"
+        }
+      },
+      {
+        "id": "paper-pda-plus",
+        "name": "PDA++",
+        "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
+        "url": "https://arxiv.org/abs/2609.18329",
+        "status": {
+          "en": "arXiv · 2026",
+          "zh": "arXiv · 2026"
         }
       },
       {
@@ -128,11 +162,13 @@ window.RINGMO_CONTENT = {
           "en": "arXiv · 2026",
           "zh": "arXiv · 2026"
         },
-        "topic": {
-          "en": "Gaussian scene repair and supervision calibration for satellite 3D reconstruction.",
-          "zh": "通过高斯场景修复与监督校准，抑制卫星三维重建中的伪影。"
-        },
         "url": "https://arxiv.org/html/2611.32863v1"
+      },
+      {
+        "id": "paper-embedding",
+        "name": "RingMo-Embedding",
+        "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
+        "url": null
       }
     ]
   },
@@ -142,48 +178,8 @@ window.RINGMO_CONTENT = {
       "zh": "走向全息数字地球"
     },
     "body": {
-      "en": "Connecting observations, three-dimensional structure, and geographic knowledge in a continuously updated Earth model.",
-      "zh": "将遥感观测、三维结构与地理知识相连接，构建随现实变化持续更新的地球模型。"
-    },
-    "label": {
-      "en": "Research outlook",
-      "zh": "未来方向"
-    },
-    "shift": {
-      "en": "From generating data to acquiring knowledge",
-      "zh": "从数据按需生成，到知识按需获取"
-    },
-    "updateTitle": {
-      "en": "Continuous updates",
-      "zh": "持续更新"
-    },
-    "updateBody": {
-      "en": "Bring new observations into the Earth model.",
-      "zh": "随新观测更新地表状态与变化。"
-    },
-    "interactTitle": {
-      "en": "Spatial interaction",
-      "zh": "空间交互"
-    },
-    "interactBody": {
-      "en": "Connect imagery, 3D structure, and physical properties.",
-      "zh": "连接影像、三维结构与物理属性。"
-    },
-    "answerTitle": {
-      "en": "Answers on demand",
-      "zh": "按需解答"
-    },
-    "answerBody": {
-      "en": "Answer geographic questions with evidence from observations.",
-      "zh": "针对专业问题，给出有观测依据的结论。"
-    },
-    "exampleLabel": {
-      "en": "A question to work toward",
-      "zh": "面向未来的应用问题"
-    },
-    "example": {
-      "en": "Where has new construction land appeared in Hefei over the past five years?",
-      "zh": "近五年，合肥新增建设用地有多少，分布在哪里？"
+      "en": "From generating data on demand to acquiring geographic knowledge on demand.",
+      "zh": "从数据按需生成，走向知识按需获取。"
     }
   },
   "ui": {
@@ -292,8 +288,8 @@ window.RINGMO_CONTENT = {
       "zh": "暂停动画"
     },
     "publicationPending": {
-      "en": "Publication link will be added when available.",
-      "zh": "正式发表后更新论文链接。"
+      "en": "Link after publication",
+      "zh": "正式发表后更新链接"
     },
     "spatialExamples": {
       "en": "Image completion examples",
@@ -311,13 +307,9 @@ window.RINGMO_CONTENT = {
       "en": "Website template:",
       "zh": "网页模板："
     },
-    "presentationCredit": {
-      "en": "Presentation reference:",
-      "zh": "展示参考："
-    },
     "overviewLabel": {
       "en": "RingMoWorld overview in English",
-      "zh": "RingMoWorld 概览视频（英文）"
+      "zh": "RingMoWorld 概览视频（中文）"
     },
     "hefeiLabel": {
       "en": "Hefei 3D reconstruction and spatial analysis in English",
@@ -330,16 +322,38 @@ window.RINGMO_CONTENT = {
     "figure": {
       "en": "Research figure",
       "zh": "研究图像"
+    },
+    "overviewQuality": {
+      "en": "Original quality · English",
+      "zh": "原版画质 · 中文"
+    },
+    "openOriginal": {
+      "en": "Open original video",
+      "zh": "打开原版视频"
+    },
+    "paperDetails": {
+      "en": "Paper details",
+      "zh": "论文信息"
+    },
+    "retryVideo": {
+      "en": "Retry playback",
+      "zh": "重新播放"
     }
   },
   "media": {
-    "overviewVideo": "static/videos/overview.mp4",
+    "overviewVideo": {
+      "en": "static/videos/overview/playlist.m3u8",
+      "zh": "static/videos/overview-zh-stream/playlist.m3u8"
+    },
     "overviewPoster": "static/images/overview-earth.jpg",
     "hefeiVideo": {
       "en": "static/videos/hefei-en.mp4",
       "zh": "static/videos/hefei-zh.mp4"
     },
-    "hefeiPoster": "static/images/hefei-poster.jpg",
+    "hefeiPoster": {
+      "en": "static/images/hefei-poster-en.jpg",
+      "zh": "static/images/hefei-poster.jpg"
+    },
     "sceneAnimation": "static/images/scene-generation.gif",
     "scenePoster": "static/images/scene-generation-poster.jpg"
   },
@@ -349,8 +363,8 @@ window.RINGMO_CONTENT = {
       "zh": "能力概览"
     },
     "body": {
-      "en": "Connecting spatial detail, temporal change, controllable generation, and three-dimensional scenes.",
-      "zh": "围绕地表空间细节、时间变化、可控生成与三维场景，展示遥感世界模型的整体能力。"
+      "en": "From observations to data generation and downstream applications.",
+      "zh": "从观测出发，按需生成数据，服务下游应用。"
     },
     "spatial": {
       "en": "Recover missing spatial observations.",
@@ -361,16 +375,140 @@ window.RINGMO_CONTENT = {
       "zh": "补全缺失时刻，预测未来影像。"
     },
     "synthesis": {
-      "en": "Insert targets into new remote-sensing scenes.",
-      "zh": "将目标融入新的遥感场景。"
+      "en": "Generate scenes under specified target and observation conditions.",
+      "zh": "按目标、场景与观测条件生成数据。"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
       "zh": "三维重建"
     },
     "reconstruction": {
-      "en": "Explore urban structure from satellite imagery.",
-      "zh": "从卫星影像重建城市空间。"
+      "en": "Reduce artifacts and recover clearer building detail.",
+      "zh": "减少重影与伪影，恢复更清晰的建筑细节。"
+    },
+    "generationTitle": {
+      "en": "Data Generation",
+      "zh": "数据生成"
+    },
+    "applicationTitle": {
+      "en": "Application Gains",
+      "zh": "应用提升"
+    },
+    "crossmodal": {
+      "en": "Generate optical imagery from SAR and near-infrared observations.",
+      "zh": "由 SAR、近红外观测生成可见光影像。"
+    },
+    "detectionTitle": {
+      "en": "Detection & Recognition",
+      "zh": "检测与识别"
+    },
+    "detection": {
+      "en": "Use generated samples to improve learning from limited real data.",
+      "zh": "补充训练样本，提升小样本检测识别精度。"
+    }
+  },
+  "crossmodal": {
+    "title": {
+      "en": "Cross-modal Generation",
+      "zh": "跨模态生成"
+    },
+    "body": {
+      "en": "Generate optical imagery of the same area from SAR or near-infrared observations.",
+      "zh": "以 SAR 或近红外观测为条件，生成同一区域的可见光影像。"
+    },
+    "sar": {
+      "en": "SAR → Optical",
+      "zh": "SAR → 光学"
+    },
+    "nir": {
+      "en": "NIR → Optical",
+      "zh": "近红外 → 光学"
+    },
+    "sarInput": {
+      "en": "SAR input",
+      "zh": "SAR 输入"
+    },
+    "nirInput": {
+      "en": "Near-infrared input",
+      "zh": "近红外输入"
+    },
+    "generated": {
+      "en": "Generated optical",
+      "zh": "生成光学影像"
+    },
+    "truth": {
+      "en": "Observed optical",
+      "zh": "实测光学影像"
+    },
+    "harbor": {
+      "en": "Harbor",
+      "zh": "港口码头"
+    },
+    "urban": {
+      "en": "Urban area",
+      "zh": "城市场景"
+    },
+    "fields": {
+      "en": "Farmland",
+      "zh": "农田"
+    },
+    "examples": {
+      "en": "Cross-modal generation examples",
+      "zh": "跨模态生成示例"
+    }
+  },
+  "applications": {
+    "title": {
+      "en": "Downstream Applications",
+      "zh": "下游应用"
+    },
+    "body": {
+      "en": "Generated observations provide additional training data and supervision for remote-sensing tasks.",
+      "zh": "将生成观测用于模型训练与场景重建，改善下游任务表现。"
+    },
+    "detectionTitle": {
+      "en": "Few-shot Detection & Recognition",
+      "zh": "小样本检测识别"
+    },
+    "detectionBody": {
+      "en": "Generated samples supplement scarce real training data.",
+      "zh": "生成样本补充稀缺的实测训练数据。"
+    },
+    "detectionGain": {
+      "en": "+17.07 points",
+      "zh": "+17.07 个百分点"
+    },
+    "detectionMetric": {
+      "en": "Average detection mAP50",
+      "zh": "平均检测 mAP50"
+    },
+    "detectionNote": {
+      "en": "Mean over four detectors on MAR20-11-FewShot, compared with training on real data alone.",
+      "zh": "MAR20-11-FewShot 上四类检测器的平均结果，相较仅使用实测数据训练。"
+    },
+    "reconstructionTitle": {
+      "en": "Clearer 3D Reconstructions",
+      "zh": "三维重建质量提升"
+    },
+    "reconstructionBody": {
+      "en": "Reduce ghosting and streaks to recover building detail in low-elevation views.",
+      "zh": "抑制低视角下的重影与条纹，恢复建筑细节。"
+    },
+    "reconstructionMetric": {
+      "en": "Lower FID-CLIP",
+      "zh": "FID-CLIP 降低"
+    },
+    "reconstructionNote": {
+      "en": "Low-elevation rendering quality relative to Skyfall-GS.",
+      "zh": "相较 Skyfall-GS 的低视角渲染质量改善。"
+    },
+    "viewEvidence": {
+      "en": "Results and evaluation",
+      "zh": "查看实验依据"
+    },
+    "watchReconstruction": {
+      "en": "Explore the 3D demo",
+      "zh": "查看三维演示"
     }
   }
 };

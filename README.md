@@ -1,58 +1,108 @@
 # RingMoWorld project website
 
 Bilingual project showcase at https://aicyberteam.github.io/ringmo-world/.
-The research code is maintained separately at https://github.com/AICyberTeam/RingmoWorld.
+Research code: https://github.com/AICyberTeam/RingmoWorld.
 
 ## Run locally
 
-Run `python3 -m http.server 8000` in this repository, then open `http://localhost:8000`.
-No build step or external JavaScript/CDN dependency is required. The default language is English;
-the language control remembers the visitor's choice. `?lang=zh` and `?lang=en` select a language explicitly.
+Run `python3 -m http.server 8000` from this repository, then open `http://localhost:8000`.
+The website requires no build step or external JavaScript/CDN dependency.
+English is the default language; the language control remembers the visitor's choice.
+`?lang=zh` and `?lang=en` select a language explicitly.
 
-## Content and typography
+## Page structure
 
-- `index.html`: capabilities, visual demonstrations, publications, and research outlook.
-- `static/js/content.js`: bilingual copy, publication status, and media paths.
-- `static/js/site.js`: language controls, image comparison, media loading, and paper cards.
-- `static/js/temporal-figures.js` and `static/css/temporal-figures.css`: bilingual temporal figures.
-- `static/css/site.css`: shared typography and responsive layout.
+The showcase follows the research capabilities rather than individual papers:
 
-Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font. A local installation
-of the font is required; no proprietary font file is distributed. Body, heading, card, and caption
-sizes are defined centrally. Figure and animation labels are live HTML using the same typeface,
-including the labels originally baked into the temporal figures. Existing video typography remains unchanged.
+- Data generation: image completion, cross-modal generation, temporal modeling, and scene generation.
+- Applications: detection and recognition, followed by urban 3D reconstruction.
+- Publications: a compact reference list; full titles expand on demand.
+- Outlook: one sentence about moving from on-demand data generation to on-demand geographic knowledge.
 
-The temporal prediction grid crops the original research figure without modifying its image data.
-The temporal completion source is a lossless copy of the original animation's completed frame;
-HTML recreates the reveal and playback sequence with translated labels. Animations pause when
-outside the viewport or when the page is hidden, and respect reduced-motion preferences.
+`index.html` contains the page structure. `static/js/content.js` holds bilingual text,
+publication information, and media paths. `static/js/site.js` handles language selection,
+comparison controls, media playback, and the paper list. Temporal figures use
+`static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
 
-## Video and animation delivery
+Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
+A local installation is required; the repository does not distribute a proprietary font file.
+Labels around research images are live HTML so they share the page typography and language.
+Existing video typography is preserved.
 
-Videos are H.264/yuv420p with AAC audio and faststart metadata. They load only after the visitor
-presses Play. The site uses native MP4 playback; the older HLS files remain as archived assets
-and are no longer requested by the page.
+## Video delivery
 
-| Asset | Dimensions / fps | Duration | Bytes |
+The overview uses the original H.264/yuv420p video and AAC audio streams in HLS containers.
+Both languages retain the source video and audio bitstreams exactly: stream hashes match
+the original films. No re-encoding or upscaling is applied.
+
+English uses `static/videos/overview/playlist.m3u8`; Chinese uses
+`static/videos/overview-zh-stream/playlist.m3u8`. Both are 960×544, 28 fps, approximately 148.036 s.
+English stream assets total about 30 MB and Chinese stream assets about 22.6 MB.
+The player loads the selected stream only after Play, using native HLS where available
+or the locally hosted hls.js library. Changing language stops and destroys the old player,
+then selects the new stream. The overview is capped at its native display width. Chinese media uses three-second fragments without an independent-segments flag; the source keyframe interval is retained, so a cold seek may need adjacent fragments for decoder preroll.
+
+Hefei retains the native MP4 player, with matching video and poster for each language:
+`static/videos/hefei-en.mp4` and `static/videos/hefei-zh.mp4` (1280×720, about 71 s each).
+The older compressed `static/videos/overview.mp4` remains archived and is not requested.
+The Earth cover is taken from the overview at 45.3 s.
+
+## Research media and evidence
+
+All displayed research images are taken from supplied research materials or the authors'
+repositories. Image crops preserve source pixels; no generated replacement imagery is used.
+
+### Multi-condition generation
+
+`condition-*.png` contains the image strips from the original Chinese overview at 134.5 s.
+Each crop starts at x=214 and has width 674. The y/height pairs are: objects 84/62,
+scenes 164/62, times 244/62, resolutions 324/44, and modalities 404/62.
+The five conditions are 200 target instances, 50 scenes, 10 time points, 3 resolutions,
+and 4 modalities. Their product is 1,200,000 combinations. The production estimate in the
+supplied film and report is about two weeks on one server with eight A100 GPUs;
+the website retains that hardware and estimate context.
+
+The existing scene-generation GIF is the object-insertion example at 124–130.75 s,
+cropped to remove embedded text. HTML supplies its caption. It complements the broader
+multi-condition example.
+
+### Cross-modal generation
+
+Sources from the authors' TerraWorld repository:
+
+- https://github.com/lisheyu972/terraworld/blob/main/docs/figures/sar-to-optical.png
+- https://github.com/lisheyu972/terraworld/blob/main/docs/figures/nir-to-optical.png
+
+The website shows two examples for each modality, with input, generated optical, and
+observed optical images. `crossmodal-sar-*` crops are 137×137 pixels and `crossmodal-nir-*`
+crops are 140×140 pixels. Display size is capped at 140 pixels.
+
+Crop coordinates are `(left, top, right, bottom)`:
+
+| Source / scene | Input | Generated | Observed optical |
 | --- | --- | --- | --- |
-| `static/videos/overview.mp4` | 960×540 / 28 | 148.04 s | 10560316 |
-| `static/videos/hefei-en.mp4` | 1280×720 / 30 | 71.01 s | 9957668 |
-| `static/videos/hefei-zh.mp4` | 1280×720 / 30 | 70.98 s | 9990844 |
-| `static/images/scene-generation.gif` | 800×325 / 12 | 6.75 s | 1040268 |
+| SAR / harbor | 87,64,224,201 | 1388,64,1525,201 | 232,64,369,201 |
+| SAR / urban | 87,353,224,490 | 1388,353,1525,490 | 232,353,369,490 |
+| NIR / urban | 63,73,203,213 | 1393,73,1533,213 | 211,73,351,213 |
+| NIR / farmland | 63,517,203,657 | 1393,517,1533,657 | 211,517,351,657 |
 
-The Chinese Hefei video comes from the original uploaded `C视频.mp4`, with its original Chinese
-captions preserved. Language changes reset the Hefei player and select the matching language.
-The Earth cover is taken from the overview video at 45.3 s. The scene-generation GIF is the
-actual object-insertion/appearance-harmonization clip at 124–130.75 s, cropped to remove its
-burned-in English captions. Its explanatory text is rendered outside the GIF.
+### Downstream results
 
-## Publications
+- Detection: average mAP50 gain of **17.07 percentage points**, compared with training
+  on real data alone; four detectors on MAR20-11-FewShot. Source:
+  https://proceedings.mlr.press/v306/hou26a.html (Table 3 and abstract).
+- Reconstruction: relative FID-CLIP reductions of **25.3% on DFC2019** and **51.8% on IARPA**
+  compared with Skyfall-GS. These are low-elevation rendering quality results, not
+  geometric positioning accuracy. Source: https://arxiv.org/html/2611.32863v1 (Table 1).
+
+## Publication information
 
 RingMoWorld and TerraWorld are marked accepted at IEEE TGRS and IEEE GRSM respectively,
-following the project owner's December 2026 update. Add their publication links when published.
-PDA links to the ICML proceedings, and CityRecast links to arXiv 2611.32863v1. Author lists are
-not displayed. The former single-paper method diagram and mixed quantitative summary were
-replaced by the overall capability overview and task-specific demonstrations.
+following the project owner's update. Their links will be added after formal publication.
+PDA links to the ICML proceedings. PDA++ links to arXiv 2609.18329 and CityRecast to
+arXiv 2611.32863. The supplied RingMo-Embedding manuscript establishes its exact title;
+no venue, acceptance status, or public link is assigned without a verified source.
+Author lists are not displayed.
 
 ## Publishing and attribution
 

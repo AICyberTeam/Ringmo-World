@@ -27,12 +27,6 @@ Copyright Dailymotion, Brightcove, and hls.js contributors. Apache License 2.0.
 The original package notice and the complete license text are included in `third-party/HLSJS-LICENSE.txt`.
 The unmodified browser bundle is included in `static/js/vendor/hls.min.js`; it is served locally and does not require a CDN.
 
-## Presentation reference
-
-NeoVerse project page: https://neoverse-4d.github.io/
-
-NeoVerse is acknowledged as a presentation reference. Its research images and videos are not included in this site.
-
 ## Research materials
 
 The supplied RingMo-World publicity manuscripts and overview film provide the research media. Their ownership remains with their respective rights holders.

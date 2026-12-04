@@ -23,20 +23,53 @@ function renderPapers() {
   parent.replaceChildren();
   for (const paper of content.papers.items) {
     const article = el('article', 'paper-item'); article.id = paper.id;
-    const top = el('div', 'paper-top');
-    top.append(el('h3', '', paper.name), el('span', 'paper-status', textFor(paper.status)));
-    article.append(top, el('p', 'paper-title', paper.title), el('p', 'paper-topic', textFor(paper.topic)));
-    const actions = el('div', 'paper-actions');
+    const heading = el('h3');
     if (paper.url) {
-      const link = el('a', 'paper-link', t('ui.paperLink') + ' ↗');
+      const link = el('a', 'paper-name-link', paper.name + ' ↗');
       link.href = paper.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
       link.setAttribute('aria-label', paper.name + ' · ' + t('ui.paperLink'));
-      actions.append(link);
-    } else if (paper.publicationPending) {
-      actions.append(el('p', 'paper-pending', t('ui.publicationPending')));
-    }
-    article.append(actions); parent.append(article);
+      heading.append(link);
+    } else { heading.textContent = paper.name; }
+    article.append(heading);
+    if (paper.status) article.append(el('p', 'paper-status', textFor(paper.status)));
+    const details = el('details', 'paper-details');
+    details.append(el('summary', '', t('ui.paperDetails')), el('p', 'paper-title', paper.title));
+    if (paper.publicationPending) details.append(el('p', 'paper-pending', t('ui.publicationPending')));
+    article.append(details); parent.append(article);
   }
+}
+let currentModality = 'sar';
+function renderCrossmodal(modality = currentModality) {
+  currentModality = modality;
+  const panel = $('#crossmodal-panel'); panel.replaceChildren();
+  panel.setAttribute('aria-labelledby', 'crossmodal-tab-' + modality);
+  all('[data-crossmodal]').forEach(tab => {
+    const active = tab.dataset.crossmodal === modality;
+    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+  });
+  const table = el('table', 'crossmodal-table');
+  const head = el('thead'), header = el('tr');
+  header.append(el('th', 'crossmodal-row-label', ''));
+  [t('crossmodal.' + modality + 'Input'), t('crossmodal.generated'), t('crossmodal.truth')].forEach(label => {
+    const cell = el('th', '', label); cell.scope = 'col'; header.append(cell);
+  });
+  head.append(header); table.append(head);
+  const body = el('tbody');
+  const scenes = modality === 'sar' ? ['harbor', 'urban'] : ['urban', 'fields'];
+  for (const name of scenes) {
+    const row = el('tr'), label = el('th', 'crossmodal-row-label', t('crossmodal.' + name)); label.scope = 'row'; row.append(label);
+    for (const type of ['input', 'generated', 'truth']) {
+      const cell = el('td'), image = el('img');
+      image.src = 'static/images/crossmodal-' + modality + '-' + name + '-' + type + '.png';
+      const key = type === 'input' ? modality + 'Input' : type;
+      image.alt = t('crossmodal.' + name) + ' · ' + t('crossmodal.' + key);
+      image.width = modality === 'sar' ? 137 : 140; image.height = image.width;
+      image.loading = 'lazy'; image.decoding = 'async';
+      cell.append(image); row.append(cell);
+    }
+    body.append(row);
+  }
+  table.append(body); panel.append(table);
 }
 function setCase(index) {
   currentCase = index;
@@ -62,34 +95,90 @@ function setCase(index) {
   });
 }
 const videos = [
-  {id: 'overview-video', key: 'overviewVideo', label: 'overviewLabel', error: 'overview-error'},
-  {id: 'hefei-video', key: 'hefeiVideo', label: 'hefeiLabel', error: 'hefei-error'}
+  {id: 'overview-video', key: 'overviewVideo', poster: 'overviewPoster', label: 'overviewLabel', error: 'overview-error', links: []},
+  {id: 'hefei-video', key: 'hefeiVideo', poster: 'hefeiPoster', label: 'hefeiLabel', error: 'hefei-error', links: ['hefei-video-link']}
 ];
+let hlsLibrary;
+function loadHlsLibrary() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (!hlsLibrary) {
+    hlsLibrary = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'static/js/vendor/hls.min.js';
+      script.onload = () => resolve(window.Hls);
+      script.onerror = () => { hlsLibrary = null; script.remove(); reject(new Error('Video player failed to load')); };
+      document.head.append(script);
+    });
+  }
+  return hlsLibrary;
+}
+function resetVideo(config) {
+  config.generation = (config.generation || 0) + 1;
+  const video = $('#' + config.id);
+  config.cancelLoad?.(); config.cancelLoad = null;
+  video.pause(); config.hls?.destroy(); config.hls = null;
+  if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+  delete video.dataset.attachedSource;
+}
+function showVideoError(config) {
+  resetVideo(config);
+  $('[data-play="' + config.id + '"]').hidden = false;
+  $('#' + config.error).hidden = false;
+}
+async function attachVideo(config, url, generation) {
+  const video = $('#' + config.id);
+  if (video.dataset.attachedSource === url) return;
+  const aborted = () => new DOMException('Video source changed', 'AbortError');
+  if (!url.endsWith('.m3u8') || video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = url; video.dataset.attachedSource = url; video.load(); return;
+  }
+  const Hls = await loadHlsLibrary();
+  if (video.dataset.source !== url || config.generation !== generation) throw aborted();
+  if (!Hls?.isSupported()) throw new Error('Streaming playback is unavailable');
+  const hls = new Hls({maxBufferLength: 20, backBufferLength: 30});
+  config.hls = hls;
+  await new Promise((resolve, reject) => {
+    config.cancelLoad = () => reject(aborted());
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      config.cancelLoad = null;
+      video.dataset.attachedSource = url;
+      resolve();
+    });
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (!data.fatal || config.hls !== hls || video.dataset.source !== url) return;
+      config.cancelLoad = null;
+      reject(new Error('Video stream failed to load'));
+      showVideoError(config);
+    });
+    hls.attachMedia(video); hls.loadSource(url);
+  });
+}
 function updateVideos() {
   videos.forEach(config => {
     const video = $('#' + config.id);
     const url = textFor(content.media[config.key]);
     if (video.dataset.source !== url) {
-      video.pause();
-      if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+      resetVideo(config);
       video.dataset.source = url; video.controls = false;
       $('[data-play="' + config.id + '"]').hidden = false;
       $('#' + config.error).hidden = true;
     }
+    video.poster = textFor(content.media[config.poster]);
     video.setAttribute('aria-label', t('ui.' + config.label));
+    config.links.forEach(id => { $('#' + id).href = url; });
   });
-  $('#hefei-video-link').href = textFor(content.media.hefeiVideo);
 }
 videos.forEach(config => {
   const video = $('#' + config.id), start = $('[data-play="' + config.id + '"]');
   start.addEventListener('click', async () => {
-    const url = video.dataset.source;
-    if (video.getAttribute('src') !== url) { video.src = url; video.load(); }
-    video.controls = true; start.hidden = true; $('#' + config.error).hidden = true;
-    try { await video.play(); } catch (error) {
-      if (error.name !== 'AbortError' && video.dataset.source === url) {
-        start.hidden = false; $('#' + config.error).hidden = false;
-      }
+    const url = video.dataset.source, generation = config.generation;
+    start.hidden = true; video.controls = true; $('#' + config.error).hidden = true;
+    try {
+      await attachVideo(config, url, generation);
+      if (video.dataset.source !== url || config.generation !== generation) return;
+      await video.play();
+    } catch (error) {
+      if (error.name !== 'AbortError' && video.dataset.source === url && config.generation === generation) showVideoError(config);
     }
   });
   video.addEventListener('play', () => {
@@ -97,9 +186,12 @@ videos.forEach(config => {
     videos.forEach(other => { if (other.id !== config.id) $('#' + other.id).pause(); });
   });
   video.addEventListener('error', () => {
-    if (video.hasAttribute('src')) { start.hidden = false; $('#' + config.error).hidden = false; }
+    if (video.hasAttribute('src') && !config.hls) showVideoError(config);
   });
 });
+all('[data-retry]').forEach(button => button.addEventListener('click', () => {
+  $('[data-play="' + button.dataset.retry + '"]').click();
+}));
 const scene = $('#synthesis-figure'), sceneButton = $('#toggle-scene');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let sceneVisible = false, scenePaused = reducedMotion.matches, scenePlaying = false;
@@ -129,11 +221,12 @@ function setLanguage(next) {
   all('[data-zoom-target]').forEach(button => button.setAttribute('aria-label', t('ui.enlarge')));
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
-  renderPapers(); setCase(currentCase); updateVideos(); updateScene();
+  renderPapers(); renderCrossmodal(); setCase(currentCase); updateVideos(); updateScene();
   window.renderTemporalFigures?.(lang);
   document.title = lang === 'zh' ? 'RingMoWorld · 时空世界模型' : 'RingMoWorld';
 }
 all('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+all('[data-crossmodal]').forEach(button => button.addEventListener('click', () => renderCrossmodal(button.dataset.crossmodal)));
 all('[data-case]').forEach(button => button.addEventListener('click', () => setCase(Number(button.dataset.case))));
 $('#reveal').addEventListener('input', event => $('#comparison').style.setProperty('--split', event.target.value + '%'));
 all('[data-temporal]').forEach(button => button.addEventListener('click', () => {
