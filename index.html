@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RingMo-World: spatiotemporal world modeling for remote sensing. Image completion, temporal prediction, scene generation, and 3D urban reconstruction.">
+<meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/css/bulma.min.css"><link rel="stylesheet" href="static/css/site.css">
+<script defer src="static/js/vendor/hls.min.js"></script>
+<script defer src="static/js/content.js"></script><script defer src="static/js/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+<header class="publication-header" id="home">
+  <div class="language-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+  </div>
+  <div class="hero-content">
+    <h1 class="publication-title">RingMo-World</h1>
+    <h2 class="publication-subtitle" data-i18n="hero.subtitle">Spatiotemporal World Modeling for Remote Sensing</h2>
+    <div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p><p data-i18n="hero.laboratory">National Key Laboratory of Target Cognition and Application Technology</p></div>
+    <div class="publication-links">
+      <a class="resource-link" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg><span data-i18n="ui.video">Video</span></a>
+      <a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
+      <a class="resource-link" href="https://github.com/AICyberTeam/ringmo-world" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.73 2.66 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.01-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.72 10.72 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.78 1.15 1.78 1.15 3.01 0 4.33-2.63 5.28-5.14 5.56.4.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-i18n="ui.github">GitHub</span></a>
+    </div>
+    <nav class="topic-nav" aria-label="Project sections">
+      <a href="#spatial" data-i18n="spatial.title">Image Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#synthesis" data-i18n="synthesis.title">Scene Generation</a><a href="#hefei" data-i18n="hefei.title">Hefei in 3D</a><a href="#method" data-i18n="method.title">Method</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
+  <h2 id="overview-heading" data-i18n="overview.title">TL;DR</h2>
+  <p class="section-description overview-description" data-i18n="overview.body">RingMo-World learns from sparse Earth observations to generate missing imagery and model how the surface changes.</p>
+  <video id="overview-video" class="demo-video" controls playsinline preload="metadata" poster="static/images/overview-poster.jpg" aria-label="RingMo-World overview in English"><source src="static/videos/overview/playlist.m3u8" type="application/vnd.apple.mpegurl"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video>
+</div></section>
+<section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
+  <h2 id="spatial-heading" data-i18n="spatial.title">Image Completion</h2>
+  <p class="section-description" data-i18n="spatial.body">Complete missing observations at 10 m and sub-meter scales.</p>
+  <div class="case-tabs" role="tablist" aria-label="Image completion examples">
+    <button type="button" role="tab" aria-selected="false" data-case="0" id="case-tab-0" aria-controls="case-panel" data-i18n="ui.case0">10 m · A</button>
+    <button type="button" role="tab" aria-selected="false" data-case="1" id="case-tab-1" aria-controls="case-panel" data-i18n="ui.case1">10 m · B</button>
+    <button type="button" role="tab" aria-selected="true" data-case="2" id="case-tab-2" aria-controls="case-panel" data-i18n="ui.case2">Sub-meter · A</button>
+    <button type="button" role="tab" aria-selected="false" data-case="3" id="case-tab-3" aria-controls="case-panel" data-i18n="ui.case3">Sub-meter · B</button>
+  </div>
+  <div id="case-panel" role="tabpanel" aria-labelledby="case-tab-2">
+    <div class="comparison-layout">
+      <div class="comparison" id="comparison">
+        <img class="comparison-output" id="comparison-output" src="static/images/image15.png" alt="RingMo-World generated image" width="211" height="211">
+        <img class="comparison-input" id="comparison-input" src="static/images/image12.png" alt="Masked input image" width="211" height="211">
+        <span class="comparison-label label-left" data-i18n="ui.input">Input</span><span class="comparison-label label-right">RingMo-World</span>
+        <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="reveal" min="0" max="100" value="50" aria-label="Input and generated image comparison">
+      </div>
+      <figure class="ground-truth"><button class="zoom-button" type="button" data-zoom-target="ground-truth-image" aria-label="Enlarge observed image"><img id="ground-truth-image" src="static/images/image11.png" alt="Ground truth at the same location" width="211" height="211"></button><figcaption data-i18n="ui.groundTruth">Ground truth</figcaption></figure>
+    </div>
+    <details class="baseline-details"><summary data-i18n="ui.allMethods">Compare methods</summary><div class="baseline-scroll"><div class="baseline-grid" id="baseline-grid"></div></div></details>
+  </div>
+</div></section>
+<section class="research-section" id="temporal" aria-labelledby="temporal-heading"><div class="page-width">
+  <h2 id="temporal-heading" data-i18n="temporal.title">Temporal Modeling</h2>
+  <div class="result-tabs" role="tablist" aria-label="Temporal results">
+    <button type="button" role="tab" id="temporal-tab-prediction" data-temporal="prediction" aria-selected="true" aria-controls="temporal-prediction" data-i18n="ui.prediction">Future Prediction</button>
+    <button type="button" role="tab" id="temporal-tab-completion" data-temporal="completion" aria-selected="false" aria-controls="temporal-completion" data-i18n="ui.completion">Temporal Completion</button>
+  </div>
+  <div id="temporal-prediction" role="tabpanel" aria-labelledby="temporal-tab-prediction"><figure class="research-figure"><button class="zoom-button" type="button" data-zoom-target="prediction-figure" aria-label="Enlarge prediction comparison"><img id="prediction-figure" src="static/images/prediction-comparison-en.png" alt="Prediction comparison: input, ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMo-World" width="1596" height="959" loading="lazy"></button></figure></div>
+  <div id="temporal-completion" role="tabpanel" aria-labelledby="temporal-tab-completion" hidden><figure class="research-figure"><img id="completion-figure" src="static/images/temporal-completion-en.png" alt="Temporal completion between observed frames; English labels" width="962" height="600" loading="lazy"></figure></div>
+</div></section>
+<section class="research-section" id="synthesis" aria-labelledby="synthesis-heading"><div class="page-width">
+  <h2 id="synthesis-heading" data-i18n="synthesis.title">Scene Generation</h2><p class="section-description" data-i18n="synthesis.body">Generate targets in new environments while preserving their structure.</p>
+  <figure class="research-figure"><button class="zoom-button" type="button" data-zoom-target="synthesis-figure" aria-label="Enlarge generated scenes"><img id="synthesis-figure" src="static/images/image23.jpeg" alt="Generated aircraft, helicopters, harbors, storage tanks, sports facilities, and roundabout scenes" width="1598" height="1228" loading="lazy"></button></figure>
+</div></section>
+<section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">
+  <h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2><p class="section-description" data-i18n="hefei.body">From satellite imagery to urban reconstruction and spatial analysis.</p>
+  <video id="hefei-video" class="demo-video" controls playsinline preload="metadata" poster="static/images/hefei-poster-en.jpg" aria-label="Hefei 3D reconstruction and spatial analysis in English"><source src="static/videos/hefei-en/playlist.m3u8" type="application/vnd.apple.mpegurl"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video>
+</div></section>
+<section class="research-section" id="method" aria-labelledby="method-heading"><div class="page-width">
+  <h2 id="method-heading" data-i18n="method.title">Method</h2>
+  <figure class="research-figure"><button class="zoom-button" type="button" data-zoom-target="method-figure" aria-label="Enlarge method diagram"><img id="method-figure" src="static/images/image24.png" alt="Conditional generation method: global and local reference retrieval, condition-aware attention, and reference-guided refinement" width="1354" height="682" loading="lazy"></button></figure>
+  <p class="section-description after-figure" data-i18n="method.body">Global and local reference observations guide generation under specified acquisition conditions.</p>
+</div></section>
+<section class="research-section" id="evaluation" aria-labelledby="evaluation-heading"><div class="page-width">
+  <h2 id="evaluation-heading" data-i18n="evaluation.title">Quantitative Results</h2>
+  <div class="table-scroll" role="region" aria-label="Research results table" tabindex="0"><table class="results-table">
+    <thead><tr><th data-i18n="ui.task">Task</th><th data-i18n="ui.metric">Metric</th><th data-i18n="ui.baseline">Baseline</th><th>RingMo-World</th><th data-i18n="ui.source">Source</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n="ui.videoTask">Video prediction · 4 → 4 frames</td><td>FVD ↓</td><td>2.05 <span>SimVP</span></td><td class="result-value">1.32</td><td><a href="#paper-2" data-i18n="ui.worldTable">Table VII</a></td></tr>
+      <tr><td data-i18n="ui.objectTask">Object insertion</td><td>FID ↓</td><td>11.54 <span>Insert Anything</span></td><td class="result-value">9.732</td><td><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="ui.insertTable">Table 1</a></td></tr>
+      <tr><td data-i18n="ui.detectTask">Data augmentation</td><td>mAP50 ↑</td><td>61.46 <span data-i18n="ui.realOnly">Real data</span></td><td class="result-value">78.52</td><td><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="ui.detectTable">Table 3</a></td></tr>
+    </tbody>
+  </table></div><p class="table-note" data-i18n="evaluation.note">FVD / FID: lower is better. mAP50: higher is better; mean over four detectors.</p>
+</div></section>
+<section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width text-width">
+  <h2 id="papers-heading" data-i18n="papers.title">Related Papers</h2><div class="paper-list" id="paper-list"></div>
+  <details class="citation-box"><summary data-i18n="ui.citation">BibTeX</summary><button type="button" id="copy-citation" data-i18n="ui.copy">Copy</button><pre><code id="bibtex"></code></pre><span class="copy-status" role="status" aria-live="polite"></span></details>
+</div></section>
+<section class="research-section future-section" id="future-work" aria-labelledby="future-heading"><div class="page-width text-width">
+  <h2 id="future-heading" data-i18n="future_work.title">Toward a Holographic Digital Earth</h2><p class="section-description" data-i18n="future_work.body">Our next step is a continuously updated Earth model that connects imagery with 3D structure and physical properties, and answers quantitative questions about geographic change.</p>
+</div></section>
+</main>
+<footer class="site-footer"><p>Website template from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>, with <a href="https://neoverse-4d.github.io/" target="_blank" rel="noopener noreferrer">NeoVerse</a> as the presentation reference. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p></footer>
+<dialog id="image-dialog" aria-label="Research figure"><button class="close-dialog" type="button" aria-label="Close figure">×</button><img src="" alt=""></dialog>
+</body></html>
