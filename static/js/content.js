@@ -1,6 +1,6 @@
-// Editable bilingual copy. All research figures and videos use English labels.
+// Bilingual website copy and verified publication status.
 window.RINGMO_CONTENT = {
-  "project": "RingMo-World",
+  "project": "RingMoWorld",
   "default_language": "en",
   "hero": {
     "subtitle": {
@@ -18,12 +18,12 @@ window.RINGMO_CONTENT = {
   },
   "overview": {
     "title": {
-      "en": "TL;DR",
+      "en": "Overview",
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World learns from sparse Earth observations to generate missing imagery and model how the surface changes.",
-      "zh": "RingMo-World从离散观测中学习地表变化，生成缺失时空条件下的遥感影像。"
+      "en": "Learning from sparse Earth observations to complete imagery, model change, generate scenes, and reconstruct cities in 3D.",
+      "zh": "从离散遥感观测中学习地表状态与变化，连接影像补全、时序建模、场景生成和城市三维重建。"
     }
   },
   "spatial": {
@@ -50,6 +50,14 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Generate targets in new environments while preserving their structure.",
       "zh": "保留目标结构，生成适配新环境的遥感场景。"
+    },
+    "caption": {
+      "en": "Object insertion and appearance harmonization",
+      "zh": "目标插入与外观融合"
+    },
+    "alt": {
+      "en": "Object insertion and appearance harmonization in a remote-sensing scene",
+      "zh": "遥感场景中的飞机目标插入与外观融合演示"
     }
   },
   "hefei": {
@@ -62,26 +70,6 @@ window.RINGMO_CONTENT = {
       "zh": "从遥感影像生成到城市三维重建与空间分析。"
     }
   },
-  "method": {
-    "title": {
-      "en": "Method",
-      "zh": "方法"
-    },
-    "body": {
-      "en": "Global and local reference observations guide generation under specified acquisition conditions.",
-      "zh": "通过全局与局部参考观测，约束指定成像条件下的影像生成。"
-    }
-  },
-  "evaluation": {
-    "title": {
-      "en": "Quantitative Results",
-      "zh": "实验结果"
-    },
-    "note": {
-      "en": "FVD / FID: lower is better. mAP50: higher is better; mean over four detectors.",
-      "zh": "FVD、FID越低越好；mAP50越高越好，取四种检测器的均值。"
-    }
-  },
   "papers": {
     "title": {
       "en": "Related Papers",
@@ -91,54 +79,60 @@ window.RINGMO_CONTENT = {
       {
         "id": "paper-2",
         "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
-        "type": "research_paper",
-        "links": [],
         "url": null,
-        "venue": null,
-        "venue_zh": null,
-        "year": null,
         "topic": {
-          "zh": "遥感状态学习、预测与生成",
-          "en": "State representation, prediction, and generation for remote sensing"
+          "en": "State representation, prediction, and generation for remote sensing.",
+          "zh": "遥感状态表征、预测与生成。"
         },
-        "authors": "Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun"
+        "name": "RingMoWorld",
+        "status": {
+          "en": "IEEE TGRS · Accepted",
+          "zh": "IEEE TGRS · 已接收"
+        },
+        "publicationPending": true
       },
       {
         "id": "paper-1",
         "title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
-        "type": "research_paper",
-        "links": [],
         "url": null,
-        "venue": null,
-        "venue_zh": null,
-        "year": null,
         "topic": {
-          "zh": "由稀疏观测到连续观测的条件生成",
-          "en": "Conditional generation from sparse Earth observations"
+          "en": "Conditional generation from sparse to continuous Earth observations.",
+          "zh": "由稀疏遥感观测到连续观测的条件生成。"
         },
-        "authors": "Yingyan Hou, Xianchi Dong, Fangjie Tan, Boqian Lin, Jinzhao Zhu, Wanxuan Lu, Chao Ren, Yixiao Wang, Hongfeng Yu, Peijin Wang, Xian Sun"
+        "name": "TerraWorld",
+        "status": {
+          "en": "IEEE GRSM · Accepted",
+          "zh": "IEEE GRSM · 已接收"
+        },
+        "publicationPending": true
       },
       {
         "id": "paper-3",
         "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
-        "venue": "Proceedings of the 43rd International Conference on Machine Learning",
-        "venue_zh": "第43届国际机器学习大会论文集",
-        "year": 2026,
-        "volume": "306",
-        "pages": "44067–44086",
-        "type": "conference",
-        "links": [
-          {
-            "label": "Paper",
-            "url": "https://proceedings.mlr.press/v306/hou26a.html"
-          }
-        ],
         "url": "https://proceedings.mlr.press/v306/hou26a.html",
         "topic": {
-          "zh": "遥感场景中的物理感知目标插入",
-          "en": "Physics-aware object insertion in remote-sensing scenes"
+          "en": "Physics-aware object insertion in remote-sensing imagery.",
+          "zh": "遥感影像中的物理感知目标插入。"
         },
-        "authors": "Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu, Yixiao Wang, Xian Sun"
+        "name": "PDA",
+        "status": {
+          "en": "ICML 2026",
+          "zh": "ICML 2026"
+        }
+      },
+      {
+        "id": "paper-4",
+        "name": "CityRecast",
+        "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
+        "status": {
+          "en": "arXiv · 2026",
+          "zh": "arXiv · 2026"
+        },
+        "topic": {
+          "en": "Gaussian scene repair and supervision calibration for satellite 3D reconstruction.",
+          "zh": "通过高斯场景修复与监督校准，抑制卫星三维重建中的伪影。"
+        },
+        "url": "https://arxiv.org/html/2611.32863v1"
       }
     ]
   },
@@ -148,8 +142,48 @@ window.RINGMO_CONTENT = {
       "zh": "走向全息数字地球"
     },
     "body": {
-      "en": "Our next step is a continuously updated Earth model that connects imagery with 3D structure and physical properties, and answers quantitative questions about geographic change.",
-      "zh": "下一步，将影像与三维结构、物理属性对应到持续更新的地球模型，针对地理变化给出有观测依据的定量结果。"
+      "en": "Connecting observations, three-dimensional structure, and geographic knowledge in a continuously updated Earth model.",
+      "zh": "将遥感观测、三维结构与地理知识相连接，构建随现实变化持续更新的地球模型。"
+    },
+    "label": {
+      "en": "Research outlook",
+      "zh": "未来方向"
+    },
+    "shift": {
+      "en": "From generating data to acquiring knowledge",
+      "zh": "从数据按需生成，到知识按需获取"
+    },
+    "updateTitle": {
+      "en": "Continuous updates",
+      "zh": "持续更新"
+    },
+    "updateBody": {
+      "en": "Bring new observations into the Earth model.",
+      "zh": "随新观测更新地表状态与变化。"
+    },
+    "interactTitle": {
+      "en": "Spatial interaction",
+      "zh": "空间交互"
+    },
+    "interactBody": {
+      "en": "Connect imagery, 3D structure, and physical properties.",
+      "zh": "连接影像、三维结构与物理属性。"
+    },
+    "answerTitle": {
+      "en": "Answers on demand",
+      "zh": "按需解答"
+    },
+    "answerBody": {
+      "en": "Answer geographic questions with evidence from observations.",
+      "zh": "针对专业问题，给出有观测依据的结论。"
+    },
+    "exampleLabel": {
+      "en": "A question to work toward",
+      "zh": "面向未来的应用问题"
+    },
+    "example": {
+      "en": "Where has new construction land appeared in Hefei over the past five years?",
+      "zh": "近五年，合肥新增建设用地有多少，分布在哪里？"
     }
   },
   "ui": {
@@ -205,73 +239,9 @@ window.RINGMO_CONTENT = {
       "en": "Temporal Completion",
       "zh": "时间补全"
     },
-    "task": {
-      "en": "Task",
-      "zh": "任务"
-    },
-    "metric": {
-      "en": "Metric",
-      "zh": "指标"
-    },
-    "baseline": {
-      "en": "Baseline",
-      "zh": "基准"
-    },
-    "source": {
-      "en": "Source",
-      "zh": "来源"
-    },
-    "videoTask": {
-      "en": "Video prediction · 4 → 4 frames",
-      "zh": "视频预测 · 4帧 → 4帧"
-    },
-    "objectTask": {
-      "en": "Object insertion",
-      "zh": "目标插入"
-    },
-    "detectTask": {
-      "en": "Data augmentation",
-      "zh": "数据增广"
-    },
-    "realOnly": {
-      "en": "Real data",
-      "zh": "真实数据"
-    },
-    "worldTable": {
-      "en": "Table VII",
-      "zh": "表 VII"
-    },
-    "insertTable": {
-      "en": "Table 1",
-      "zh": "表 1"
-    },
-    "detectTable": {
-      "en": "Table 3",
-      "zh": "表 3"
-    },
     "paperLink": {
       "en": "Paper",
       "zh": "论文链接"
-    },
-    "authors": {
-      "en": "Authors",
-      "zh": "作者"
-    },
-    "citation": {
-      "en": "BibTeX",
-      "zh": "引用"
-    },
-    "copy": {
-      "en": "Copy",
-      "zh": "复制"
-    },
-    "copied": {
-      "en": "Copied",
-      "zh": "已复制"
-    },
-    "copyFallback": {
-      "en": "Select and copy the citation.",
-      "zh": "请选中并复制引用。"
     },
     "language": {
       "en": "Language",
@@ -292,17 +262,115 @@ window.RINGMO_CONTENT = {
     "videoFallback": {
       "en": "Your browser does not support this video.",
       "zh": "浏览器不支持此视频。"
+    },
+    "code": {
+      "en": "Code",
+      "zh": "代码"
+    },
+    "watchOverview": {
+      "en": "Watch overview",
+      "zh": "播放概览视频"
+    },
+    "watchHefei": {
+      "en": "Watch Hefei demo",
+      "zh": "播放合肥演示"
+    },
+    "videoError": {
+      "en": "Unable to play here.",
+      "zh": "视频暂时无法播放。"
+    },
+    "openVideo": {
+      "en": "Open video",
+      "zh": "打开视频"
+    },
+    "playAnimation": {
+      "en": "Play animation",
+      "zh": "播放动画"
+    },
+    "pauseAnimation": {
+      "en": "Pause animation",
+      "zh": "暂停动画"
+    },
+    "publicationPending": {
+      "en": "Publication link will be added when available.",
+      "zh": "正式发表后更新论文链接。"
+    },
+    "spatialExamples": {
+      "en": "Image completion examples",
+      "zh": "影像补全案例"
+    },
+    "temporalResults": {
+      "en": "Temporal modeling examples",
+      "zh": "时序建模案例"
+    },
+    "earthAlt": {
+      "en": "Earth from space",
+      "zh": "太空视角下的地球"
+    },
+    "templateCredit": {
+      "en": "Website template:",
+      "zh": "网页模板："
+    },
+    "presentationCredit": {
+      "en": "Presentation reference:",
+      "zh": "展示参考："
+    },
+    "overviewLabel": {
+      "en": "RingMoWorld overview in English",
+      "zh": "RingMoWorld 概览视频（英文）"
+    },
+    "hefeiLabel": {
+      "en": "Hefei 3D reconstruction and spatial analysis in English",
+      "zh": "合肥三维重建与空间分析（中文原版）"
+    },
+    "sections": {
+      "en": "Project sections",
+      "zh": "项目内容导航"
+    },
+    "figure": {
+      "en": "Research figure",
+      "zh": "研究图像"
     }
   },
   "media": {
-    "overviewVideo": "static/videos/overview/playlist.m3u8",
-    "overviewPoster": "static/images/overview-poster.jpg",
-    "hefeiVideo": "static/videos/hefei-en/playlist.m3u8",
-    "hefeiPoster": "static/images/hefei-poster-en.jpg",
-    "prediction": "static/images/prediction-comparison-en.png",
-    "completion": "static/images/temporal-completion-en.png",
-    "synthesis": "static/images/image23.jpeg",
-    "method": "static/images/image24.png"
+    "overviewVideo": "static/videos/overview.mp4",
+    "overviewPoster": "static/images/overview-earth.jpg",
+    "hefeiVideo": {
+      "en": "static/videos/hefei-en.mp4",
+      "zh": "static/videos/hefei-zh.mp4"
+    },
+    "hefeiPoster": "static/images/hefei-poster.jpg",
+    "sceneAnimation": "static/images/scene-generation.gif",
+    "scenePoster": "static/images/scene-generation-poster.jpg"
   },
-  "bibtex": "@InProceedings{pmlr-v306-hou26a,\n  title = {Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery},\n  author = {Hou, Yingyan and Dong, Xianchi and Ren, Chao and Lu, Wanxuan and Wei, Zihan and Yu, Hongfeng and Wang, Yixiao and Sun, Xian},\n  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},\n  pages = {44067--44086},\n  year = {2026},\n  volume = {306},\n  series = {Proceedings of Machine Learning Research},\n  publisher = {PMLR},\n  url = {https://proceedings.mlr.press/v306/hou26a.html}\n}"
+  "capabilities": {
+    "title": {
+      "en": "Capabilities",
+      "zh": "能力概览"
+    },
+    "body": {
+      "en": "Connecting spatial detail, temporal change, controllable generation, and three-dimensional scenes.",
+      "zh": "围绕地表空间细节、时间变化、可控生成与三维场景，展示遥感世界模型的整体能力。"
+    },
+    "spatial": {
+      "en": "Recover missing spatial observations.",
+      "zh": "恢复缺失区域的空间观测。"
+    },
+    "temporal": {
+      "en": "Complete time series and predict future frames.",
+      "zh": "补全缺失时刻，预测未来影像。"
+    },
+    "synthesis": {
+      "en": "Insert targets into new remote-sensing scenes.",
+      "zh": "将目标融入新的遥感场景。"
+    },
+    "reconstructionTitle": {
+      "en": "3D Reconstruction",
+      "zh": "三维重建"
+    },
+    "reconstruction": {
+      "en": "Explore urban structure from satellite imagery.",
+      "zh": "从卫星影像重建城市空间。"
+    }
+  }
 };

@@ -1,0 +1,53 @@
+/* Labels stay as HTML, so every figure follows the site's language and typeface. */
+#temporal-prediction-content,
+#temporal-completion-content {
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.tf-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.tf-scroll:focus-visible { outline: 3px solid #7ba7dd; outline-offset: 4px; }
+.tf-prediction-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; min-width: 910px; }
+.tf-prediction-column { margin: 0; min-width: 0; }
+.tf-prediction-column figcaption { margin: 10px 0 0; text-align: center; font: inherit; white-space: nowrap; }
+.tf-prediction-column:last-child figcaption { font-weight: 700; }
+.tf-crop { position: relative; width: 100%; overflow: hidden; }
+.tf-crop img { position: absolute; display: block; max-width: none; object-fit: fill; pointer-events: none; user-select: none; }
+.tf-scroll-hint { display: none; margin: 12px 0 0; text-align: center; color: #62676e; font: inherit; }
+.tf-toolbar { display: flex; justify-content: flex-end; margin: 0 0 14px; }
+.tf-animation-toggle { border: 1px solid #c9cdd3; border-radius: 20px; padding: 5px 16px; background: white; color: #363636; font: inherit; cursor: pointer; }
+.tf-animation-toggle:hover { border-color: #3273c5; }
+.tf-completion-rows { min-width: 760px; }
+.tf-sequence { margin: 0 0 22px; }
+.tf-sequence:last-child { margin-bottom: 0; }
+.tf-sequence-title { text-align: left; margin: 0 0 12px; font: inherit; font-weight: 600; }
+.tf-completion-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tf-cell { position: relative; min-width: 0; --tf-color: #4f722c; }
+.tf-observed { --tf-color: #1b61ac; }
+.tf-cell-visual { position: relative; aspect-ratio: 1; border: 2px solid var(--tf-color); background: #f8f8f8; overflow: hidden; }
+.tf-cell-visual .tf-crop { width: 100%; height: 100%; }
+.tf-cell.is-missing .tf-cell-visual { border: 2px dashed #a3a6aa; }
+.tf-cell.is-missing .tf-crop { visibility: hidden; }
+.tf-missing-label { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: #6d737b; font: inherit; }
+.tf-cell.is-missing .tf-missing-label { display: flex; }
+.tf-time { display: block; margin-top: 5px; text-align: center; font: inherit; }
+.tf-time-dot { position: relative; display: block; width: 10px; height: 10px; margin: 7px auto 2px; border-radius: 50%; background: var(--tf-color); border: 1px solid var(--tf-color); }
+.tf-cell.is-missing .tf-time-dot { background: white; border-color: #92979d; }
+.tf-cell:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 6px); bottom: 6px; width: calc(100% - 2px); height: 1px; background: #d5d9dd; }
+.tf-highlighting .tf-cell:not(.is-active):not(.is-missing) .tf-crop { opacity: .55; }
+.tf-cell.is-active .tf-cell-visual { box-shadow: 0 0 0 2px var(--tf-color) inset; }
+.tf-cell.is-active .tf-time-dot { outline: 2px solid var(--tf-color); outline-offset: 2px; }
+.tf-animation-description { margin: 18px 0 12px; min-height: 1.5em; text-align: center; font: inherit; }
+.tf-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
+.tf-legend-item { display: inline-flex; align-items: center; gap: 8px; font: inherit; }
+.tf-legend-marker { display: inline-block; width: 24px; height: 13px; border: 2px solid; flex: 0 0 auto; }
+.tf-legend-observed { border-color: #1b61ac; }
+.tf-legend-generated { border-color: #4f722c; }
+.tf-legend-missing { border-color: #a3a6aa; border-style: dashed; }
+@media (max-width: 960px) { .tf-scroll-hint { display: block; } }
+@media (max-width: 600px) {
+  .tf-prediction-grid { min-width: 910px; }
+  .tf-completion-rows { min-width: 760px; }
+  .tf-legend { gap: 8px 18px; }
+  .tf-animation-description { min-height: 3em; }
+}
