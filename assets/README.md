@@ -4,7 +4,7 @@ The English and Chinese READMEs use the same research examples as the
 [project website](https://aicyberteam.github.io/Ringmo-World/). Most images are
 referenced directly from `static/images/`; temporal thumbnails are retained here.
 Comparison tables share an 800-pixel layout, with each image scaled within its
-native dimensions. Labels use HTML text, except in the original prediction comparison figure.
+native dimensions. Labels use HTML text.
 
 ## Source revisions
 
@@ -24,7 +24,7 @@ Paths in this table are relative to the repository root.
 | `static/images/cases/superresolution/008031/{input-x2,output-x2,input-x4,output-x4,truth}.png` | First current website Super-resolution scene at ×2 and ×4; native inputs at 256 × 256 and 128 × 128, outputs and ground truth at 512 × 512 |
 | `assets/interpolation-t1.png` through `interpolation-t5.png` | Short-term sequence from `static/images/temporal-completion-source-frame.png`; observed endpoints and generated intermediate frames |
 | `assets/urban-expansion-t1.png` through `urban-expansion-t5.png` | Long-term sequence from the same temporal source |
-| `static/images/prediction-comparison-en.png` | Original complete seven-column prediction comparison, with input, ground truth, four baselines, and RingMo-World |
+| `assets/prediction/{method}-t{time}.png` | All 28 native 210 × 210 frames from `static/images/prediction-comparison-en.png`; headers and time labels are HTML text |
 | `static/images/cases/crossmodal/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | Native 256 × 256 image objects from the author-supplied TerraWorld manuscript, p. 19, Figure 10, rows (a) and (c) |
 | `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
 | `static/images/cases/sar-conditions/dzx-angle-{010,340,310,315}-{generated,measured}.png` | Native 128 × 128 DZX images from the author-supplied FAIR-SAR-2M manuscript, PDF p. 16 (manuscript p. 11), Figure 8, rows 1, 2, 4, and 5; embedded JPEG pixels decoded to PNG |
@@ -39,11 +39,16 @@ original pixels outside it. The ×4 super-resolution input is shown at its nativ
 128 × 128 size within the same comparison cell; other current case images are
 displayed at 240 pixels. Dataset-level results and evaluation settings are documented in [Research results](../docs/results.md).
 
-The READMEs display the original full prediction comparison. Its seven columns are
-Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMo-World. The input column
-runs from t₀ to t₃; every other column runs from t₄ to t₇, top to bottom. The website
-uses the same 210 × 210 source crops with live text labels. Crop coordinates are
-recorded in `static/js/temporal-figures.js`.
+The README prediction table contains seven columns: Input, Ground truth, ConvLSTM,
+PhyDNet, MIM, SimVP, and RingMo-World. Input runs from t₀ to t₃; every other column
+runs from t₄ to t₇, top to bottom. All 28 frames retain their source pixels at
+210 × 210 and are displayed at 88 pixels wide. Column headers and timestamps use
+the same HTML text as the other README tables. Each image links to its full-size
+frame.
+
+`scripts/extract_prediction_frames.cjs` exports the frames from the complete source
+figure. It uses x = 36, 256, 477, 697, 918, 1138, 1359 and y = 26, 246, 467, 687,
+matching the website's `static/js/temporal-figures.js`. Each crop is 210 × 210 pixels.
 
 The SAR angle examples retain their native 128 × 128 dimensions. Each measured/generated pair comes from the same Figure 8 row; 10° and 340° use interpolation, while 310° and 315° use extrapolation. Original prompts, PDF xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md). Each row is an independent angle-conditioned comparison.
 
