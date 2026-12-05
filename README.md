@@ -70,7 +70,7 @@ Observations at t₁ and t₅ guide the generation of the three intermediate fra
 
 Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground truth and model outputs are ordered top to bottom.
 
-<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="Full Future Prediction comparison: Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, RingMoWorld; input t0 to t3 and all other columns t4 to t7"></a></p>
+<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="Full Future Prediction comparison: Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, RingMo-World; input t0 to t3 and all other columns t4 to t7"></a></p>
 
 [View method comparisons](https://aicyberteam.github.io/Ringmo-World/#temporal-prediction) &nbsp;&nbsp; [Run Future Prediction](docs/quickstart.md#future-prediction)
 

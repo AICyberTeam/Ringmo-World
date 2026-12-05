@@ -24,7 +24,7 @@ Paths in this table are relative to the repository root.
 | `static/images/cases/superresolution/008031/{input-x2,output-x2,input-x4,output-x4,truth}.png` | First current website Super-resolution scene at ×2 and ×4; native inputs at 256 × 256 and 128 × 128, outputs and ground truth at 512 × 512 |
 | `assets/interpolation-t1.png` through `interpolation-t5.png` | Short-term sequence from `static/images/temporal-completion-source-frame.png`; observed endpoints and generated intermediate frames |
 | `assets/urban-expansion-t1.png` through `urban-expansion-t5.png` | Long-term sequence from the same temporal source |
-| `static/images/prediction-comparison-en.png` | Original complete seven-column prediction comparison, with input, ground truth, four baselines, and RingMoWorld |
+| `static/images/prediction-comparison-en.png` | Original complete seven-column prediction comparison, with input, ground truth, four baselines, and RingMo-World |
 | `static/images/cases/crossmodal/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | Native 256 × 256 image objects from the author-supplied TerraWorld manuscript, p. 19, Figure 10, rows (a) and (c) |
 | `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
 | `static/images/cases/sar-conditions/dzx-angle-{010,340,310,315}-{generated,measured}.png` | Native 128 × 128 DZX images from the author-supplied FAIR-SAR-2M manuscript, PDF p. 16 (manuscript p. 11), Figure 8, rows 1, 2, 4, and 5; embedded JPEG pixels decoded to PNG |
@@ -40,7 +40,7 @@ original pixels outside it. The ×4 super-resolution input is shown at its nativ
 displayed at 240 pixels. Dataset-level results and evaluation settings are documented in [Research results](../docs/results.md).
 
 The READMEs display the original full prediction comparison. Its seven columns are
-Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMoWorld. The input column
+Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMo-World. The input column
 runs from t₀ to t₃; every other column runs from t₄ to t₇, top to bottom. The website
 uses the same 210 × 210 source crops with live text labels. Crop coordinates are
 recorded in `static/js/temporal-figures.js`.

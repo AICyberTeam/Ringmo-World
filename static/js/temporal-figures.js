@@ -14,7 +14,7 @@
       timeline: 'Observed t₀–t₃ → Future t₄–t₇',
       predictionFrame: (label, time) => label + ', t' + time,
       short: 'Short-term video interpolation', long: 'Long-term urban expansion',
-      observed: 'Observed imagery', generated: 'RingMoWorld generated', missing: 'Missing observation',
+      observed: 'Observed imagery', generated: 'RingMo-World generated', missing: 'Missing observation',
       pending: 'To generate',
       scroll: 'Scroll horizontally to compare all frames.',
       frame: (column, row) => column + ', frame ' + row,
@@ -26,7 +26,7 @@
       timeline: '已知 t₀–t₃ → 未来 t₄–t₇',
       predictionFrame: (label, time) => label + '，t' + time,
       short: '短期视频插帧', long: '长期城市扩张',
-      observed: '观测影像', generated: 'RingMoWorld 生成', missing: '缺失观测',
+      observed: '观测影像', generated: 'RingMo-World 生成', missing: '缺失观测',
       pending: '待生成',
       scroll: '横向滑动，查看全部时刻和方法。',
       frame: (column, row) => column + '，第 ' + row + ' 帧',
@@ -70,7 +70,7 @@
     const xs = [36, 256, 477, 697, 918, 1138, 1359];
     const ys = [26, 246, 467, 687];
     const times = ['t₀', 't₁', 't₂', 't₃', 't₄', 't₅', 't₆', 't₇'];
-    const labels = [text.input, text.truth, 'ConvLSTM', 'PhyDNet', 'MIM', 'SimVP', 'RingMoWorld'];
+    const labels = [text.input, text.truth, 'ConvLSTM', 'PhyDNet', 'MIM', 'SimVP', 'RingMo-World'];
     const frame = (column, row) => {
       const time = column === 0 ? row : row + 4;
       const cell = element('figure', 'tf-prediction-frame');

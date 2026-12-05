@@ -70,7 +70,7 @@ flowchart TD
 
 以 t₀–t₃ 四帧观测为输入预测 t₄–t₇；实测影像与各模型结果均按未来时刻从上向下排列。
 
-<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="未来预测完整对比：输入、实测影像、ConvLSTM、PhyDNet、MIM、SimVP、RingMoWorld；输入为t0至t3，其余列为t4至t7"></a></p>
+<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="未来预测完整对比：输入、实测影像、ConvLSTM、PhyDNet、MIM、SimVP、RingMo-World；输入为t0至t3，其余列为t4至t7"></a></p>
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-prediction) &nbsp;&nbsp; [运行未来预测](docs/quickstart.md#future-prediction)
 

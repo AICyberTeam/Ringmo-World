@@ -17,11 +17,11 @@ const timeLabels = ['t₀', 't₁', 't₂', 't₃', 't₄', 't₅', 't₆', 't�
 const copy = {
   en: {
     timeline: 'Observed sequence t₀–t₃ → Future sequence t₄–t₇',
-    rows: [['Observed input', 'Observed · t₀–t₃'], ['RingMoWorld', 'Predicted · t₄–t₇'], ['Ground truth', 'Observed · t₄–t₇']],
+    rows: [['Observed input', 'Observed at t₀–t₃'], ['RingMo-World', 'Predicted at t₄–t₇'], ['Ground truth', 'Observed at t₄–t₇']],
   },
   zh: {
     timeline: '已知观测 t₀–t₃ → 未来序列 t₄–t₇',
-    rows: [['输入观测', '已知观测 · t₀–t₃'], ['RingMoWorld', '预测结果 · t₄–t₇'], ['实测影像', '未来实测 · t₄–t₇']],
+    rows: [['输入观测', '已知观测 t₀–t₃'], ['RingMo-World', '预测结果 t₄–t₇'], ['实测影像', '未来实测 t₄–t₇']],
   },
 };
 
