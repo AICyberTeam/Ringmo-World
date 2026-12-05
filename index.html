@@ -5,8 +5,8 @@
 <meta name="description" content="RingMoWorld: a spatiotemporal world modeling framework for remote-sensing data generation. Observation completion, temporal prediction, and object insertion.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261205f"><link rel="stylesheet" href="static/css/framework.css?v=20261205h"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205e">
-<script defer src="static/js/content.js?v=20261205i"></script><script defer src="static/js/temporal-figures.js?v=20261205e"></script><script defer src="static/js/site.js?v=20261205e"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261205f"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261205j"><link rel="stylesheet" href="static/css/framework.css?v=20261205h"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205e">
+<script defer src="static/js/content.js?v=20261205j"></script><script defer src="static/js/temporal-figures.js?v=20261205e"></script><script defer src="static/js/case-data.js?v=20261205j"></script><script defer src="static/js/case-galleries.js?v=20261205j"></script><script defer src="static/js/site.js?v=20261205j"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -34,17 +34,9 @@
 <h3 class="capability-group-title" data-i18n="capabilities.generationTitle">Data Generation</h3>
 <div class="capability-grid generation-grid"><a class="capability-card" href="#spatial"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="5"/><path d="M10 32h44M32 10v44"/><path class="accent-stroke" d="M36 36h14v14H36z"/></svg><div><h4 data-i18n="spatial.title"></h4><p data-i18n="capabilities.spatial"></p></div></a><a class="capability-card" href="#temporal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="19" width="16" height="26" rx="3"/><rect x="24" y="13" width="16" height="32" rx="3"/><path class="accent-stroke" d="M43 19h16v26H43zM7 52h48m-6-5 6 5-6 5"/></svg><div><h4 data-i18n="temporal.title"></h4><p data-i18n="capabilities.temporal"></p></div></a><a class="capability-card" href="#synthesis"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" rx="5"/><path d="m13 45 12-13 10 8 9-9 7 8"/><path class="accent-stroke" d="M37 15v14M30 22h14"/></svg><div><h4 data-i18n="synthesis.title"></h4><p data-i18n="capabilities.synthesis"></p></div></a></div><h3 class="capability-group-title application-group-title" data-i18n="capabilities.applicationTitle">Application Gains</h3><div class="capability-grid application-grid"><a class="capability-card" href="#applications"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 24V10h14m18 0h14v14M9 40v14h14m18 0h14V40"/><rect class="accent-stroke" x="21" y="21" width="22" height="22" rx="3"/><path d="m25 32 5 5 10-11"/></svg><div><h4 data-i18n="capabilities.detectionTitle"></h4><p data-i18n="capabilities.detection"></p></div></a><a class="capability-card" href="#hefei"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m10 20 22-13 22 13v25L32 57 10 45V20Zm0 0 22 13 22-13M32 33v24"/><path class="accent-stroke" d="m21 14 22 13v16"/></svg><div><h4 data-i18n="capabilities.reconstructionTitle"></h4><p data-i18n="capabilities.reconstruction"></p></div></a></div></div></section>
 <section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
-<h2 id="spatial-heading" data-i18n="spatial.title">Image Completion</h2><p class="section-description" data-i18n="spatial.body">Complete missing observations at 10 m and sub-meter scales.</p>
-<div class="case-tabs" role="tablist" aria-label="Image completion examples" data-label="ui.spatialExamples">
-<button type="button" role="tab" aria-selected="false" data-case="0" id="case-tab-0" aria-controls="case-panel" data-i18n="ui.case0">10 m · A</button><button type="button" role="tab" aria-selected="false" data-case="1" id="case-tab-1" aria-controls="case-panel" data-i18n="ui.case1">10 m · B</button><button type="button" role="tab" aria-selected="true" data-case="2" id="case-tab-2" aria-controls="case-panel" data-i18n="ui.case2">Sub-meter · A</button><button type="button" role="tab" aria-selected="false" data-case="3" id="case-tab-3" aria-controls="case-panel" data-i18n="ui.case3">Sub-meter · B</button>
-</div><div id="case-panel" role="tabpanel" aria-labelledby="case-tab-2">
-<div class="comparison-layout"><div class="comparison" id="comparison">
-<img class="comparison-output" id="comparison-output" src="static/images/image15.png" alt="RingMoWorld generated image" width="211" height="211" loading="lazy">
-<img class="comparison-input" id="comparison-input" src="static/images/image12.png" alt="Masked input image" width="211" height="211" loading="lazy">
-<span class="comparison-label label-left" data-i18n="ui.input">Input</span><span class="comparison-label label-right">RingMoWorld</span><span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="reveal" min="0" max="100" value="50" aria-label="Input and generated image comparison" data-label="ui.reveal">
-</div><figure class="ground-truth"><button class="zoom-button" type="button" data-zoom-target="ground-truth-image" aria-label="Enlarge observed image"><img id="ground-truth-image" src="static/images/image11.png" alt="Ground truth at the same location" width="211" height="211" loading="lazy"></button><figcaption data-i18n="ui.groundTruth">Ground truth</figcaption></figure></div>
-<details class="baseline-details"><summary data-i18n="ui.allMethods">Compare methods</summary><div class="baseline-scroll"><div class="baseline-grid" id="baseline-grid"></div></div></details>
-</div></div></section>
+<h2 id="spatial-heading" data-i18n="spatial.title">Image Completion</h2><p class="section-description" data-i18n="spatial.body">Recover missing regions from partial observations across different scenes and mask patterns.</p>
+<div class="case-gallery" id="spatial-gallery"></div>
+</div></section>
 <section class="research-section" id="temporal" aria-labelledby="temporal-heading"><div class="page-width">
 <h2 id="temporal-heading" data-i18n="temporal.title">Temporal Modeling</h2>
 <div class="temporal-example" id="temporal-completion" aria-labelledby="temporal-completion-heading"><h3 id="temporal-completion-heading" data-i18n="ui.completion">Temporal Completion</h3><div id="temporal-completion-content"></div></div>
@@ -52,7 +44,18 @@
 </div></section>
 <section class="research-section" id="synthesis" aria-labelledby="synthesis-heading"><div class="page-width">
 <h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2><p class="section-description" data-i18n="synthesis.body">Specify the target, scene, time, resolution, and modality to generate the required observations.</p>
+<nav class="generation-jump-links" aria-label="Generation examples" data-label="ui.generationExamples"><a href="#seasonal" data-i18n="seasonal.title">Cross-season Generation</a><a href="#superresolution" data-i18n="superresolution.title">Super-resolution</a><a href="#crossmodal" data-i18n="crossmodal.title">Cross-modal Generation</a><a href="#insertion" data-i18n="synthesis.caption">Object Insertion</a></nav>
 <div class="condition-panel"><h3 data-i18n="synthesis.conditionsTitle">Condition Combinations</h3><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects"></figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes"></figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times"></figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions"></figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities"></figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div><div class="production-scale"><div><span class="scale-label" data-i18n="synthesis.scaleLabel">Estimated production scale</span><strong data-i18n="synthesis.scaleNumber">1.2 million images</strong></div><p data-i18n="synthesis.scaleBody"></p></div></div>
+<div class="generation-example" id="seasonal" aria-labelledby="seasonal-heading">
+<h3 id="seasonal-heading" data-i18n="seasonal.title">Cross-season Generation</h3>
+<p class="example-description" data-i18n="seasonal.body">Generate the appearance of a target season from a reference observation.</p>
+<div class="case-gallery" id="seasonal-gallery"></div>
+</div>
+<div class="generation-example" id="superresolution" aria-labelledby="superresolution-heading">
+<h3 id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
+<p class="example-description" data-i18n="superresolution.body">Recover finer spatial detail at ×2 and ×4 resolution.</p>
+<div class="case-gallery" id="superresolution-gallery"></div>
+</div>
 <div class="generation-example crossmodal-examples" id="crossmodal" aria-labelledby="crossmodal-heading">
 <h3 id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
 <p class="example-description" data-i18n="crossmodal.body"></p>
@@ -117,8 +120,8 @@
 <li><a data-i18n="framework.completion" href="#spatial">Image completion</a></li>
 <li><a data-i18n="framework.interpolation" href="#temporal-completion">Temporal interpolation</a></li>
 <li><a data-i18n="framework.prediction" href="#temporal-prediction">Future prediction</a></li>
-<li><span data-i18n="framework.seasonal">Cross-season generation</span></li>
-<li><span data-i18n="framework.superresolution">Super-resolution</span></li>
+<li><a data-i18n="framework.seasonal" href="#seasonal">Cross-season generation</a></li>
+<li><a data-i18n="framework.superresolution" href="#superresolution">Super-resolution</a></li>
 <li><a data-i18n="framework.crossmodal" href="#crossmodal">Cross-modal generation</a></li>
 <li><a data-i18n="framework.insertion" href="#insertion">Object insertion</a></li>
 </ul>
@@ -138,6 +141,6 @@
 <section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Related Papers</h2><div class="paper-list" id="paper-list"></div></div></section>
 <section class="research-section future-section" id="future-work" aria-labelledby="future-heading"><div class="page-width"><h2 id="future-heading" data-i18n="future_work.title">Toward a Holographic Digital Earth</h2><p data-i18n="future_work.body">From generating data on demand to acquiring geographic knowledge on demand.</p></div></section>
 </main>
-<footer class="site-footer" id="licensing"><p><a href="https://github.com/AICyberTeam/RingmoWorld/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="ui.codeLicense">Code license: CC BY-NC 4.0</a></p><p><a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></footer>
+<footer class="site-footer" id="licensing"><p><a href="https://github.com/AICyberTeam/RingmoWorld/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="ui.codeLicense">Code licensing</a></p><p><a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></footer>
 <dialog id="image-dialog" aria-label="Research figure" data-label="ui.figure"><button class="close-dialog" type="button" aria-label="Close figure">×</button><img src="" alt=""></dialog>
 </body></html>

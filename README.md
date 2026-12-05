@@ -15,7 +15,8 @@ English is the default language; the language control remembers the visitor's ch
 The showcase follows the research capabilities rather than individual papers:
 
 - Data generation: image completion, temporal modeling, and multi-condition generation.
-  The multi-condition section includes both SAR-to-optical and near-infrared-to-optical examples.
+  The multi-condition section includes cross-season generation, super-resolution,
+  SAR-to-optical and near-infrared-to-optical generation, and object insertion.
 - Applications: training data augmentation, followed by urban 3D reconstruction.
 - Framework: after the Hefei example, one RingMoWorld generation area connects sparse observations and generation requirements to generated data and downstream applications.
 - Publications: a compact reference list; full titles expand on demand.
@@ -26,6 +27,10 @@ publication information, and media paths. `static/js/site.js` handles language s
 comparison controls, media playback, and the paper list. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
 The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
+Curated image galleries use `static/js/case-data.js`, `static/js/case-galleries.js`,
+and `static/css/case-galleries.css`. Language changes retain the selected case and
+super-resolution factor. On phones, generated images and ground truth remain
+side by side, with the input directly below. Each image can be enlarged.
 The main figure presents all seven generation capabilities together, with interpolation shown
 once. Method details identify the TerraWorld, RingMoWorld temporal, and PDA implementations
 in a collapsed disclosure. The figure does not imply shared weights, joint training, or a
@@ -63,6 +68,21 @@ The Earth cover is taken from the overview at 45.3 s.
 
 All displayed research images are taken from supplied research materials or the authors'
 repositories. Image crops preserve source pixels; no generated replacement imagery is used.
+
+### Curated completion, seasonal and super-resolution examples
+
+The page presents four spatial-completion cases, four cross-season pairs, and
+three super-resolution scenes with ×2 / ×4 controls. The supplied PNGs are copied
+unchanged. Case selection supports a compact presentation, not a dataset-wide
+accuracy claim. Source mappings and hashes are documented in
+[`static/images/cases/README.md`](static/images/cases/README.md) and its provenance file.
+
+Completion results use the supplied composite: generated content inside the mask
+and original observed pixels outside it. Raw model output is linked separately.
+The old completion examples and their baseline images remain archived and are
+no longer mixed into the active gallery. Super-resolution PSNR-Y / SSIM-Y values
+are the provided per-case values; the original comparison image is linked as
+their source. No unverified spatial-completion or cross-season metrics are shown.
 
 ### Multi-condition generation
 
@@ -135,3 +155,6 @@ Author lists are not displayed.
 GitHub Pages serves the `main` branch at the repository root. Preserve `.nojekyll`.
 See `THIRD_PARTY_NOTICES.md` and `third-party/` for retained template and asset notices.
 Research media remain the property of their respective rights holders.
+The footer links to the research repository's component-level license inventory;
+it does not label all research code under one license. The Nerfies template
+attribution remains separate.

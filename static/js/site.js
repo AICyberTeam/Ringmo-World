@@ -9,7 +9,6 @@ let lang = 'en';
 try { const saved = localStorage.getItem('ringmo-world-language-v2'); if (saved === 'en' || saved === 'zh') lang = saved; } catch (_) {}
 const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
 if (requestedLanguage === 'en' || requestedLanguage === 'zh') lang = requestedLanguage;
-let currentCase = 2;
 const textFor = value => value && typeof value === 'object' ? (value[lang] ?? value.en ?? '') : (value ?? '');
 const t = key => textFor(key.split('.').reduce((obj, part) => obj?.[part], content));
 const el = (tag, className, text) => {
@@ -69,29 +68,6 @@ function renderCrossmodal() {
     }
     table.append(body); group.append(title, table); panel.append(group);
   }
-}
-function setCase(index) {
-  currentCase = index;
-  const offset = index * 5;
-  $('#comparison-output').src = 'static/images/image' + (offset + 5) + '.png';
-  $('#comparison-input').src = 'static/images/image' + (offset + 2) + '.png';
-  $('#ground-truth-image').src = 'static/images/image' + (offset + 1) + '.png';
-  $('#comparison-output').alt = 'RingMoWorld · ' + t('ui.case' + index);
-  $('#comparison-input').alt = t('ui.input') + ' · ' + t('ui.case' + index);
-  $('#ground-truth-image').alt = t('ui.groundTruth') + ' · ' + t('ui.case' + index);
-  $('#case-panel').setAttribute('aria-labelledby', 'case-tab-' + index);
-  all('[data-case]').forEach(button => {
-    const selected = Number(button.dataset.case) === index;
-    button.setAttribute('aria-selected', String(selected)); button.tabIndex = selected ? 0 : -1;
-  });
-  const grid = $('#baseline-grid'); grid.replaceChildren();
-  [t('ui.groundTruth'), t('ui.input'), 'AlphaEarth', 'OlmoEarth', 'RingMoWorld'].forEach((label, i) => {
-    const figure = el('figure'), image = el('img');
-    image.src = 'static/images/image' + (offset + i + 1) + '.png';
-    image.alt = label + ' · ' + t('ui.case' + index);
-    image.width = 211; image.height = 211; image.loading = 'lazy'; image.decoding = 'async';
-    figure.append(image, el('figcaption', '', label)); grid.append(figure);
-  });
 }
 const videos = [
   {id: 'overview-video', key: 'overviewVideo', poster: 'overviewPoster', label: 'overviewLabel', error: 'overview-error', links: []},
@@ -201,12 +177,12 @@ function setLanguage(next) {
   all('[data-zoom-target]').forEach(button => button.setAttribute('aria-label', t('ui.enlarge')));
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
-  renderPapers(); renderCrossmodal(); setCase(currentCase); updateVideos();
+  renderPapers(); renderCrossmodal(); updateVideos();
+  window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
   document.title = lang === 'zh' ? '时空世界模型RingMo-World' : 'RingMo-World';
 }
 all('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-all('[data-case]').forEach(button => button.addEventListener('click', () => setCase(Number(button.dataset.case))));
 all('.comparison input[type=range]').forEach(slider => {
   slider.addEventListener('input', () => slider.closest('.comparison').style.setProperty('--split', slider.value + '%'));
 });
@@ -221,10 +197,12 @@ all('[role=tablist]').forEach(list => list.addEventListener('keydown', event => 
   if (next !== undefined) { event.preventDefault(); tabs[next].focus(); tabs[next].click(); }
 }));
 const dialog = $('#image-dialog'); let lastFocus = null;
-all('[data-zoom-target]').forEach(button => button.addEventListener('click', () => {
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-zoom-target]');
+  if (!button) return;
   const source = document.getElementById(button.dataset.zoomTarget), target = dialog.querySelector('img');
   target.src = source.src; target.alt = source.alt; lastFocus = button; dialog.showModal(); $('.close-dialog').focus();
-}));
+});
 $('.close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }

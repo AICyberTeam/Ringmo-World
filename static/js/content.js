@@ -36,8 +36,8 @@ window.RINGMO_CONTENT = {
       "zh": "影像补全"
     },
     "body": {
-      "en": "Complete missing observations at 10 m and sub-meter scales.",
-      "zh": "补全十米与亚米尺度的缺失观测。"
+      "en": "Recover missing regions from partial observations across different scenes and mask patterns.",
+      "zh": "从局部观测中补全缺失区域，展示不同场景与遮挡形态下的生成效果。"
     }
   },
   "temporal": {
@@ -372,8 +372,12 @@ window.RINGMO_CONTENT = {
       "zh": "重新播放"
     },
     "codeLicense": {
-      "en": "Code license: CC BY-NC 4.0",
-      "zh": "代码许可：CC BY-NC 4.0"
+      "en": "Code licensing",
+      "zh": "代码许可说明"
+    },
+    "generationExamples": {
+      "en": "Generation examples",
+      "zh": "生成案例导航"
     }
   },
   "media": {
@@ -625,6 +629,26 @@ window.RINGMO_CONTENT = {
     "objectDetails": {
       "en": "The PDA methods plan object placement from the reference object and scene conditions, then insert the object and harmonize its appearance with the scene.",
       "zh": "PDA 系列方法根据参考目标与场景条件规划插入位置，通过目标插入与外观融合构建指定场景。"
+    }
+  },
+  "seasonal": {
+    "title": {
+      "en": "Cross-season Generation",
+      "zh": "跨季节生成"
+    },
+    "body": {
+      "en": "Generate the appearance of a target season from a reference observation.",
+      "zh": "以参考观测为条件，生成指定季节的场景外观。"
+    }
+  },
+  "superresolution": {
+    "title": {
+      "en": "Super-resolution",
+      "zh": "超分辨率"
+    },
+    "body": {
+      "en": "Recover finer spatial detail at ×2 and ×4 resolution.",
+      "zh": "通过 ×2 与 ×4 超分辨率生成，恢复更精细的空间细节。"
     }
   }
 };

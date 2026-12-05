@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "copy_method": "Source files copied byte-for-byte; images were not re-encoded.",
+  "files": [
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/truth.png",
+      "published_sha256": "5561abc7366954230f4f2e751c21d4bde9bc75f16ede5e517394a8cac81d2aef",
+      "bytes": 392934,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/gt/008031.png",
+          "sha256": "5561abc7366954230f4f2e751c21d4bde9bc75f16ede5e517394a8cac81d2aef",
+          "bytes": 392934
+        },
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/gt/008031.png",
+          "sha256": "5561abc7366954230f4f2e751c21d4bde9bc75f16ede5e517394a8cac81d2aef",
+          "bytes": 392934
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/input-x2.png",
+      "published_sha256": "87b7e662920d64a1ea3898f3126cb17457cbb8a718b4bcdc5936808619649465",
+      "bytes": 111797,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/input/008031.png",
+          "sha256": "87b7e662920d64a1ea3898f3126cb17457cbb8a718b4bcdc5936808619649465",
+          "bytes": 111797
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/output-x2.png",
+      "published_sha256": "ebae2dd714f33bdfff913011f98c38f223e8d32a4ce9694a6287638bba4660c4",
+      "bytes": 353633,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/ours/008031.png",
+          "sha256": "ebae2dd714f33bdfff913011f98c38f223e8d32a4ce9694a6287638bba4660c4",
+          "bytes": 353633
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/comparison-x2.png",
+      "published_sha256": "677a792687ff316b602de3965761d3416f1dfcced4b96c7b5d7cb3bd3da05732",
+      "bytes": 932190,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/comparison/008031.png",
+          "sha256": "677a792687ff316b602de3965761d3416f1dfcced4b96c7b5d7cb3bd3da05732",
+          "bytes": 932190
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/input-x4.png",
+      "published_sha256": "7db69098ada605cfd8726d2ed74b64fa91998a9e55f70718e442d1fb4878f102",
+      "bytes": 34394,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/input/008031.png",
+          "sha256": "7db69098ada605cfd8726d2ed74b64fa91998a9e55f70718e442d1fb4878f102",
+          "bytes": 34394
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/output-x4.png",
+      "published_sha256": "70966b20baf837eb9619b16ffa1d427df824448a313bce9d9434a1c0e48b11ae",
+      "bytes": 317678,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/ours/008031.png",
+          "sha256": "70966b20baf837eb9619b16ffa1d427df824448a313bce9d9434a1c0e48b11ae",
+          "bytes": 317678
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008031/comparison-x4.png",
+      "published_sha256": "db915d669da5f9eb80a4e74f751e87be2c96a38db889fd6cc28b5b289a7dbde4",
+      "bytes": 802403,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/comparison/008031.png",
+          "sha256": "db915d669da5f9eb80a4e74f751e87be2c96a38db889fd6cc28b5b289a7dbde4",
+          "bytes": 802403
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/truth.png",
+      "published_sha256": "ed8a1477a646d8d82f2a5164ffde945cd8ab5d0ba9c2cee64b1cca0606866156",
+      "bytes": 462191,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/gt/008036.png",
+          "sha256": "ed8a1477a646d8d82f2a5164ffde945cd8ab5d0ba9c2cee64b1cca0606866156",
+          "bytes": 462191
+        },
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/gt/008036.png",
+          "sha256": "ed8a1477a646d8d82f2a5164ffde945cd8ab5d0ba9c2cee64b1cca0606866156",
+          "bytes": 462191
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/input-x2.png",
+      "published_sha256": "b2363c5deec350c0f6ded83f1d7d42660bf0e463f376f5a59e42b525f68b0fde",
+      "bytes": 131032,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/input/008036.png",
+          "sha256": "b2363c5deec350c0f6ded83f1d7d42660bf0e463f376f5a59e42b525f68b0fde",
+          "bytes": 131032
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/output-x2.png",
+      "published_sha256": "6e0f46bb104fd5235e45af6c600ba2276f21401295cd453aeed0399a09f81faf",
+      "bytes": 417447,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/ours/008036.png",
+          "sha256": "6e0f46bb104fd5235e45af6c600ba2276f21401295cd453aeed0399a09f81faf",
+          "bytes": 417447
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/comparison-x2.png",
+      "published_sha256": "52c1eb5c03998832a7db501c50a7cf71f9182f417a2c95d07ebca57e2e7bfa32",
+      "bytes": 1095431,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/comparison/008036.png",
+          "sha256": "52c1eb5c03998832a7db501c50a7cf71f9182f417a2c95d07ebca57e2e7bfa32",
+          "bytes": 1095431
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/input-x4.png",
+      "published_sha256": "628d2674e561767a69dda90e5a847236131ea5d6f75625b535db58b0c9fb94cb",
+      "bytes": 39153,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/input/008036.png",
+          "sha256": "628d2674e561767a69dda90e5a847236131ea5d6f75625b535db58b0c9fb94cb",
+          "bytes": 39153
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/output-x4.png",
+      "published_sha256": "51ee5e9dd3c7cafcc6d2d69eb6d5c12dea3790c048a7713aad315537d9219c55",
+      "bytes": 377769,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/ours/008036.png",
+          "sha256": "51ee5e9dd3c7cafcc6d2d69eb6d5c12dea3790c048a7713aad315537d9219c55",
+          "bytes": 377769
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008036/comparison-x4.png",
+      "published_sha256": "9659344b2c75b617127117190ecb2621cb37abbc64d3be41f77d91ac79d63381",
+      "bytes": 941454,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/comparison/008036.png",
+          "sha256": "9659344b2c75b617127117190ecb2621cb37abbc64d3be41f77d91ac79d63381",
+          "bytes": 941454
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/truth.png",
+      "published_sha256": "561ac137b0912ba3c33e9f8fa647838aafb7ee6707f43d3705e8ce66a60389a8",
+      "bytes": 408378,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/gt/008034.png",
+          "sha256": "561ac137b0912ba3c33e9f8fa647838aafb7ee6707f43d3705e8ce66a60389a8",
+          "bytes": 408378
+        },
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/gt/008034.png",
+          "sha256": "561ac137b0912ba3c33e9f8fa647838aafb7ee6707f43d3705e8ce66a60389a8",
+          "bytes": 408378
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/input-x2.png",
+      "published_sha256": "5a08a38e423e091db97aeb5f5de819b88c5bcc2ac67f607975b71d53a6463c9d",
+      "bytes": 116422,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/input/008034.png",
+          "sha256": "5a08a38e423e091db97aeb5f5de819b88c5bcc2ac67f607975b71d53a6463c9d",
+          "bytes": 116422
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/output-x2.png",
+      "published_sha256": "31bfb06da67cc17cc249e13624b5c1474d0d4a4dfc44a4a05804646ff0795b28",
+      "bytes": 370336,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/ours/008034.png",
+          "sha256": "31bfb06da67cc17cc249e13624b5c1474d0d4a4dfc44a4a05804646ff0795b28",
+          "bytes": 370336
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/comparison-x2.png",
+      "published_sha256": "98b6d18249150ede0ef27cffeaea9fe7112ba5e0e63e74df88d46aceda852fc2",
+      "bytes": 973428,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x2/comparison/008034.png",
+          "sha256": "98b6d18249150ede0ef27cffeaea9fe7112ba5e0e63e74df88d46aceda852fc2",
+          "bytes": 973428
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/input-x4.png",
+      "published_sha256": "2e593089a8fc5f1a3ff763b95b5449d197245b03aa6fc7f035bbbe9cf621ea98",
+      "bytes": 35503,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/input/008034.png",
+          "sha256": "2e593089a8fc5f1a3ff763b95b5449d197245b03aa6fc7f035bbbe9cf621ea98",
+          "bytes": 35503
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/output-x4.png",
+      "published_sha256": "ba25fce1cf300baa29201c102d1c973677150cdcb5c4f4cd24713f559ea54d4c",
+      "bytes": 310074,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/ours/008034.png",
+          "sha256": "ba25fce1cf300baa29201c102d1c973677150cdcb5c4f4cd24713f559ea54d4c",
+          "bytes": 310074
+        }
+      ]
+    },
+    {
+      "category": "superresolution",
+      "published_file": "static/images/cases/superresolution/008034/comparison-x4.png",
+      "published_sha256": "506aef17ed03a53fa6b92cd3d93890dfc81529b11c25a4a1b7cc6e084c8617f4",
+      "bytes": 817117,
+      "sources": [
+        {
+          "archive": "超分case.rar",
+          "file": "指定10样本_008031-008040_X2-X4-X8/x4/comparison/008034.png",
+          "sha256": "506aef17ed03a53fa6b92cd3d93890dfc81529b11c25a4a1b7cc6e084c8617f4",
+          "bytes": 817117
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/12_0010627_0_rgb/input.png",
+      "published_sha256": "41ad9db7f64f1f58b74703fab2719ef6d421d08df6296ceb9e92522738d713fe",
+      "bytes": 220732,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/12_0010627_0_rgb/512x512/01_masked_input.png",
+          "sha256": "41ad9db7f64f1f58b74703fab2719ef6d421d08df6296ceb9e92522738d713fe",
+          "bytes": 220732
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/12_0010627_0_rgb/output.png",
+      "published_sha256": "de90bea26a3e7141789cf3d5de9ea53b9a619384f00e9a5a1ed9abccf581be8d",
+      "bytes": 367033,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/12_0010627_0_rgb/512x512/03_restored_composite.png",
+          "sha256": "de90bea26a3e7141789cf3d5de9ea53b9a619384f00e9a5a1ed9abccf581be8d",
+          "bytes": 367033
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/12_0010627_0_rgb/truth.png",
+      "published_sha256": "d862918b1d4f90bdcbc5ef17eb5b6f87839ca94bc49e4a22ed9a247d03bd4b4a",
+      "bytes": 359730,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/12_0010627_0_rgb/512x512/02_original.png",
+          "sha256": "d862918b1d4f90bdcbc5ef17eb5b6f87839ca94bc49e4a22ed9a247d03bd4b4a",
+          "bytes": 359730
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/12_0010627_0_rgb/raw.png",
+      "published_sha256": "8ee12b85a789fa68e92f0533c92d98dc153cfa3dbe3b0cb7cec5925643ca04f2",
+      "bytes": 379025,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/12_0010627_0_rgb/512x512/04_model_output.png",
+          "sha256": "8ee12b85a789fa68e92f0533c92d98dc153cfa3dbe3b0cb7cec5925643ca04f2",
+          "bytes": 379025
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/16_0004378_0_rgb/input.png",
+      "published_sha256": "dcc0dfe59f84da2d363b4a476055a1d333fe59f3ce18e8637d999b414eb40392",
+      "bytes": 306160,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/16_0004378_0_rgb/512x512/01_masked_input.png",
+          "sha256": "dcc0dfe59f84da2d363b4a476055a1d333fe59f3ce18e8637d999b414eb40392",
+          "bytes": 306160
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/16_0004378_0_rgb/output.png",
+      "published_sha256": "7db9426cde6eea805a76f35105594c5425c809d893cea889d2e43decaceb742a",
+      "bytes": 489852,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/16_0004378_0_rgb/512x512/03_restored_composite.png",
+          "sha256": "7db9426cde6eea805a76f35105594c5425c809d893cea889d2e43decaceb742a",
+          "bytes": 489852
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/16_0004378_0_rgb/truth.png",
+      "published_sha256": "b92af3ab181df72ad4106a925050e49144526c5f7a9fae6b7e2272f73052d78d",
+      "bytes": 481792,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/16_0004378_0_rgb/512x512/02_original.png",
+          "sha256": "b92af3ab181df72ad4106a925050e49144526c5f7a9fae6b7e2272f73052d78d",
+          "bytes": 481792
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/16_0004378_0_rgb/raw.png",
+      "published_sha256": "3b04455a6fbb0d55b455118873224bd31de22ca78b953325e6f40f4ec3175154",
+      "bytes": 501282,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/16_0004378_0_rgb/512x512/04_model_output.png",
+          "sha256": "3b04455a6fbb0d55b455118873224bd31de22ca78b953325e6f40f4ec3175154",
+          "bytes": 501282
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/19_0004435_0_rgb/input.png",
+      "published_sha256": "418f959578599fb13ac06002be8be632e543daf076077993a24d2735bff5b028",
+      "bytes": 342875,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/19_0004435_0_rgb/512x512/01_masked_input.png",
+          "sha256": "418f959578599fb13ac06002be8be632e543daf076077993a24d2735bff5b028",
+          "bytes": 342875
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/19_0004435_0_rgb/output.png",
+      "published_sha256": "497931c6f8757edf85e94dfeae5bbab855f93655e2cf256f09c6efaf9a138cfc",
+      "bytes": 522988,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/19_0004435_0_rgb/512x512/03_restored_composite.png",
+          "sha256": "497931c6f8757edf85e94dfeae5bbab855f93655e2cf256f09c6efaf9a138cfc",
+          "bytes": 522988
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/19_0004435_0_rgb/truth.png",
+      "published_sha256": "6e3b2eb096326b460f5eb7198877231c76651dbc385157d1a2e0688a44c157bd",
+      "bytes": 516621,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/19_0004435_0_rgb/512x512/02_original.png",
+          "sha256": "6e3b2eb096326b460f5eb7198877231c76651dbc385157d1a2e0688a44c157bd",
+          "bytes": 516621
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/19_0004435_0_rgb/raw.png",
+      "published_sha256": "575adfbdca2e6cb006e5f6962f987f8104e1b62ad6d0f0ab701f1beab7a1b0ed",
+      "bytes": 534408,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/19_0004435_0_rgb/512x512/04_model_output.png",
+          "sha256": "575adfbdca2e6cb006e5f6962f987f8104e1b62ad6d0f0ab701f1beab7a1b0ed",
+          "bytes": 534408
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/18_0001158_0_rgb/input.png",
+      "published_sha256": "fc4815b490487058caeca3c0e24d644da5a3a7dd531db1833fa2c73553989026",
+      "bytes": 287831,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/18_0001158_0_rgb/512x512/01_masked_input.png",
+          "sha256": "fc4815b490487058caeca3c0e24d644da5a3a7dd531db1833fa2c73553989026",
+          "bytes": 287831
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/18_0001158_0_rgb/output.png",
+      "published_sha256": "1945ac04028f69e823d382016bfda3a49bdfa575312bb563e0b1a55b0ce70d8a",
+      "bytes": 430874,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/18_0001158_0_rgb/512x512/03_restored_composite.png",
+          "sha256": "1945ac04028f69e823d382016bfda3a49bdfa575312bb563e0b1a55b0ce70d8a",
+          "bytes": 430874
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/18_0001158_0_rgb/truth.png",
+      "published_sha256": "d2b71803e545326b46107ec51959d108f36b7674bf9cbb33f51e1b4060818005",
+      "bytes": 428569,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/18_0001158_0_rgb/512x512/02_original.png",
+          "sha256": "d2b71803e545326b46107ec51959d108f36b7674bf9cbb33f51e1b4060818005",
+          "bytes": 428569
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/18_0001158_0_rgb/raw.png",
+      "published_sha256": "b73db9a5afb7dee5020441bb1a5132a7362f01930070256a9339a6794c4fa23a",
+      "bytes": 433124,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "images/18_0001158_0_rgb/512x512/04_model_output.png",
+          "sha256": "b73db9a5afb7dee5020441bb1a5132a7362f01930070256a9339a6794c4fa23a",
+          "bytes": 433124
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/samples.csv",
+      "published_sha256": "648a7b609c34a8a8dbe6c9b6f42104c1fdb8405bce3bfd52659d38161d38ae50",
+      "bytes": 1772,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "samples.csv",
+          "sha256": "648a7b609c34a8a8dbe6c9b6f42104c1fdb8405bce3bfd52659d38161d38ae50",
+          "bytes": 1772
+        }
+      ]
+    },
+    {
+      "category": "spatial",
+      "published_file": "static/images/cases/spatial/source-notes.txt",
+      "published_sha256": "54747ba660908d7f5110f020812f1c91a9449d362396549a54da0149a2411aff",
+      "bytes": 539,
+      "sources": [
+        {
+          "archive": "fmow_20_large_mask_4_sizes.zip",
+          "file": "说明.txt",
+          "sha256": "54747ba660908d7f5110f020812f1c91a9449d362396549a54da0149a2411aff",
+          "bytes": 539
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120059202/input.png",
+      "published_sha256": "1b77c0693b977ec6c241550f98db2618476796949305b1c28fc4fa112e9d5c7a",
+      "bytes": 115252,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/input/SEQ4120059202_winter_to_summer.png",
+          "sha256": "1b77c0693b977ec6c241550f98db2618476796949305b1c28fc4fa112e9d5c7a",
+          "bytes": 115252
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120059202/output.png",
+      "published_sha256": "2dd641bb929587cc12c192770877d157764d310b6ba24a8b3e939893779ce923",
+      "bytes": 104480,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/output/SEQ4120059202_winter_to_summer.png",
+          "sha256": "2dd641bb929587cc12c192770877d157764d310b6ba24a8b3e939893779ce923",
+          "bytes": 104480
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120059202/truth.png",
+      "published_sha256": "9f53b816ec58268046e8b1791a186a0432a5627b2e29d7e0141868b0dd54b4b7",
+      "bytes": 102079,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/GT/SEQ4120059202_winter_to_summer.png",
+          "sha256": "9f53b816ec58268046e8b1791a186a0432a5627b2e29d7e0141868b0dd54b4b7",
+          "bytes": 102079
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120023512/input.png",
+      "published_sha256": "9d80132797ab84b85fb80ef712b28c5c6af70046a9c15db358a8bc42d153b1af",
+      "bytes": 101359,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/input/SEQ4120023512_winter_to_autumn.png",
+          "sha256": "9d80132797ab84b85fb80ef712b28c5c6af70046a9c15db358a8bc42d153b1af",
+          "bytes": 101359
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120023512/output.png",
+      "published_sha256": "363c75f4d96cabe57b5720fa655cdfb536823f6441f1cadacbb4ea7a4f8f4959",
+      "bytes": 100148,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/output/SEQ4120023512_winter_to_autumn.png",
+          "sha256": "363c75f4d96cabe57b5720fa655cdfb536823f6441f1cadacbb4ea7a4f8f4959",
+          "bytes": 100148
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120023512/truth.png",
+      "published_sha256": "e9c9982150d5e2524174cde7990c6a41fafd5c5a06e53303ddface046ab1aacb",
+      "bytes": 113221,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/GT/SEQ4120023512_winter_to_autumn.png",
+          "sha256": "e9c9982150d5e2524174cde7990c6a41fafd5c5a06e53303ddface046ab1aacb",
+          "bytes": 113221
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120001564/input.png",
+      "published_sha256": "62f5d529435879deed855b6ddbf6b681b3af715aa7a4d31ddb5ceb1ad475ef30",
+      "bytes": 132467,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/input/SEQ4120001564_autumn_to_winter.png",
+          "sha256": "62f5d529435879deed855b6ddbf6b681b3af715aa7a4d31ddb5ceb1ad475ef30",
+          "bytes": 132467
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120001564/output.png",
+      "published_sha256": "c119072e0ecacc55d176c9ec98246f7fe1bfc38ebe40af5e51966e71864c8863",
+      "bytes": 137088,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/output/SEQ4120001564_autumn_to_winter.png",
+          "sha256": "c119072e0ecacc55d176c9ec98246f7fe1bfc38ebe40af5e51966e71864c8863",
+          "bytes": 137088
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120001564/truth.png",
+      "published_sha256": "8a41c4fa1a7b9893ea24bffdce16acc9070862fead5da57d5b59b78da3ba7edd",
+      "bytes": 140671,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/GT/SEQ4120001564_autumn_to_winter.png",
+          "sha256": "8a41c4fa1a7b9893ea24bffdce16acc9070862fead5da57d5b59b78da3ba7edd",
+          "bytes": 140671
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120041756/input.png",
+      "published_sha256": "c6c188ea74a6172f704209b7b720997a99bf899683adb452f8124ffb12729453",
+      "bytes": 141611,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/input/SEQ4120041756_summer_to_spring.png",
+          "sha256": "c6c188ea74a6172f704209b7b720997a99bf899683adb452f8124ffb12729453",
+          "bytes": 141611
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120041756/output.png",
+      "published_sha256": "71af3e537cf8def3265f66e043de069c3a9f02397cc4de89acf1077d631f4979",
+      "bytes": 144856,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/output/SEQ4120041756_summer_to_spring.png",
+          "sha256": "71af3e537cf8def3265f66e043de069c3a9f02397cc4de89acf1077d631f4979",
+          "bytes": 144856
+        }
+      ]
+    },
+    {
+      "category": "seasonal",
+      "published_file": "static/images/cases/seasonal/SEQ4120041756/truth.png",
+      "published_sha256": "ad0356c1e72388e7173dce1b85e0d98379f420b1c68854bd5d08bfdd7cdb641c",
+      "bytes": 142265,
+      "sources": [
+        {
+          "archive": "selected_for_plot.zip",
+          "file": "selected_for_plot/GT/SEQ4120041756_summer_to_spring.png",
+          "sha256": "ad0356c1e72388e7173dce1b85e0d98379f420b1c68854bd5d08bfdd7cdb641c",
+          "bytes": 142265
+        }
+      ]
+    }
+  ],
+  "selection": "Curated examples; display order is not an accuracy ranking.",
+  "summary": {
+    "image_files": 49,
+    "supporting_source_files": 2,
+    "copied_source_files": 51,
+    "copied_source_bytes": 17521468,
+    "by_category": {
+      "spatial": {
+        "files": 18,
+        "bytes": 6605207
+      },
+      "seasonal": {
+        "files": 12,
+        "bytes": 1475497
+      },
+      "superresolution": {
+        "files": 21,
+        "bytes": 9440764
+      }
+    }
+  }
+}
