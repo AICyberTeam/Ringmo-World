@@ -96,20 +96,20 @@ window.RINGMO_CONTENT = {
       "zh": "按上述条件组合，单台 8 卡 A100 服务器约两周可完成生成。"
     },
     "beforeLabel": {
-      "en": "No target",
-      "zh": "没有目标"
+      "en": "Before",
+      "zh": "插入前"
     },
     "afterLabel": {
-      "en": "Inserted aircraft",
-      "zh": "插入飞机"
+      "en": "After",
+      "zh": "插入后"
     },
     "beforeAlt": {
-      "en": "The empty apron before aircraft insertion",
-      "zh": "插入前没有目标的停机坪"
+      "en": "Scene before aircraft insertion",
+      "zh": "飞机插入前的场景"
     },
     "afterAlt": {
-      "en": "The same apron after aircraft insertion",
-      "zh": "同一停机坪插入飞机后的结果"
+      "en": "Scene after aircraft insertion",
+      "zh": "同一场景插入飞机后的结果"
     },
     "case1": {
       "en": "Case 1",
@@ -117,7 +117,7 @@ window.RINGMO_CONTENT = {
     },
     "case1Reveal": {
       "en": "Compare before and after aircraft insertion in case 1",
-      "zh": "拖动对比案例 1 中没有目标与插入飞机的场景"
+      "zh": "拖动对比案例 1 中飞机插入前后的场景"
     },
     "case2": {
       "en": "Case 2",
@@ -125,7 +125,7 @@ window.RINGMO_CONTENT = {
     },
     "case2Reveal": {
       "en": "Compare before and after aircraft insertion in case 2",
-      "zh": "拖动对比案例 2 中没有目标与插入飞机的场景"
+      "zh": "拖动对比案例 2 中飞机插入前后的场景"
     },
     "case3": {
       "en": "Case 3",
@@ -133,7 +133,15 @@ window.RINGMO_CONTENT = {
     },
     "case3Reveal": {
       "en": "Compare before and after aircraft insertion in case 3",
-      "zh": "拖动对比案例 3 中没有目标与插入飞机的场景"
+      "zh": "拖动对比案例 3 中飞机插入前后的场景"
+    },
+    "case4": {
+      "en": "Case 4",
+      "zh": "案例 4"
+    },
+    "case4Reveal": {
+      "en": "Compare before and after aircraft insertion in case 4",
+      "zh": "拖动对比案例 4 中飞机插入前后的场景"
     }
   },
   "hefei": {

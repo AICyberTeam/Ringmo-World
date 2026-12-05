@@ -66,25 +66,22 @@ and 4 modalities. Their product is 1,200,000 combinations. The production estima
 supplied film and report is about two weeks on one server with eight A100 GPUs;
 the website retains that hardware and estimate context.
 
-The object-insertion gallery contains three independent sliders across two background
-scenes. Cases 1 and 2 share an airport background but use different aircraft conditions;
-case 3 uses another apron. All before crops exclude pre-existing aircraft, and each
-after crop includes the complete newly inserted target. Images retain native pixels
-and the paper's annotations. No resizing, object removal, retouching, or synthetic
-replacement is applied to the saved PNG crops. Each image is 224×224.
+The object-insertion gallery uses four user-provided before/after pairs in the order
+960, 2596, 2069, and 1992. Each pair has an independent comparison slider. All four
+appear in one row, with horizontal scrolling on narrow screens. The eight original
+512×512 PNGs are copied unchanged, without cropping, resizing, or retouching.
 
-| Case | Source before → after | Before crop `(left,top,right,bottom)` | After crop |
+The supplied folders map to files under `static/images/` as follows:
+
+| Case | Source folder | Before image | After image |
 | --- | --- | --- | --- |
-| 1 | PDA Camera-ready, p4 Fig. 2, xref 54 → 61 | `(0,168,224,392)` | `(0,168,224,392)` |
-| 2 | PDA++ v2, p5 Fig. 2, xref 1042 → 1044 | `(66,308,290,532)` | `(0,168,224,392)` |
-| 3 | PDA++ v2, p13 Fig. 5 Sample 1, xref 1153 → p11 Fig. 4 E-3 Sample 2, xref 1120 | `(288,288,512,512)` | `(288,288,512,512)` |
+| 1 | `01_960_A11` | `insertion-960-before.png` | `insertion-960-after.png` |
+| 2 | `02_2596_A8` | `insertion-2596-before.png` | `insertion-2596-after.png` |
+| 3 | `03_2069_A11` | `insertion-2069-before.png` | `insertion-2069-after.png` |
+| 4 | `04_1992_A14` | `insertion-1992-before.png` | `insertion-1992-after.png` |
 
-PDA++ source: https://arxiv.org/pdf/2609.18329v2. Case 2's 512×512 output corresponds
-to a native crop of its 731×731 input at origin `(66,140)`; the offset above preserves
-alignment without a geometric warp. Cases 1 and 3 retain the original red and green
-annotations. Case 2's original result has no box. Background alignment was checked
-in three separate regions for each pair, with zero pixel shift.
-The older scene-generation GIF and single-example PNGs remain archived and are unused.
+The previous three cropped pairs, older scene-generation GIF, and single-example
+PNGs remain archived and are unused.
 The GIF showed appearance harmonization of an already inserted aircraft.
 
 ### Cross-modal generation

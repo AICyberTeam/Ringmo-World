@@ -77,8 +77,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.35; font-weight: 700; }
 .baseline-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .baseline-grid figcaption { font-size: var(--label-size); text-align: center; margin-top: 8px; white-space: nowrap; }
 .baseline-grid figure:last-child figcaption { font-weight: 700; }
-.insertion-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
-.insertion-example { min-width: 0; }
+.insertion-grid { display: grid; grid-template-columns: repeat(4,minmax(220px,1fr)); gap: 20px; overflow-x: auto; padding: 6px 4px 12px; scroll-snap-type: x proximity; }
+.insertion-example { min-width: 0; scroll-snap-align: start; }
 .insertion-example figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: var(--label-size); }
 .insertion-comparison img { object-fit: contain; }
 .insertion-comparison .comparison-label { top: 8px; padding: 3px 6px; font-size: 14px; }
@@ -103,7 +103,6 @@ dialog::backdrop { background: #111d; }
 dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .close-dialog { position: absolute; right: 10px; top: 4px; width: 36px; height: 36px; font-size: 32px; line-height: 1; border: 0; background: transparent; }
 @media (max-width: 760px) {
-  .insertion-grid { grid-template-columns: 1fr; max-width: 360px; margin: auto; }
   :root { --heading-size: 28px; --card-size: 20px; }
   .publication-header { padding: 58px 20px 12px; }
   .publication-title { font-size: 44px; }
