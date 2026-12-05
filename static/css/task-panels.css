@@ -12,13 +12,6 @@
 .insertion-tabs a[aria-selected=true] { color: #fff; background: #363c44; }
 .insertion-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .insertion-comparison input[type=range] { touch-action: pan-y; }
-.evaluation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; max-width: var(--figure-width); margin: 0 auto; }
-.evaluation-result { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 6px; }
-.evaluation-result h3 { font-size: var(--card-size); margin-bottom: 14px; }
-.evaluation-result table { width: 100%; border-collapse: collapse; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
-.evaluation-result caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
-.evaluation-result th, .evaluation-result td { padding: 8px; border-bottom: 1px solid var(--line); }
-.evaluation-result p { margin-top: 14px; color: var(--muted); font-size: 16px; }
 .generation-scale { margin: 32px auto 0; max-width: var(--figure-width); }
 .generation-scale > h3 { margin: 0 auto 18px; text-align: center; font-size: var(--card-size); }
 .generation-scale .condition-panel { margin-bottom: 0; }
@@ -46,8 +39,6 @@
 .application-details a { border-bottom: 1px solid #bdd3eb; }
 .framework-tasks { gap: 8px 28px; }
 .framework-tasks li { font-size: 18px; }
-.task-metrics { font-size: 16px; }
-.task-metrics p { font-size: 15px; }
 .crossmodal-caption { font-size: 16px; min-height: 30px; margin: 8px 0 0; }
 .crossmodal-zoom-links { margin-top: 8px; justify-content: space-between; }
 .crossmodal-zoom-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; font-size: 18px; line-height: 1; }
@@ -56,8 +47,6 @@
   .application-result h3, .result-scope { min-height: 0; }
 }
 @media (max-width: 640px) {
-  .evaluation-grid { grid-template-columns: 1fr; gap: 18px; }
-  .evaluation-result { padding: 20px; }
   .task-tabs { justify-content: flex-start; width: 100%; margin-bottom: 22px; gap: 0; }
   .task-tabs a { font-size: 16px; padding: 10px 13px; }
   .insertion-tabs { width: fit-content; margin: 0 auto 18px; gap: 4px; }

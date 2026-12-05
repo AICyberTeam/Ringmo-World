@@ -15,7 +15,7 @@
       predictionFrame: (label, time) => label + ', t' + time,
       short: 'Short-term video interpolation', long: 'Long-term urban expansion',
       observed: 'Observed imagery', generated: 'RingMoWorld generated', missing: 'Missing observation',
-      pending: 'To generate', pause: 'Pause animation', play: 'Play animation',
+      pending: 'To generate',
       scroll: 'Scroll horizontally to compare all frames.',
       frame: (column, row) => column + ', frame ' + row,
       cell: (row, t, observed) => row + ', t' + t + ', ' + (observed ? 'observed imagery' : 'generated imagery')
@@ -27,7 +27,7 @@
       predictionFrame: (label, time) => label + '，t' + time,
       short: '短期视频插帧', long: '长期城市扩张',
       observed: '观测影像', generated: 'RingMoWorld 生成', missing: '缺失观测',
-      pending: '待生成', pause: '暂停动画', play: '播放动画',
+      pending: '待生成',
       scroll: '横向滑动，查看全部时刻和方法。',
       frame: (column, row) => column + '，第 ' + row + ' 帧',
       cell: (row, t, observed) => row + '，t' + t + '，' + (observed ? '观测影像' : '生成影像')
@@ -35,7 +35,7 @@
   };
   const durations = [1200, 650, 650, 650, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 1500];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let lang = 'en', step = reduced.matches ? 14 : 0, paused = reduced.matches;
+  let lang = 'en', step = 0;
   let timer = 0, observer = null, inView = false, completion = null, assetsReady = false;
 
   function element(tag, className, text) {
@@ -104,17 +104,6 @@
     if (observer) observer.disconnect();
     inView = false;
     const block = element('div', 'tf-completion');
-    const toolbar = element('div', 'tf-toolbar');
-    const button = element('button', 'tf-animation-toggle', paused ? text.play : text.pause);
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      paused = !paused;
-      button.textContent = paused ? COPY[lang].play : COPY[lang].pause;
-      if (!paused && step === 14) step = 0;
-      updateAnimation();
-      schedule();
-    });
-    toolbar.append(button);
     const scroller = element('div', 'tf-scroll');
     scroller.tabIndex = 0;
     scroller.setAttribute('role', 'region');
@@ -151,7 +140,7 @@
       item.append(marker, document.createTextNode(label));
       legend.append(item);
     });
-    block.append(toolbar, scroller, legend, element('p', 'tf-scroll-hint', text.scroll));
+    block.append(scroller, legend, element('p', 'tf-scroll-hint', text.scroll));
     root.replaceChildren(block);
     completion = block;
     const firstImage = block.querySelector('img');
@@ -159,7 +148,7 @@
     if (!assetsReady) firstImage.addEventListener('load', () => {
       if (completion !== block) return;
       assetsReady = true;
-      step = reduced.matches ? 14 : 0;
+      step = 0;
       updateAnimation();
       schedule();
     }, {once: true});
@@ -181,7 +170,7 @@
 
   function updateAnimation() {
     if (!completion) return;
-    const active = step >= 4 && step <= 13 ? (step - 4) % 5 : step >= 1 && step <= 3 ? step : -1;
+    const active = reduced.matches ? -1 : step >= 4 && step <= 13 ? (step - 4) % 5 : step >= 1 && step <= 3 ? step : -1;
     completion.classList.toggle('tf-highlighting', active >= 0);
     completion.querySelectorAll('.tf-cell').forEach(cell => {
       const time = Number(cell.dataset.time);
@@ -194,7 +183,7 @@
   }
 
   function canAnimate() {
-    return completion && assetsReady && !paused && inView && !document.hidden && !completion.closest('[hidden]');
+    return completion && assetsReady && inView && !document.hidden && !completion.closest('[hidden]');
   }
 
   function schedule() {
@@ -212,15 +201,7 @@
   }
 
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', event => {
-    if (event.matches) {
-      paused = true;
-      step = 14;
-      updateAnimation();
-      if (completion) completion.querySelector('.tf-animation-toggle').textContent = COPY[lang].play;
-      schedule();
-    }
-  });
+  reduced.addEventListener('change', updateAnimation);
 
   window.renderTemporalFigures = function (language) {
     lang = language === 'zh' ? 'zh' : 'en';

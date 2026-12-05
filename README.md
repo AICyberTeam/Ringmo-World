@@ -46,7 +46,7 @@ Observations at t₁ and t₅ guide the generation of the three intermediate fra
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="Long-term urban expansion, t1, Observed"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="Long-term urban expansion, t2, Generated"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="Long-term urban expansion, t3, Generated"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="Long-term urban expansion, t4, Generated"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="Long-term urban expansion, t5, Observed"></td></tr>
 </table>
 
-[View animation](https://aicyberteam.github.io/Ringmo-World/#temporal-completion) · [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
+[View Temporal Interpolation](https://aicyberteam.github.io/Ringmo-World/#temporal-completion) · [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
 
 ### Future Prediction
 
@@ -181,16 +181,6 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 </table>
 
 [View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) · [Method and dataset](docs/fair-sar-2m.md)
-
-## Quantitative Results
-
-| Task | Test set | Results |
-| --- | --- | --- |
-| [Cross-season Generation](docs/results.md#cross-season-generation) | SSL4EO-S12 · 2,000 pairs · 12 seasonal directions | FID ↓ **29.7877** · LPIPS ↓ **0.2983** |
-| [Super-resolution ×2](docs/results.md#super-resolution) | AID · 2,000 images | PSNR ↑ **35.2288 dB** · SSIM ↑ **0.9268** |
-| [Super-resolution ×4](docs/results.md#super-resolution) | AID · 2,000 images | PSNR ↑ **29.4586 dB** · SSIM ↑ **0.7944** |
-
-Results from [TerraWorld](docs/citations.md#terraworld). See [evaluation protocols](docs/results.md) for dataset splits, downsampling, and metric definitions.
 
 ## Downstream Applications
 

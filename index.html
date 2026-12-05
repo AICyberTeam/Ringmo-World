@@ -5,8 +5,8 @@
 <meta name="description" content="RingMoWorld: a spatiotemporal world modeling framework for remote-sensing data generation. Spatial Completion, Temporal Modeling, and Multi-condition Generation.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206a"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206a"><link rel="stylesheet" href="static/css/framework.css?v=20261206a"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206a"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206a">
-<script defer src="static/js/content.js?v=20261206a"></script><script defer src="static/js/temporal-figures.js?v=20261206a"></script><script defer src="static/js/case-data.js?v=20261206a"></script><script defer src="static/js/case-galleries.js?v=20261206a"></script><script defer src="static/js/site.js?v=20261206a"></script><script defer src="static/js/task-panels.js?v=20261206a"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206b"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206b"><link rel="stylesheet" href="static/css/framework.css?v=20261206b"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206b"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206b">
+<script defer src="static/js/content.js?v=20261206b"></script><script defer src="static/js/temporal-figures.js?v=20261206b"></script><script defer src="static/js/case-data.js?v=20261206b"></script><script defer src="static/js/case-galleries.js?v=20261206b"></script><script defer src="static/js/site.js?v=20261206b"></script><script defer src="static/js/task-panels.js?v=20261206b"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -144,10 +144,6 @@
 </div>
 <section class="generation-scale" aria-labelledby="generation-scale-heading"><h3 id="generation-scale-heading" data-i18n="ui.generationScale">Generation scale</h3><div class="condition-panel"><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects">200 object instances</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes">50 scenes</figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times">10 time points</figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions">3 resolutions</figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities">4 modalities</figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div><div class="production-scale"><div><span class="scale-label" data-i18n="synthesis.scaleLabel">Estimated production scale</span><strong data-i18n="synthesis.scaleNumber">1.2 million images</strong></div><p data-i18n="synthesis.scaleBody">One server · 8 A100 GPUs · About two weeks</p></div></div></section>
 </div></section>
-<section class="research-section" id="results" aria-labelledby="results-heading"><div class="page-width">
-<h2 id="results-heading" data-i18n="results.title">Quantitative results</h2>
-<div class="evaluation-grid"><article class="evaluation-result"><h3 data-i18n="seasonal.title">Cross-season Generation</h3><table><caption data-i18n="results.seasonalCaption">SSL4EO-S12</caption><thead><tr><th scope="col" data-i18n="results.metric">Metric</th><th scope="col" data-i18n="results.value">Result</th></tr></thead><tbody><tr><th scope="row">FID ↓</th><td>29.7877</td></tr><tr><th scope="row">LPIPS ↓</th><td>0.2983</td></tr></tbody></table><p data-i18n="results.seasonalProtocol">2,000 test pairs · 12 seasonal directions</p></article><article class="evaluation-result"><h3 data-i18n="superresolution.title">Super-resolution</h3><table><caption data-i18n="results.srCaption">AID</caption><thead><tr><th scope="col" data-i18n="results.scale">Scale</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr></thead><tbody><tr><th scope="row">×2</th><td>35.2288</td><td>0.9268</td></tr><tr><th scope="row">×4</th><td>29.4586</td><td>0.7944</td></tr></tbody></table><p data-i18n="results.srProtocol">2,000 test images · Bicubic downsampling</p></article></div>
-</div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
 <h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2>
 <div class="application-results">
@@ -168,7 +164,7 @@
 <div class="framework-inputs">
 <div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Reference images and image sequences</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality and objects</p><p data-i18n="framework.sarRequirements">SAR: viewing angle and polarization</p></div>
+<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">SAR: viewing angle and polarization</p></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">

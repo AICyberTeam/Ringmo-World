@@ -26,9 +26,6 @@
 .tf-crop { position: relative; width: 100%; overflow: hidden; }
 .tf-crop img { position: absolute; display: block; max-width: none; object-fit: fill; pointer-events: none; user-select: none; }
 .tf-scroll-hint { display: none; margin: 12px 0 0; text-align: center; color: #62676e; font: inherit; }
-.tf-toolbar { display: flex; justify-content: flex-end; margin: 0 0 14px; }
-.tf-animation-toggle { border: 1px solid #c9cdd3; border-radius: 20px; padding: 5px 16px; background: white; color: #363636; font: inherit; cursor: pointer; }
-.tf-animation-toggle:hover { border-color: #3273c5; }
 .tf-completion-rows { min-width: 760px; max-width: 890px; margin-inline: auto; }
 .tf-sequence { margin: 0 0 22px; }
 .tf-sequence:last-child { margin-bottom: 0; }

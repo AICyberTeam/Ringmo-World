@@ -148,14 +148,6 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .generation-example { max-width: var(--figure-width); margin: 40px auto; }
 .generation-example h3 { font-size: var(--card-size); text-align: center; margin-bottom: 12px; }
 .example-description { text-align: center; margin-bottom: 22px; font-size: var(--label-size); }
-.task-metrics { max-width: 640px; margin: 22px auto 0; font-size: 15px; }
-.task-metrics summary { width: fit-content; margin: auto; color: var(--blue); cursor: pointer; list-style-position: inside; }
-.task-metrics-body { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; }
-.task-metrics table { width: 100%; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
-.task-metrics caption { margin-bottom: 10px; font-weight: 600; }
-.task-metrics th, .task-metrics td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
-.task-metrics th { font-weight: 600; }
-.task-metrics p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .crossmodal-panel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: auto; }
 .crossmodal-group { min-width: 0; align-self: start; }
 .crossmodal-group h4 { font-size: var(--body-size); font-weight: 600; text-align: center; margin-bottom: 12px; }

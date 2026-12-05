@@ -22,7 +22,7 @@ The overview leads into three data-generation sections:
 
 Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Object Insertion. Object Insertion has Optical and SAR sub-tabs; deep links reveal both the task and its modality. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
-Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram centers unified generation across space, time and spectrum. Time, resolution, modality and objects are listed as general generation requirements; viewing angle and polarization appear on a separate SAR line. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
+Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram centers unified generation across space, time and spectrum. Time, resolution, modality, objects and scenes are listed as general generation requirements; viewing angle and polarization appear on a separate SAR line. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
 
 `index.html` contains the page structure. `static/js/content.js` holds bilingual text,
 publication information, and media paths. `static/js/site.js` handles language selection,
@@ -45,10 +45,9 @@ original 128 × 128 images. It scrolls horizontally on narrow screens. The panel
 only angle and measured/generated labels. Sources and polarization settings are documented
 in [FAIR-SAR-2M](fair-sar-2m.md).
 
-A shared Quantitative Results section follows Generation scale and precedes Downstream Applications. It presents the Cross-season Generation and Super-resolution test-set tables, with dataset names and evaluation scope. Case galleries do not contain individual metric panels. Full evaluation protocols and the distinction from single-image PSNR-Y / SSIM-Y values remain in [results.md](results.md).
+Generation scale leads directly into Downstream Applications. The homepage and both READMEs omit the separate Cross-season Generation and Super-resolution quantitative tables. Full test-set results, evaluation protocols and the distinction from single-image PSNR-Y / SSIM-Y values remain in [results.md](results.md). The three downstream application summaries retain their detection, classification and reconstruction gains.
 
-Temporal Interpolation loops while its active panel is visible and its images have loaded.
-A pause control remains available, and reduced-motion preferences retain a static completed sequence.
+Temporal Interpolation starts automatically and loops while its active panel is visible and its images have loaded. It pauses while the panel or browser tab is hidden and resumes on return. No playback toolbar is shown.
 
 Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
 A local installation is required; the repository does not distribute a proprietary font file.
@@ -89,7 +88,7 @@ accuracy claim. Source mappings and hashes are documented in
 Completion results use the supplied composite: generated content inside the mask
 and original observed pixels outside it. Raw model output is linked separately.
 The old completion examples and their baseline images remain archived and are
-no longer mixed into the active gallery. Supplied per-case super-resolution PSNR-Y / SSIM-Y values and source comparison images remain in the asset records; they are not displayed beside the examples. The shared results section uses the reported test-set values.
+no longer mixed into the active gallery. Supplied per-case super-resolution PSNR-Y / SSIM-Y values and source comparison images remain in the asset records; they are not displayed beside the examples. Test-set results remain in the research documentation.
 
 ### Future Prediction
 

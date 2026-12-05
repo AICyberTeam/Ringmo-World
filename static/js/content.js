@@ -675,8 +675,8 @@ window.RINGMO_CONTENT = {
       "zh": "生成需求"
     },
     "requirementsBody": {
-      "en": "Time, resolution, modality and objects",
-      "zh": "时相、分辨率、模态与目标"
+      "en": "Time, resolution, modality, objects and scenes",
+      "zh": "时相、分辨率、模态、目标、场景"
     },
     "sarRequirements": {
       "en": "SAR: viewing angle and polarization",
@@ -753,40 +753,6 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Recover finer spatial detail at ×2 and ×4 resolution.",
       "zh": "通过 ×2 与 ×4 超分辨率生成，恢复更精细的空间细节。"
-    }
-  },
-  "results": {
-    "title": {
-      "en": "Quantitative results",
-      "zh": "定量结果"
-    },
-    "metric": {
-      "en": "Metric",
-      "zh": "指标"
-    },
-    "value": {
-      "en": "Result",
-      "zh": "结果"
-    },
-    "scale": {
-      "en": "Scale",
-      "zh": "倍率"
-    },
-    "seasonalCaption": {
-      "en": "SSL4EO-S12",
-      "zh": "SSL4EO-S12"
-    },
-    "seasonalProtocol": {
-      "en": "2,000 test pairs · 12 seasonal directions",
-      "zh": "2,000 对测试影像 · 12 个季节转换方向"
-    },
-    "srCaption": {
-      "en": "AID",
-      "zh": "AID"
-    },
-    "srProtocol": {
-      "en": "2,000 test images · Bicubic downsampling",
-      "zh": "2,000 张测试影像 · bicubic 下采样"
     }
   },
   "sar": {

@@ -46,7 +46,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
 </table>
 
-[查看插帧动画](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) · [运行时序插帧](docs/quickstart.md#temporal-interpolation)
+[查看时序插帧](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) · [运行时序插帧](docs/quickstart.md#temporal-interpolation)
 
 ### 未来预测
 
@@ -181,16 +181,6 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 </table>
 
 [查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [方法与数据](docs/fair-sar-2m.md)
-
-## 定量结果
-
-| 任务 | 测试集 | 结果 |
-| --- | --- | --- |
-| [跨季节生成](docs/results.md#cross-season-generation) | SSL4EO-S12 · 2,000 对影像 · 12 个季节转换方向 | FID ↓ **29.7877** · LPIPS ↓ **0.2983** |
-| [超分辨率 ×2](docs/results.md#super-resolution) | AID · 2,000 张影像 | PSNR ↑ **35.2288 dB** · SSIM ↑ **0.9268** |
-| [超分辨率 ×4](docs/results.md#super-resolution) | AID · 2,000 张影像 | PSNR ↑ **29.4586 dB** · SSIM ↑ **0.7944** |
-
-结果来自 [TerraWorld](docs/citations.md#terraworld)。数据划分、下采样方式与指标口径见[评估设置](docs/results.md)。
 
 ## 下游应用
 
