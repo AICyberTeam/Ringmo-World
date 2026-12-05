@@ -50,7 +50,7 @@ Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bing Han, and Xian Sun.
 Manuscript submitted to *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 2026.
 
 Official dataset: [SolrenLenira/FAIR_SAR_2M](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
-See [research scope and repository status](fair-sar-2m.md) and the [classification results](results.md#sar-target-classification).
+See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) and the [classification results](results.md#sar-target-classification).
 
 ```bibtex
 @misc{hou2026fairsar2m,

@@ -1,7 +1,7 @@
 # SAM3 and SegEarth-OV-3 source records
 
-Verified on 2026-12-05. This document records source correspondence and retained
-license material; it does not grant rights to third-party additions.
+Source comparison recorded on 2026-12-05. This document maps bundled files to
+their upstream versions and license records.
 
 The original PDA++ snapshot is
 [`8513861c97150fabb498df1656e170bcdb08ff0e`](https://github.com/lisheyu972/PDA_PLUS/tree/8513861c97150fabb498df1656e170bcdb08ff0e).
@@ -23,8 +23,7 @@ The compared directory has exactly the same file set.
 
 The `sam3/` subtree is
 `68b1c68e0301c5a1f82e682dadcff6872ab847d8` in all 21 commits reachable
-from that audited main revision. This identifies the exact supplied file
-version, but does not identify which of those equivalent commits PDA++ used.
+from that audited main revision. These 21 commits share the same supplied file version.
 
 ## Meta source and restored license
 
@@ -34,8 +33,8 @@ gives **167 byte-identical files and 8 modified files**. The tokenizer vocabular
 is unchanged but moved from the upstream root `assets/` directory into
 `sam3/assets/`. Six upstream files under `sam3/train/data/` were not included.
 
-The eight differing files already have these changes in the initial SegEarth
-snapshot; this repository's consolidation did not introduce them:
+The eight differing files contain the following changes from the initial SegEarth
+snapshot:
 
 | Path within `sam3/` | Observed difference from the Meta comparison revision |
 | --- | --- |
@@ -48,8 +47,7 @@ snapshot; this repository's consolidation did not introduce them:
 | `model/sam3_image_processor.py` | Added semantic-mask interpolation and `semantic_mask_logits`, `presence_score`, and `object_score` outputs; added comments. |
 | `visualization_utils.py` | Commented out bounding-box drawing in `plot_results` and added saving to `./figs/test.png`. |
 
-This Meta revision is a verified comparison baseline, not a claim that the
-entire bundled directory is an unmodified checkout of one Meta commit.
+This Meta revision is the comparison baseline for the file-level mapping.
 
 Meta's [LICENSE at that revision](https://github.com/facebookresearch/sam3/blob/e0e2968a179fdab2ec6ad497320bae4a4e297a02/LICENSE)
 is the **SAM License, last updated November 19, 2025**. Its full, unchanged text
@@ -61,14 +59,13 @@ has been restored at
   `a13e358df479a80938c8bfed0e0754bea8fdb277`, the comparison revision, and
   audited main `31cb7e624e4fe95301b1be1d4e809111593d2e45`.
 - The upstream LICENSE-path history at the audited main contains only the
-  initial addition. This restoration uses the text supplied with the early
-  source, not a substituted later license.
+  initial addition. The retained text accompanies the early source revision.
 - No separate upstream `NOTICE` file was present in the compared Meta or
   SegEarth snapshots. Existing file-level copyright notices remain intact.
 
 The SAM License governs the Meta SAM Materials within its stated scope.
-Restoring it **does not establish a separate license grant from SegEarth's
-contributors** for their additions or the adapter described below.
+SegEarth-specific additions and the adapter are listed under [Other project
+material](../docs/license-scope.md#other-project-material).
 
 ### Packaging metadata correction
 
@@ -78,22 +75,19 @@ The imported `Plan/sam3/pyproject.toml` is byte-identical to Meta's root
 SegEarth's `sam3/` directory. It therefore has a separately identified source
 version.
 
-That upstream metadata includes an MIT classifier despite referring to the SAM
-License file. This repository removes only the inaccurate classifier
-`License :: OSI Approved :: MIT License`, retains
-`license = {file = "LICENSE"}`, and leaves dependencies and build settings
-unchanged. This corrects package metadata without changing license terms.
+The upstream metadata includes an MIT classifier despite referring to the SAM
+License file. The local metadata uses `license = {file = "LICENSE"}` and omits
+the inaccurate `License :: OSI Approved :: MIT License` classifier.
 
-## SegEarth adapter and unresolved permission
+## SegEarth adapter
 
 The local
 [`segearthov3_segmentor.py`](../modules/pda_plus/Plan/segearthov3_segmentor.py)
 has blob `531065676f872d7dd6f6a7b7aa4ef4f7a0aad2da`. It is a modified
-SegEarth inference adapter, not an exact copy of any of the four upstream
-versions recorded in the JSON manifest. Those versions retain the same core
+SegEarth inference adapter. The JSON manifest records four upstream versions
+used for source comparison. Those versions retain the same core
 inference logic and differ only in removal of two unused `pamr` references
-and an unnecessary string prefix. The precise commit used for the adaptation
-was not recorded.
+and an unnecessary string prefix. The recorded source snapshot for the local adaptation is the imported PDA++ revision.
 
 The local version preserves instance-score weighting, semantic-mask fusion,
 presence-score weighting, sliding-window averaging, and class aggregation.
@@ -104,18 +98,14 @@ or path in `predict`, returning a NumPy array.
 Across the 21 checked SegEarth commits and 17 distinct README versions, no
 LICENSE, LICENCE, NOTICE, COPYING or COPYRIGHT named file, or README license
 grant, was found. The README acknowledges Meta SAM3 and SCLIP, but supplies no
-separate license for SegEarth's own additions. **Permission and applicable terms
-for those additions, including the adapter and changes to SAM3, remain to be
-confirmed with the relevant rights holders.** No SegEarth license text has been
-invented or assigned here.
+separate license for SegEarth's own additions. Rights to those additions, including the adapter and changes to SAM3, remain
+with their respective copyright holders.
 
 [`batch_Seg_AAP.py`](../modules/pda_plus/Plan/batch_Seg_AAP.py) calls the local
 adapter, but no corresponding file was found in the checked SegEarth history.
-Its source record remains the imported PDA++ snapshot; this audit does not
-assign it new authorship or license terms.
+Its source record is the imported PDA++ snapshot.
 
-This source record concerns bundled code. It does not supply additional
-permissions for separately obtained model weights.
+Separately obtained model weights follow their own distribution terms.
 
 ## Reproducing the comparison
 

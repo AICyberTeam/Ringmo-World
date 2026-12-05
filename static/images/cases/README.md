@@ -1,45 +1,60 @@
-# Curated demonstration examples
+# Demonstration images
 
-The `spatial/`, `seasonal/`, `superresolution/`, and `object-insertion-sar/` directories contain selected examples supplied for the RingMoWorld project page. Their original PNG files are copied byte-for-byte and have not been resized, re-encoded, or retouched during website assembly. Display order supports the presentation and is not an accuracy ranking.
+These directories contain the research images used by the RingMo-World project page. The spatial, seasonal, super-resolution and SAR insertion PNGs are byte-for-byte copies of the supplied files. The tables below describe their sources and display roles.
 
-## Sources and scope
+## Source archives
 
-| Task | Supplied archive | Published selection | Image files | Native dimensions |
+| Task | Supplied archive | Cases | Image files | Native dimensions |
 | --- | --- | --- | ---: | --- |
-| Spatial completion | `fmow_20_large_mask_4_sizes.zip` | Original groups 12, 16, 19, 18 | 16 | 512 × 512 |
-| Cross-season generation | `selected_for_plot.zip` | Three active pairs; one archived pair | 12 | 256 × 256 |
-| Super-resolution | `超分case.rar` | Cases 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
-| SAR Object Insertion | `SAR舰船插入前后原图.zip` | All four before/after pairs | 8 | 512 × 512 |
+| Spatial Completion | `fmow_20_large_mask_4_sizes.zip` | Source groups 12, 16, 19, 18 | 16 | 512 × 512 |
+| Cross-season Generation | `selected_for_plot.zip` | Three gallery pairs and one archive pair | 12 | 256 × 256 |
+| Super-resolution | `超分case.rar` | 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
+| SAR Object Insertion | `SAR舰船插入前后原图.zip` | Four before/after pairs | 8 | 512 × 512 |
 
-The super-resolution count includes six original comparison images (1536 × 544). Each scene shares one ground-truth PNG across both scale settings; the two supplied ground-truth files are byte-identical. There are no ×8 examples in the supplied archive, even though its top-level directory name mentions ×8.
+The super-resolution inventory includes six comparison images at 1536 × 544 pixels. Each scene uses one ground-truth PNG for both scale settings; its two source files have identical bytes. The available examples cover ×2 and ×4.
 
-SAR insertion image mappings and SHA-256 hashes are recorded in [object-insertion-sar/README.md](object-insertion-sar/README.md).
+SAR insertion paths and SHA-256 hashes appear in [object-insertion-sar/README.md](object-insertion-sar/README.md).
 
-## Roles
+## Spatial Completion
 
-### Spatial completion
+| Repository file | Source file | Role |
+| --- | --- | --- |
+| `input.png` | `01_masked_input.png` | Masked conditioning image |
+| `output.png` | `03_restored_composite.png` | Generated pixels inside the mask combined with observed pixels outside it |
+| `truth.png` | `02_original.png` | Complete observed image |
+| `raw.png` | `04_model_output.png` | Raw model output |
 
-- `input.png` copies `01_masked_input.png` (condition).
-- `output.png` copies `03_restored_composite.png` (generated_full). It combines generated pixels inside the mask with original pixels outside the mask, as defined in the supplied source notes.
-- `truth.png` copies `02_original.png` (target).
-- `raw.png` copies `04_model_output.png` (generated) and is retained as the raw model-output reference.
+`spatial/samples.csv` and `spatial/source-notes.txt` are direct copies of the supplied CSV and `说明.txt`. The CSV contains the full source inventory, including cases beyond the gallery selection. The website uses its mask type and mask coverage labels.
 
-`spatial/samples.csv` and `spatial/source-notes.txt` are unchanged copies of the supplied CSV and `说明.txt`. The CSV retains all original rows for traceability, including rows outside the selected website examples. Its SSIM, PSNR, and LPIPS values are not attached to the website's images: the source does not define the evaluated image variant, evaluation region, resolution, or metric implementation. The mask type and mask coverage labels preserve the supplied CSV strings.
+The source CSV also retains SSIM, PSNR and LPIPS values. Their evaluation scope is limited to the information supplied with the archive: image variant, evaluation region, resolution and metric implementation are unspecified. These values remain in the source record.
 
-### Cross-season generation
+## Cross-season Generation
 
-`input.png`, `output.png`, and `truth.png` copy the matching source files under `input`, `output`, and `GT`. Source and target season labels come from the original filenames. The displayed sequence IDs are the original IDs. The active gallery uses `SEQ4120059202`, `SEQ4120001564`, and `SEQ4120041756`. The winter-to-autumn pair `SEQ4120023512` remains archived and is no longer displayed.
+`input.png`, `output.png` and `truth.png` copy the matching files under the source folders `input`, `output` and `GT`. Season labels and sequence IDs follow the source filenames.
 
-### Super-resolution
+| Sequence | Display |
+| --- | --- |
+| `SEQ4120059202` | Gallery |
+| `SEQ4120001564` | Gallery |
+| `SEQ4120041756` | Gallery |
+| `SEQ4120023512` | Archive; winter to autumn |
 
-`input-x2.png` and `input-x4.png` preserve their original input resolutions. `output-x2.png`, `output-x4.png`, and shared `truth.png` preserve the supplied 512 × 512 images. `comparison-x2.png` and `comparison-x4.png` preserve the supplied side-by-side images, ordered Input / Ours / Ground truth. Input enlargement on the webpage is for display.
+## Super-resolution
 
-The per-case PSNR-Y (dB) and SSIM-Y values in `static/js/case-data.js` are transcribed unchanged from the corresponding comparison-image headers and have been visually checked. The original comparison image is retained as the source for each displayed value. These are supplied single-case values, not dataset-wide results. The archive does not include the evaluation implementation, border-cropping convention, or complete metric protocol. SSIM-Y is retained as an index and is not relabeled as a similarity percentage.
+`input-x2.png` and `input-x4.png` retain the input dimensions shown in the inventory. `output-x2.png`, `output-x4.png` and the shared `truth.png` are 512 × 512 pixels. The comparison images, `comparison-x2.png` and `comparison-x4.png`, are ordered Input / Ours / Ground truth.
 
-## Provenance
+The PSNR-Y (dB) and SSIM-Y values in `static/js/case-data.js` come from the corresponding comparison-image headers. They describe individual examples. SSIM-Y is a unitless index. The archive provides image-level values; the metric implementation and border-cropping convention are unspecified. Dataset-level results and evaluation settings are documented in [results.md](../../../docs/results.md).
 
-`provenance.json` records each published source file, its source archive member, byte count, source SHA-256, and published SHA-256. A shared super-resolution ground-truth file records both equivalent source members. All copied source and published hashes match. The website-facing case metadata lives in `static/js/case-data.js`; paths are relative to the website root.
+## Source records
 
-## Cross-modal generation
+[provenance.json](provenance.json) records the source archive member, byte count and source/output SHA-256 for each file. A shared super-resolution ground-truth file records both equivalent source members. The copied files have matching source and output hashes.
 
-The `crossmodal/` directory contains native image objects extracted from the author-supplied TerraWorld manuscript. Its [source notes](crossmodal/README.md) and [provenance](crossmodal/provenance.json) separately document PDF page orientation and hashes.
+`static/js/case-data.js` defines the gallery selection and image paths, relative to the website root.
+
+## Cross-modal Generation
+
+The `crossmodal/` directory contains image objects extracted from the author-supplied TerraWorld manuscript. Its [source record](crossmodal/README.md) and [provenance file](crossmodal/provenance.json) describe the PDF pages, display orientation and extraction hashes.
+
+## SAR Angle & Polarization
+
+The `sar-conditions/` directory contains individual angle-conditioned comparisons from the FAIR-SAR-2M manuscript. Its [source record](sar-conditions/README.md) identifies the figure rows and extraction procedure; [provenance.json](sar-conditions/provenance.json) stores the prompts and hashes.

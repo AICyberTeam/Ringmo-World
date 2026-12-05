@@ -9,7 +9,7 @@ Template authors: the Nerfies website contributors.
 License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 https://creativecommons.org/licenses/by-sa/4.0/
 
-This website adapts the template's academic project-page structure. Layout, typography, content, and interactions have been modified for RingMo-World. Applicable template adaptations retain the same license. This notice does not relicense the research photographs, figures, videos, papers, model code, or model weights.
+This website adapts the template's academic project-page structure. Layout, typography, content, and interactions have been modified for RingMo-World. Applicable template adaptations retain the same license. Research photographs, figures, videos, papers, model code, and model weights retain their respective terms.
 
 ## Bulma 0.9.1
 
@@ -25,8 +25,8 @@ Pinned distribution: https://registry.npmjs.org/hls.js/-/hls.js-1.7.4.tgz
 
 Copyright Dailymotion, Brightcove, and hls.js contributors. Apache License 2.0.
 The original package notice and the complete license text are included in `third-party/HLSJS-LICENSE.txt`.
-The unmodified browser bundle is included in `static/js/vendor/hls.min.js`; it is served locally and does not require a CDN.
+The unmodified browser bundle is included in `static/js/vendor/hls.min.js`; it is served locally.
 
 ## Research materials
 
-The supplied RingMo-World publicity manuscripts and overview film provide the research media. Their ownership remains with their respective rights holders.
+Research media come from RingMo-World manuscripts and the overview film. Their ownership remains with their respective rights holders.

@@ -1,8 +1,6 @@
 # Quick Start
 
-This guide covers the implementations included in this repository. Prepare the files listed in [Models and data](models.md), including the task checkpoint and its matching configuration. See [release status](release-status.md) for checkpoint availability.
-
-The project page also presents [SAR Angle & Polarization research](fair-sar-2m.md). The SPhy-DiT implementation and weights have not been imported into this repository.
+Run RingMo-World tasks with the environments and commands below. Each inference command requires a locally supplied trained checkpoint, its matching configuration, and the inputs listed in [Models and data](models.md). See [Code and model access](release-status.md) for the available resources.
 
 | Category | Tasks |
 | --- | --- |
@@ -25,7 +23,7 @@ Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch build. Temporal prepr
 
 ## Shared Image Environment
 
-TerraWorld provides a unified conditional generation framework across spatial, temporal, and spectral tasks: Spatial Completion, Temporal Interpolation, Cross-season Generation, Super-resolution, and Cross-modal Generation. Install this shared environment once for these image-based tasks. The temporal section also provides the sequence-model route for interpolation and prediction.
+The image tasks share the unified conditional generation implementation in `modules/terraworld/`. Install this environment for Spatial Completion, fMOW Temporal Interpolation, Cross-season Generation, Cross-modal Generation, and Super-resolution. Sequence interpolation and prediction use the [temporal environment](#temporal-environment).
 
 ### Install and configure
 
@@ -70,7 +68,7 @@ Source and training: [spatial completion implementation](../modules/terraworld/R
 
 ## Temporal Modeling
 
-Temporal Interpolation and Future Prediction use the sequence or fMOW routes below. Cross-season Generation uses the separate FLUX seasonal implementation and single-image entry point in its [task section](#cross-season-generation).
+Temporal Interpolation fills gaps between observations; Future Prediction generates later frames. Both support the sequence and fMOW workflows below. [Cross-season Generation](#cross-season-generation) takes a single reference image and a target season.
 
 ### Temporal environment
 
@@ -123,7 +121,7 @@ Set these paths in `configs/ringmoworld.env`:
 | `COGVIDEOX_FUN_ROOT` | VideoX-Fun checkout at revision `6c39567168` |
 | `MODEL_DIR` | Complete `CogVideoX-Fun-V1.1-2b-InP` model directory |
 | `LORA_PATH` | Trained LoRA checkpoint for the selected task |
-| `IJEPA_FEAT_DIR` | I-JEPA feature directory; add this variable to the template |
+| `IJEPA_FEAT_DIR` | I-JEPA feature directory; define this variable in the local configuration |
 | `DATA_DIR` | Observed PNG anchors for interpolation |
 | `OPTICAL_TIF_DIR` | Raw optical imagery for preprocessing |
 | `OUTDIR`, `GEN_DIR`, `MONTHLY_OUT_ROOT`, `MONTHLY_OUT_DIR` | Output directories |
@@ -202,9 +200,9 @@ Source and training: [RingMo-World implementation](../modules/ringmoworld/README
 
 ### Cross-season Generation
 
-Generate a specified target season from one RGB reference image using the [shared image environment](#shared-image-environment). The [standalone entry point](../modules/terraworld/translation/tools/infer_cross_season.py) reuses the seasonal training implementation's center crop, season/geographic prompts, and image-condition path.
+Generate a specified target season from one RGB reference image using the [shared image environment](#shared-image-environment). The [inference script](../modules/terraworld/translation/tools/infer_cross_season.py) applies the crop and conditioning recorded in the seasonal training configuration.
 
-Prepare the actual training run's `config.yaml`, the matching seasonal checkpoint, the local FLUX pipeline, and the reference image's real center coordinates. This launcher reads paths from `--config` and explicit command-line options, not `paths.env`. Relative command-line paths resolve from the calling directory; relative model paths saved in the training config require `--flux-model` or `--transformer` to locate them explicitly. For a joint SAR/NIR/seasonal checkpoint, use its exported `season/` directory and `season/config.yaml`. The joint training configuration itself is not an inference configuration.
+Prepare the training run's `config.yaml`, its seasonal checkpoint, the local FLUX pipeline, and the reference image's center coordinates. This launcher reads paths from `--config` and command-line options. Relative command-line paths resolve from the calling directory. Use `--flux-model` or `--transformer` to locate model directories saved as relative paths in the configuration. For joint SAR/NIR/seasonal training, select the exported `season/` directory and its `config.yaml`.
 
 Set `SCENE_LATITUDE` and `SCENE_LONGITUDE` from the reference image's metadata, replace the local paths, and run the resource check:
 
@@ -223,25 +221,23 @@ bash translation/train/script/infer_cross_season.sh \
   --check-only
 ```
 
-After the check passes, remove `--check-only` from the same command to run generation. `--check-only` inspects local resources, configuration, LoRA tensor headers, and the reference crop. It does not load the model or verify a generated result. `--help` runs with the Python standard library; resource checks also require PyYAML and Pillow. Full inference needs the shared image environment and the real checkpoint bundle.
+The `--check-only` mode checks local files, configuration, LoRA tensor headers, and the reference crop. After it passes, remove `--check-only` to load the model and generate the image. Resource checks require PyYAML and Pillow; generation uses the full shared image environment and checkpoint bundle.
 
-Use `--transformer` only to relocate a separate Transformer already recorded in the run configuration. If the run uses GLoR, its matching control weights must be present; `--glor-checkpoint` selects them explicitly when needed. This entry point supports the plain seasonal and optional GLoR paths, and rejects enabled control branches it does not implement, including MIQ-MMA metadata injection. It does not silently drop those branches.
+Use `--transformer` to relocate a separate Transformer recorded in the run configuration. For GLoR checkpoints, provide the matching control weights; `--glor-checkpoint` selects their file. Supported checkpoints use seasonal Omini image conditioning, GLoR, or their combined configuration. Checkpoints trained with MIQ-MMA or other control branches require inference implementations for those branches.
 
-Season names are `spring`, `summer`, `autumn`, and `winter`. The saved configuration determines image size and architecture. An input smaller than the training crop is rejected. Optional `--steps`, `--seed`, `--guidance-scale`, and `--image-guidance-scale` control sampling. Successful inference writes the PNG and a sibling JSON run record. Existing results require `--overwrite`; outputs must stay outside model/checkpoint directories.
+Season names are `spring`, `summer`, `autumn`, and `winter`. The saved configuration determines image size and architecture, and the reference image must cover the configured crop. Optional `--steps`, `--seed`, `--guidance-scale`, and `--image-guidance-scale` control sampling. Inference writes the PNG and a sibling JSON run record. Use an output directory outside the model and checkpoint directories; pass `--overwrite` to replace an existing result.
 
-No matching seasonal task checkpoint was available for model-inference verification during this maintenance pass. See [models and data](models.md#cross-season-generation) for checkpoint contents and [release status](release-status.md) for the remaining release information.
-
-The original [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) remain available for training on registered source/target observations.
+See [Models and data](models.md#cross-season-generation) for checkpoint contents. The [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) train on registered source and target observations.
 
 ## Multi-condition Generation
 
-Choose the task and prepare its model and input conditions.
+Specify object placement, the target modality, or the output resolution. SAR generation also uses viewing angle and polarization conditions.
 
 <a id="pda"></a>
 
 ### Object Insertion
 
-Plan object positions, then generate the inserted objects from processed scene inputs and reference crops. The commands below use the included optical planning and generation workflow. The [SAR ship examples](../README.md#sar-ship-insertion) have their [original image pairs and provenance](../static/images/cases/object-insertion-sar/README.md) in the showcase assets.
+Plan object positions, then generate the inserted objects from processed scenes and reference crops. The commands below run optical object insertion. [SAR ship insertion examples](../README.md#sar-ship-insertion) are available as [before-and-after image pairs](../static/images/cases/object-insertion-sar/README.md).
 
 #### Plan object placement
 
@@ -346,4 +342,4 @@ Source and training: [super-resolution implementation](../modules/terraworld/REA
 
 ### SAR Angle & Polarization
 
-The project page presents [SAR angle and polarization generation](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) associated with [FAIR-SAR-2M](fair-sar-2m.md). SPhy-DiT code and trained weights are not included in this repository; the linked documentation covers the method, conditions, and dataset.
+See [FAIR-SAR-2M](fair-sar-2m.md) for the SPhy-DiT method, generation conditions, and dataset. This entry provides research documentation and [visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions). SPhy-DiT source code and trained weights are not distributed in this repository.

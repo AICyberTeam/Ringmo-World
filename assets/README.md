@@ -29,6 +29,7 @@ Paths in this table are relative to the repository root.
 | `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
 | `static/images/cases/sar-conditions/dzx-angle-{010,340,310,315}-{generated,measured}.png` | Native 128 × 128 DZX images from the author-supplied FAIR-SAR-2M manuscript, PDF p. 16 (manuscript p. 11), Figure 8, rows 1, 2, 4, and 5; embedded JPEG pixels decoded to PNG |
 | `static/images/insertion-{960,2596,2069,1992}-{before,after}.png` | Four original 512 × 512 before/after pairs supplied by the project authors, in the same case order as the website |
+| `static/images/cases/object-insertion-sar/sar-ship-{01,02,03,04}-{before,after}.png` | Four original 512 × 512 SAR ship insertion pairs; filenames and hashes are documented in the [SAR insertion sources](../static/images/cases/object-insertion-sar/README.md) |
 
 The latest Spatial Completion, Cross-season Generation, and Super-resolution
 examples are documented in [case sources and provenance](../static/images/cases/README.md).
@@ -36,7 +37,7 @@ Selections follow `static/js/case-data.js`. The Spatial Completion output is the
 supplied restored composite, containing generated pixels within the mask and
 original pixels outside it. The ×4 super-resolution input is shown at its native
 128 × 128 size within the same comparison cell; other current case images are
-displayed at 240 pixels. No per-case scores are presented as dataset averages.
+displayed at 240 pixels. Dataset-level results and evaluation settings are documented in [Research results](../docs/results.md).
 
 The READMEs display the original full prediction comparison. Its seven columns are
 Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMoWorld. The input column
@@ -44,7 +45,7 @@ runs from t₀ to t₃; every other column runs from t₄ to t₇, top to bottom
 uses the same 210 × 210 source crops with live text labels. Crop coordinates are
 recorded in `static/js/temporal-figures.js`.
 
-The SAR angle examples retain their native 128 × 128 dimensions. Each measured/generated pair comes from the same Figure 8 row; 10° and 340° use interpolation, while 310° and 315° use extrapolation. Original prompts, PDF xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md). These are individual angle examples; polarization settings and a shared physical target identity are not specified for these rows.
+The SAR angle examples retain their native 128 × 128 dimensions. Each measured/generated pair comes from the same Figure 8 row; 10° and 340° use interpolation, while 310° and 315° use extrapolation. Original prompts, PDF xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md). Each row is an independent angle-conditioned comparison.
 
 The object-insertion source folders correspond to cases 1–4 as follows:
 `01_960_A11`, `02_2596_A8`, `03_2069_A11`, and `04_1992_A14`.
@@ -57,7 +58,7 @@ Temporal Interpolation uses 170 × 170 crops at x = 40, 220, 399, 577, 752;
 y = 46 for short-term interpolation and y = 308 for urban expansion. The t₁ and t₅
 images are observed anchors; t₂, t₃, and t₄ are generated.
 
-The website's cross-modal crops use these bounds `(left, top, right, bottom)`:
+Archived cross-modal crops use these bounds `(left, top, right, bottom)`:
 
 | Source / scene | Input | Generated optical | Observed optical |
 | --- | --- | --- | --- |
@@ -79,4 +80,4 @@ Research media retain the rights of their respective owners. See the
 [website attribution notice](../THIRD_PARTY_NOTICES.md) and
 [licenses and attribution](../docs/licenses.md).
 
-Cross-modal image extraction and hashes are documented in [cross-modal sources](../static/images/cases/crossmodal/README.md). No resampling or generated detail is used.
+Cross-modal image extraction and hashes are documented in [cross-modal sources](../static/images/cases/crossmodal/README.md). The active cross-modal examples preserve the native pixels embedded in the manuscript.

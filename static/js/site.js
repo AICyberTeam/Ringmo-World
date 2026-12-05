@@ -1,4 +1,4 @@
-/* Buildless RingMoWorld showcase. Media load on interaction or when visible. */
+/* Buildless RingMo-World showcase. Media load on interaction or when visible. */
 (() => {
 'use strict';
 const content = window.RINGMO_CONTENT;
@@ -42,7 +42,6 @@ function renderPapers() {
     details.append(el('summary', '', t('ui.paperDetails')));
     for (const version of variants) {
       details.append(el('p', 'paper-title', version.title));
-      if (version.publicationPending) details.append(el('p', 'paper-pending', t('ui.publicationPending')));
       if (version.resourceUrl) {
         const resource = el('a', 'paper-resource', textFor(version.resourceLabel));
         resource.href = version.resourceUrl; resource.target = '_blank'; resource.rel = 'noopener noreferrer';

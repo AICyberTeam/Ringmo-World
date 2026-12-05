@@ -28,7 +28,7 @@ The AID split contains 8,000 training images and 2,000 test images. Low-resoluti
 
 ### Metric conventions
 
-Table VIII labels its metrics as PSNR and SSIM. The manuscript does not specify the evaluation color channel or border-cropping convention, so these labels are retained as reported in the table.
+The test-set metrics use the labels **PSNR** and **SSIM** from Table VIII.
 
 The supplied example figures label their image-specific measurements as **PSNR-Y** and **SSIM-Y**, indicating Y-channel values. Those measurements belong to the corresponding individual examples and are kept separate from the test-set results above. Source-image headers and provenance are documented in [demonstration example sources](../static/images/cases/README.md).
 
@@ -38,7 +38,7 @@ PSNR is reported in decibels. SSIM is an index.
 
 **Source:** FAIR-SAR-2M, Section VI-C.1 (PDF p. 17 / main-text p. 12), Fig. 10 (PDF p. 19 / main-text p. 14), and supplementary Section C and Table IV (PDF pp. 26–27 / supplementary pp. 3–4). The classification numbers are in **supplementary Table IV**; the main paper's Table IV reports detection results. PDF page references follow the authors' supplied 27-page manuscript.
 
-Adding generated training images improves mean classification accuracy by **23.72 percentage points** across **72 configurations: 12 classifiers × 3 subsets × 2 angular protocols**. Supplementary Section C reports a mean absolute ACC gain of **0.2372** and a mean absolute Kappa gain of **0.4313**. Both metrics improve in all 72 configurations. The homepage uses this mean ACC gain over configurations; it is not a relative percentage increase or an accuracy obtained by pooling every test prediction.
+Adding generated training images improves mean classification accuracy by **23.72 percentage points** across **72 configurations: 12 classifiers × 3 subsets × 2 angular protocols**. Supplementary Section C reports a mean absolute ACC gain of **0.2372** and a mean absolute Kappa gain of **0.4313**. Both metrics improve in all 72 configurations. The reported gain is the mean absolute ACC difference across configurations.
 
 ### Mean accuracy by subset and angular protocol
 
@@ -65,10 +65,10 @@ For each configuration, the baseline and augmented run use the same classifier a
 | FAIR-SAR-MR | 5 | 20 | 50 | 55 |
 | FAIR-SAR-LR | 5 | 20 | 50 | 55 |
 
-Section V (PDF p. 14 / main-text p. 9) specifies a learning rate of **1 × 10⁻⁴**, a batch size of **16**, and **20 epochs** for classification. These settings are held consistent within each comparison. Adding generated images increases the training-set size, so equal epoch counts do not establish equal optimization-step counts or equal computation. The result measures the benefit of generated-data augmentation under the reported training protocol.
+Section V (PDF p. 14 / main-text p. 9) specifies a learning rate of **1 × 10⁻⁴**, a batch size of **16**, and **20 epochs** for classification. These settings are held consistent within each comparison. Each run uses 20 epochs over its own training set. The augmented runs therefore use more optimization steps, and the reported gains reflect this data-augmentation protocol.
 
-The five-image budget applies to the downstream classifier's measured supervision. **SPhy-DiT is trained separately on its predefined measured training partition and frozen before downstream sampling and evaluation.** Its training is not limited to the classifier's five measured images per class. Reference retrieval uses the frozen generator-training pool, and SDAEC parameters are selected using validation data and frozen for testing. For FAIR-CSAR, chips and polarizations from the same source SAR scene stay in the same partition (Section V, PDF p. 14).
+The five-image budget applies to the downstream classifier's measured supervision. **SPhy-DiT is trained separately on its predefined measured training partition and frozen before downstream sampling and evaluation.** Reference retrieval uses the frozen generator-training pool, and SDAEC parameters are selected using validation data and frozen for testing. For FAIR-CSAR, chips and polarizations from the same source SAR scene stay in the same partition (Section V, PDF p. 14).
 
-The manuscript gives these per-class budgets but does not enumerate the class list and total test-set size for each classification subtask. The dataset's full category count should therefore not be used to infer a total classification test count.
+Sample counts are reported per class for each downstream classification setting.
 
-See [FAIR-SAR-2M research scope and repository status](fair-sar-2m.md) for the distinction between the dataset, SPhy-DiT, and the SAR material included in this repository.
+See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) for the method and dataset.

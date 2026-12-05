@@ -4,7 +4,7 @@
 
 **RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation**
 
-*IEEE Transactions on Geoscience and Remote Sensing* — manuscript TGRS-2026-03871
+*IEEE Transactions on Geoscience and Remote Sensing*, accepted (TGRS-2026-03871).
 
 Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun†
 
@@ -14,35 +14,16 @@ Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng 
 
 ## Abstract
 
-RingMo-World is a world-modeling framework for dynamic remote-sensing understanding. It unifies
-perception, understanding, prediction, and generation under a two-module architecture: a world
-representation model (**WR-Model**) trained with a JEPA-based predictive objective, and a world
-generation model (**WG-Model**) built on CogVideoX-Fun with regime-specific LoRA experts.
-
----
+RingMo-World learns remote sensing representations that condition temporal generation. The world representation model (**WR-Model**) uses a JEPA predictive objective. The world generation model (**WG-Model**) builds on CogVideoX-Fun and selects a LoRA expert for the scene's motion regime to perform temporal interpolation and future prediction.
 
 ## Method
 
-```
-Remote-sensing imagery
-        │
-        ├─ WR-Model  (external/ijepa/)
-        │    JEPA-based predictive objective, ViT-L encoder
-        │    Spatiotemporally decoupled self-attention (spatial MHA → temporal MHA → MLP)
-        │    Hypergraph correlation module on top of the encoder output
-        │    Tasks: ERA video classification, time-series segmentation,
-        │           video understanding, scene graph generation
-        │
-        └─ WG-Model  (scripts/inference/, ringmoworld_wg/)
-             CogVideoX-Fun-V1.1-2b-InP + 3 LoRA experts (SOSB / DOSB / DODB)
-             Expert routing: optical-flow motion index, τ = 0.7
-             (scripts/inference/motion_router.py)
-             Object–background decoupled generation: frame decomposition,
-             flow-based background warping, target generation, motion state
-             transition (ringmoworld_wg/)
-             Tasks: RS video prediction, urban expansion prediction,
-                    frame interpolation, urban expansion interpolation
-```
+| Module | Implementation | Architecture and tasks |
+| --- | --- | --- |
+| WR-Model | `external/ijepa/` | ViT-L encoder with decoupled spatial and temporal attention and a hypergraph correlation module for representation learning |
+| WG-Model | `scripts/inference/`, `ringmoworld_wg/` | CogVideoX-Fun-V1.1-2b-InP with SOSB, DOSB and DODB LoRA experts for temporal interpolation and future prediction |
+
+WR-Model representations support video classification, time-series segmentation, video understanding and scene graph generation. WG-Model uses optical-flow routing and an object–background decomposition to handle different motion regimes.
 
 ### Motion index and regime routing
 
@@ -64,12 +45,10 @@ With τ = 0.7, the regime is selected as
 | `mi_target ≥ τ`, `mi_bg < τ` | DOSB | dynamic object, static background |
 | `mi_target ≥ τ`, `mi_bg ≥ τ` | DODB | dynamic object, dynamic background |
 
-`static` refers to the absence of relative displacement between camera and scene — what optical
-flow measures — not to visual invariance. Seasonal change, land-cover conversion, and urban
-expansion alter content without producing displacement, so their motion index stays near zero.
+`static` describes low relative displacement between camera and scene as measured by optical flow. The generation path models appearance changes such as seasonality and urban expansion; the computed motion index determines expert selection.
 
 The region of interest is derived from the flow magnitude field by threshold segmentation
-(`thr = max(0.8 px, median + 3·MAD)`, morphological closing + dilation, small-component removal);
+(`thr = max(0.8 px, median + 3 × MAD)`, morphological closing + dilation, small-component removal);
 a caller-supplied mask can be used instead via `--roi-dir`.
 
 ---
@@ -131,6 +110,8 @@ requirements-lock.txt        Pinned environment
 
 ### Core dependencies
 
+Run the following commands from `modules/ringmoworld/`.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -146,30 +127,28 @@ python tools/check_env.py --freeze   # print a pip-freeze snippet to paste back
 
 ### CogVideoX-Fun (required for inference and training)
 
-The scripts import `cogvideox.models.*`, `cogvideox.pipeline.pipeline_cogvideox_inpaint`, and
-`CogVideoX_Fun_Pipeline_Inpaint`, and call `CogVideoXTransformer3DModel.from_pretrained_2d(...)`.
-Upstream renamed `cogvideox/` → `videox_fun/` in `e1e7145c87` (2025-03-26); after that rename
-`from_pretrained_2d` no longer exists. Pin the commit:
+Training and inference use the `cogvideox` interfaces and `from_pretrained_2d` loading method from CogVideoX-Fun commit `6c39567168`.
 
 ```bash
 git clone https://github.com/aigc-apps/VideoX-Fun.git /path/to/CogVideoX-Fun
-cd /path/to/CogVideoX-Fun
-git checkout 6c39567168          # 2024-12-16, "Update V1.5"
+git -C /path/to/CogVideoX-Fun checkout 6c39567168
 export COGVIDEOX_FUN_ROOT=/path/to/CogVideoX-Fun
-pip install -r $COGVIDEOX_FUN_ROOT/requirements.txt
-python tools/patch_videox_fun.py $COGVIDEOX_FUN_ROOT     # installs MultiExpertLoRA
+pip install -r "$COGVIDEOX_FUN_ROOT/requirements.txt"
+python tools/patch_videox_fun.py "$COGVIDEOX_FUN_ROOT"     # installs MultiExpertLoRA
 ```
 
-For LoRA training, additionally copy the training overlay and install `deepspeed`:
+For LoRA training, install `deepspeed` and copy the training overlay:
 
 ```bash
-cp -r external/cogvideox_fun_training/overlay/* $COGVIDEOX_FUN_ROOT/
+pip install deepspeed
+cp -r external/cogvideox_fun_training/overlay/* "$COGVIDEOX_FUN_ROOT/"
 ```
 
 ### Model weights
 
-Download **CogVideoX-Fun-V1.1-2b-InP** (20 files / 13,799,036,695 B; checksums in
-`docs/manifests/model_weights.tsv`):
+Temporal generation uses local CogVideoX-Fun base weights and a task LoRA. Prediction with WR-Model conditioning also requires the WR checkpoint for feature extraction. Project-trained weights are configured separately; see [Code and model access](../../docs/release-status.md).
+
+Obtain the **CogVideoX-Fun-V1.1-2b-InP** base model from either publisher page:
 
 | Source | Link |
 |--------|------|
@@ -177,21 +156,13 @@ Download **CogVideoX-Fun-V1.1-2b-InP** (20 files / 13,799,036,695 B; checksums i
 | ModelScope | [PAI-Diffusion/CogVideoX-Fun-V1.1-2b-InP](https://modelscope.cn/models/PAI-Diffusion/CogVideoX-Fun-V1.1-2b-InP) |
 
 The inference scripts read `MODEL_DIR` (default
-`$COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/CogVideoX-Fun-V1.1-2b-InP`), so either:
-
-```bash
-# (a) place it where the scripts look by default
-mkdir -p $COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer
-mv CogVideoX-Fun-V1.1-2b-InP $COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/
-
-# (b) or keep it anywhere and point MODEL_DIR / LORA_PATH at it in configs/ringmoworld.env
-```
+`$COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/CogVideoX-Fun-V1.1-2b-InP`). Place the base model there or set `MODEL_DIR` in `configs/ringmoworld.env`. Set `LORA_PATH` to the task LoRA checkpoint.
 
 `run_prediction.py --num-experts 3` expects a three-expert checkpoint (`expert0.` / `expert1.` /
 `expert2.` key prefixes, 2205 keys = 735 × 3). The script verifies the loaded-key count and the
 non-zero `lora_up` modules before running, and derives `rank` / `alpha` from the checkpoint.
 
-WR-Model pretrained weights (`jepa-latest.pth.tar`) are consumed by `tools/extract_ijepa.py --ckpt`.
+WR-Model weights (`jepa-latest.pth.tar`) are loaded by `tools/extract_ijepa.py --ckpt`. The [file manifest](docs/manifests/README.md) records the experimental model directory, including its task LoRA.
 
 ---
 
@@ -222,7 +193,7 @@ For the WR-Model training data and the WG-Model LoRA training set, see
 
 ## Usage
 
-### Video prediction (WG-Model)
+### Future Prediction (WG-Model)
 
 ```bash
 COGVIDEOX_FUN_ROOT=/path/to/CogVideoX-Fun \
@@ -243,15 +214,14 @@ Two protocols are available via `--protocol`:
 
 `--data-root` expects subdirectories `SOSB_<res>/`, `DOSB_<res>/`, `DODB_<res>/`, each containing
 sequence folders `<seq>/{1..N}.jpg` (suffix follows `build_i2v512.py --res`). With
-`--routing motion-index` the directory name only determines where sequences are found, not which
-expert is used.
+`--routing motion-index`, the directory names locate sequences and the computed motion index selects the expert.
 
 Conditioning matches training (`3072 text + 1024 I-JEPA`); `--ijepa-feat-dir` is required unless
 `--allow-no-ijepa` is passed explicitly for a text-only ablation.
 
-### Temporal interpolation (WG-Model — urban expansion demo)
+### Temporal Interpolation (WG-Model, urban expansion)
 
-Two observed frames → 45 intermediate frames.
+Two observed frames condition a 45-frame sequence.
 
 ```bash
 # Built-in Chengdu demo
@@ -266,7 +236,7 @@ python scripts/inference/run_months.py --segments configs/segments_example.json
 Place anchor PNGs named by acquisition date (e.g. `20200229.png`) in `src/` or set `DATA_DIR`.
 See [src/README.md](src/README.md).
 
-### End-to-end (clean checkout → monthly products)
+### Monthly product generation
 
 `scripts/run_all.sh` chains every stage: preprocessing, anchor staging, inference, frame
 selection, and monthly product assembly.
@@ -306,7 +276,7 @@ the I-JEPA conditioning path, the three-expert LoRA, and the five launchers.
              Yilong Zhang and Chao Ren and Hongfeng Yu and Yixiao Wang and Xian Sun},
   journal = {IEEE Transactions on Geoscience and Remote Sensing},
   year    = {2026},
-  note    = {Manuscript TGRS-2026-03871}
+  note    = {Accepted; manuscript TGRS-2026-03871}
 }
 ```
 
@@ -314,7 +284,7 @@ the I-JEPA conditioning path, the three-expert LoRA, and the five launchers.
 
 ## License
 
-This repository is released under [CC BY-NC 4.0](LICENSE). See [NOTICE](NOTICE) for third-party
+This module is licensed under [CC BY-NC 4.0](LICENSE). See [NOTICE](NOTICE) for third-party
 components:
 
 - `external/ijepa/` — derived from Meta's I-JEPA codebase (Meta Platforms, CC BY-NC 4.0)

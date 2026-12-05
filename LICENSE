@@ -1,9 +1,9 @@
-RingMoWorld — license scope
+RingMo-World — license scope
 
 This repository contains components from multiple sources under different
 licenses. Each applicable component or source-file license and its copyright
-notices govern the corresponding material. This file is an index of those
-records; it does not replace them or grant a single license for the repository.
+notices govern the corresponding material. This file indexes those records. The full license texts define the grants
+for their respective materials.
 
 Retained component licenses
 
@@ -38,13 +38,13 @@ OminiControl upstream portions retained in TerraWorld
 Meta SAM3 original materials bundled with PDA++ planning
   License: SAM License, last updated November 19, 2025
   License text: modules/pda_plus/Plan/sam3/LICENSE
-  Source correspondence and separately unresolved SegEarth additions:
+  Source correspondence and SegEarth modifications:
   third-party/SAM3-SEG-EARTH-SOURCE.md
 
 The licenses above apply within the scope of their respective components and
 notices. Third-party material retains its applicable original terms and
 attribution. License-scope and source records for other components are recorded
-in docs/licenses.md; this index does not assign new terms to them.
+in docs/licenses.md and docs/license-scope.md.
 
 See NOTICE for source and copyright attribution and docs/licenses.md for the
 full inventory. Research media is documented in assets/README.md. Model weights,

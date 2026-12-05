@@ -4,7 +4,7 @@
 
 **RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation**
 
-*IEEE Transactions on Geoscience and Remote Sensing* — 稿件 TGRS-2026-03871
+*IEEE Transactions on Geoscience and Remote Sensing*，已接收（TGRS-2026-03871）。
 
 Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun†
 
@@ -14,31 +14,16 @@ Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng 
 
 ## 摘要
 
-RingMo-World 是面向动态遥感理解的世界建模框架。它在双模块架构下统一感知、理解、预测与生成任务：
-世界表征模型（**WR-Model**）采用基于 JEPA 的预测式目标训练；世界生成模型（**WG-Model**）基于
-CogVideoX-Fun，配按 regime 分派的 LoRA 专家。
-
----
+RingMo-World 通过遥感表征学习为时序生成提供场景条件。世界表征模型（**WR-Model**）采用 JEPA 预测目标训练；世界生成模型（**WG-Model**）基于 CogVideoX-Fun，根据场景运动状态选择 LoRA 专家，完成时序插帧与未来预测。
 
 ## 方法
 
-```
-遥感影像
-   │
-   ├─ WR-Model  (external/ijepa/)
-   │    基于 JEPA 的预测式目标，ViT-L 编码器
-   │    时空解耦自注意力（spatial MHA → temporal MHA → MLP）
-   │    超图相关模块，接在编码器输出之上
-   │    任务：ERA 视频分类、时序分割、视频理解、场景图生成
-   │
-   └─ WG-Model  (scripts/inference/, ringmoworld_wg/)
-        CogVideoX-Fun-V1.1-2b-InP + 3 个 LoRA 专家（SOSB / DOSB / DODB）
-        专家路由：光流 motion index，τ = 0.7
-        （scripts/inference/motion_router.py）
-        对象-背景解耦生成：帧分解、背景光流扭曲、目标生成、运动状态转移
-        （ringmoworld_wg/）
-        任务：遥感视频预测、城市扩张预测、插帧、城市扩张插帧
-```
+| 模块 | 实现 | 结构与任务 |
+| --- | --- | --- |
+| WR-Model | `external/ijepa/` | ViT-L 编码器、时空解耦注意力与超图相关模块，用于遥感表征学习 |
+| WG-Model | `scripts/inference/`、`ringmoworld_wg/` | CogVideoX-Fun-V1.1-2b-InP 与 SOSB、DOSB、DODB 三个 LoRA 专家，用于时序插帧与未来预测 |
+
+WR-Model 的表征用于视频分类、时序分割、视频理解与场景图生成。WG-Model 通过光流路由处理不同运动状态，并采用对象与背景解耦的生成路径。
 
 ### motion index 与 regime 路由
 
@@ -58,10 +43,9 @@ mi_bg     = clip(mean|F| 区域外 / 10, 0, 1)
 | `mi_target ≥ τ`，`mi_bg < τ` | DOSB | 目标运动、背景静止 |
 | `mi_target ≥ τ`，`mi_bg ≥ τ` | DODB | 目标运动、背景运动 |
 
-`static` 指相机与场景之间无相对位移（光流所度量者），不是「视觉不变」。季节变化、土地覆盖转换、
-城市扩张只改内容不产生位移，其 motion index 仍然接近 0。
+`static` 表示光流所度量的相机与场景相对位移较小。季节变化和城市扩张等外观变化由生成路径建模，专家选择依据实际计算的 motion index。
 
-感兴趣区域由光流幅值阈值分割派生（`thr = max(0.8 px, median + 3·MAD)`，形态学闭运算 + 膨胀，
+感兴趣区域由光流幅值阈值分割派生（`thr = max(0.8 px, median + 3 × MAD)`，形态学闭运算 + 膨胀，
 去除小连通域）；也可通过 `--roi-dir` 传入外部掩码。
 
 ---
@@ -78,7 +62,7 @@ external/ijepa/              WR-Model：基于 JEPA 的表征训练
                              （时空解耦自注意力 + 超图相关模块）
 external/cogvideox_fun_training/
                              WG-Model LoRA 训练叠加层（I-JEPA 条件注入 +
-                             三专家 LoRA + 启动脚本），需覆盖到钉死版本的 CogVideoX-Fun
+                             三专家 LoRA + 启动脚本），安装到指定版本的 CogVideoX-Fun
 ringmoworld_wg/              WG-Model 对象-背景解耦生成：帧分解、光流扭曲、
                              运动状态、motion index、regime 路由、LoRA 专家
 scripts/
@@ -88,7 +72,7 @@ scripts/
     step3_harmonize.py       跨日期辐射协调
     build_i2v512.py          构建预测 clip 与重采样后的 I-JEPA 特征索引
   inference/
-    run_months.py            时序插值（锚点条件生成）
+    run_months.py            时序插帧（锚点条件生成）
     run_prediction.py        视频预测（三专家 LoRA 路由）
     motion_router.py         motion index 计算与 regime 路由
     ijepa_cond.py            与训练一致的条件拼接（3072 文本 + 1024 I-JEPA）
@@ -122,6 +106,8 @@ requirements-lock.txt        锁定环境
 
 ### 核心依赖
 
+以下命令在 `modules/ringmoworld/` 目录执行。
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -137,30 +123,28 @@ python tools/check_env.py --freeze   # 输出可直接回填的 pip freeze 片�
 
 ### CogVideoX-Fun（推理与训练都需要）
 
-脚本 import `cogvideox.models.*`、`cogvideox.pipeline.pipeline_cogvideox_inpaint`、
-`CogVideoX_Fun_Pipeline_Inpaint`，并调用 `CogVideoXTransformer3DModel.from_pretrained_2d(...)`。
-上游在 `e1e7145c87`（2025-03-26）把 `cogvideox/` 改名为 `videox_fun/`，改名后
-`from_pretrained_2d` 已不存在，因此必须钉死提交：
+推理与训练使用 CogVideoX-Fun 提交 `6c39567168` 中的 `cogvideox` 接口和 `from_pretrained_2d` 模型加载方法。
 
 ```bash
 git clone https://github.com/aigc-apps/VideoX-Fun.git /path/to/CogVideoX-Fun
-cd /path/to/CogVideoX-Fun
-git checkout 6c39567168          # 2024-12-16，"Update V1.5"
+git -C /path/to/CogVideoX-Fun checkout 6c39567168
 export COGVIDEOX_FUN_ROOT=/path/to/CogVideoX-Fun
-pip install -r $COGVIDEOX_FUN_ROOT/requirements.txt
-python tools/patch_videox_fun.py $COGVIDEOX_FUN_ROOT     # 安装 MultiExpertLoRA
+pip install -r "$COGVIDEOX_FUN_ROOT/requirements.txt"
+python tools/patch_videox_fun.py "$COGVIDEOX_FUN_ROOT"     # 安装 MultiExpertLoRA
 ```
 
-LoRA 训练还需覆盖训练叠加层并安装 `deepspeed`：
+LoRA 训练还需安装 `deepspeed` 并复制训练适配代码：
 
 ```bash
-cp -r external/cogvideox_fun_training/overlay/* $COGVIDEOX_FUN_ROOT/
+pip install deepspeed
+cp -r external/cogvideox_fun_training/overlay/* "$COGVIDEOX_FUN_ROOT/"
 ```
 
 ### 模型权重
 
-下载 **CogVideoX-Fun-V1.1-2b-InP**（20 个文件 / 13,799,036,695 B；校验和见
-`docs/manifests/model_weights.tsv`）：
+时序生成需要本地 CogVideoX-Fun 基础模型和任务 LoRA。采用 WR-Model 条件的预测还需使用其权重提取特征。项目训练的权重单独配置，访问范围见[模型与代码](../../docs/release-status.md)。
+
+从以下发布页面获取 **CogVideoX-Fun-V1.1-2b-InP** 基础模型：
 
 | 来源 | 链接 |
 |------|------|
@@ -168,21 +152,13 @@ cp -r external/cogvideox_fun_training/overlay/* $COGVIDEOX_FUN_ROOT/
 | ModelScope | [PAI-Diffusion/CogVideoX-Fun-V1.1-2b-InP](https://modelscope.cn/models/PAI-Diffusion/CogVideoX-Fun-V1.1-2b-InP) |
 
 推理脚本读取 `MODEL_DIR`（默认
-`$COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/CogVideoX-Fun-V1.1-2b-InP`），两种放法：
-
-```bash
-# (a) 放到脚本默认位置
-mkdir -p $COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer
-mv CogVideoX-Fun-V1.1-2b-InP $COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/
-
-# (b) 放在任意位置，在 configs/ringmoworld.env 里把 MODEL_DIR / LORA_PATH 指过去
-```
+`$COGVIDEOX_FUN_ROOT/models/Diffusion_Transformer/CogVideoX-Fun-V1.1-2b-InP`）。可将基础模型放在此目录，或在 `configs/ringmoworld.env` 中设置 `MODEL_DIR`；任务 LoRA 的位置由 `LORA_PATH` 指定。
 
 `run_prediction.py --num-experts 3` 需要三专家 ckpt（`expert0.` / `expert1.` / `expert2.` 键前缀，
 2205 个键 = 735 × 3）。脚本在运行前会校验实际加载的键数与非零 `lora_up` 模块数，
 并从 ckpt 反推 `rank` / `alpha`。
 
-WR-Model 预训练权重（`jepa-latest.pth.tar`）由 `tools/extract_ijepa.py --ckpt` 读取。
+WR-Model 权重（`jepa-latest.pth.tar`）由 `tools/extract_ijepa.py --ckpt` 读取。[文件清单](docs/manifests/README.md)登记了实验使用的模型目录，其中包含任务 LoRA。
 
 ---
 
@@ -212,7 +188,7 @@ WR-Model 训练数据与 WG-Model LoRA 训练集见 [docs/datasets.md](docs/data
 
 ## 用法
 
-### 视频预测（WG-Model）
+### 未来预测（WG-Model）
 
 ```bash
 COGVIDEOX_FUN_ROOT=/path/to/CogVideoX-Fun \
@@ -233,14 +209,14 @@ python scripts/inference/run_prediction.py \
 
 `--data-root` 下应有 `SOSB_<res>/`、`DOSB_<res>/`、`DODB_<res>/`，每个含序列目录
 `<seq>/{1..N}.jpg`（后缀跟随 `build_i2v512.py --res`）。用 `--routing motion-index` 时，
-目录名只决定去哪儿找序列，不决定用哪个专家。
+目录名用于查找序列，专家由计算得到的 motion index 选择。
 
 条件与训练一致（`3072 文本 + 1024 I-JEPA`）；`--ijepa-feat-dir` 为必需项，
 除非显式传 `--allow-no-ijepa` 做纯文本对照。
 
-### 时序插值（WG-Model — 城市扩张示例）
+### 时序插帧（WG-Model，城市扩张示例）
 
-两帧观测 → 45 帧中间结果。
+以两帧观测为条件，生成 45 帧序列。
 
 ```bash
 # 内置成都示例
@@ -255,21 +231,21 @@ python scripts/inference/run_months.py --segments configs/segments_example.json
 把以采集日期命名的锚点 PNG（如 `20200229.png`）放进 `src/`，或设 `DATA_DIR`。
 见 [src/README.md](src/README.md)。
 
-### 端到端（干净检出 → 月度产品）
+### 月度产品生成
 
-`scripts/run_all.sh` 串起全部阶段：预处理、锚点就位、推理、挑帧、月度产品组装。
+`scripts/run_all.sh` 从原始影像生成月度产品，依次完成预处理、锚点整理、推理和帧选取。
 
 ```bash
-cp configs/ringmoworld.env.example configs/ringmoworld.env   # 然后改路径
-bash scripts/run_all.sh --dry-run                            # 先看计划
-bash scripts/run_all.sh                                      # 完整跑
+cp configs/ringmoworld.env.example configs/ringmoworld.env   # 配置本地路径
+bash scripts/run_all.sh --dry-run                            # 显示运行步骤
+bash scripts/run_all.sh                                      # 执行完整流程
 bash scripts/run_all.sh --skip-preprocess                    # 复用已有 work/
-bash scripts/run_all.sh --with-prediction                    # 同时跑预测分支
+bash scripts/run_all.sh --with-prediction                    # 同时执行预测分支
 ```
 
-产物落在 `out/`（45 帧原始序列）、`gen/`（月度产品实际用到的帧）、`outputs/`
+结果写入 `out/`（45 帧原始序列）、`gen/`（月度产品实际用到的帧）、`outputs/`
 （`monthly_optical/<year>-01…12.png`、4×3 拼图、两个 MP4）。帧号由
-`configs/months_plan.json` 现算；`python scripts/postprocess/select_frames.py --verify-step4`
+`configs/months_plan.json` 计算；`python scripts/postprocess/select_frames.py --verify-step4`
 核对它与 `step4_assemble.py` 实际读取的文件是否一致。
 
 ### WR-Model 预训练
@@ -293,7 +269,7 @@ I-JEPA 条件注入路径、三专家 LoRA 与五个启动脚本见
              Yilong Zhang and Chao Ren and Hongfeng Yu and Yixiao Wang and Xian Sun},
   journal = {IEEE Transactions on Geoscience and Remote Sensing},
   year    = {2026},
-  note    = {Manuscript TGRS-2026-03871}
+  note    = {Accepted; manuscript TGRS-2026-03871}
 }
 ```
 
@@ -301,7 +277,7 @@ I-JEPA 条件注入路径、三专家 LoRA 与五个启动脚本见
 
 ## 许可
 
-本仓库以 [CC BY-NC 4.0](LICENSE) 发布。第三方组件见 [NOTICE](NOTICE)：
+本模块适用 [CC BY-NC 4.0](LICENSE)。第三方组件见 [NOTICE](NOTICE)：
 
 - `external/ijepa/` — 派生自 Meta 的 I-JEPA 代码库（Meta Platforms，CC BY-NC 4.0）
 - CogVideoX-Fun / VideoX-Fun — 外部依赖（Alibaba PAI，Apache 2.0）；模型权重适用

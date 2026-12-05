@@ -1,6 +1,6 @@
-// Bilingual RingMoWorld showcase content.
+// Bilingual RingMo-World showcase content.
 window.RINGMO_CONTENT = {
-  "project": "RingMoWorld",
+  "project": "RingMo-World",
   "default_language": "en",
   "hero": {
     "subtitle": {
@@ -26,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMoWorld is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.",
-      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。"
+      "en": "RingMo-World is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.",
+      "zh": "RingMo-World 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。"
     }
   },
   "spatial": {
@@ -36,8 +36,8 @@ window.RINGMO_CONTENT = {
       "zh": "空间补全"
     },
     "body": {
-      "en": "Recover missing regions from partial observations across different scenes and mask patterns.",
-      "zh": "从局部观测中补全缺失区域，展示不同场景与遮挡形态下的生成效果。"
+      "en": "Recover missing regions from partial observations.",
+      "zh": "从局部观测中恢复缺失区域的影像。"
     }
   },
   "temporal": {
@@ -200,12 +200,11 @@ window.RINGMO_CONTENT = {
         "id": "paper-2",
         "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
         "url": null,
-        "name": "RingMoWorld",
+        "name": "RingMo-World",
         "status": {
           "en": "Accepted by IEEE TGRS",
           "zh": "IEEE TGRS（已接收）"
-        },
-        "publicationPending": true
+        }
       },
       {
         "id": "paper-1",
@@ -215,8 +214,7 @@ window.RINGMO_CONTENT = {
         "status": {
           "en": "Accepted by IEEE GRSM",
           "zh": "IEEE GRSM（已接收）"
-        },
-        "publicationPending": true
+        }
       },
       {
         "id": "paper-3",
@@ -372,16 +370,12 @@ window.RINGMO_CONTENT = {
       "zh": "播放合肥演示"
     },
     "videoError": {
-      "en": "Unable to play here.",
-      "zh": "视频暂时无法播放。"
+      "en": "Video playback failed.",
+      "zh": "视频播放失败。"
     },
     "openVideo": {
       "en": "Open video",
       "zh": "打开视频"
-    },
-    "publicationPending": {
-      "en": "Link after publication",
-      "zh": "正式发表后更新链接"
     },
     "spatialExamples": {
       "en": "Spatial completion examples",
@@ -396,12 +390,12 @@ window.RINGMO_CONTENT = {
       "zh": "太空视角下的地球"
     },
     "overviewLabel": {
-      "en": "RingMoWorld overview in English",
-      "zh": "RingMoWorld 概览视频（中文）"
+      "en": "RingMo-World overview in English",
+      "zh": "RingMo-World 概览视频（中文）"
     },
     "hefeiLabel": {
       "en": "Hefei 3D reconstruction and spatial analysis in English",
-      "zh": "合肥三维重建与空间分析（中文原版）"
+      "zh": "合肥三维重建与空间分析（中文）"
     },
     "sections": {
       "en": "Project sections",
@@ -481,8 +475,8 @@ window.RINGMO_CONTENT = {
       "zh": "能力概览"
     },
     "body": {
-      "en": "From observations to data generation and downstream applications.",
-      "zh": "从观测出发，按需生成数据，服务下游应用。"
+      "en": "Generated remote-sensing data support downstream applications.",
+      "zh": "按需生成的遥感数据支撑下游应用。"
     },
     "spatial": {
       "en": "Recover missing spatial observations.",
@@ -727,12 +721,12 @@ window.RINGMO_CONTENT = {
       "zh": "三维重建"
     },
     "name": {
-      "en": "RingMoWorld Framework",
-      "zh": "RingMoWorld 框架"
+      "en": "RingMo-World Framework",
+      "zh": "RingMo-World 框架"
     },
     "body": {
-      "en": "RingMoWorld builds on unified generation across space, time and spectrum, extending it with future prediction, object insertion and SAR conditional generation.",
-      "zh": "RingMoWorld 以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，实现遥感数据按需生成。"
+      "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
+      "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
     }
   },
   "seasonal": {

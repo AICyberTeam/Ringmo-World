@@ -1,6 +1,6 @@
-# I-JEPA / RingMoWorld representation training
+# I-JEPA / RingMo-World Representation Training
 
-This directory contains the representation-learning implementation used by the RingMoWorld experiments. It is kept as an external component because it has its own upstream license and dependency stack.
+This directory contains the WR-Model representation-learning implementation used by RingMo-World, adapted from [Meta I-JEPA](https://github.com/facebookresearch/ijepa). Its terms are recorded in [LICENSE](LICENSE).
 
 ## Contents
 
@@ -11,7 +11,7 @@ This directory contains the representation-learning implementation used by the R
 - `src/train.py` is the distributed I-JEPA training entry point.
 - `src/masks/` contains the block mask samplers.
 - `src/datasets/` and `src/transforms.py` provide data loading and augmentation.
-- `configs/ringmoworld_*.yaml` contains the RingMoWorld training configurations.
+- `configs/ringmoworld_*.yaml` contains the RingMo-World training configurations.
 - `launch.py` and `pretrain*.sh` provide distributed launch templates.
 - `tests/test_wr_modules.py` self-checks the decoupled attention and hypergraph modules.
 - `tests/test_multimodal_masking.py` self-checks the progressive multi-modal masking.
@@ -42,7 +42,7 @@ The `mask` section selects the masking strategy:
 |---|---|
 | `progressive` | enable the progressive multi-modal collator |
 | `m_min`, `m_max` | bounds of the masking ratio `m(t)` |
-| `p` | progression rate exponent of `m(t) = m_min + (m_max - m_min)·(t/T_max)^p` |
+| `p` | progression rate exponent of `m(t) = m_min + (m_max - m_min) × (t/T_max)^p` |
 | `modes` | masking modes sampled uniformly at each step |
 
 Three modes are available: `tube` masks a spatially contiguous region across all
@@ -60,13 +60,13 @@ attention, the hypergraph correlation module and the predictor.
 
 ## Running
 
-Edit `root_path`, `logging.folder`, GPU count, node count, and rendezvous settings in the selected YAML and shell script. The copied templates use placeholders for machine-specific paths.
+Set `root_path`, `logging.folder`, GPU count, node count and rendezvous settings in the selected YAML and launcher. The dataset loader reads `root_path/image_folder/cuted_images_448/`; organize images in subdirectories as specified by [Data preparation](../../docs/datasets.md).
 
 Training is launched with the provided distributed scripts after setting the dataset and output paths.
 
-The full 6M or 8-GPU configurations require the original training dataset and a multi-GPU environment. Checkpoints and datasets are not included in this repository.
+The 6M and 8-GPU configurations require the corresponding training dataset and a multi-GPU environment. Supply training data and checkpoints through local paths.
 
-Run the module self-check with:
+Run the module self-check from `modules/ringmoworld/external/ijepa/`:
 
 ```bash
 python tests/test_wr_modules.py

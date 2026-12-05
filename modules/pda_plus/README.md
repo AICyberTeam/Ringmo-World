@@ -1,57 +1,41 @@
-# PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing
+# Object Insertion
 
 [![arXiv](https://img.shields.io/badge/arXiv-2609.18329-b31b1b.svg)](https://arxiv.org/abs/2609.18329)
 [![Paper](https://img.shields.io/badge/Paper-PDF-blue.svg)](https://arxiv.org/pdf/2609.18329v2)
 [![ICML 2026](https://img.shields.io/badge/ICML-2026-4b44ce.svg)](https://openreview.net/forum?id=ojx0CyGXHJ)
 
-This repository contains the **official implementation** of:
+This module provides the optical Object Insertion workflow in RingMo-World. Its method is described in:
 
 > **PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing**  
 > Xianchi Dong, Yingyan Hou, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu, Yixiao Wang, Chubo Deng, and Xian Sun  
 > **arXiv:2609.18329**, 2026
 
-📄 **Paper:** [arXiv](https://arxiv.org/abs/2609.18329) | [PDF (v2)](https://arxiv.org/pdf/2609.18329v2)
-
-PDA++ is an extended journal version of our ICML 2026 work:
+PDA++ extends the ICML 2026 paper:
 
 > **Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery**  
 > Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu, Yixiao Wang, and Xian Sun  
 > **ICML 2026**
 
-📄 **Conference Paper:** [OpenReview](https://openreview.net/forum?id=ojx0CyGXHJ)
+**Conference paper:** [OpenReview](https://openreview.net/forum?id=ojx0CyGXHJ)
 
 ---
 
 ## Overview
 
-PDA++ is a unified framework for realistic object insertion in remote sensing imagery. It follows the **Plan–Decouple–Assimilate** paradigm and improves scene-adaptive insertion through field-aligned planning and environment-aware generation.
+PDA++ inserts a reference object into a remote sensing image at a scene-compatible pose. The Plan–Decouple–Assimilate process uses an affordance field to select placement, constructs a pose-conditioned background and aligns local appearance with the surrounding scene.
 
-The framework contains three main stages:
+## Implementation
 
-- **Plan.** Determine scene-compatible object poses using an affordance field that jointly considers geometric clearance, structural cues, and target scale.
-- **Decouple.** Construct a pose-conditioned background that provides explicit spatial guidance and target-scene context while preserving the identity of the reference object.
-- **Assimilate.** Improve local appearance consistency by aligning multi-scale texture distributions between the inserted object and the surrounding scene.
+| Directory | Function | Guide |
+| --- | --- | --- |
+| `Plan/` | Field-aligned planning and pose generation using SegEarth-OV-3 and SAM3 | [Planning](Plan/README.md) |
+| `generation/` | FLUX.2 LoRA training and latent MATA inference for optical object insertion | [Generation](generation/README.md) |
 
-PDA++ supports realistic remote sensing object insertion and can be used for downstream data augmentation in tasks such as object detection and semantic segmentation.
-
----
-
-## Repository Structure
-
-```text
-PDA_PLUS/
-├── Plan/          # Field-aligned planning and pose generation
-└── generation/    # Scene-adaptive object insertion and generation
-```
-
-The code for planning and image generation is organized separately in the corresponding directories.
-
----
-
+Environment setup, input preparation and commands are in the [Object Insertion guide](../../docs/quickstart.md#object-insertion).
 
 ## Citation
 
-If you find this repository useful for your research, please cite our PDA++ paper:
+PDA++:
 
 ```bibtex
 @misc{dong2026pdafieldalignedplanningsceneadaptive,
@@ -65,7 +49,7 @@ If you find this repository useful for your research, please cite our PDA++ pape
 }
 ```
 
-Please also consider citing our ICML 2026 conference paper:
+PDA:
 
 ```bibtex
 @inproceedings{hou2026plan,
@@ -79,8 +63,6 @@ Please also consider citing our ICML 2026 conference paper:
 
 ---
 
-## Acknowledgement
+## Acknowledgements
 
-We thank the open-source community for the models, datasets, and tools that support research in remote sensing image generation and editing.
-
-
+Planning builds on [SegEarth-OV-3](https://github.com/earth-insights/SegEarth-OV-3). Image generation uses the [FLUX.2 implementation](https://github.com/black-forest-labs/flux2) from Black Forest Labs. Source and license records are listed in [Licenses and attribution](../../docs/licenses.md).

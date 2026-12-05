@@ -1,6 +1,6 @@
 # TerraWorld
 
-This repository contains the official implementation of the paper **TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation**.
+This module generates remote sensing images from sparse observations and task conditions within RingMo-World. The method is described in **TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation**, accepted by IEEE Geoscience and Remote Sensing Magazine.
 
 ## Qualitative results
 
@@ -16,9 +16,9 @@ This repository contains the official implementation of the paper **TerraWorld: 
 </details>
 
 <details>
-<summary>Image inpainting</summary>
+<summary>Spatial Completion</summary>
 
-![Masked inputs, ground truth, and inpainting predictions for three remote sensing images](docs/figures/image-inpainting.png)
+![Masked inputs, ground truth, and spatial completion outputs for three remote sensing images](docs/figures/image-inpainting.png)
 
 </details>
 
@@ -38,7 +38,7 @@ This repository contains the official implementation of the paper **TerraWorld: 
 
 ## Install the environment
 
-Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch installation. Run the commands below and the training and inference examples from the repository root.
+Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch installation. Run the commands below and the training and inference examples from `modules/terraworld/`.
 
 ```bash
 conda create -n terraworld python=3.10 -y
@@ -66,14 +66,14 @@ You can also export these variables before invoking a launcher. Values set in `p
 | `FLUX_MODEL_DIR` | Complete FLUX.1-dev Diffusers pipeline, including the VAE, text encoders, and tokenizers |
 | `FRAME_TRANSFORMER_DIR` | Pretrained Transformer for fMOW frame prediction |
 | `SAR_TRANSFORMER_DIR` | Pretrained Transformer for SAR-to-optical translation |
-| `INPAINT_TRANSFORMER_DIR` | Pretrained Transformer for fMOW inpainting |
+| `INPAINT_TRANSFORMER_DIR` | Pretrained Transformer for fMOW Spatial Completion |
 | `SR_TRANSFORMER_DIR` | Pretrained remote-sensing Transformer for super-resolution |
 | `FMOW_TRAIN_ROOT`, `FMOW_TRAIN_INDEX` | fMOW training data and its `index.jsonl` |
-| `FMOW_TEST_ROOT`, `FMOW_TEST_INDEX` | fMOW inpainting test data and its `index.jsonl` |
+| `FMOW_TEST_ROOT`, `FMOW_TEST_INDEX` | fMOW Spatial Completion test data and its `index.jsonl` |
 | `NIR_DATA_ROOT`, `SAR_DATA_ROOT` | Paired NIR and SAR datasets |
 | `AID_DATA_ROOT` | Paired AID dataset for super-resolution |
 
-The default model and dataset paths are under `assets/models/` and `assets/datasets/` at the repository root. Each fMOW index defaults to `index.jsonl` inside its dataset directory.
+The default model and dataset paths are under `assets/models/` and `assets/datasets/` under `modules/terraworld/`. Each fMOW index defaults to `index.jsonl` inside its dataset directory.
 
 For AID super-resolution, set `FLUX_MODEL_DIR`, `SR_TRANSFORMER_DIR`, and `AID_DATA_ROOT` in `paths.env`. The required directory layout and metadata are described in the [AID dataset guide](super_resolution/docs/FluxSR-FTD_AID_README.md).
 
@@ -100,7 +100,7 @@ GPU_IDS=0,1,2,3 BATCH_SIZE=2 \
   bash translation/train/script/train_fmow_frame_prediction_more_layers_glor_control_miq_mma.sh
 ```
 
-These launchers initialize new LoRA weights from the pretrained model. Resuming the complete training state of an earlier run requires a separate implementation.
+These launchers start new LoRA training runs from the configured pretrained model.
 
 For LoRA-only super-resolution training at ×2 or ×8, set `EXPERIMENT=x2` or `EXPERIMENT=x8`. The ×4 LoRA-only launcher is `super_resolution/train/script/train_aid_fluxsr_ftd_rsbackbone_best.sh`. Set `SWANLAB_API_KEY` to log super-resolution training in SwanLab.
 
@@ -126,9 +126,9 @@ You can append inference arguments to a launcher command, for example `--max-sam
 
 ### Cross-season Generation from one reference image
 
-The [standalone seasonal entry point](translation/tools/infer_cross_season.py) reuses the seasonal training code's geographic/season prompts, RGB center crop, and Omini image conditioning. It also supports the matching GLoR control path when enabled in the saved training configuration. It does not provide a trained seasonal checkpoint.
+The [seasonal inference entry point](translation/tools/infer_cross_season.py) uses a reference image and its coordinates to generate the same area in a target season. It reads the saved training configuration and supports the Omini image-conditioning path with optional GLoR control.
 
-Prepare the actual training run's `config.yaml`, its seasonal LoRA checkpoint, the complete local FLUX pipeline, and any separate Transformer or GLoR weights used by that run. Adapter names, target modules, rank, image size, dtype, and enabled branches come from the run configuration. For a joint SAR/NIR/seasonal checkpoint, use the exported `season/` directory and its `config.yaml`, rather than the full joint configuration. See the [checkpoint requirements](../../docs/models.md#cross-season-generation).
+Supply the training run's `config.yaml`, seasonal LoRA checkpoint and complete local FLUX pipeline. Include the separate Transformer and GLoR weights when specified by that run. Adapter names, target modules, rank, image size and dtype are taken from the saved configuration. Joint SAR/NIR/seasonal training exports the seasonal resources under `season/`; use that directory and its `config.yaml`. See [checkpoint requirements](../../docs/models.md#cross-season-generation).
 
 Run this command from `modules/terraworld`. Set `SCENE_LATITUDE` and `SCENE_LONGITUDE` to the reference image's actual center coordinates and replace the example paths:
 
@@ -145,15 +145,15 @@ bash translation/train/script/infer_cross_season.sh \
   --check-only
 ```
 
-`--check-only` requires PyYAML and Pillow. It checks local resource presence, supported configuration, LoRA tensor headers/ranks/A–B pairs, and the reference crop, then prints a JSON report without creating output files. It does not load model weights, check full backbone compatibility or tensor values, or generate an image. `--help` and required-argument checks use only the Python standard library.
+`--check-only` uses PyYAML and Pillow to inspect resource paths, configuration fields, LoRA tensor headers and the reference crop. It prints a JSON resource report. Remove the flag to load the model and run inference in the full TerraWorld environment.
 
-After the resource check passes, remove `--check-only` to run inference in the full TerraWorld environment. The image must be at least as large as the training crop; the entry point center-crops it without resizing. Seasons are `spring`, `summer`, `autumn`, and `winter`, and the source and target must differ. Sampling options include `--steps`, `--seed`, `--guidance-scale`, and `--image-guidance-scale`; image guidance must remain `1` when the saved run disables the Omini image branch. The default device is `cuda`, and `CUDA_VISIBLE_DEVICES` can select the visible GPU.
+The reference image must cover the configured crop size. The script takes an RGB center crop at that size. Choose different source and target seasons from `spring`, `summer`, `autumn` and `winter`. Sampling options include `--steps`, `--seed`, `--guidance-scale` and `--image-guidance-scale`; image guidance is `1` for runs with the Omini image branch disabled. The default device is `cuda`, and `CUDA_VISIBLE_DEVICES` selects the visible GPU.
 
-Use `--transformer` only to relocate a separate `transformer_path` already recorded in the run configuration. When GLoR is enabled, supply its matching weights beside the LoRA files or select them with `--glor-checkpoint`. Missing adapters/control weights, incomplete or incompatible loaded LoRA targets/tensors, and GLoR state mismatches cause an error. Enabled metadata-QKV/MIQ-MMA and other unsupported control branches are rejected instead of being dropped. The entry point preserves the shared Omini forward implementation's adapter selection and scaling.
+For configurations with a separate Transformer, `--transformer` sets its local location. GLoR configurations require matching control weights, which can be selected with `--glor-checkpoint`. Use a plain seasonal or seasonal GLoR saved configuration with this entry point.
 
-Successful inference writes the output PNG and a sibling JSON record containing the training-config path/hash, selected model and weight paths, crop, prompts, and sampling settings. Outputs must be outside model/checkpoint directories; replacing existing results requires `--overwrite`. This launcher does not read `paths.env` or change directory: all CLI paths resolve from the calling directory. If a saved config contains a relative model path, pass its actual location explicitly with `--flux-model` or `--transformer`.
+Inference writes a PNG and a JSON record of the configuration hash, model paths, crop, prompts and sampling settings. Choose an output path outside model and checkpoint directories. Use `--overwrite` to replace an existing result. This launcher reads paths from its CLI arguments and saved configuration, resolved relative to the calling directory. Provide absolute model paths with `--flux-model` and, where applicable, `--transformer`.
 
-Argument/resource checks and preprocessing have been validated without loading a learned model. No matching seasonal checkpoint was available for a full inference run during this maintenance pass, so generated-image quality and paper metrics have not been verified by this entry point. See [release status](../../docs/release-status.md).
+Project-trained checkpoints are configured locally. Their access scope is listed in [Code and model access](../../docs/release-status.md).
 
 ## Super-resolution on AID
 

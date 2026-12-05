@@ -1,6 +1,6 @@
-# PDA_PLUS Generation
+# Object Insertion: Generation
 
-This directory contains the PDA_PLUS Generation module, including FLUX.2 LoRA training for object insertion, latent MATA inference, and the required `flux2` source code. Datasets, model weights, LoRA checkpoints, and generated outputs are not included in the repository.
+This directory provides FLUX.2 LoRA training and latent MATA inference for optical Object Insertion. Supply the input data, base model and task LoRA at local paths before running a launcher.
 
 ## Directory Layout
 
@@ -24,7 +24,12 @@ models/FLUX.2-ae/ae.safetensors
 
 ## Inference
 
+Run the following command from `modules/pda_plus/generation/`. `CHECKPOINT_DIR` selects the task LoRA directory, `DATA_ROOT` selects the input data and `OUTPUT_DIR` selects the result directory.
+
 ```bash
+CHECKPOINT_DIR=/path/to/insertion-lora \
+DATA_ROOT=/path/to/insertion-data \
+OUTPUT_DIR=/path/to/insertion-results \
 bash scripts/gen_infer/run_inference_insertion_seg_mata_latent.sh
 ```
 
@@ -40,5 +45,4 @@ All default paths are resolved relative to the `generation` directory. They can 
 
 This project is built upon the official FLUX.2 implementation developed by Black Forest Labs. We thank the authors for releasing their code and models.
 
-Original repository:
-https://github.com/black-forest-labs/flux2
+Original repository: [FLUX.2](https://github.com/black-forest-labs/flux2).

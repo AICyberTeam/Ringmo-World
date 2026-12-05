@@ -23,9 +23,9 @@ git rev-parse HEAD:modules/pda_plus
 
 Compare a module with the `code_snapshot` revision in `upstream.json` to verify the migration. The original imported commits remain available in the source repositories and original code repository. Historical commits retain their original paths before the subtree merge.
 
-## Continuing development
+## Source updates
 
-Use the corresponding `modules/` directory for new work, keeping changes to different modules in separate commits when practical. Git does not automatically synchronize these directories with the original repositories. If a later source update is needed, review and import that update explicitly, then update the manifest.
+Use the corresponding `modules/` directory for new work, keeping changes to different modules in separate commits when practical. Import upstream changes through reviewed commits and record the source revision in the manifest.
 
 The original repositories retain their own GitHub issues, stars, and releases. Their ownership and GitHub records are unchanged.
 
@@ -38,14 +38,14 @@ The website repository now includes the complete code snapshot from [revision `3
 GitHub Pages serves `index.html` and `static/` from the repository root at
 https://aicyberteam.github.io/Ringmo-World/. The repository's display name and
 canonical URL use `Ringmo-World`; the earlier lowercase Pages path is no longer
-served. Website maintenance notes are in [website.md](website.md).
+served. Website structure and media sources are documented in [website.md](website.md).
 
 ## Maintenance after the initial copy
 
 On 2026-12-05, the following changes were made in the combined repository:
 
 - Restored the original Meta SAM3 license at `modules/pda_plus/Plan/sam3/LICENSE`, based on verified upstream file correspondence, and removed an incorrect MIT classifier from that package's `pyproject.toml`. The 175 bundled SAM3 source/resource files remain unchanged. [Source evidence](../third-party/SAM3-SEG-EARTH-SOURCE.md).
-- Added the original OminiControl license and source correspondence under `third-party/`, identifying unchanged examples and modified implementations without relabeling all TerraWorld additions. [Source evidence](../third-party/OMINICONTROL-SOURCE.md).
+- Added the original OminiControl license and source correspondence under `third-party/`, identifying unchanged examples and modified implementations. [Source evidence](../third-party/OMINICONTROL-SOURCE.md).
 - Added the Cross-season Generation single-image inference script and shell launcher in `modules/terraworld/translation/`, with usage documentation. The original training code and historical source hashes above remain unchanged.
 
-The [source manifest](upstream.json) records these local additions separately from the historical imports. [Release status](release-status.md) distinguishes implemented entry points from checkpoint availability and model-inference verification.
+The [source manifest](upstream.json) records these local additions separately from the historical imports. [Code and model access](release-status.md) lists task implementations and required model resources.

@@ -1,5 +1,6 @@
-# PDA_PLUS Plan
-This directory contains the PDA_PLUS Plan module, the SegEarthOV3 inference adapter, and the original third-party SAM3 source code. Datasets, model weights, and generated outputs are not included in the repository.
+# Object Insertion: Planning
+
+This directory provides scene-aware placement for optical Object Insertion using the SegEarthOV3 adapter and SAM3. Supply the input images, DOTA labels and SAM3 checkpoint at the local paths below.
 
 ## Directory Layout
 
@@ -15,9 +16,11 @@ Plan/
 └── outputs/generated_labels/
 ```
 
-The contents of `data/`, `models/`, and `outputs/` are ignored by Git. All runtime paths are resolved relative to the `Plan` directory and do not depend on the current working directory.
+The contents of `data/`, `models/`, and `outputs/` are ignored by Git. Runtime paths are resolved relative to the `Plan` directory.
 
 ## Installation and Usage
+
+Run these commands from `modules/pda_plus/Plan/`.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -30,5 +33,4 @@ Before running the module, place the SAM3 checkpoint at `models/sam3.pt` and org
 
 This codebase is developed based on the SegEarth-OV-3 repository by Earth Insights, with additional modifications and extensions for our method.
 
-Original repository:
-https://github.com/earth-insights/SegEarth-OV-3
+Original repository: [SegEarth-OV-3](https://github.com/earth-insights/SegEarth-OV-3).

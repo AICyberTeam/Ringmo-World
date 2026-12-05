@@ -1,14 +1,12 @@
 # Models and Data
 
-Prepare the checkpoints and inputs for the implementations in [Quick Start](quickstart.md). Download base models from their original publishers and follow the terms on each model card.
-
-The project page also presents [SAR Angle & Polarization research](fair-sar-2m.md). Its SPhy-DiT implementation and weights are not included in the task resources below.
+Prepare the checkpoints and inputs for the tasks in [Quick Start](quickstart.md). Base models are available from the original publishers linked below, under the terms on their model cards.
 
 ## Project checkpoints
 
-Configure task checkpoints from local files. The links below identify external base models; a verified download entry for each project-trained task checkpoint has not yet been added to this guide. A base model alone does not contain the task adapters, control weights, or WR features required by the corresponding command.
+Project-trained checkpoints are not distributed with this repository. Inference requires locally supplied task adapters and control weights, together with the base model specified by the training configuration. Sequence tasks also require WR features.
 
-Keep each task checkpoint with its training configuration and base-model revision. [Release status](release-status.md) records the remaining checkpoint and licensing information.
+Keep each checkpoint with its training configuration and base-model revision. [Code and model access](release-status.md) lists the available resources.
 
 | Category | Task | Required resources |
 | --- | --- | --- |
@@ -16,17 +14,17 @@ Keep each task checkpoint with its training configuration and base-model revisio
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Complete FLUX pipeline; matching seasonal adapters, run configuration, optional GLoR weights, and a geolocated reference image |
-| Multi-condition Generation | [Object Insertion](#object-insertion) | Insertion LoRA adapter and trained condition-type embedding |
+| Multi-condition Generation | [Object Insertion](#object-insertion) | Optical insertion LoRA adapter and trained condition-type embedding |
 | Multi-condition Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
 | Multi-condition Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
-| Multi-condition Generation | [SAR Angle & Polarization](#sar-angle--polarization) | Research and dataset documentation; implementation and weights not included |
+| Multi-condition Generation | [SAR Angle & Polarization](#sar-angle--polarization) | Method description, dataset link, and visual examples |
 
 <a id="terraworld"></a>
 <a id="earth-observation-completion"></a>
 
 ## Shared Image Model
 
-TerraWorld uses a unified conditional generation framework for spatial, temporal, and spectral tasks. Spatial Completion, the fMOW temporal examples, Cross-season Generation, Super-resolution, and Cross-modal Generation use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). The image-task launchers use `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`; the standalone Cross-season Generation launcher reads the saved run configuration and an optional `--flux-model` override directly.
+The image tasks share the unified conditional generation implementation in `modules/terraworld/`. Spatial Completion, the fMOW temporal examples, Cross-season Generation, Cross-modal Generation, and Super-resolution use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). The image-task launchers use `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`; the Cross-season Generation launcher reads the saved run configuration and an optional `--flux-model` override.
 
 Keep the VAE, text encoders, tokenizers, transformer, and scheduler. Copy `paths.env.example` to `paths.env` once, then configure the task Transformer and dataset paths listed under each task. NIR-to-optical generation uses the transformer bundled in the base pipeline.
 
@@ -106,22 +104,22 @@ Source references: [RingMo-World implementation](../modules/ringmoworld/README.m
 
 | Resource | Required content |
 | --- | --- |
-| Saved training configuration | The actual run's `config.yaml`, including `flux_path`, optional `transformer_path`, `dtype`, `model`, `train.dataset`, and `train.lora_config`. Adapter names, target modules, rank, image size, and enabled control branches must match the checkpoint. |
+| Saved training configuration | The run's `config.yaml`, including `flux_path`, optional `transformer_path`, `dtype`, `model`, `train.dataset`, and `train.lora_config`. Adapter names, target modules, rank, image size, and enabled control branches must match the checkpoint. |
 | Base model | Complete local FLUX pipeline. Use `--flux-model` to relocate the path recorded in the saved configuration. |
 | Task Transformer, if used in training | The matching local Transformer; `--transformer` relocates only a `transformer_path` that the training configuration already records. |
 | Seasonal task adapters | One `<adapter_name>.safetensors` file for every active adapter in the saved configuration. Standard seasonal exports use `text.safetensors`, `main.safetensors`, and, when the Omini image branch is active, `condition.safetensors`. |
 | GLoR weights, if enabled | The matching `glor_control.pt`, `.pth`, or `.safetensors` file. Use `--glor-checkpoint` to choose explicitly if more than one candidate is present. |
-| Reference observation | RGB source image at least as large as the configured center crop, its source season, and actual center latitude/longitude. Target season must differ from the source season. |
+| Reference observation | RGB source image at least as large as the configured center crop, its source season, and center latitude/longitude from the source metadata. Select a different season as the target. |
 
-For joint SAR/NIR/seasonal training, use the saved **`season/` task export and its `config.yaml`**. The full joint checkpoint/configuration is not accepted by the single-task entry point. The entry point supports seasonal Omini image conditioning and optional GLoR with the branch layout saved during training. Enabled metadata-QKV/MIQ-MMA and other unsupported control paths are rejected.
+For joint SAR/NIR/seasonal training, use the saved **`season/` task export and its `config.yaml`**. Supported checkpoints use seasonal Omini image conditioning, GLoR, or their combined configuration, with the branch layout saved during training. Checkpoints trained with metadata-QKV/MIQ-MMA or other control branches require inference implementations for those branches.
 
-The inference script does not supply a trained checkpoint or reconstruct missing training hyperparameters from the paper. It validates the declared adapter files and, during full model loading, checks complete target-layer coverage and loaded tensor values. Its `--check-only` mode verifies resource/configuration/header consistency without loading the model or generating an image.
+The `--check-only` mode checks local files, configuration, adapter tensor headers, and the reference crop. Full inference loads the model and checks the adapter target layers and tensor values before generation.
 
 [Run Cross-season Generation](quickstart.md#cross-season-generation).
 
 #### Paired data for training
 
-The original [seasonal training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) read registered source and target observations from a JSON index:
+The [seasonal training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) read registered source and target observations from a JSON index:
 
 | Index field | Content |
 | --- | --- |
@@ -131,7 +129,7 @@ The original [seasonal training implementation](../modules/terraworld/translatio
 | `season_by_frame_index` | Season name for each frame index |
 | `coordinates_by_sequence` or image metadata | Latitude and longitude for each location |
 
-Image and metadata filenames follow the index's path patterns. Training recipes with metadata conditioning also need the source/target acquisition dates and coordinates. Those extra trained branches require their corresponding inference implementation; the standalone seasonal entry point does not accept them.
+Image and metadata filenames follow the index's path patterns. Training recipes with metadata conditioning also require source and target acquisition dates and coordinates, plus an inference implementation for those trained branches.
 
 ## Multi-condition Generation
 
@@ -139,7 +137,7 @@ Image and metadata filenames follow the index's path patterns. Training recipes 
 
 ### Object Insertion
 
-These resources configure the included optical insertion workflow. The supplied [SAR ship examples](../static/images/cases/object-insertion-sar/README.md) are stored with their original image pairs; their archive does not contain a matching model checkpoint or inference configuration.
+The resources below configure optical object insertion. The [SAR ship insertion assets](../static/images/cases/object-insertion-sar/README.md) contain before-and-after image pairs for the project showcase.
 
 #### Base models
 
@@ -210,4 +208,4 @@ The [AID data preparation guide](../modules/terraworld/super_resolution/docs/Flu
 
 ### SAR Angle & Polarization
 
-The project page presents [SAR angle and polarization generation](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) associated with [FAIR-SAR-2M](fair-sar-2m.md). SPhy-DiT code and trained weights are not included in this repository; the linked documentation covers the method, conditions, and dataset.
+See [FAIR-SAR-2M](fair-sar-2m.md) for the SPhy-DiT method, generation conditions, and dataset. This entry provides research documentation and [visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions). SPhy-DiT source code and trained weights are not distributed in this repository.

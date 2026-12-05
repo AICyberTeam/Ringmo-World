@@ -1,71 +1,63 @@
-# 数据集与下载说明
+# 数据准备
 
-本项目有两条数据链。I-JEPA 用于学习遥感影像表征，CogVideoX-Fun LoRA 用于时空插值。下面只列训练、验证、测试和生成所需的数据，不包含 ERA 或其他下游任务数据。
+本模块使用遥感图像训练 WR-Model，使用视频或时序影像训练 WG-Model。训练数据、任务权重和成都示例的锚点影像由使用者在本地配置。访问范围见[模型与代码](../../../docs/release-status.md)。
 
-## 1. I-JEPA 表征训练数据
+## WR-Model 图像数据
 
-服务器训练配置默认读取 `image_folder` 目录下的图像文件，并通过 `root_path` 指定数据根目录。当前实验使用的 RingMoWorld 遥感图像目录位于服务器：
-
-```text
-/path/to/ijepa_data/
-```
-
-这份数据是项目内部整理的遥感图像集，目前没有可确认的公开下载地址。发布仓库时需要作者补充数据授权和下载方式，或者提供一个脱敏后的公开替代集。
-
-用于验证 I-JEPA 代码的公开替代数据可以使用 ImageNet-1K。官方 I-JEPA 仓库提供了 ImageNet-1K 配置和数据组织方式，数据本身需要从 ImageNet 官方页面申请下载。[I-JEPA 官方代码](https://github.com/facebookresearch/ijepa) · [ImageNet 官方数据页](https://www.image-net.org/download.php)
-
-推荐的目录形式如下：
+I-JEPA 配置中的 `data.root_path` 指定数据根目录，`data.image_folder` 指定图像目录名。当前数据加载器读取二者下的 `cuted_images_448/`，并按 `torchvision.datasets.ImageFolder` 组织图像：
 
 ```text
 ijepa_data/
 └── imagefolder/
-    ├── class_a/
-    ├── class_b/
-    └── ...
+    └── cuted_images_448/
+        ├── class_a/
+        │   └── sample_001.png
+        └── class_b/
+            └── sample_002.png
 ```
 
-## 2. I-JEPA 训练、验证和测试划分
+对应配置：
 
-当前 I-JEPA 代码使用自监督预训练方式，没有单独的监督标签测试集。预训练阶段使用训练图像目录，模型验证通常通过独立的线性评估或下游任务完成。
-
-公开发布时建议提供以下划分信息：
-
-```text
-train.txt      预训练图像清单
-val.txt        线性评估或模型选择图像清单
-test.txt       最终报告指标使用的图像清单
+```yaml
+data:
+  root_path: /path/to/ijepa_data
+  image_folder: imagefolder
+meta:
+  copy_data: false
 ```
 
-服务器当前目录没有随代码保存这三份公开清单，因此论文中的具体数量、区域分布和去重规则需要从原始实验记录补齐。
+文件夹名称用于满足 ImageFolder 的目录格式。JEPA 预训练使用图像构造预测目标；线性评估和下游实验使用各自的数据划分。论文采用的遥感预训练图像集及训练、验证、测试清单属于项目实验数据，分发范围见[模型与代码](../../../docs/release-status.md)。
 
-## 3. CogVideoX-Fun LoRA 微调数据
+ImageNet-1K 可用于运行 I-JEPA 图像训练流程。数据从 [ImageNet 官方页面](https://www.image-net.org/download.php)申请获取，配置示例可参考 [I-JEPA 官方代码](https://github.com/facebookresearch/ijepa)。使用本目录的适配代码时，按上述目录结构整理图像。
 
-成都场景的 LoRA 训练数据位于服务器：
+## WG-Model 训练数据
 
-```text
-/path/to/chinacity_512_train
-/path/to/meta_train_info.json
-```
+CogVideoX-Fun 训练清单记录视频路径和文本条件。带 WR-Model 条件的训练使用 `jepa_path` 指向对应的 NumPy 特征文件；加载器同时兼容旧字段 `vjepa_path`。
 
-该数据包含中国城市遥感影像训练样本，当前没有可确认的公开下载链接。`meta_train_info.json` 是训练脚本读取的元数据文件，发布时需要和图像目录一起提供，并说明图像来源、授权范围、去重策略和训练/验证划分。
+| 数据项 | 格式与作用 |
+| --- | --- |
+| 视频或时序样本 | 训练启动脚本中配置的数据目录 |
+| `meta_train_info.json` | 纯文本条件训练使用的样本清单 |
+| `meta_train_info_with_jepa.json` | 包含 I-JEPA 特征路径的样本清单 |
+| I-JEPA 特征 | 每段源序列一个 `.npy`，形状为 `[T, 196, 1024]`，时间维覆盖全部训练片段 |
+| `regime` | `SOSB`、`DOSB` 或 `DODB`，用于三专家训练路由 |
 
-对应的训练启动脚本是：
+城市时序训练、ERA 视频训练与卫星视频训练的入口见 [LoRA 训练说明](../external/cogvideox_fun_training/README.md#5-启动脚本)。使用者需自行准备相应数据及其授权。任务 LoRA 和 WR-Model 权重通过本地路径加载。
 
-```text
-/path/to/CogVideoX-Fun/scripts/train_lora_yi_deepspeed_chinacity_0326.sh
-```
+## 未来预测输入
 
-LoRA 权重位于：
+`run_prediction.py` 支持两种协议：
 
-```text
-/path/to/checkpoint-500/
-```
+| 协议 | 输入帧 | 预测帧 | 图像尺寸 | 序列组织 |
+| --- | ---:| ---:| --- | --- |
+| `paper` | 4 | 4 | 256 × 256 | `SOSB_256/<序列编号>/1.jpg` 至 `8.jpg`，其他状态使用 `DOSB_256`、`DODB_256` |
+| `i2v512` | 4 | 5 | 512 × 512 | `SOSB_512/<序列编号>/1.jpg` 至 `32.jpg`，其他状态使用对应前缀 |
 
-权重文件本身不属于数据集，发布时需要单独说明下载地址和许可证。
+每条序列的 WR 特征保存为 `<序列编号>.npy`。`scripts/preprocess/build_i2v512.py` 对图像与特征使用同一组时间采样索引。推理参数见[未来预测](../README.md#future-prediction-wg-model)。
 
-## 4. 成都时空补全输入和测试数据
+## 时序插帧与月度产品
 
-当前生成任务使用 5 张真实锚点影像：
+将正方形 PNG 锚点影像放在 `src/` 或 `DATA_DIR` 指定的目录中，以实际采集日期命名。内置成都示例使用以下五个文件名：
 
 ```text
 20200229.png
@@ -75,31 +67,6 @@ LoRA 权重位于：
 20250525.png
 ```
 
-服务器位置：
+`configs/months_plan.json` 将这些锚点映射到演示产品的名义月份，生成月份标签为 2024 年；影像的实际采集日期保留在文件名中。自定义时序使用 `configs/segments_example.json` 的格式指定锚点对和生成帧数。
 
-```text
-/path/to/ringmoworld/src/
-```
-
-这些影像是本项目场景数据，随仓库分发的许可与原始来源见本节末尾。
-
-生成任务当前把锚点按名义月份映射到 2024 年，并在两个时间区间生成中间帧。`out/` 与 `out1024/` 是该流程的生成结果。
-
-## 5. 外部资源链接
-
-开源仓库可以直接链接到：
-
-- I-JEPA 官方代码和配置，见 [facebookresearch/ijepa](https://github.com/facebookresearch/ijepa)。
-- ImageNet-1K 官方申请和下载页面，见 [ImageNet download](https://www.image-net.org/download.php)。
-- CogVideoX-Fun 官方代码仓库和模型说明，见 [aigc-apps/VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun)。
-
-以下资源由本项目自行发布，地址随仓库同步：
-
-- RingMoWorld I-JEPA 遥感预训练集。
-- `chinacity_512_train` 和 `meta_train_info.json`。
-- 五张成都锚点影像及其原始 TIFF。
-- CogVideoX-Fun 基础模型和本项目 LoRA 权重。
-- 用于论文指标的独立验证集和测试集。
-
-ERA 数据和为下游实验准备的其他数据不属于本项目时空补全发布包，因此不列入本清单。
-
+原始影像和锚点需由使用者自行提供。格式见[锚点影像说明](../src/README.md)，处理流程见[月度产品流程](pipeline.md)。

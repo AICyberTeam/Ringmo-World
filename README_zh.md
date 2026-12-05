@@ -5,11 +5,29 @@
 中国科学院空天信息创新研究院<br>
 目标认知与应用技术国家级重点实验室
 
-[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
+[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](#整体框架) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
-RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，让地球的稀疏观测走向连续。
+RingMo-World 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。
 
-<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMoWorld 总览视频"></a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMo-World 总览视频"></a></p>
+
+## 整体框架
+
+RingMo-World 以统一时空谱生成为核心，结合参考影像与观测序列，按指定的时相、分辨率、模态、目标、场景生成数据。SAR 生成还支持观测角度与极化方式。
+
+```mermaid
+flowchart TD
+    observations["稀疏遥感观测"] --> model["RingMo-World"]
+    requirements["生成需求"] --> model
+    model --> spatial["空间补全"]
+    model --> temporal["时序建模"]
+    model --> conditional["多条件生成"]
+    spatial --> data["遥感数据按需生成"]
+    temporal --> data
+    conditional --> data
+    data --> analysis["遥感解译"]
+    data --> reconstruction["三维重建"]
+```
 
 | 能力分类 | 具体任务 |
 | --- | --- |
@@ -21,7 +39,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 ## 空间补全
 
-从局部观测中补全缺失区域，展示不同场景与遮挡形态下的生成效果。
+从局部观测中恢复缺失区域的影像。
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
@@ -32,7 +50,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 ## 时序建模
 
-已有影像记录了地表在不同时刻的状态。时序插帧补全观测间隔，未来预测延伸影像序列，跨季节生成呈现指定季节的场景外观。
+根据稀疏观测生成连续的影像序列。
 
 ### 时序插帧
 
@@ -69,7 +87,9 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 ## 多条件生成
 
-按目标位置、模态与分辨率生成所需影像，并支持 SAR 的角度与极化条件。
+通过生成条件控制影像内容与观测设置。SAR 生成还支持观测角度与极化方式。
+
+生成规模估算：**单台 8 卡 A100 服务器约两周生成 120 万张影像。**
 
 ### 目标插入
 
@@ -123,7 +143,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 </details>
 
-[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) &nbsp;&nbsp; [运行目标插入](docs/quickstart.md#object-insertion)
+[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) &nbsp;&nbsp; [运行光学目标插入](docs/quickstart.md#object-insertion)
 
 ### 跨模态生成
 
@@ -199,7 +219,7 @@ git clone https://github.com/AICyberTeam/Ringmo-World.git
 cd Ringmo-World
 ```
 
-[快速开始指南](docs/quickstart.md)提供各项任务的环境配置与推理步骤。所需模型权重和输入格式见[模型与数据](docs/models.md)。各任务权重目前通过本地文件配置；[发布状态](docs/release-status.md)分别列明已提供的代码、外部基础模型，以及仍需补齐的任务权重信息。
+[快速开始指南](docs/quickstart.md)提供环境配置与推理命令，输入格式和本地权重路径见[模型与数据](docs/models.md)。项目训练权重不随仓库发布；各项资源见[代码与模型](docs/release-status.md)。
 
 各组件及第三方材料遵循各自的许可与声明，详见 [LICENSE](LICENSE)。
 

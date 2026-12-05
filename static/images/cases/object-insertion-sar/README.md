@@ -1,8 +1,8 @@
 # SAR ship insertion examples
 
-Four before/after pairs supplied by the project owner in `SAR舰船插入前后原图.zip` on 2026-12-06. These are the original files from the attachment, copied byte for byte.
+Four SAR ship-insertion pairs from the author-supplied archive `SAR舰船插入前后原图.zip`. The PNGs are byte-for-byte copies of the source files.
 
-- Source attachment: `SAR舰船插入前后原图.zip`
+- Source archive: `SAR舰船插入前后原图.zip`
 - Source archive SHA-256: `e49a83606c4e358d9d7ce8dff65a4d08e17258c63b042d0c267744dc2c311bc1`
 - Image dimensions: 512 × 512 pixels, 8-bit grayscale PNG.
 - `before`: the supplied scene before insertion. `after`: the corresponding supplied scene with a ship inserted.
@@ -31,8 +31,8 @@ Four before/after pairs supplied by the project owner in `SAR舰船插入前后�
 - `sar-ship-04-before.png` ← `SAR舰船插入前后原图/04_HRSID_Small_HRSID_003935_P0001_0_800_10190_10990_hrsid_P0109_3600_4400_9600_10400_003935/04_插入前.png`
 - `sar-ship-04-after.png` ← `SAR舰船插入前后原图/04_HRSID_Small_HRSID_003935_P0001_0_800_10190_10990_hrsid_P0109_3600_4400_9600_10400_003935/04_插入后.png`
 
-## Presentation
+## Case scope
 
-The four numbered pairs retain the order of the attachment. Cases 01 and 02 share an identical input scene and contain different inserted ships at different locations and orientations. Cases 03 and 04 use other scenes. The fourth ship is small in the full scene; enlargement remains useful when the images are displayed as thumbnails.
+The pairs follow the archive order. Cases 01 and 02 share an input scene and contain different inserted ships at different locations and orientations. Cases 03 and 04 use separate scenes.
 
-Use the complete before/after pairs in a slider or side-by-side comparison. The archive supplies no quantitative evaluation or model attribution; this asset record adds neither.
+Each example provides a complete before/after image pair for visual comparison. The website displays the pairs with a slider and enlargement controls.

@@ -5,11 +5,29 @@
 Aerospace Information Research Institute, Chinese Academy of Sciences<br>
 National Key Laboratory of Target Cognition and Application Technology
 
-[Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](https://aicyberteam.github.io/Ringmo-World/#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
+[Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It builds on unified generation across space, time, and spectral modalities, extending to future prediction, object insertion, and SAR-conditioned generation to turn sparse Earth observations into continuous data.
+RingMo-World is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.
 
-<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMoWorld overview video"></a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
+
+## Framework
+
+RingMo-World builds on unified generation across space, time and spectrum. Reference images and observed sequences guide generation for the requested time, resolution, modality, objects and scenes. SAR generation also uses viewing-angle and polarization conditions.
+
+```mermaid
+flowchart TD
+    observations["Sparse Earth observations"] --> model["RingMo-World"]
+    requirements["Generation requirements"] --> model
+    model --> spatial["Spatial Completion"]
+    model --> temporal["Temporal Modeling"]
+    model --> conditional["Multi-condition Generation"]
+    spatial --> data["Remote sensing data on demand"]
+    temporal --> data
+    conditional --> data
+    data --> analysis["Remote sensing analysis"]
+    data --> reconstruction["3D reconstruction"]
+```
 
 | Capability | Tasks |
 | --- | --- |
@@ -21,7 +39,7 @@ RingMoWorld is a spatiotemporal world modeling framework for on-demand remote se
 
 ## Spatial Completion
 
-Recover missing regions from partial observations across different scenes and mask patterns.
+Recover missing regions from partial observations.
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
@@ -32,7 +50,7 @@ Recover missing regions from partial observations across different scenes and ma
 
 ## Temporal Modeling
 
-Observed frames anchor a scene in time. Temporal Interpolation fills the intervals between them, Future Prediction extends the sequence, and Cross-season Generation produces observations for a specified season.
+Temporal Modeling generates image sequences from sparse observations.
 
 ### Temporal Interpolation
 
@@ -69,7 +87,9 @@ Generate the summer appearance of the same area from a winter observation.
 
 ## Multi-condition Generation
 
-Generate observations for specified object placements, modalities, or resolutions, with angle and polarization controls for SAR.
+Generation conditions control image content and acquisition settings. SAR generation also supports viewing-angle and polarization conditions.
+
+Estimated production scale: **1.2 million images in about two weeks on one server with 8 A100 GPUs.**
 
 ### Object Insertion
 
@@ -123,7 +143,7 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 
 </details>
 
-[Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) &nbsp;&nbsp; [Run Object Insertion](docs/quickstart.md#object-insertion)
+[Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) &nbsp;&nbsp; [Run optical Object Insertion](docs/quickstart.md#object-insertion)
 
 ### Cross-modal Generation
 
@@ -199,7 +219,7 @@ git clone https://github.com/AICyberTeam/Ringmo-World.git
 cd Ringmo-World
 ```
 
-Follow the [Quick Start guide](docs/quickstart.md) for task-specific setup and inference. Model checkpoints and input formats are described in [Models and data](docs/models.md). Task checkpoints are configured from local files; [release status](docs/release-status.md) distinguishes the supplied code, external base models, and checkpoint information still to be provided.
+The [Quick Start guide](docs/quickstart.md) covers environment setup and inference commands. [Models and data](docs/models.md) lists input formats and local checkpoint paths. Project-trained checkpoints are not distributed with this repository. See [Code and model access](docs/release-status.md) for the available resources.
 
 Licensing follows the applicable component licenses and third-party notices; see [LICENSE](LICENSE).
 

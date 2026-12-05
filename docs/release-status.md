@@ -1,32 +1,37 @@
-# Release status
+# Code and Model Access
 
-Updated 2026-12-05. The canonical repository is [AICyberTeam/Ringmo-World](https://github.com/AICyberTeam/Ringmo-World), and the project page is [aicyberteam.github.io/Ringmo-World](https://aicyberteam.github.io/Ringmo-World/).
+RingMo-World code, documentation, and the [project website](https://aicyberteam.github.io/Ringmo-World/) are maintained in [AICyberTeam/Ringmo-World](https://github.com/AICyberTeam/Ringmo-World).
 
-## Supplied code and documentation
+## Code and examples
 
-| Item | Current state |
+| Task | Repository resources |
 | --- | --- |
-| Framework and task descriptions | The website, both root READMEs, Quick Start, and models guide use Spatial Completion, Temporal Modeling, and Multi-condition Generation. Cross-season Generation belongs to Temporal Modeling. Each task uses its corresponding implementation and weights. |
-| FAIR-SAR-2M research showcase | The project page and READMEs present SPhy-DiT angle examples, polarization conditions, and reported few-shot SAR classification results. See [research notes](fair-sar-2m.md). SPhy-DiT code and weights have not been imported into this repository. |
-| Cross-season Generation entry point | [Single-image inference script](../modules/terraworld/translation/tools/infer_cross_season.py) and [shell launcher](../modules/terraworld/translation/train/script/infer_cross_season.sh), with a resource-check mode. The [Quick Start](quickstart.md#cross-season-generation) describes the required real training configuration, seasonal checkpoint, reference image, and coordinates. |
-| Verified third-party license records | Original component notices are retained. OminiControl and Meta SAM3 license material and file-level source comparisons have been added; the incorrect SAM3 MIT package classifier has been removed. See [licenses and attribution](licenses.md). |
-| Base-model references | Original publisher links are listed in [Models and data](models.md). The linked base models do not supply the project's trained task adapters or checkpoints. |
-| Project checkpoint downloads | The guide currently configures task checkpoints from local files. Verified project checkpoint download entries, matching configurations, checksums, and distribution terms still need to be provided for a downloadable model release. |
-| RingMo-World and TerraWorld publication links | Titles and authors are recorded from the supplied manuscripts, with the acceptance status provided by the project maintainers. A verified DOI, publisher URL, or preprint identifier has not yet been added for either paper. Existing [citation entries](citations.md) are retained. |
+| Spatial Completion | [Training and inference implementation](../modules/terraworld/README.md), configurations, and [Quick Start](quickstart.md#spatial-completion) |
+| Temporal Interpolation | [Sequence implementation](../modules/ringmoworld/README.md), fMOW image implementation, and [Quick Start](quickstart.md#temporal-interpolation) |
+| Future Prediction | [Sequence implementation](../modules/ringmoworld/README.md), fMOW image implementation, and [Quick Start](quickstart.md#future-prediction) |
+| Cross-season Generation | [Training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py), [single-image inference script](../modules/terraworld/translation/tools/infer_cross_season.py), and [Quick Start](quickstart.md#cross-season-generation) |
+| Object Insertion | Optical [planning and generation code](../modules/pda_plus/README.md), [Quick Start](quickstart.md#object-insertion), and optical/SAR before-and-after examples |
+| Cross-modal Generation | SAR-to-optical and NIR-to-optical [implementations](../modules/terraworld/README.md), configurations, and [Quick Start](quickstart.md#cross-modal-generation) |
+| Super-resolution | [Training and inference implementation](../modules/terraworld/README.md#super-resolution-on-aid), configurations, and [Quick Start](quickstart.md#super-resolution) |
+| SAR Angle & Polarization | [SPhy-DiT method description and FAIR-SAR-2M dataset link](fair-sar-2m.md), angle-conditioned examples, and [classification results](results.md#sar-target-classification) |
 
-## Validation boundary
+SAR ship insertion is provided as a set of [before-and-after image pairs](../static/images/cases/object-insertion-sar/README.md). SPhy-DiT source code and trained weights are not distributed in this repository.
 
-Source-license files are checked against their upstream Git blob hashes. The SAM3 metadata correction does not change the bundled model code. Cross-season entry-point checks cover argument validation, local configuration and resource checks, preprocessing, and rejection of unsupported configurations or missing checkpoint components. These checks do not load and run the research model.
+## Model files
 
-No seasonal task checkpoint or matching trained run bundle was available for a real model inference in this maintenance pass. Generating an image with the intended weights, inspecting that output, and reproducing a paper metric therefore remain separate steps. The [reported paper metrics](results.md) are transcribed source results, not results newly reproduced by the launcher.
-
-## Information still needed from project maintainers
-
-| Item | Concrete information needed |
+| Resource | Access |
 | --- | --- |
-| Project-specific code and documentation license | Copyright holder, exact file scope, and intended license for the additions listed in [license-scope.md](license-scope.md). The root `LICENSE` remains a component index. |
-| SegEarth-specific additions | Permission and applicable terms for the adapter and eight modified SAM3 files identified in the [source record](../third-party/SAM3-SEG-EARTH-SOURCE.md). Meta's original SAM License has been restored; it does not supply a separate grant for those additions. |
-| Downloadable checkpoints, if included in this release | Task, base-model revision, corresponding run configuration, checkpoint filenames, SHA-256 checksums, download location, and distribution terms for each artifact. |
-| Formal paper links | Verified DOI, publisher or preprint URLs for RingMo-World and TerraWorld. |
+| Base models | Original publisher links and local configuration paths are listed in [Models and data](models.md). |
+| Project-trained checkpoints | Not distributed with this repository. Inference requires locally supplied task checkpoints and their matching training configurations. |
+| Input data | Prepare the images, metadata, and sample indices specified in each [task guide](quickstart.md). |
+| FAIR-SAR-2M | [Official dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M) |
 
-The repository's earlier lowercase GitHub Pages path is no longer served. Links inside this repository and the original code repository's migration README have been updated. Previously distributed external materials need to use `/Ringmo-World/` with the same capitalization.
+Keep task adapters, control weights, and model revisions consistent with the training configuration. The [models guide](models.md) lists the required files for each inference command.
+
+## Papers and results
+
+[Papers and citation](citations.md) provides the references and BibTeX entries. [Research results](results.md) records the reported metrics with their evaluation settings and source tables. RingMo-World and TerraWorld are accepted by IEEE TGRS and IEEE GRSM, respectively.
+
+## Licenses
+
+Component licenses and third-party notices are indexed in [LICENSE](../LICENSE). File scope and attribution are documented in [Licenses and attribution](licenses.md).

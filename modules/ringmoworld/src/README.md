@@ -1,10 +1,8 @@
 # Anchor images
 
-Place your observed (real) anchor frames here before running
-`scripts/inference/run_months.py`. Each anchor is a square PNG named by its
-acquisition date, for example:
+Store observed anchor frames as square PNG files named by acquisition date. The built-in Chengdu configuration expects:
 
-```
+```text
 src/
   20200229.png
   20220116.png
@@ -13,9 +11,6 @@ src/
   20250525.png
 ```
 
-For the Chengdu demo the five images above are the inputs. They are not
-included in this repository (see docs/datasets.md for their source and
-licensing status).
+Supply the images locally before running `scripts/inference/run_months.py`. Set `DATA_DIR` to use another input directory. A custom anchor sequence is configured with `--segments` and the format in `configs/segments_example.json`.
 
-Alternatively, point the `DATA_DIR` environment variable at any directory
-containing your own anchor PNGs.
+Data formats and the distinction between acquisition dates and product month labels are described in [Data preparation](../docs/datasets.md).

@@ -1,6 +1,6 @@
-RingMoWorld
+RingMo-World
 
-Source, copyright, and license records for the code included in RingMoWorld.
+Source, copyright, and license records for the code included in RingMo-World.
 Original notices are retained with their implementations. See docs/licenses.md
 for the license inventory and assets/README.md for research-media sources.
 
@@ -25,8 +25,7 @@ RingMo-World
   The included temporal-training overlay records VideoX-Fun revision 6c39567168
   as its upstream baseline. Its upstream Apache License 2.0 text is retained in
   third-party/VIDEOX-FUN-LICENSE.txt. The overlay README and diff files describe
-  the modifications. Model-specific licensing clarifications are recorded in
-  docs/licenses.md without replacing the imported component NOTICE.
+  the modifications. Model-specific terms are recorded in docs/licenses.md.
 
 TerraWorld
   Imported into: modules/terraworld/
@@ -41,9 +40,9 @@ TerraWorld
   the corresponding pipelines and trainers contain modified implementations.
   The complete upstream license is also retained in
   third-party/OMINICONTROL-LICENSE.txt, and file-level correspondence is recorded
-  in third-party/OMINICONTROL-SOURCE.md. This comparison revision is not a claim
-  about the historical fork point. The imported TerraWorld source has no root
-  license; the scope for task-specific additions remains to be recorded.
+  in third-party/OMINICONTROL-SOURCE.md. The revision identifies the compared upstream files. The imported TerraWorld
+  source has no module-root license. License records for task-specific additions
+  are listed in docs/license-scope.md.
 
 PDA++
   Imported into: modules/pda_plus/
@@ -54,13 +53,11 @@ PDA++
   The planning README acknowledges SegEarth-OV-3 from Earth Insights and
   identifies bundled SAM3 source from Meta. Existing copyright headers remain
   with that source. Meta's SAM License supplied with the matched original
-  materials is restored in modules/pda_plus/Plan/sam3/LICENSE. An inaccurate MIT
-  package classifier has been removed without changing build or dependency
-  settings. The exact source correspondence, including eight SegEarth-modified
+  materials is restored in modules/pda_plus/Plan/sam3/LICENSE. The package metadata references
+  that license. The exact source correspondence, including eight SegEarth-modified
   SAM3 files and the separate adapter, is recorded in
-  third-party/SAM3-SEG-EARTH-SOURCE.md. Permission and applicable terms for those
-  SegEarth additions remain to be confirmed; restoring Meta's license does not
-  supply that separate grant.
+  third-party/SAM3-SEG-EARTH-SOURCE.md. The checked SegEarth source supplies no separate license grant for
+  those additions; their rights remain with the corresponding copyright holders.
 
   The generation README acknowledges Black Forest Labs' FLUX.2 implementation.
   Its Apache License 2.0 text remains at the retained location above. The imported
