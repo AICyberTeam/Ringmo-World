@@ -26,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "Generating data from sparse Earth observations to transform discrete snapshots into continuous remote-sensing data.",
-      "zh": "从稀疏遥感观测中生成所需数据，支撑遥感数据由离散走向连续。"
+      "en": "RingMoWorld is a spatiotemporal world modeling framework for generating remote-sensing data on demand, turning sparse Earth observations into continuous data.",
+      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从稀疏遥感观测中生成所需数据，支撑遥感数据由离散走向连续。"
     }
   },
   "spatial": {
@@ -539,6 +539,124 @@ window.RINGMO_CONTENT = {
     "watchReconstruction": {
       "en": "Explore the 3D demo",
       "zh": "查看三维演示"
+    }
+  },
+  "framework": {
+    "title": {
+      "en": "Framework",
+      "zh": "整体框架"
+    },
+    "observations": {
+      "en": "Sparse Earth observations",
+      "zh": "稀疏遥感观测"
+    },
+    "observationsBody": {
+      "en": "Reference images and image sequences",
+      "zh": "参考影像与观测序列"
+    },
+    "requirements": {
+      "en": "Generation requirements",
+      "zh": "生成需求"
+    },
+    "requirementsBody": {
+      "en": "Time, resolution, modality, objects and placement",
+      "zh": "时相、分辨率、模态、目标与位置"
+    },
+    "modelLabel": {
+      "en": "Spatiotemporal World Modeling Framework",
+      "zh": "时空世界模型框架"
+    },
+    "conditionTitle": {
+      "en": "Conditional Observation Generation",
+      "zh": "多条件观测生成"
+    },
+    "conditionStep1": {
+      "en": "Reference and task conditioning",
+      "zh": "参考观测与任务条件"
+    },
+    "conditionStep2": {
+      "en": "Conditional diffusion generation",
+      "zh": "条件扩散生成"
+    },
+    "temporalTitle": {
+      "en": "Temporal Representation and Prediction",
+      "zh": "时序表征与预测"
+    },
+    "temporalStep1": {
+      "en": "Spatiotemporal representation",
+      "zh": "时空表征学习"
+    },
+    "temporalStep2": {
+      "en": "Temporal generation",
+      "zh": "时序生成"
+    },
+    "objectTitle": {
+      "en": "Object Placement and Insertion",
+      "zh": "目标规划与插入"
+    },
+    "objectStep1": {
+      "en": "Placement planning",
+      "zh": "目标位置规划"
+    },
+    "objectStep2": {
+      "en": "Object insertion and harmonization",
+      "zh": "目标插入与外观融合"
+    },
+    "completion": {
+      "en": "Image completion",
+      "zh": "空间补全"
+    },
+    "superresolution": {
+      "en": "Super-resolution",
+      "zh": "超分辨率"
+    },
+    "interpolation": {
+      "en": "Temporal interpolation",
+      "zh": "时序插帧"
+    },
+    "seasonal": {
+      "en": "Cross-season generation",
+      "zh": "跨季节生成"
+    },
+    "crossmodal": {
+      "en": "Cross-modal generation",
+      "zh": "跨模态生成"
+    },
+    "prediction": {
+      "en": "Future prediction",
+      "zh": "时序预测"
+    },
+    "insertion": {
+      "en": "Object insertion",
+      "zh": "目标插入"
+    },
+    "output": {
+      "en": "Remote-sensing data on demand",
+      "zh": "按需遥感数据"
+    },
+    "analysis": {
+      "en": "Remote-sensing analysis",
+      "zh": "遥感解译"
+    },
+    "reconstruction": {
+      "en": "3D reconstruction",
+      "zh": "三维重建"
+    },
+    "details": {
+      "en": "Method details",
+      "zh": "方法说明"
+    },
+    "conditionDetails": {
+      "en": "TerraWorld uses reference imagery and task conditions to support image completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.",
+      "zh": "TerraWorld 利用参考影像与任务条件生成所需观测，支持空间补全、超分辨率、跨模态生成、插帧及跨季节生成。"
+    },
+    "temporalDetails": {
+      "en": "The RingMoWorld temporal component learns spatiotemporal representations with the WR-Model and uses the WG-Model for temporal interpolation and future prediction.",
+      "zh": "RingMoWorld 的时序组件通过 WR-Model 学习时空表征，由 WG-Model 完成时序插帧与后续变化预测。"
+    },
+    "objectDetails": {
+      "en": "The PDA methods plan object placement from the reference object and scene conditions, then insert the object and harmonize its appearance with the scene.",
+      "zh": "PDA 系列方法根据参考目标与场景条件规划插入位置，通过目标插入与外观融合构建指定场景。"
     }
   }
 };

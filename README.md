@@ -14,6 +14,7 @@ English is the default language; the language control remembers the visitor's ch
 
 The showcase follows the research capabilities rather than individual papers:
 
+- Framework: sparse observations and generation requirements feed three parallel method paths: conditional observation generation, temporal representation and prediction, and object placement and insertion.
 - Data generation: image completion, temporal modeling, and multi-condition generation.
   The multi-condition section includes both SAR-to-optical and near-infrared-to-optical examples.
 - Applications: training data augmentation, followed by urban 3D reconstruction.
@@ -24,6 +25,13 @@ The showcase follows the research capabilities rather than individual papers:
 publication information, and media paths. `static/js/site.js` handles language selection,
 comparison controls, media playback, and the paper list. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
+The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
+It follows the project-level method relationships: TerraWorld supports conditional observation
+generation; the RingMoWorld temporal component supports interpolation and prediction; PDA
+supports object placement and insertion. Interpolation appears in both relevant paths.
+Method details identify the implementations without implying shared weights, joint training,
+or a serial pipeline. On narrow screens, the three paths stack vertically.
+
 Temporal completion and prediction are both visible without selecting a tab. Completion
 automatically loops when visible and its images have loaded; a pause control remains
 available, and reduced-motion preferences retain a static completed sequence.
