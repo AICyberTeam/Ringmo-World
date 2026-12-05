@@ -33,7 +33,8 @@
       cell: (row, t, observed) => row + '，t' + t + '，' + (observed ? '观测影像' : '生成影像')
     }
   };
-  const durations = [1200, 650, 650, 650, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 1500];
+  // Reveal the three missing frames, show the complete sequence briefly, then repeat.
+  const durations = [900, 600, 600, 800];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let lang = 'en', step = 0;
   let timer = 0, observer = null, inView = false, completion = null, assetsReady = false;
@@ -170,7 +171,7 @@
 
   function updateAnimation() {
     if (!completion) return;
-    const active = reduced.matches ? -1 : step >= 4 && step <= 13 ? (step - 4) % 5 : step >= 1 && step <= 3 ? step : -1;
+    const active = !reduced.matches && step > 0 && step < 3 ? step : -1;
     completion.classList.toggle('tf-highlighting', active >= 0);
     completion.querySelectorAll('.tf-cell').forEach(cell => {
       const time = Number(cell.dataset.time);

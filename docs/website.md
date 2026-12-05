@@ -12,7 +12,7 @@ English is the default language; the language control remembers the visitor's ch
 
 ## Page structure
 
-The overview leads into three data-generation sections:
+The overview is followed by the framework diagram, then three data-generation sections. The diagram centers unified generation across space, time and spectrum. Time, resolution, modality, objects and scenes are listed as general generation requirements; viewing angle and polarization appear on a separate SAR line.
 
 | Section | Task views |
 | --- | --- |
@@ -22,7 +22,7 @@ The overview leads into three data-generation sections:
 
 Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Object Insertion. Object Insertion has Optical and SAR sub-tabs; deep links reveal both the task and its modality. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
-Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram centers unified generation across space, time and spectrum. Time, resolution, modality, objects and scenes are listed as general generation requirements; viewing angle and polarization appear on a separate SAR line. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
+Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
 
 `index.html` contains the page structure. `static/js/content.js` holds bilingual text,
 publication information, and media paths. `static/js/site.js` handles language selection,
@@ -47,7 +47,7 @@ in [FAIR-SAR-2M](fair-sar-2m.md).
 
 Generation scale leads directly into Downstream Applications. The homepage and both READMEs omit the separate Cross-season Generation and Super-resolution quantitative tables. Full test-set results, evaluation protocols and the distinction from single-image PSNR-Y / SSIM-Y values remain in [results.md](results.md). The three downstream application summaries retain their detection, classification and reconstruction gains.
 
-Temporal Interpolation starts automatically and loops while its active panel is visible and its images have loaded. It pauses while the panel or browser tab is hidden and resumes on return. No playback toolbar is shown.
+Temporal Interpolation starts automatically and loops while its active panel is visible and its images have loaded. Each loop lasts 2.9 seconds, with the fully generated sequence shown for 0.8 seconds before restarting. It pauses while the panel or browser tab is hidden and resumes on return. No playback toolbar is shown.
 
 Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
 A local installation is required; the repository does not distribute a proprietary font file.

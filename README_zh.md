@@ -5,7 +5,7 @@
 中国科学院空天信息创新研究院<br>
 目标认知与应用技术国家级重点实验室
 
-[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
+[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
 RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，让地球的稀疏观测走向连续。
 
@@ -190,7 +190,7 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
 
-[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei) &nbsp;&nbsp; [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)
+[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)
 
 ## 快速开始
 

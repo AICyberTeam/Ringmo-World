@@ -5,7 +5,7 @@
 Aerospace Information Research Institute, Chinese Academy of Sciences<br>
 National Key Laboratory of Target Cognition and Application Technology
 
-[Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
+[Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](https://aicyberteam.github.io/Ringmo-World/#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
 RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It builds on unified generation across space, time, and spectral modalities, extending to future prediction, object insertion, and SAR-conditioned generation to turn sparse Earth observations into continuous data.
 
@@ -190,7 +190,7 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP reduction of **25.3% (DFC2019) / 51.8% (IARPA)** | Relative to Skyfall-GS |
 
-[Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei) &nbsp;&nbsp; [Framework](https://aicyberteam.github.io/Ringmo-World/#framework)
+[Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei)
 
 ## Quick Start
 
