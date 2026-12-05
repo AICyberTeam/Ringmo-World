@@ -7,7 +7,7 @@ The `spatial/`, `seasonal/`, and `superresolution/` directories contain selected
 | Task | Supplied archive | Published selection | Image files | Native dimensions |
 | --- | --- | --- | ---: | --- |
 | Spatial completion | `fmow_20_large_mask_4_sizes.zip` | Original groups 12, 16, 19, 18 | 16 | 512 × 512 |
-| Cross-season generation | `selected_for_plot.zip` | Four sequence pairs | 12 | 256 × 256 |
+| Cross-season generation | `selected_for_plot.zip` | Three active pairs; one archived pair | 12 | 256 × 256 |
 | Super-resolution | `超分case.rar` | Cases 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
 
 The super-resolution count includes six original comparison images (1536 × 544). Each scene shares one ground-truth PNG across both scale settings; the two supplied ground-truth files are byte-identical. There are no ×8 examples in the supplied archive, even though its top-level directory name mentions ×8.
@@ -25,7 +25,7 @@ The super-resolution count includes six original comparison images (1536 × 544)
 
 ### Cross-season generation
 
-`input.png`, `output.png`, and `truth.png` copy the matching source files under `input`, `output`, and `GT`. Source and target season labels come from the original filenames. The displayed sequence IDs are the original IDs.
+`input.png`, `output.png`, and `truth.png` copy the matching source files under `input`, `output`, and `GT`. Source and target season labels come from the original filenames. The displayed sequence IDs are the original IDs. The active gallery uses `SEQ4120059202`, `SEQ4120001564`, and `SEQ4120041756`. The winter-to-autumn pair `SEQ4120023512` remains archived and is no longer displayed.
 
 ### Super-resolution
 

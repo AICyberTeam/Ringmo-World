@@ -4,7 +4,7 @@ The English and Chinese READMEs use the same research examples as the
 [project website](https://aicyberteam.github.io/Ringmo-World/). Most images are
 referenced directly from `static/images/`; temporal thumbnails are retained here.
 Comparison tables share an 800-pixel layout, with each image scaled within its
-native dimensions. Labels use HTML text, except in the exported prediction figure.
+native dimensions. Labels use HTML text, except in the original prediction comparison figure.
 
 ## Source revisions
 
@@ -24,7 +24,7 @@ Paths in this table are relative to the repository root.
 | `static/images/cases/superresolution/008031/{input-x2,output-x2,input-x4,output-x4,truth}.png` | First current website Super-resolution scene at ×2 and ×4; native inputs at 256 × 256 and 128 × 128, outputs and ground truth at 512 × 512 |
 | `assets/interpolation-t1.png` through `interpolation-t5.png` | Short-term sequence from `static/images/temporal-completion-source-frame.png`; observed endpoints and generated intermediate frames |
 | `assets/urban-expansion-t1.png` through `urban-expansion-t5.png` | Long-term sequence from the same temporal source |
-| `assets/future-prediction-en.png`, `assets/future-prediction-zh.png` | Rendered from the same source coordinates and sequence layout as the website, with English or Chinese labels |
+| `static/images/prediction-comparison-en.png` | Original complete seven-column prediction comparison, with input, ground truth, four baselines, and RingMoWorld |
 | `static/images/cases/crossmodal/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | Native 256 × 256 image objects from the author-supplied TerraWorld manuscript, p. 19, Figure 10, rows (a) and (c) |
 | `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
 | `static/images/cases/sar-conditions/dzx-angle-{010,340,310,315}-{generated,measured}.png` | Native 128 × 128 DZX images from the author-supplied FAIR-SAR-2M manuscript, PDF p. 16 (manuscript p. 11), Figure 8, rows 1, 2, 4, and 5; embedded JPEG pixels decoded to PNG |
@@ -38,14 +38,11 @@ original pixels outside it. The ×4 super-resolution input is shown at its nativ
 128 × 128 size within the same comparison cell; other current case images are
 displayed at 240 pixels. No per-case scores are presented as dataset averages.
 
-The prediction figure uses the same source coordinates and sequence layout as
-the website. `scripts/render_prediction_figure.cjs` renders it from
-`static/images/prediction-comparison-en.png`, with the original 210 × 210 image
-crops embedded at native resolution. The first row
-contains the four observed inputs, t₀–t₃. The second and third rows contain
-RingMoWorld predictions and ground truth at t₄–t₇. Crop coordinates are defined in
-`static/js/temporal-figures.js`. Labels identify the time of every frame; the
-scientific image content is unchanged.
+The READMEs display the original full prediction comparison. Its seven columns are
+Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, and RingMoWorld. The input column
+runs from t₀ to t₃; every other column runs from t₄ to t₇, top to bottom. The website
+uses the same 210 × 210 source crops with live text labels. Crop coordinates are
+recorded in `static/js/temporal-figures.js`.
 
 The SAR angle examples retain their native 128 × 128 dimensions. Each measured/generated pair comes from the same Figure 8 row; 10° and 340° use interpolation, while 310° and 315° use extrapolation. Original prompts, PDF xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md). These are individual angle examples; polarization settings and a shared physical target identity are not specified for these rows.
 
@@ -71,6 +68,8 @@ The website's cross-modal crops use these bounds `(left, top, right, bottom)`:
 
 ## Archived assets
 
+The earlier three-row `future-prediction-en.png` and `future-prediction-zh.png`
+exports and their renderer `scripts/render_prediction_figure.cjs` are archived.
 Earlier completion copies, cross-modal crops, single-frame prediction crops,
 scene-category thumbnails, the scene-generation GIF, and the older video poster
 remain available for existing links. The current READMEs use the source files and

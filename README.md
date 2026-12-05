@@ -50,9 +50,9 @@ Observations at t₁ and t₅ guide the generation of the three intermediate fra
 
 ### Future Prediction
 
-Four observed frames at t₀–t₃ provide the input for predicting t₄–t₇. Each prediction is compared with the observed image at the same future time.
+Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground truth and model outputs are ordered top to bottom.
 
-<p align="center"><img src="assets/future-prediction-en.png" width="800" alt="Future Prediction: observed inputs t0 to t3, RingMoWorld predictions t4 to t7, and ground truth at t4 to t7"></p>
+<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="Full Future Prediction comparison: Input, Ground truth, ConvLSTM, PhyDNet, MIM, SimVP, RingMoWorld; input t0 to t3 and all other columns t4 to t7"></a></p>
 
 [View method comparisons](https://aicyberteam.github.io/Ringmo-World/#temporal-prediction) · [Run Future Prediction](docs/quickstart.md#future-prediction)
 

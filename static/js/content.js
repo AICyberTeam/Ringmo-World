@@ -27,7 +27,7 @@ window.RINGMO_CONTENT = {
     },
     "body": {
       "en": "RingMoWorld is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.",
-      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，让稀疏观测走向连续。"
+      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。"
     }
   },
   "spatial": {
@@ -92,8 +92,8 @@ window.RINGMO_CONTENT = {
       "zh": "120 万张"
     },
     "scaleBody": {
-      "en": "About two weeks on one server with 8 A100 GPUs, for the condition combinations shown.",
-      "zh": "按上述条件组合，单台 8 卡 A100 服务器约两周可完成生成。"
+      "en": "One server · 8 A100 GPUs · About two weeks",
+      "zh": "单台 8 卡 A100 服务器 · 约两周"
     },
     "beforeLabel": {
       "en": "Before",
@@ -184,23 +184,28 @@ window.RINGMO_CONTENT = {
       },
       {
         "id": "paper-3",
-        "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
-        "url": "https://proceedings.mlr.press/v306/hou26a.html",
-        "name": "PDA",
-        "status": {
-          "en": "ICML 2026",
-          "zh": "ICML 2026"
-        }
-      },
-      {
-        "id": "paper-pda-plus",
-        "name": "PDA++",
-        "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
-        "url": "https://arxiv.org/abs/2609.18329",
-        "status": {
-          "en": "arXiv · 2026",
-          "zh": "arXiv · 2026"
-        }
+        "variants": [
+          {
+            "id": "paper-3",
+            "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
+            "url": "https://proceedings.mlr.press/v306/hou26a.html",
+            "name": "PDA",
+            "status": {
+              "en": "ICML 2026",
+              "zh": "ICML 2026"
+            }
+          },
+          {
+            "id": "paper-pda-plus",
+            "name": "PDA++",
+            "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
+            "url": "https://arxiv.org/abs/2609.18329",
+            "status": {
+              "en": "arXiv · 2026",
+              "zh": "arXiv · 2026"
+            }
+          }
+        ]
       },
       {
         "id": "paper-4",
@@ -560,8 +565,8 @@ window.RINGMO_CONTENT = {
       "zh": "平均 mAP50 提升"
     },
     "detectionNote": {
-      "en": "MAR20-11-FewShot · Mean over four detectors; measured + generated training data versus measured data alone.",
-      "zh": "MAR20-11-FewShot，四类检测器的平均结果；实测与生成数据混合训练，对比仅用实测数据。"
+      "en": "Generated-data augmentation, compared with measured-only training.",
+      "zh": "加入生成样本，相较仅用实测样本训练。"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -575,13 +580,9 @@ window.RINGMO_CONTENT = {
       "en": "FID-CLIP reduction",
       "zh": "FID-CLIP 降低"
     },
-    "reconstructionNote": {
-      "en": "Low-elevation rendering quality relative to Skyfall-GS.",
-      "zh": "相较 Skyfall-GS 的低视角渲染质量改善。"
-    },
     "viewEvidence": {
-      "en": "Results and evaluation",
-      "zh": "查看实验依据"
+      "en": "Full results",
+      "zh": "完整结果"
     },
     "watchReconstruction": {
       "en": "Explore the 3D demo",
@@ -604,12 +605,8 @@ window.RINGMO_CONTENT = {
       "zh": "FAIR-SAR-2M · 72 组设置"
     },
     "classificationNote": {
-      "en": "12 classifiers × 3 subsets × 2 angle protocols. Each class uses 5 measured training images; augmentation adds 15 generated images for HR or 50 for MR/LR. Both runs share the same measured training and test splits.",
-      "zh": "12 种分类器 × 3 个子集 × 2 种角度设置。每类使用 5 张实测训练图，HR 额外加入 15 张生成图，MR/LR 额外加入 50 张；两组共用同一实测训练与测试划分。"
-    },
-    "classificationSource": {
-      "en": "FAIR-SAR-2M, Fig. 10 and supplementary Table IV.",
-      "zh": "结果见 FAIR-SAR-2M 图 10、补充材料表 IV。"
+      "en": "Generated-data augmentation · 5 measured training images per class",
+      "zh": "生成数据增强 · 每类 5 张实测训练图"
     },
     "classificationLink": {
       "en": "Full results",
@@ -620,8 +617,8 @@ window.RINGMO_CONTENT = {
       "zh": "MAR20-11-FewShot · 4 类检测器"
     },
     "reconstructionScope": {
-      "en": "Relative to Skyfall-GS",
-      "zh": "相较 Skyfall-GS"
+      "en": "Low-elevation views · Relative to Skyfall-GS",
+      "zh": "低视角渲染 · 相较 Skyfall-GS"
     }
   },
   "framework": {
@@ -689,22 +686,6 @@ window.RINGMO_CONTENT = {
       "en": "3D reconstruction",
       "zh": "三维重建"
     },
-    "details": {
-      "en": "Method details",
-      "zh": "方法说明"
-    },
-    "conditionDetails": {
-      "en": "TerraWorld supports spatial completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.",
-      "zh": "TerraWorld 支持空间补全、超分辨率、跨模态生成、时序插帧与跨季节生成。"
-    },
-    "temporalDetails": {
-      "en": "RingMo-World uses WR-Model for spatiotemporal representation and WG-Model for interpolation and future prediction.",
-      "zh": "RingMo-World 通过 WR-Model 学习时空表征，由 WG-Model 完成插帧与未来预测。"
-    },
-    "objectDetails": {
-      "en": "PDA methods insert a specified object and harmonize its appearance with the scene.",
-      "zh": "PDA 系列方法完成指定目标的插入与场景融合。"
-    },
     "name": {
       "en": "RingMoWorld Framework",
       "zh": "RingMoWorld 框架"
@@ -712,10 +693,6 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "The framework brings together spatiotemporal representation, conditional generation, and object insertion to produce remote sensing data on demand.",
       "zh": "框架组织时空表征、条件生成和目标插入等技术组件，围绕稀疏观测与生成需求提供所需的遥感数据。"
-    },
-    "sarDetails": {
-      "en": "SPhy-DiT generates SAR targets from observation conditions, including angle and polarization, for FAIR-SAR-2M.",
-      "zh": "SPhy-DiT 根据角度、极化等观测条件生成 SAR 目标影像，用于构建 FAIR-SAR-2M。"
     }
   },
   "seasonal": {
@@ -740,40 +717,36 @@ window.RINGMO_CONTENT = {
   },
   "results": {
     "title": {
-      "en": "Experimental results",
-      "zh": "实验结果"
+      "en": "Quantitative results",
+      "zh": "定量结果"
     },
     "metric": {
       "en": "Metric",
       "zh": "指标"
     },
     "value": {
-      "en": "Reported result",
-      "zh": "论文结果"
+      "en": "Result",
+      "zh": "结果"
     },
     "scale": {
       "en": "Scale",
       "zh": "倍率"
     },
     "seasonalCaption": {
-      "en": "Cross-season Generation · TerraWorld",
-      "zh": "跨季节生成 · TerraWorld"
+      "en": "SSL4EO-S12",
+      "zh": "SSL4EO-S12"
     },
     "seasonalProtocol": {
-      "en": "SSL4EO-S12 · 2,000 held-out image pairs across 12 seasonal directions. TerraWorld, Table VI.",
-      "zh": "SSL4EO-S12 · 2,000 对测试影像，覆盖 12 个季节转换方向。结果见 TerraWorld 表 VI。"
+      "en": "2,000 test pairs · 12 seasonal directions",
+      "zh": "2,000 对测试影像 · 12 个季节转换方向"
     },
     "srCaption": {
-      "en": "Super-resolution · TerraWorld",
-      "zh": "超分辨率 · TerraWorld"
+      "en": "AID",
+      "zh": "AID"
     },
     "srProtocol": {
-      "en": "AID · 2,000 test images with bicubic downsampling. TerraWorld, Table VIII.",
-      "zh": "AID · 2,000 张测试影像，采用 bicubic 下采样。结果见 TerraWorld 表 VIII。"
-    },
-    "srScope": {
-      "en": "Test-set results. Individual case metrics are in Case details.",
-      "zh": "以上为测试集结果，单案例指标见“案例信息”。"
+      "en": "2,000 test images · Bicubic downsampling",
+      "zh": "2,000 张测试影像 · bicubic 下采样"
     }
   },
   "sar": {
@@ -784,26 +757,6 @@ window.RINGMO_CONTENT = {
     "examples": {
       "en": "SAR generation at different angles",
       "zh": "SAR 多角度生成案例"
-    },
-    "caseLabel": {
-      "en": "SAR-Airplane · DZX",
-      "zh": "SAR-Airplane · DZX"
-    },
-    "conditions": {
-      "en": "Conditions and source",
-      "zh": "条件与来源"
-    },
-    "polarization": {
-      "en": "FAIR-SAR-MR/LR polarization conditions: HH, HV, VH and VV.",
-      "zh": "FAIR-SAR-MR/LR 极化条件：HH、HV、VH、VV。"
-    },
-    "source": {
-      "en": "Angle examples: FAIR-SAR-2M, Fig. 8. The four columns show measured images and SPhy-DiT outputs at their labeled azimuths.",
-      "zh": "角度案例取自 FAIR-SAR-2M 图 8，按标注方位角对照实测影像与 SPhy-DiT 生成结果。"
-    },
-    "scope": {
-      "en": "The polarization conditions are recorded in the generation captions. The examples above illustrate angle-conditioned generation.",
-      "zh": "极化作为生成文本中的观测条件；上方展示的是角度生成案例。"
     }
   }
 };

@@ -50,9 +50,9 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 
 ### 未来预测
 
-以 t₀–t₃ 的四帧观测为输入，预测 t₄–t₇ 的后续影像，并与对应未来时刻的实测影像逐帧对比。
+以 t₀–t₃ 四帧观测为输入预测 t₄–t₇；实测影像与各模型结果均按未来时刻从上向下排列。
 
-<p align="center"><img src="assets/future-prediction-zh.png" width="800" alt="未来预测：t0至t3的输入观测、t4至t7的RingMoWorld预测与对应时刻的实测影像"></p>
+<p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="未来预测完整对比：输入、实测影像、ConvLSTM、PhyDNet、MIM、SimVP、RingMoWorld；输入为t0至t3，其余列为t4至t7"></a></p>
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-prediction) · [运行未来预测](docs/quickstart.md#future-prediction)
 

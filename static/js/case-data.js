@@ -54,14 +54,6 @@ window.RINGMO_CASES = {
         "truth": "static/images/cases/seasonal/SEQ4120059202/truth.png"
       },
       {
-        "id": "SEQ4120023512",
-        "from": "winter",
-        "to": "autumn",
-        "input": "static/images/cases/seasonal/SEQ4120023512/input.png",
-        "output": "static/images/cases/seasonal/SEQ4120023512/output.png",
-        "truth": "static/images/cases/seasonal/SEQ4120023512/truth.png"
-      },
-      {
         "id": "SEQ4120001564",
         "from": "autumn",
         "to": "winter",

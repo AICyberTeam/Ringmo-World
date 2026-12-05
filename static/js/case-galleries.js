@@ -12,9 +12,8 @@
     en: {
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
       enlarge: 'Enlarge image', scale: 'Upscaling factor', masked: 'Masked input', completed: 'Completed composite',
-      maskedArea: 'masked', composite: 'Generated pixels fill the masked region; observed pixels are retained elsewhere.',
+      maskedArea: 'masked', composite: 'Only the masked region is generated.',
       raw: 'Model output', inputEnlarged: 'Input (enlarged)', metrics: 'Current case', source: 'Source comparison',
-      metricsNote: 'PSNR-Y and SSIM-Y are the supplied luminance-channel values for this case.',
       spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter',
       smooth_cloud: 'Cloud mask', rectangle_polygon: 'Block mask', stripe_scanline: 'Stripe mask', irregular_brush: 'Brush mask',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
@@ -26,9 +25,8 @@
     zh: {
       examples: '案例', case: '案例', input: '输入', output: '生成结果', truth: '实测影像',
       enlarge: '放大图像', scale: '放大倍率', masked: '遮挡输入', completed: '合成补全',
-      maskedArea: '遮挡', composite: '遮挡区使用生成结果，其余区域保留实测像素。',
+      maskedArea: '遮挡', composite: '仅遮挡区为生成内容。',
       raw: '模型原始输出', inputEnlarged: '输入（放大显示）', metrics: '当前案例', source: '原始对比图',
-      metricsNote: 'PSNR-Y、SSIM-Y 为此案例随附的亮度通道指标。',
       spring: '春', summer: '夏', autumn: '秋', winter: '冬',
       smooth_cloud: '云状遮挡', rectangle_polygon: '块状遮挡', stripe_scanline: '条带遮挡', irregular_brush: '刷状遮挡',
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
@@ -130,10 +128,8 @@
     if (!current) { current = node('div', 'current-case-metrics'); body.prepend(current); }
     const metrics = item.scales[state.scale];
     const heading = node('h4', '', `${t('metrics')} ${index + 1} · ×${state.scale}`);
-    const sizes = node('p', '', `${dimensions(metrics.inputSize)} → ${dimensions(512)}`);
     const values = node('p', '', `PSNR-Y ${metrics.psnr} dB · SSIM-Y ${metrics.ssim}`);
-    const source = node('a', '', t('source') + ' ↗'); source.href = metrics.comparison; source.target = '_blank'; source.rel = 'noopener noreferrer';
-    current.replaceChildren(heading, sizes, values, node('p', '', t('metricsNote')), source);
+    current.replaceChildren(heading, values);
   }
   function renderGallery(type, focusId) {
     const host = document.getElementById(type + '-gallery'), cases = data[type]?.cases;

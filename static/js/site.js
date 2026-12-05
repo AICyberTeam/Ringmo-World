@@ -22,22 +22,31 @@ function renderPapers() {
   parent.replaceChildren();
   for (const paper of content.papers.items) {
     const article = el('article', 'paper-item'); article.id = paper.id;
+    const variants = paper.variants || [paper];
     const heading = el('h3');
-    if (paper.url) {
-      const link = el('a', 'paper-name-link', paper.name + ' ↗');
-      link.href = paper.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', paper.name + ' · ' + t('ui.paperLink'));
-      heading.append(link);
-    } else { heading.textContent = paper.name; }
+    variants.forEach((version, index) => {
+      if (index) heading.append(document.createTextNode(' / '));
+      if (version.url) {
+        const link = el('a', 'paper-name-link', version.name + ' ↗');
+        link.href = version.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        if (version.id !== paper.id) link.id = version.id;
+        link.setAttribute('aria-label', version.name + ' · ' + t('ui.paperLink'));
+        heading.append(link);
+      } else { heading.append(document.createTextNode(version.name)); }
+    });
     article.append(heading);
-    if (paper.status) article.append(el('p', 'paper-status', textFor(paper.status)));
+    const statuses = variants.filter(version => version.status).map(version => textFor(version.status));
+    if (statuses.length) article.append(el('p', 'paper-status', statuses.join(' / ')));
     const details = el('details', 'paper-details');
-    details.append(el('summary', '', t('ui.paperDetails')), el('p', 'paper-title', paper.title));
-    if (paper.publicationPending) details.append(el('p', 'paper-pending', t('ui.publicationPending')));
-    if (paper.resourceUrl) {
-      const resource = el('a', 'paper-resource', textFor(paper.resourceLabel));
-      resource.href = paper.resourceUrl; resource.target = '_blank'; resource.rel = 'noopener noreferrer';
-      details.append(resource);
+    details.append(el('summary', '', t('ui.paperDetails')));
+    for (const version of variants) {
+      details.append(el('p', 'paper-title', version.title));
+      if (version.publicationPending) details.append(el('p', 'paper-pending', t('ui.publicationPending')));
+      if (version.resourceUrl) {
+        const resource = el('a', 'paper-resource', textFor(version.resourceLabel));
+        resource.href = version.resourceUrl; resource.target = '_blank'; resource.rel = 'noopener noreferrer';
+        details.append(resource);
+      }
     }
     article.append(details); parent.append(article);
   }

@@ -22,7 +22,7 @@ The overview leads into three data-generation sections:
 
 Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Super-resolution. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
-Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram shows the three generation categories; its method disclosure covers TerraWorld, WR/WG, SPhy-DiT, and PDA. Publications use a compact reference list with expandable titles, followed by the outlook.
+Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram shows the three generation categories and task-specific model weights. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
 
 `index.html` contains the page structure. `static/js/content.js` holds bilingual text,
 publication information, and media paths. `static/js/site.js` handles language selection,
@@ -35,15 +35,15 @@ Curated comparison galleries use `static/js/case-data.js`, `static/js/case-galle
 and `static/css/case-galleries.css`. A single control row contains case navigation and view selection.
 The default view uses a draggable input/result divider with ground truth alongside it;
 a side-by-side view is also available. Each case occupies one carousel page, with
-swipe navigation and keyboard controls. Case details, sources, and per-image metrics
-are collapsed. Language and view changes retain the case, divider position, and
+swipe navigation and keyboard controls. Case details and per-image metrics are collapsed;
+source records remain in the repository documentation. Language and view changes retain the case, divider position, and
 super-resolution factor. On phones, the comparison and ground truth stack vertically.
 Each source image can be enlarged within its native dimensions.
 
 The SAR panel shows four angle columns with measured and generated rows, using the
-original 128 × 128 images. It scrolls horizontally on narrow screens. Conditions and
-sources are available in a collapsed disclosure. The images show separate angle cases;
-polarization settings are documented separately in [FAIR-SAR-2M](fair-sar-2m.md).
+original 128 × 128 images. It scrolls horizontally on narrow screens. The panel retains
+only angle and measured/generated labels. Sources and polarization settings are documented
+in [FAIR-SAR-2M](fair-sar-2m.md).
 
 Cross-season Generation and Super-resolution retain collapsed quantitative-results
 tables. Their TerraWorld test-set results and evaluation protocols are recorded
@@ -82,7 +82,7 @@ repositories. Image crops preserve source pixels; no generated replacement image
 
 ### Curated completion, seasonal and super-resolution examples
 
-The page presents four Spatial Completion cases, four cross-season pairs, and
+The page presents four Spatial Completion cases, three cross-season pairs, and
 three super-resolution scenes with ×2 / ×4 controls. The supplied PNGs are copied
 unchanged. Case selection supports a compact presentation, not a dataset-wide
 accuracy claim. Source mappings and hashes are documented in
@@ -99,8 +99,9 @@ their source. No unverified spatial-completion or cross-season metrics are shown
 
 The example follows the temporal component's four-input/four-output protocol.
 Observed input frames are labeled t₀–t₃; RingMoWorld and ground-truth rows both
-show t₄–t₇. Time runs left to right in the main comparison. Baseline methods
-are retained in an expandable comparison. The input image in each original
+show t₄–t₇. All seven source columns appear by default: Input, Ground truth,
+ConvLSTM, PhyDNet, MIM, SimVP, and RingMoWorld. Time runs top to bottom within
+each column. The full matrix scrolls horizontally on narrow screens. The input image in each original
 source row has a different time from the predicted and target images in that row.
 The source file is `static/images/prediction-comparison-en.png`.
 
@@ -112,7 +113,7 @@ scenes 164/62, times 244/62, resolutions 324/44, and modalities 404/62.
 The five conditions are 200 target instances, 50 scenes, 10 time points, 3 resolutions,
 and 4 modalities. Their product is 1,200,000 combinations. The production estimate in the
 supplied film and report is about two weeks on one server with eight A100 GPUs;
-the collapsed Generation scale disclosure retains that hardware and estimate context.
+the Generation scale section is always visible and retains the hardware and estimate context.
 
 The object-insertion gallery uses four user-provided before/after pairs in the order
 960, 2596, 2069, and 1992. Each pair has an independent comparison slider. All four

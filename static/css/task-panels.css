@@ -8,9 +8,8 @@
 .task-panel > h3.visually-hidden { margin: -1px; }
 .task-panel .tf-prediction-timeline { margin-top: 6px; }
 .generation-scale { margin: 32px auto 0; max-width: var(--figure-width); }
-.generation-scale > summary { width: fit-content; margin: auto; color: var(--blue); cursor: pointer; font-size: 16px; }
-.generation-scale .condition-panel { margin-top: 18px; }
-.generation-scale .condition-panel h3 { display: none; }
+.generation-scale > h3 { margin: 0 auto 18px; text-align: center; font-size: var(--card-size); }
+.generation-scale .condition-panel { margin-bottom: 0; }
 .sar-grid-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px 0 14px; }
 .sar-grid { display: grid; grid-template-columns: 64px repeat(4,128px); gap: 16px; width: max-content; margin: 0 auto; align-items: center; }
 .sar-angle { text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
