@@ -14,10 +14,10 @@ English is the default language; the language control remembers the visitor's ch
 
 The showcase follows the research capabilities rather than individual papers:
 
-- Framework: sparse observations and generation requirements feed three parallel method paths: conditional observation generation, temporal representation and prediction, and object placement and insertion.
 - Data generation: image completion, temporal modeling, and multi-condition generation.
   The multi-condition section includes both SAR-to-optical and near-infrared-to-optical examples.
 - Applications: training data augmentation, followed by urban 3D reconstruction.
+- Framework: after the Hefei example, one RingMoWorld generation area connects sparse observations and generation requirements to generated data and downstream applications.
 - Publications: a compact reference list; full titles expand on demand.
 - Outlook: one sentence about moving from on-demand data generation to on-demand geographic knowledge.
 
@@ -26,11 +26,11 @@ publication information, and media paths. `static/js/site.js` handles language s
 comparison controls, media playback, and the paper list. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
 The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
-It follows the project-level method relationships: TerraWorld supports conditional observation
-generation; the RingMoWorld temporal component supports interpolation and prediction; PDA
-supports object placement and insertion. Interpolation appears in both relevant paths.
-Method details identify the implementations without implying shared weights, joint training,
-or a serial pipeline. On narrow screens, the three paths stack vertically.
+The main figure presents all seven generation capabilities together, with interpolation shown
+once. Method details identify the TerraWorld, RingMoWorld temporal, and PDA implementations
+in a collapsed disclosure. The figure does not imply shared weights, joint training, or a
+serial pipeline between components. On narrow screens, inputs stack and capability labels
+wrap into two columns.
 
 Temporal completion and prediction are both visible without selecting a tab. Completion
 automatically loops when visible and its images have loaded; a pause control remains

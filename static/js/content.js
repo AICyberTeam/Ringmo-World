@@ -566,42 +566,6 @@ window.RINGMO_CONTENT = {
       "en": "Spatiotemporal World Modeling Framework",
       "zh": "时空世界模型框架"
     },
-    "conditionTitle": {
-      "en": "Conditional Observation Generation",
-      "zh": "多条件观测生成"
-    },
-    "conditionStep1": {
-      "en": "Reference and task conditioning",
-      "zh": "参考观测与任务条件"
-    },
-    "conditionStep2": {
-      "en": "Conditional diffusion generation",
-      "zh": "条件扩散生成"
-    },
-    "temporalTitle": {
-      "en": "Temporal Representation and Prediction",
-      "zh": "时序表征与预测"
-    },
-    "temporalStep1": {
-      "en": "Spatiotemporal representation",
-      "zh": "时空表征学习"
-    },
-    "temporalStep2": {
-      "en": "Temporal generation",
-      "zh": "时序生成"
-    },
-    "objectTitle": {
-      "en": "Object Placement and Insertion",
-      "zh": "目标规划与插入"
-    },
-    "objectStep1": {
-      "en": "Placement planning",
-      "zh": "目标位置规划"
-    },
-    "objectStep2": {
-      "en": "Object insertion and harmonization",
-      "zh": "目标插入与外观融合"
-    },
     "completion": {
       "en": "Image completion",
       "zh": "空间补全"
@@ -624,7 +588,7 @@ window.RINGMO_CONTENT = {
     },
     "prediction": {
       "en": "Future prediction",
-      "zh": "时序预测"
+      "zh": "未来预测"
     },
     "insertion": {
       "en": "Object insertion",
