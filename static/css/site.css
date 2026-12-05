@@ -77,10 +77,13 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.35; font-weight: 700; }
 .baseline-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .baseline-grid figcaption { font-size: var(--label-size); text-align: center; margin-top: 8px; white-space: nowrap; }
 .baseline-grid figure:last-child figcaption { font-weight: 700; }
-.scene-demo { max-width: 448px; margin: 40px auto 0; }
-.scene-demo figcaption { text-align: center; font-size: var(--card-size); font-weight: 600; margin-bottom: 20px; }
-.scene-comparison { aspect-ratio: 7/8; --split: 28%; }
-.scene-comparison img { object-fit: contain; }
+.insertion-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.insertion-example { min-width: 0; }
+.insertion-example figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: var(--label-size); }
+.insertion-comparison img { object-fit: contain; }
+.insertion-comparison .comparison-label { top: 8px; padding: 3px 6px; font-size: 14px; }
+.insertion-comparison .label-left { left: 8px; }
+.insertion-comparison .label-right { right: 8px; }
 .paper-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 28px; }
 .paper-item { min-width: 0; padding: 17px 0; border-top: 1px solid var(--line); }
 .paper-item h3 { font-size: var(--body-size); font-weight: 600; margin-bottom: 6px; }
@@ -100,6 +103,7 @@ dialog::backdrop { background: #111d; }
 dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .close-dialog { position: absolute; right: 10px; top: 4px; width: 36px; height: 36px; font-size: 32px; line-height: 1; border: 0; background: transparent; }
 @media (max-width: 760px) {
+  .insertion-grid { grid-template-columns: 1fr; max-width: 360px; margin: auto; }
   :root { --heading-size: 28px; --card-size: 20px; }
   .publication-header { padding: 58px 20px 12px; }
   .publication-title { font-size: 44px; }
@@ -151,8 +155,9 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .crossmodal-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--label-size); }
 .crossmodal-table th { font-weight: 500; line-height: 1.5; padding: 6px; vertical-align: middle; text-align: center; }
 .crossmodal-table td { padding: 6px; }
+.crossmodal-table thead th { height: 64px; }
 .crossmodal-table .crossmodal-row-label { width: 84px; color: var(--muted); }
-.crossmodal-table img { width: 100%; max-width: 140px; height: auto; margin: auto; border-radius: 3px; }
+.crossmodal-table img { width: 100%; max-width: 140px; height: auto; aspect-ratio: 1; object-fit: contain; margin: auto; border-radius: 3px; }
 .condition-panel { max-width: 930px; margin: 0 auto 28px; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
 .condition-panel h3 { font-size: var(--card-size); text-align: center; margin-bottom: 22px; }
 .condition-rows { display: flex; flex-direction: column; gap: 12px; }

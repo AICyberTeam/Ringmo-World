@@ -111,9 +111,29 @@ window.RINGMO_CONTENT = {
       "en": "The same apron after aircraft insertion",
       "zh": "同一停机坪插入飞机后的结果"
     },
-    "reveal": {
-      "en": "Compare before and after aircraft insertion",
-      "zh": "拖动对比没有目标与插入飞机的场景"
+    "case1": {
+      "en": "Case 1",
+      "zh": "案例 1"
+    },
+    "case1Reveal": {
+      "en": "Compare before and after aircraft insertion in case 1",
+      "zh": "拖动对比案例 1 中没有目标与插入飞机的场景"
+    },
+    "case2": {
+      "en": "Case 2",
+      "zh": "案例 2"
+    },
+    "case2Reveal": {
+      "en": "Compare before and after aircraft insertion in case 2",
+      "zh": "拖动对比案例 2 中没有目标与插入飞机的场景"
+    },
+    "case3": {
+      "en": "Case 3",
+      "zh": "案例 3"
+    },
+    "case3Reveal": {
+      "en": "Compare before and after aircraft insertion in case 3",
+      "zh": "拖动对比案例 3 中没有目标与插入飞机的场景"
     }
   },
   "hefei": {
@@ -253,7 +273,7 @@ window.RINGMO_CONTENT = {
     },
     "completion": {
       "en": "Temporal Completion",
-      "zh": "时间补全"
+      "zh": "时序补全"
     },
     "paperLink": {
       "en": "Paper",

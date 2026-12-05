@@ -210,12 +210,6 @@ all('[data-case]').forEach(button => button.addEventListener('click', () => setC
 all('.comparison input[type=range]').forEach(slider => {
   slider.addEventListener('input', () => slider.closest('.comparison').style.setProperty('--split', slider.value + '%'));
 });
-all('[data-temporal]').forEach(button => button.addEventListener('click', () => {
-  all('[data-temporal]').forEach(tab => {
-    const active = tab === button; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
-    $('#temporal-' + tab.dataset.temporal).hidden = !active;
-  });
-}));
 all('[role=tablist]').forEach(list => list.addEventListener('keydown', event => {
   const tabs = Array.from(list.querySelectorAll('[role=tab]'));
   const current = tabs.indexOf(document.activeElement); if (current < 0) return;

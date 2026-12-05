@@ -1,4 +1,6 @@
 /* Labels stay as HTML, so every figure follows the site's language and typeface. */
+.temporal-example > h3 { margin: 28px 0 20px; text-align: center; font-size: var(--card-size); }
+.temporal-example + .temporal-example { margin-top: 40px; }
 #temporal-prediction-content,
 #temporal-completion-content {
   font-family: "Microsoft YaHei", "微软雅黑", sans-serif;

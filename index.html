@@ -5,8 +5,8 @@
 <meta name="description" content="RingMoWorld: spatiotemporal world modeling for remote sensing. Image completion, cross-modal generation, temporal modeling, multi-condition generation, and downstream applications.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261205d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205d">
-<script defer src="static/js/content.js?v=20261205d"></script><script defer src="static/js/temporal-figures.js?v=20261205d"></script><script defer src="static/js/site.js?v=20261205d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261205e"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205e">
+<script defer src="static/js/content.js?v=20261205e"></script><script defer src="static/js/temporal-figures.js?v=20261205e"></script><script defer src="static/js/site.js?v=20261205e"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -47,9 +47,8 @@
 </div></div></section>
 <section class="research-section" id="temporal" aria-labelledby="temporal-heading"><div class="page-width">
 <h2 id="temporal-heading" data-i18n="temporal.title">Temporal Modeling</h2>
-<div class="result-tabs" role="tablist" aria-label="Temporal results" data-label="ui.temporalResults"><button type="button" role="tab" id="temporal-tab-prediction" data-temporal="prediction" aria-selected="true" aria-controls="temporal-prediction" data-i18n="ui.prediction">Future Prediction</button><button type="button" role="tab" id="temporal-tab-completion" data-temporal="completion" aria-selected="false" aria-controls="temporal-completion" data-i18n="ui.completion">Temporal Completion</button></div>
-<div id="temporal-prediction" role="tabpanel" aria-labelledby="temporal-tab-prediction"><div id="temporal-prediction-content"></div></div>
-<div id="temporal-completion" role="tabpanel" aria-labelledby="temporal-tab-completion" hidden><div id="temporal-completion-content"></div></div>
+<div class="temporal-example" id="temporal-completion" aria-labelledby="temporal-completion-heading"><h3 id="temporal-completion-heading" data-i18n="ui.completion">Temporal Completion</h3><div id="temporal-completion-content"></div></div>
+<div class="temporal-example" id="temporal-prediction" aria-labelledby="temporal-prediction-heading"><h3 id="temporal-prediction-heading" data-i18n="ui.prediction">Future Prediction</h3><div id="temporal-prediction-content"></div></div>
 </div></section>
 <section class="research-section" id="synthesis" aria-labelledby="synthesis-heading"><div class="page-width">
 <h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2><p class="section-description" data-i18n="synthesis.body">Specify the target, scene, time, resolution, and modality to generate the required observations.</p>
@@ -59,14 +58,31 @@
 <p class="example-description" data-i18n="crossmodal.body"></p>
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
 </div>
-<figure class="scene-demo">
-<figcaption data-i18n="synthesis.caption">Object Insertion</figcaption>
-<div class="comparison scene-comparison" id="insertion-comparison">
-<img class="comparison-output" src="static/images/aircraft-insertion-after.png" alt="The same apron after aircraft insertion" data-alt="synthesis.afterAlt" width="224" height="256" loading="lazy">
-<img class="comparison-input" src="static/images/aircraft-insertion-before.png" alt="The empty apron before insertion" data-alt="synthesis.beforeAlt" width="224" height="256" loading="lazy">
+<div class="generation-example insertion-examples" aria-labelledby="insertion-heading">
+<h3 id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
+<div class="insertion-grid">
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 28%">
+<img class="comparison-output" src="static/images/insertion-case1-after.png" alt="The same apron after aircraft insertion" data-alt="synthesis.afterAlt" width="224" height="224" loading="lazy">
+<img class="comparison-input" src="static/images/insertion-case1-before.png" alt="The empty apron before insertion" data-alt="synthesis.beforeAlt" width="224" height="224" loading="lazy">
 <span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">No target</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">Inserted aircraft</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal" min="0" max="100" value="28" aria-label="Compare before and after aircraft insertion" data-label="synthesis.reveal">
-</div></figure>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-1" min="0" max="100" value="28" aria-label="Compare aircraft insertion case 1" data-label="synthesis.case1Reveal">
+</div><figcaption data-i18n="synthesis.case1">Case 1</figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-2" style="--split: 32%">
+<img class="comparison-output" src="static/images/insertion-case2-after.png" alt="The same apron after aircraft insertion" data-alt="synthesis.afterAlt" width="224" height="224" loading="lazy">
+<img class="comparison-input" src="static/images/insertion-case2-before.png" alt="The empty apron before insertion" data-alt="synthesis.beforeAlt" width="224" height="224" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">No target</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">Inserted aircraft</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-2" min="0" max="100" value="32" aria-label="Compare aircraft insertion case 2" data-label="synthesis.case2Reveal">
+</div><figcaption data-i18n="synthesis.case2">Case 2</figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-3" style="--split: 50%">
+<img class="comparison-output" src="static/images/insertion-case3-after.png" alt="The same apron after aircraft insertion" data-alt="synthesis.afterAlt" width="224" height="224" loading="lazy">
+<img class="comparison-input" src="static/images/insertion-case3-before.png" alt="The empty apron before insertion" data-alt="synthesis.beforeAlt" width="224" height="224" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">No target</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">Inserted aircraft</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-3" min="0" max="100" value="50" aria-label="Compare aircraft insertion case 3" data-label="synthesis.case3Reveal">
+</div><figcaption data-i18n="synthesis.case3">Case 3</figcaption></figure>
+</div></div>
 </div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
 <h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2><p class="section-description" data-i18n="applications.body"></p>

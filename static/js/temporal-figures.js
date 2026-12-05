@@ -40,7 +40,7 @@
   const durations = [1200, 650, 650, 650, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 1500];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let lang = 'en', step = reduced.matches ? 14 : 0, paused = reduced.matches;
-  let timer = 0, observer = null, inView = false, completion = null;
+  let timer = 0, observer = null, inView = false, completion = null, assetsReady = false;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -105,7 +105,7 @@
     const scroller = element('div', 'tf-scroll');
     scroller.tabIndex = 0;
     scroller.setAttribute('role', 'region');
-    scroller.setAttribute('aria-label', lang === 'zh' ? '时间补全动画' : 'Temporal completion animation');
+    scroller.setAttribute('aria-label', lang === 'zh' ? '时序补全动画' : 'Temporal completion animation');
     const rows = element('div', 'tf-completion-rows');
     const xs = [40, 220, 399, 577, 752];
     [text.short, text.long].forEach((heading, rowIndex) => {
@@ -143,15 +143,28 @@
     block.append(toolbar, scroller, status, legend, element('p', 'tf-scroll-hint', text.scroll));
     root.replaceChildren(block);
     completion = block;
+    const firstImage = block.querySelector('img');
+    assetsReady = firstImage.complete && firstImage.naturalWidth > 0;
+    if (!assetsReady) firstImage.addEventListener('load', () => {
+      if (completion !== block) return;
+      assetsReady = true;
+      step = reduced.matches ? 14 : 0;
+      updateAnimation();
+      schedule();
+    }, {once: true});
     updateAnimation();
     if (observer) observer.disconnect();
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => {
         inView = entries.some(entry => entry.isIntersecting);
+        if (inView) block.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
         schedule();
       });
       observer.observe(block);
-    } else inView = true;
+    } else {
+      inView = true;
+      block.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+    }
     schedule();
   }
 
@@ -177,7 +190,7 @@
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!completion || paused || !inView || document.hidden) return;
+    if (!completion || !assetsReady || paused || !inView || document.hidden) return;
     timer = window.setTimeout(() => {
       step = (step + 1) % durations.length;
       updateAnimation();

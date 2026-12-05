@@ -24,6 +24,9 @@ The showcase follows the research capabilities rather than individual papers:
 publication information, and media paths. `static/js/site.js` handles language selection,
 comparison controls, media playback, and the paper list. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
+Temporal completion and prediction are both visible without selecting a tab. Completion
+automatically loops when visible and its images have loaded; a pause control remains
+available, and reduced-motion preferences retain a static completed sequence.
 
 Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
 A local installation is required; the repository does not distribute a proprietary font file.
@@ -63,16 +66,26 @@ and 4 modalities. Their product is 1,200,000 combinations. The production estima
 supplied film and report is about two weeks on one server with eight A100 GPUs;
 the website retains that hardware and estimate context.
 
-The aircraft insertion slider uses a genuine before/after pair from the supplied
-`PDA__Camera_ready_(2).pdf`, page 4, Figure 2. Embedded images xref 54 (background)
-and xref 61 (output) are 512×512 pixels. Both are cropped to the identical rectangle
-`(0,152,224,408)`, producing `aircraft-insertion-before.png` and
-`aircraft-insertion-after.png` at 224×256 pixels. The crop includes the newly inserted
-aircraft and excludes the aircraft already present elsewhere in the original scene.
-The paper's red result annotation is retained. No object removal, retouching, or
-synthetic replacement is applied. The original background and output are aligned.
-The older scene-generation GIF remains archived; it showed appearance harmonization
-of an already inserted aircraft and is no longer used as the insertion comparison.
+The object-insertion gallery contains three independent sliders across two background
+scenes. Cases 1 and 2 share an airport background but use different aircraft conditions;
+case 3 uses another apron. All before crops exclude pre-existing aircraft, and each
+after crop includes the complete newly inserted target. Images retain native pixels
+and the paper's annotations. No resizing, object removal, retouching, or synthetic
+replacement is applied to the saved PNG crops. Each image is 224×224.
+
+| Case | Source before → after | Before crop `(left,top,right,bottom)` | After crop |
+| --- | --- | --- | --- |
+| 1 | PDA Camera-ready, p4 Fig. 2, xref 54 → 61 | `(0,168,224,392)` | `(0,168,224,392)` |
+| 2 | PDA++ v2, p5 Fig. 2, xref 1042 → 1044 | `(66,308,290,532)` | `(0,168,224,392)` |
+| 3 | PDA++ v2, p13 Fig. 5 Sample 1, xref 1153 → p11 Fig. 4 E-3 Sample 2, xref 1120 | `(288,288,512,512)` | `(288,288,512,512)` |
+
+PDA++ source: https://arxiv.org/pdf/2609.18329v2. Case 2's 512×512 output corresponds
+to a native crop of its 731×731 input at origin `(66,140)`; the offset above preserves
+alignment without a geometric warp. Cases 1 and 3 retain the original red and green
+annotations. Case 2's original result has no box. Background alignment was checked
+in three separate regions for each pair, with zero pixel shift.
+The older scene-generation GIF and single-example PNGs remain archived and are unused.
+The GIF showed appearance harmonization of an already inserted aircraft.
 
 ### Cross-modal generation
 
