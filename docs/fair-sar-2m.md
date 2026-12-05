@@ -2,6 +2,8 @@
 
 **FAIR-SAR-2M** combines measured SAR target images with generated observations to cover missing viewing angles. **SPhy-DiT** generates the additional target observations. **FAIR-CSAR** is one of the source datasets used to construct FAIR-SAR-2M.
 
+The accompanying paper is **[FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](citations.md#fair-sar-2m)**.
+
 The data are available through the [official dataset repository](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
 
 ## Generation conditions

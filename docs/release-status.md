@@ -30,7 +30,7 @@ Keep task adapters, control weights, and model revisions consistent with the tra
 
 ## Papers and results
 
-[Papers and citation](citations.md) provides public research references and BibTeX entries. [Research results](results.md) records the quantitative results with their evaluation settings and source tables.
+[Papers and citation](citations.md) provides paper details and available citation entries. [Research results](results.md) records the quantitative results with their evaluation settings and source tables.
 
 ## Licenses
 

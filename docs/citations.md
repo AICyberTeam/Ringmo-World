@@ -1,5 +1,25 @@
 # Citations
 
+## RingMo-World
+
+Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu,
+Yixiao Wang, and Xian Sun.
+**RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception,
+Understanding, Prediction, and Generation.**
+
+Accepted by *IEEE Transactions on Geoscience and Remote Sensing*.
+Citation information will be updated after publication.
+
+## TerraWorld
+
+Yingyan Hou, Xianchi Dong, Fangjie Tan, Boqian Lin, Jinzhao Zhu, Wanxuan Lu,
+Chao Ren, Yixiao Wang, Hongfeng Yu, Peijin Wang, and Xian Sun.
+**TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous
+Earth Observation.**
+
+Accepted by *IEEE Geoscience and Remote Sensing Magazine*.
+Citation information will be updated after publication.
+
 ## PDA
 
 Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,
@@ -60,3 +80,19 @@ arXiv:2611.32863, 2026.
   url           = {https://arxiv.org/abs/2611.32863}
 }
 ```
+
+## RingMo-Embedding
+
+**RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation.**
+
+Citation information will be updated after publication.
+
+## FAIR-SAR-2M
+
+Yingyan Hou, Yuhong Huang, Zhenghao Lu, Chao Ren, Wanxuan Lu, Yixiao Wang,
+Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bing Han, and Xian Sun.
+**FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition.**
+
+Citation information will be updated when the arXiv preprint is available.
+
+[Dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M)

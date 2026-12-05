@@ -1,4 +1,6 @@
-# Image Generation
+# TerraWorld
+
+**TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation**
 
 This module generates remote sensing images from sparse observations and task conditions within RingMo-World.
 
@@ -174,3 +176,7 @@ For LoRA-only inference, set `CONFIG` to the matching YAML, such as `train/confi
 - Training runs are saved under `runs/` and inference results under `outputs/` in the corresponding task directory.
 - Relative paths supplied through `CKPT`, `CONFIG`, or `OUTPUT_DIR` are resolved from the corresponding task directory.
 - The standalone Cross-season Generation launcher instead takes explicit CLI paths relative to the calling directory, as described above.
+
+## Citation
+
+Accepted by IEEE GRSM. Citation information will be updated after formal publication.

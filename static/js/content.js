@@ -197,6 +197,26 @@ window.RINGMO_CONTENT = {
     },
     "items": [
       {
+        "id": "paper-2",
+        "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
+        "url": null,
+        "name": "RingMo-World",
+        "status": {
+          "en": "Accepted by IEEE TGRS",
+          "zh": "IEEE TGRS（已接收）"
+        }
+      },
+      {
+        "id": "paper-1",
+        "title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
+        "url": null,
+        "name": "TerraWorld",
+        "status": {
+          "en": "Accepted by IEEE GRSM",
+          "zh": "IEEE GRSM（已接收）"
+        }
+      },
+      {
         "id": "paper-3",
         "variants": [
           {
@@ -230,6 +250,23 @@ window.RINGMO_CONTENT = {
           "zh": "arXiv 2026"
         },
         "url": "https://arxiv.org/abs/2611.32863"
+      },
+      {
+        "id": "paper-embedding",
+        "name": "RingMo-Embedding",
+        "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
+        "url": null
+      },
+      {
+        "id": "paper-fair-sar-2m",
+        "name": "FAIR-SAR-2M",
+        "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
+        "url": null,
+        "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
+        "resourceLabel": {
+          "en": "Dataset",
+          "zh": "数据集"
+        }
       }
     ]
   },
