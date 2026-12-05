@@ -246,7 +246,12 @@ function setLanguage(next) {
   all('[data-label]').forEach(node => node.setAttribute('aria-label', t(node.dataset.label)));
   all('[data-alt]').forEach(node => { node.alt = t(node.dataset.alt); });
   all('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
-  all('[data-zoom-target]').forEach(button => button.setAttribute('aria-label', t('ui.enlarge')));
+  all('[data-zoom-target]').forEach(button => {
+    const source = document.getElementById(button.dataset.zoomTarget);
+    const label = source?.alt ? `${t('ui.enlarge')} · ${source.alt}` : t('ui.enlarge');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  });
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
   renderPapers(); renderCrossmodal(); updateVideos();

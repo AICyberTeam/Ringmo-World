@@ -8,7 +8,7 @@ The project page also presents [SAR Angle & Polarization research](fair-sar-2m.m
 | --- | --- |
 | [Spatial Completion](#spatial-completion) | Spatial Completion |
 | [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation) · [Future Prediction](#future-prediction) · [Cross-season Generation](#cross-season-generation) |
-| [Multi-condition Generation](#multi-condition-generation) | [Super-resolution](#super-resolution) · [Cross-modal Generation](#cross-modal-generation) · [Object Insertion](#object-insertion) |
+| [Multi-condition Generation](#multi-condition-generation) | [Object Insertion](#object-insertion) · [Cross-modal Generation](#cross-modal-generation) · [Super-resolution](#super-resolution) · [SAR Angle & Polarization](#sar-angle--polarization) |
 
 ## Get the code
 
@@ -25,7 +25,7 @@ Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch build. Temporal prepr
 
 ## Shared Image Environment
 
-Install this environment once for Spatial Completion, Cross-season Generation, Super-resolution, Cross-modal Generation, and the fMOW temporal examples.
+TerraWorld provides a unified conditional generation framework across spatial, temporal, and spectral tasks: Spatial Completion, Temporal Interpolation, Cross-season Generation, Super-resolution, and Cross-modal Generation. Install this shared environment once for these image-based tasks. The temporal section also provides the sequence-model route for interpolation and prediction.
 
 ### Install and configure
 
@@ -237,43 +237,11 @@ The original [training code](../modules/terraworld/translation/omini/train_flux/
 
 Choose the task and prepare its model and input conditions.
 
-### Super-resolution
-
-Use the [shared image environment](#shared-image-environment). Prepare the [Super-resolution models and data](models.md#super-resolution) and set `SCALE` to match the checkpoint.
-
-```bash
-conda activate ringmoworld-completion
-cd "$RINGMOWORLD_REPO/modules/terraworld"
-SCALE=4 CKPT=/path/to/checkpoints/sr GPU_ID=0 \
-  bash super_resolution/train/script/infer_aid_fluxsr_ftd.sh
-```
-
-Source and training: [super-resolution implementation](../modules/terraworld/README.md#super-resolution-on-aid), [AID dataset preparation](../modules/terraworld/super_resolution/docs/FluxSR-FTD_AID_README.md).
-
-### Cross-modal Generation
-
-Generate optical imagery from SAR or NIR observations using the [shared image environment](#shared-image-environment). Prepare the matching [Cross-modal Generation models and data](models.md#cross-modal-generation).
-
-```bash
-conda activate ringmoworld-completion
-cd "$RINGMOWORLD_REPO/modules/terraworld"
-
-# SAR to optical.
-CKPT=/path/to/checkpoints/sar GPU_IDS=0 \
-  bash translation/train/script/infer_sar_to_optical_more_layers_glor_control_rivg_stable.sh
-
-# NIR to optical.
-CKPT=/path/to/checkpoints/nir GPU_IDS=0 \
-  bash translation/train/script/infer_nir_to_optical_more_layers_glor_control_rivg_stable.sh
-```
-
-Source and training: [cross-modal implementation](../modules/terraworld/README.md).
-
 <a id="pda"></a>
 
 ### Object Insertion
 
-Plan object positions, then generate the inserted objects from processed scene inputs and reference crops.
+Plan object positions, then generate the inserted objects from processed scene inputs and reference crops. The commands below use the included optical planning and generation workflow. The [SAR ship examples](../README.md#sar-ship-insertion) have their [original image pairs and provenance](../static/images/cases/object-insertion-sar/README.md) in the showcase assets.
 
 #### Plan object placement
 
@@ -343,3 +311,39 @@ OUTPUT_DIR=/path/to/insertion-results \
 Configure the launcher's network settings before execution. It clears proxy variables and assigns `HF_ENDPOINT=https://hf-mirror.com`; edit those lines to use a different endpoint or preserve your proxy. For direct invocation, use `scripts/gen_infer/inference_insertion_mata_latent.py` with the arguments in the shell launcher.
 
 Source and training: [PDA++ implementation](../modules/pda_plus/README.md), [planning](../modules/pda_plus/Plan/README.md), [generation and LoRA training](../modules/pda_plus/generation/README.md).
+
+### Cross-modal Generation
+
+Generate optical imagery from SAR or NIR observations using the [shared image environment](#shared-image-environment). Prepare the matching [Cross-modal Generation models and data](models.md#cross-modal-generation).
+
+```bash
+conda activate ringmoworld-completion
+cd "$RINGMOWORLD_REPO/modules/terraworld"
+
+# SAR to optical.
+CKPT=/path/to/checkpoints/sar GPU_IDS=0 \
+  bash translation/train/script/infer_sar_to_optical_more_layers_glor_control_rivg_stable.sh
+
+# NIR to optical.
+CKPT=/path/to/checkpoints/nir GPU_IDS=0 \
+  bash translation/train/script/infer_nir_to_optical_more_layers_glor_control_rivg_stable.sh
+```
+
+Source and training: [cross-modal implementation](../modules/terraworld/README.md).
+
+### Super-resolution
+
+Use the [shared image environment](#shared-image-environment). Prepare the [Super-resolution models and data](models.md#super-resolution) and set `SCALE` to match the checkpoint.
+
+```bash
+conda activate ringmoworld-completion
+cd "$RINGMOWORLD_REPO/modules/terraworld"
+SCALE=4 CKPT=/path/to/checkpoints/sr GPU_ID=0 \
+  bash super_resolution/train/script/infer_aid_fluxsr_ftd.sh
+```
+
+Source and training: [super-resolution implementation](../modules/terraworld/README.md#super-resolution-on-aid), [AID dataset preparation](../modules/terraworld/super_resolution/docs/FluxSR-FTD_AID_README.md).
+
+### SAR Angle & Polarization
+
+The project page presents [SAR angle and polarization generation](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) associated with [FAIR-SAR-2M](fair-sar-2m.md). SPhy-DiT code and trained weights are not included in this repository; the linked documentation covers the method, conditions, and dataset.

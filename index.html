@@ -5,8 +5,8 @@
 <meta name="description" content="RingMoWorld: a spatiotemporal world modeling framework for remote-sensing data generation. Spatial Completion, Temporal Modeling, and Multi-condition Generation.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261205r"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261205r"><link rel="stylesheet" href="static/css/framework.css?v=20261205r"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205r"><link rel="stylesheet" href="static/css/task-panels.css?v=20261205r">
-<script defer src="static/js/content.js?v=20261205r"></script><script defer src="static/js/temporal-figures.js?v=20261205r"></script><script defer src="static/js/case-data.js?v=20261205r"></script><script defer src="static/js/case-galleries.js?v=20261205r"></script><script defer src="static/js/site.js?v=20261205r"></script><script defer src="static/js/task-panels.js?v=20261205r"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206a"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206a"><link rel="stylesheet" href="static/css/framework.css?v=20261206a"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206a"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206a">
+<script defer src="static/js/content.js?v=20261206a"></script><script defer src="static/js/temporal-figures.js?v=20261206a"></script><script defer src="static/js/case-data.js?v=20261206a"></script><script defer src="static/js/case-galleries.js?v=20261206a"></script><script defer src="static/js/site.js?v=20261206a"></script><script defer src="static/js/task-panels.js?v=20261206a"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -43,28 +43,85 @@
 <h3 class="visually-hidden" id="seasonal-heading" data-i18n="seasonal.title">Cross-season Generation</h3>
 
 <div class="case-gallery" id="seasonal-gallery"></div>
-<details class="task-metrics"><summary data-i18n="results.title">Quantitative results</summary><div class="task-metrics-body">
-<table><caption data-i18n="results.seasonalCaption">SSL4EO-S12</caption><thead><tr><th scope="col" data-i18n="results.metric">Metric</th><th scope="col" data-i18n="results.value">Result</th></tr></thead><tbody><tr><th scope="row">FID ↓</th><td>29.7877</td></tr><tr><th scope="row">LPIPS ↓</th><td>0.2983</td></tr></tbody></table>
-<p data-i18n="results.seasonalProtocol">2,000 test pairs · 12 seasonal directions</p>
-</div></details>
 </div>
 </div></section>
 <section class="research-section" id="synthesis" data-task-group aria-labelledby="synthesis-heading"><div class="page-width">
 <h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2>
-<nav class="task-tabs" role="tablist" aria-label="Generation examples" data-label="ui.generationExamples"><a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="true" data-i18n="superresolution.title">Super-resolution</a><a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a><a id="tab-sar" role="tab" href="#sar-conditions" aria-controls="sar-conditions" aria-selected="false" tabindex="-1" data-i18n="sar.title">SAR Angle &amp; Polarization</a><a id="tab-insertion" role="tab" href="#insertion" aria-controls="insertion" aria-selected="false" tabindex="-1" data-i18n="synthesis.caption">Object Insertion</a></nav>
-<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution">
-<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
-
-<div class="case-gallery" id="superresolution-gallery"></div>
-<details class="task-metrics"><summary data-i18n="results.title">Quantitative results</summary><div class="task-metrics-body">
-<table><caption data-i18n="results.srCaption">AID</caption><thead><tr><th scope="col" data-i18n="results.scale">Scale</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr></thead><tbody><tr><th scope="row">×2</th><td>35.2288</td><td>0.9268</td></tr><tr><th scope="row">×4</th><td>29.4586</td><td>0.7944</td></tr></tbody></table>
-<p data-i18n="results.srProtocol">2,000 test images · Bicubic downsampling</p>
-</div></details>
-</div>
+<nav class="task-tabs" role="tablist" aria-label="Generation examples" data-label="ui.generationExamples"><a id="tab-insertion" role="tab" href="#insertion" aria-controls="insertion" aria-selected="true" data-i18n="synthesis.caption">Object Insertion</a><a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a><a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="false" tabindex="-1" data-i18n="superresolution.title">Super-resolution</a><a id="tab-sar" role="tab" href="#sar-conditions" aria-controls="sar-conditions" aria-selected="false" tabindex="-1" data-i18n="sar.title">SAR Angle &amp; Polarization</a></nav>
+<div class="generation-example insertion-examples task-panel" id="insertion" role="tabpanel" aria-labelledby="tab-insertion">
+<h3 class="visually-hidden" id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
+<div class="insertion-modalities" data-task-group>
+<nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion modalities" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a></nav>
+<div class="task-panel insertion-modality-panel" id="insertion-optical" role="tabpanel" aria-labelledby="tab-insertion-optical"><div class="insertion-grid">
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 12%">
+<img id="insertion-optical-1-after" class="comparison-output" src="static/images/insertion-960-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-1-before" class="comparison-input" src="static/images/insertion-960-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-1" min="0" max="100" value="12" aria-label="Compare aircraft insertion case 1" data-label="synthesis.case1Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-1-before" aria-label="Enlarge case 1 before insertion">⤢</button><span data-i18n="synthesis.case1">Case 1</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-1-after" aria-label="Enlarge case 1 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-2" style="--split: 32%">
+<img id="insertion-optical-2-after" class="comparison-output" src="static/images/insertion-2596-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-2-before" class="comparison-input" src="static/images/insertion-2596-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-2" min="0" max="100" value="32" aria-label="Compare aircraft insertion case 2" data-label="synthesis.case2Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-2-before" aria-label="Enlarge case 2 before insertion">⤢</button><span data-i18n="synthesis.case2">Case 2</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-2-after" aria-label="Enlarge case 2 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-3" style="--split: 50%">
+<img id="insertion-optical-3-after" class="comparison-output" src="static/images/insertion-2069-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-3-before" class="comparison-input" src="static/images/insertion-2069-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-3" min="0" max="100" value="50" aria-label="Compare aircraft insertion case 3" data-label="synthesis.case3Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-3-before" aria-label="Enlarge case 3 before insertion">⤢</button><span data-i18n="synthesis.case3">Case 3</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-3-after" aria-label="Enlarge case 3 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-comparison-4" style="--split: 30%">
+<img id="insertion-optical-4-after" class="comparison-output" src="static/images/insertion-1992-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-4-before" class="comparison-input" src="static/images/insertion-1992-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-4" min="0" max="100" value="30" aria-label="Compare aircraft insertion case 4" data-label="synthesis.case4Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-4-before" aria-label="Enlarge case 4 before insertion">⤢</button><span data-i18n="synthesis.case4">Case 4</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-4-after" aria-label="Enlarge case 4 after insertion">⤢</button></figcaption></figure>
+</div></div>
+<div class="task-panel insertion-modality-panel" id="insertion-sar" role="tabpanel" aria-labelledby="tab-insertion-sar" hidden><div class="insertion-grid">
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-sar-comparison-1" style="--split: 50%">
+<img id="insertion-sar-1-after" class="comparison-output" src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" alt="Scene after SAR ship insertion" data-alt="synthesis.sarAfterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-sar-1-before" class="comparison-input" src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" alt="Scene before SAR ship insertion" data-alt="synthesis.sarBeforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-1" min="0" max="100" value="50" aria-label="Compare SAR ship insertion case 1" data-label="synthesis.sarCase1Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-1-before" aria-label="Enlarge case 1 before insertion">⤢</button><span data-i18n="synthesis.case1">Case 1</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-1-after" aria-label="Enlarge case 1 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-sar-comparison-2" style="--split: 50%">
+<img id="insertion-sar-2-after" class="comparison-output" src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" alt="Scene after SAR ship insertion" data-alt="synthesis.sarAfterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-sar-2-before" class="comparison-input" src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" alt="Scene before SAR ship insertion" data-alt="synthesis.sarBeforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-2" min="0" max="100" value="50" aria-label="Compare SAR ship insertion case 2" data-label="synthesis.sarCase2Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-2-before" aria-label="Enlarge case 2 before insertion">⤢</button><span data-i18n="synthesis.case2">Case 2</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-2-after" aria-label="Enlarge case 2 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-sar-comparison-3" style="--split: 30%">
+<img id="insertion-sar-3-after" class="comparison-output" src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" alt="Scene after SAR ship insertion" data-alt="synthesis.sarAfterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-sar-3-before" class="comparison-input" src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" alt="Scene before SAR ship insertion" data-alt="synthesis.sarBeforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-3" min="0" max="100" value="30" aria-label="Compare SAR ship insertion case 3" data-label="synthesis.sarCase3Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-3-before" aria-label="Enlarge case 3 before insertion">⤢</button><span data-i18n="synthesis.case3">Case 3</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-3-after" aria-label="Enlarge case 3 after insertion">⤢</button></figcaption></figure>
+<figure class="insertion-example">
+<div class="comparison insertion-comparison" id="insertion-sar-comparison-4" style="--split: 30%">
+<img id="insertion-sar-4-after" class="comparison-output" src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" alt="Scene after SAR ship insertion" data-alt="synthesis.sarAfterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-sar-4-before" class="comparison-input" src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" alt="Scene before SAR ship insertion" data-alt="synthesis.sarBeforeAlt" width="512" height="512" loading="lazy">
+<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-4" min="0" max="100" value="30" aria-label="Compare SAR ship insertion case 4" data-label="synthesis.sarCase4Reveal">
+</div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-before" aria-label="Enlarge case 4 before insertion">⤢</button><span data-i18n="synthesis.case4">Case 4</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-after" aria-label="Enlarge case 4 after insertion">⤢</button></figcaption></figure>
+</div></div>
+</div></div>
 <div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
 <h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
 
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
+</div>
+<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution" hidden>
+<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
+
+<div class="case-gallery" id="superresolution-gallery"></div>
 </div>
 <div class="generation-example task-panel sar-examples" id="sar-conditions" role="tabpanel" aria-labelledby="tab-sar" hidden>
 <h3 class="visually-hidden" data-i18n="sar.title">SAR Angle &amp; Polarization</h3>
@@ -85,39 +142,11 @@
 <button class="zoom-button" type="button" data-zoom-target="sar-dzx-315-generated" aria-label="Enlarge DZX 315 degrees, generated"><img id="sar-dzx-315-generated" src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" loading="lazy" alt="DZX 315 degrees, generated"></button>
 </div></div>
 </div>
-<div class="generation-example insertion-examples task-panel" id="insertion" role="tabpanel" aria-labelledby="tab-insertion" hidden>
-<h3 class="visually-hidden" id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
-<div class="insertion-grid">
-<figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 12%">
-<img class="comparison-output" src="static/images/insertion-960-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img class="comparison-input" src="static/images/insertion-960-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
-<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-1" min="0" max="100" value="12" aria-label="Compare aircraft insertion case 1" data-label="synthesis.case1Reveal">
-</div><figcaption data-i18n="synthesis.case1">Case 1</figcaption></figure>
-<figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-2" style="--split: 32%">
-<img class="comparison-output" src="static/images/insertion-2596-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img class="comparison-input" src="static/images/insertion-2596-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
-<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-2" min="0" max="100" value="32" aria-label="Compare aircraft insertion case 2" data-label="synthesis.case2Reveal">
-</div><figcaption data-i18n="synthesis.case2">Case 2</figcaption></figure>
-<figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-3" style="--split: 50%">
-<img class="comparison-output" src="static/images/insertion-2069-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img class="comparison-input" src="static/images/insertion-2069-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
-<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-3" min="0" max="100" value="50" aria-label="Compare aircraft insertion case 3" data-label="synthesis.case3Reveal">
-</div><figcaption data-i18n="synthesis.case3">Case 3</figcaption></figure>
-<figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-4" style="--split: 30%">
-<img class="comparison-output" src="static/images/insertion-1992-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img class="comparison-input" src="static/images/insertion-1992-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
-<span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-4" min="0" max="100" value="30" aria-label="Compare aircraft insertion case 4" data-label="synthesis.case4Reveal">
-</div><figcaption data-i18n="synthesis.case4">Case 4</figcaption></figure>
-</div></div>
 <section class="generation-scale" aria-labelledby="generation-scale-heading"><h3 id="generation-scale-heading" data-i18n="ui.generationScale">Generation scale</h3><div class="condition-panel"><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects">200 object instances</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes">50 scenes</figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times">10 time points</figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions">3 resolutions</figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities">4 modalities</figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div><div class="production-scale"><div><span class="scale-label" data-i18n="synthesis.scaleLabel">Estimated production scale</span><strong data-i18n="synthesis.scaleNumber">1.2 million images</strong></div><p data-i18n="synthesis.scaleBody">One server · 8 A100 GPUs · About two weeks</p></div></div></section>
+</div></section>
+<section class="research-section" id="results" aria-labelledby="results-heading"><div class="page-width">
+<h2 id="results-heading" data-i18n="results.title">Quantitative results</h2>
+<div class="evaluation-grid"><article class="evaluation-result"><h3 data-i18n="seasonal.title">Cross-season Generation</h3><table><caption data-i18n="results.seasonalCaption">SSL4EO-S12</caption><thead><tr><th scope="col" data-i18n="results.metric">Metric</th><th scope="col" data-i18n="results.value">Result</th></tr></thead><tbody><tr><th scope="row">FID ↓</th><td>29.7877</td></tr><tr><th scope="row">LPIPS ↓</th><td>0.2983</td></tr></tbody></table><p data-i18n="results.seasonalProtocol">2,000 test pairs · 12 seasonal directions</p></article><article class="evaluation-result"><h3 data-i18n="superresolution.title">Super-resolution</h3><table><caption data-i18n="results.srCaption">AID</caption><thead><tr><th scope="col" data-i18n="results.scale">Scale</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr></thead><tbody><tr><th scope="row">×2</th><td>35.2288</td><td>0.9268</td></tr><tr><th scope="row">×4</th><td>29.4586</td><td>0.7944</td></tr></tbody></table><p data-i18n="results.srProtocol">2,000 test images · Bicubic downsampling</p></article></div>
 </div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
 <h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2>
@@ -139,11 +168,11 @@
 <div class="framework-inputs">
 <div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Reference images and image sequences</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, viewing angle, polarization and objects</p></div>
+<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality and objects</p><p data-i18n="framework.sarRequirements">SAR: viewing angle and polarization</p></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
-<div class="framework-model-heading"><strong data-i18n="framework.name">RingMoWorld Framework</strong><p data-i18n="framework.modelLabel">Task-specific models and checkpoints</p></div>
+<div class="framework-model-heading"><strong data-i18n="framework.name">RingMoWorld Framework</strong><p data-i18n="framework.modelLabel">Built on unified generation across space, time and spectrum</p></div>
 <ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>

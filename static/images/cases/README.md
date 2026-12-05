@@ -1,6 +1,6 @@
 # Curated demonstration examples
 
-The `spatial/`, `seasonal/`, and `superresolution/` directories contain selected examples supplied for the RingMoWorld project page. Their original PNG files are copied byte-for-byte and have not been resized, re-encoded, or retouched during website assembly. Display order supports the presentation and is not an accuracy ranking.
+The `spatial/`, `seasonal/`, `superresolution/`, and `object-insertion-sar/` directories contain selected examples supplied for the RingMoWorld project page. Their original PNG files are copied byte-for-byte and have not been resized, re-encoded, or retouched during website assembly. Display order supports the presentation and is not an accuracy ranking.
 
 ## Sources and scope
 
@@ -9,8 +9,11 @@ The `spatial/`, `seasonal/`, and `superresolution/` directories contain selected
 | Spatial completion | `fmow_20_large_mask_4_sizes.zip` | Original groups 12, 16, 19, 18 | 16 | 512 × 512 |
 | Cross-season generation | `selected_for_plot.zip` | Three active pairs; one archived pair | 12 | 256 × 256 |
 | Super-resolution | `超分case.rar` | Cases 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
+| SAR Object Insertion | `SAR舰船插入前后原图.zip` | All four before/after pairs | 8 | 512 × 512 |
 
 The super-resolution count includes six original comparison images (1536 × 544). Each scene shares one ground-truth PNG across both scale settings; the two supplied ground-truth files are byte-identical. There are no ×8 examples in the supplied archive, even though its top-level directory name mentions ×8.
+
+SAR insertion image mappings and SHA-256 hashes are recorded in [object-insertion-sar/README.md](object-insertion-sar/README.md).
 
 ## Roles
 

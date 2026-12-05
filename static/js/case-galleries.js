@@ -13,7 +13,7 @@
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
       enlarge: 'Enlarge image', scale: 'Upscaling factor', masked: 'Masked input', completed: 'Completed composite',
       maskedArea: 'masked', composite: 'Only the masked region is generated.',
-      raw: 'Model output', inputEnlarged: 'Input (enlarged)', metrics: 'Current case', source: 'Source comparison',
+      raw: 'Model output', inputEnlarged: 'Input (enlarged)',
       spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter',
       smooth_cloud: 'Cloud mask', rectangle_polygon: 'Block mask', stripe_scanline: 'Stripe mask', irregular_brush: 'Brush mask',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
@@ -26,7 +26,7 @@
       examples: '案例', case: '案例', input: '输入', output: '生成结果', truth: '实测影像',
       enlarge: '放大图像', scale: '放大倍率', masked: '遮挡输入', completed: '合成补全',
       maskedArea: '遮挡', composite: '仅遮挡区为生成内容。',
-      raw: '模型原始输出', inputEnlarged: '输入（放大显示）', metrics: '当前案例', source: '原始对比图',
+      raw: '模型原始输出', inputEnlarged: '输入（放大显示）',
       spring: '春', summer: '夏', autumn: '秋', winter: '冬',
       smooth_cloud: '云状遮挡', rectangle_polygon: '块状遮挡', stripe_scanline: '条带遮挡', irregular_brush: '刷状遮挡',
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
@@ -121,16 +121,6 @@
     }
     return panel;
   }
-  function updateCaseMetrics(item, index) {
-    const body = document.querySelector('#superresolution > .task-metrics > .task-metrics-body');
-    if (!body) return;
-    let current = body.querySelector('.current-case-metrics');
-    if (!current) { current = node('div', 'current-case-metrics'); body.prepend(current); }
-    const metrics = item.scales[state.scale];
-    const heading = node('h4', '', `${t('metrics')} ${index + 1} · ×${state.scale}`);
-    const values = node('p', '', `PSNR-Y ${metrics.psnr} dB · SSIM-Y ${metrics.ssim}`);
-    current.replaceChildren(heading, values);
-  }
   function renderGallery(type, focusId) {
     const host = document.getElementById(type + '-gallery'), cases = data[type]?.cases;
     if (!host || !cases?.length) return;
@@ -168,7 +158,6 @@
       panels.forEach((panel, i) => { panel.inert = i !== index; panel.setAttribute('aria-hidden', String(i !== index)); });
       previous.disabled = index === 0; next.disabled = index === cases.length - 1;
       progress.textContent = `${caseLabel(type, cases[index], index)} · ${index + 1} / ${cases.length}`;
-      if (type === 'superresolution') updateCaseMetrics(cases[index], index);
     }
     function select(index) {
       index = Math.max(0, Math.min(cases.length - 1, index)); updateActive(index);

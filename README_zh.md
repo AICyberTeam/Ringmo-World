@@ -7,7 +7,7 @@
 
 [项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) · [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) · [快速开始](docs/quickstart.md) · [English](README.md)
 
-RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集成时空表征与多种生成模型。各任务采用对应的模型与权重，从稀疏观测中生成所需数据，支撑遥感数据由离散走向连续。
+RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，让地球的稀疏观测走向连续。
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMoWorld 总览视频"></a></p>
 
@@ -15,7 +15,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 | --- | --- |
 | 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation) · [未来预测](docs/quickstart.md#future-prediction) · [跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 多条件生成 | [超分辨率](docs/quickstart.md#super-resolution) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [目标插入](docs/quickstart.md#object-insertion) |
+| 多条件生成 | [目标插入（光学、SAR）](#目标插入) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [超分辨率](docs/quickstart.md#super-resolution) · [SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
 
 <a id="影像补全"></a>
 
@@ -67,51 +67,63 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) · [运行跨季节生成](docs/quickstart.md#cross-season-generation)
 
-<details>
-<summary>定量结果</summary>
-
-SSL4EO-S12 测试集结果：2,000 对影像，覆盖 12 个季节转换方向。
-
-| 指标 | TerraWorld |
-| --- | ---: |
-| FID ↓ | 29.7877 |
-| LPIPS ↓ | 0.2983 |
-
-来源：[TerraWorld](docs/citations.md#terraworld)，表 VI，第 13 页。[测试设置](docs/results.md#cross-season-generation)。
-
-</details>
-
 ## 多条件生成
 
-按指定的分辨率、模态、角度、极化或目标位置生成所需观测。
+按目标位置、模态与分辨率生成所需影像，并支持 SAR 的角度与极化条件。
 
-### 超分辨率
+### 目标插入
 
-以低分辨率影像为输入，分别进行 ×2 与 ×4 超分辨率生成，并与同一区域的高分辨率实测影像对比。
+指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
+
+#### 光学 · 飞机
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 1</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1 · 插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1 · 插入后"></td></tr>
 </table>
 
-[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) · [运行超分辨率](docs/quickstart.md#super-resolution)
-
 <details>
-<summary>定量结果</summary>
+<summary>更多光学目标插入案例（2–4）</summary>
 
-AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样构建。
-
-| 倍率 | PSNR ↑（dB） | SSIM ↑ |
-| --- | ---: | ---: |
-| ×2 | 35.2288 | 0.9268 |
-| ×4 | 29.4586 | 0.7944 |
-
-来源：[TerraWorld](docs/citations.md#terraworld)，表 VIII，第 15 页。网页案例中的 PSNR-Y、SSIM-Y 为对应单张影像的数值。[测试设置与指标口径](docs/results.md#super-resolution)。
+<table width="800" align="center">
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 2</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2 · 插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2 · 插入后"></td></tr>
+    <tr><th colspan="2" align="center">案例 3</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3 · 插入后"></td></tr>
+    <tr><th colspan="2" align="center">案例 4</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4 · 插入后"></td></tr>
+</table>
 
 </details>
+
+<a id="sar-ship-insertion"></a>
+
+#### SAR · 舰船
+
+<table width="800" align="center">
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 1</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR · 案例 1 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR · 案例 1 · 插入后"></a></td></tr>
+</table>
+
+<details>
+<summary>更多 SAR 目标插入案例（2–4）</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 2</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR · 案例 2 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR · 案例 2 · 插入后"></a></td></tr>
+    <tr><th colspan="2" align="center">案例 3</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR · 案例 3 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR · 案例 3 · 插入后"></a></td></tr>
+    <tr><th colspan="2" align="center">案例 4</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR · 案例 4 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR · 案例 4 · 插入后"></a></td></tr>
+</table>
+
+</details>
+
+[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
 
 ### 跨模态生成
 
@@ -142,6 +154,20 @@ AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样�
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
+### 超分辨率
+
+以低分辨率影像为输入，分别进行 ×2 与 ×4 超分辨率生成，并与同一区域的高分辨率实测影像对比。
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+</table>
+
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) · [运行超分辨率](docs/quickstart.md#super-resolution)
+
 <a id="sar-conditions"></a>
 
 ### SAR 角度与极化
@@ -156,32 +182,15 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 
 [查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [方法与数据](docs/fair-sar-2m.md)
 
-### 目标插入
+## 定量结果
 
-指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
+| 任务 | 测试集 | 结果 |
+| --- | --- | --- |
+| [跨季节生成](docs/results.md#cross-season-generation) | SSL4EO-S12 · 2,000 对影像 · 12 个季节转换方向 | FID ↓ **29.7877** · LPIPS ↓ **0.2983** |
+| [超分辨率 ×2](docs/results.md#super-resolution) | AID · 2,000 张影像 | PSNR ↑ **35.2288 dB** · SSIM ↑ **0.9268** |
+| [超分辨率 ×4](docs/results.md#super-resolution) | AID · 2,000 张影像 | PSNR ↑ **29.4586 dB** · SSIM ↑ **0.7944** |
 
-<table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
-    <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1 · 插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1 · 插入后"></td></tr>
-</table>
-
-<details>
-<summary>更多目标插入案例（2–4）</summary>
-
-<table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
-    <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2 · 插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2 · 插入后"></td></tr>
-    <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3 · 插入后"></td></tr>
-    <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4 · 插入后"></td></tr>
-</table>
-
-</details>
-
-[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
+结果来自 [TerraWorld](docs/citations.md#terraworld)。数据划分、下采样方式与指标口径见[评估设置](docs/results.md)。
 
 ## 下游应用
 

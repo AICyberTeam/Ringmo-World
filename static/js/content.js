@@ -59,6 +59,42 @@ window.RINGMO_CONTENT = {
       "en": "Object Insertion",
       "zh": "目标插入"
     },
+    "insertionModalities": {
+      "en": "Object insertion modalities",
+      "zh": "目标插入模态"
+    },
+    "opticalInsertion": {
+      "en": "Optical",
+      "zh": "光学"
+    },
+    "sarInsertion": {
+      "en": "SAR",
+      "zh": "SAR"
+    },
+    "sarBeforeAlt": {
+      "en": "SAR scene before ship insertion",
+      "zh": "舰船插入前的 SAR 场景"
+    },
+    "sarAfterAlt": {
+      "en": "SAR scene after ship insertion",
+      "zh": "同一 SAR 场景插入舰船后的结果"
+    },
+    "sarCase1Reveal": {
+      "en": "Compare before and after SAR ship insertion in case 1",
+      "zh": "拖动对比 SAR 案例 1 中舰船插入前后的场景"
+    },
+    "sarCase2Reveal": {
+      "en": "Compare before and after SAR ship insertion in case 2",
+      "zh": "拖动对比 SAR 案例 2 中舰船插入前后的场景"
+    },
+    "sarCase3Reveal": {
+      "en": "Compare before and after SAR ship insertion in case 3",
+      "zh": "拖动对比 SAR 案例 3 中舰船插入前后的场景"
+    },
+    "sarCase4Reveal": {
+      "en": "Compare before and after SAR ship insertion in case 4",
+      "zh": "拖动对比 SAR 案例 4 中舰船插入前后的场景"
+    },
     "conditionsTitle": {
       "en": "Condition Combinations",
       "zh": "条件组合"
@@ -639,12 +675,16 @@ window.RINGMO_CONTENT = {
       "zh": "生成需求"
     },
     "requirementsBody": {
-      "en": "Time, resolution, modality, viewing angle, polarization and objects",
-      "zh": "时相、分辨率、模态、角度、极化与目标"
+      "en": "Time, resolution, modality and objects",
+      "zh": "时相、分辨率、模态与目标"
+    },
+    "sarRequirements": {
+      "en": "SAR: viewing angle and polarization",
+      "zh": "SAR：观测角度、极化方式"
     },
     "modelLabel": {
-      "en": "Task-specific models and checkpoints",
-      "zh": "各任务使用对应模型与权重"
+      "en": "Built on unified generation across space, time and spectrum",
+      "zh": "以统一时空谱生成为核心"
     },
     "completion": {
       "en": "Spatial Completion",
@@ -691,8 +731,8 @@ window.RINGMO_CONTENT = {
       "zh": "RingMoWorld 框架"
     },
     "body": {
-      "en": "The framework brings together spatiotemporal representation, conditional generation, and object insertion to produce remote sensing data on demand.",
-      "zh": "框架组织时空表征、条件生成和目标插入等技术组件，围绕稀疏观测与生成需求提供所需的遥感数据。"
+      "en": "RingMoWorld builds on unified generation across space, time and spectrum, extending it with future prediction, object insertion and SAR conditional generation.",
+      "zh": "RingMoWorld 以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，实现遥感数据按需生成。"
     }
   },
   "seasonal": {

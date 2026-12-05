@@ -7,7 +7,7 @@ National Key Laboratory of Target Cognition and Application Technology
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) · [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) · [Quick Start](docs/quickstart.md) · [简体中文](README_zh.md)
 
-RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It combines representation learning and task-specific generative models, each with its corresponding implementation and weights, to turn sparse Earth observations into continuous data.
+RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It builds on unified generation across space, time, and spectral modalities, extending to future prediction, object insertion, and SAR-conditioned generation to turn sparse Earth observations into continuous data.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMoWorld overview video"></a></p>
 
@@ -15,7 +15,7 @@ RingMoWorld is a spatiotemporal world modeling framework for on-demand remote se
 | --- | --- |
 | Spatial Completion | [Spatial Completion](docs/quickstart.md#spatial-completion) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation) · [Future Prediction](docs/quickstart.md#future-prediction) · [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Multi-condition Generation | [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) · [Object Insertion](docs/quickstart.md#object-insertion) |
+| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [Super-resolution](docs/quickstart.md#super-resolution) · [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) |
 
 <a id="image-completion"></a>
 
@@ -67,51 +67,63 @@ Generate the summer appearance of the same area from a winter observation.
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) · [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
 
-<details>
-<summary>Quantitative results</summary>
-
-SSL4EO-S12 test-set results: 2,000 image pairs covering 12 seasonal transition directions.
-
-| Metric | TerraWorld |
-| --- | ---: |
-| FID ↓ | 29.7877 |
-| LPIPS ↓ | 0.2983 |
-
-Source: [TerraWorld](docs/citations.md#terraworld), Table VI, p. 13. [Evaluation protocol](docs/results.md#cross-season-generation).
-
-</details>
-
 ## Multi-condition Generation
 
-Generate observations for a specified resolution, modality, angle, polarization, or object placement.
+Generate observations for specified object placements, modalities, or resolutions, with angle and polarization controls for SAR.
 
-### Super-resolution
+### Object Insertion
 
-Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales, with high-resolution observations of the same area for comparison.
+Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
+
+#### Optical · Aircraft
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th colspan="2" align="center">Case 1</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="Case 1 · Before"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="Case 1 · After"></td></tr>
 </table>
 
-[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) · [Run Super-resolution](docs/quickstart.md#super-resolution)
-
 <details>
-<summary>Quantitative results</summary>
+<summary>More optical Object Insertion cases (2–4)</summary>
 
-AID test-set results: 2,000 images with low-resolution inputs produced by bicubic downsampling.
-
-| Scale | PSNR ↑ (dB) | SSIM ↑ |
-| --- | ---: | ---: |
-| ×2 | 35.2288 | 0.9268 |
-| ×4 | 29.4586 | 0.7944 |
-
-Source: [TerraWorld](docs/citations.md#terraworld), Table VIII, p. 15. The PSNR-Y and SSIM-Y labels on the project page describe individual examples. [Evaluation protocol and metric definitions](docs/results.md#super-resolution).
+<table width="800" align="center">
+    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th colspan="2" align="center">Case 2</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="Case 2 · Before"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="Case 2 · After"></td></tr>
+    <tr><th colspan="2" align="center">Case 3</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="Case 3 · Before"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="Case 3 · After"></td></tr>
+    <tr><th colspan="2" align="center">Case 4</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="Case 4 · Before"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="Case 4 · After"></td></tr>
+</table>
 
 </details>
+
+<a id="sar-ship-insertion"></a>
+
+#### SAR · Ships
+
+<table width="800" align="center">
+    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th colspan="2" align="center">Case 1</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR · Case 1 · Before"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR · Case 1 · After"></a></td></tr>
+</table>
+
+<details>
+<summary>More SAR Object Insertion cases (2–4)</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th colspan="2" align="center">Case 2</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR · Case 2 · Before"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR · Case 2 · After"></a></td></tr>
+    <tr><th colspan="2" align="center">Case 3</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR · Case 3 · Before"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR · Case 3 · After"></a></td></tr>
+    <tr><th colspan="2" align="center">Case 4</th></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR · Case 4 · Before"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR · Case 4 · After"></a></td></tr>
+</table>
+
+</details>
+
+[Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
 
 ### Cross-modal Generation
 
@@ -142,6 +154,20 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) · [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
 
+### Super-resolution
+
+Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales, with high-resolution observations of the same area for comparison.
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+</table>
+
+[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) · [Run Super-resolution](docs/quickstart.md#super-resolution)
+
 <a id="sar-conditions"></a>
 
 ### SAR Angle & Polarization
@@ -156,32 +182,15 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 
 [View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) · [Method and dataset](docs/fair-sar-2m.md)
 
-### Object Insertion
+## Quantitative Results
 
-Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
+| Task | Test set | Results |
+| --- | --- | --- |
+| [Cross-season Generation](docs/results.md#cross-season-generation) | SSL4EO-S12 · 2,000 pairs · 12 seasonal directions | FID ↓ **29.7877** · LPIPS ↓ **0.2983** |
+| [Super-resolution ×2](docs/results.md#super-resolution) | AID · 2,000 images | PSNR ↑ **35.2288 dB** · SSIM ↑ **0.9268** |
+| [Super-resolution ×4](docs/results.md#super-resolution) | AID · 2,000 images | PSNR ↑ **29.4586 dB** · SSIM ↑ **0.7944** |
 
-<table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
-    <tr><th colspan="2" align="center">Case 1</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="Case 1 · Before"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="Case 1 · After"></td></tr>
-</table>
-
-<details>
-<summary>More Object Insertion cases (2–4)</summary>
-
-<table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
-    <tr><th colspan="2" align="center">Case 2</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="Case 2 · Before"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="Case 2 · After"></td></tr>
-    <tr><th colspan="2" align="center">Case 3</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="Case 3 · Before"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="Case 3 · After"></td></tr>
-    <tr><th colspan="2" align="center">Case 4</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="Case 4 · Before"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="Case 4 · After"></td></tr>
-</table>
-
-</details>
-
-[Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
+Results from [TerraWorld](docs/citations.md#terraworld). See [evaluation protocols](docs/results.md) for dataset splits, downsampling, and metric definitions.
 
 ## Downstream Applications
 

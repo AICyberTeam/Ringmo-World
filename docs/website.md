@@ -18,11 +18,11 @@ The overview leads into three data-generation sections:
 | --- | --- |
 | Spatial Completion | Completion examples |
 | Temporal Modeling | Temporal Interpolation · Future Prediction · Cross-season Generation |
-| Multi-condition Generation | Super-resolution · Cross-modal Generation · SAR Angle & Polarization · Object Insertion |
+| Multi-condition Generation | Object Insertion (Optical, SAR) · Cross-modal Generation · Super-resolution · SAR Angle & Polarization |
 
-Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Super-resolution. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
+Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Object Insertion. Object Insertion has Optical and SAR sub-tabs; deep links reveal both the task and its modality. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
-Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram shows the three generation categories and task-specific model weights. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
+Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram centers unified generation across space, time and spectrum. Time, resolution, modality and objects are listed as general generation requirements; viewing angle and polarization appear on a separate SAR line. Publications use a compact reference list with expandable titles; PDA and PDA++ share one entry with separate paper links and their original anchors.
 
 `index.html` contains the page structure. `static/js/content.js` holds bilingual text,
 publication information, and media paths. `static/js/site.js` handles language selection,
@@ -35,7 +35,7 @@ Curated comparison galleries use `static/js/case-data.js`, `static/js/case-galle
 and `static/css/case-galleries.css`. A single control row contains case navigation and view selection.
 The default view uses a draggable input/result divider with ground truth alongside it;
 a side-by-side view is also available. Each case occupies one carousel page, with
-swipe navigation and keyboard controls. Case details and per-image metrics are collapsed;
+swipe navigation and keyboard controls. Spatial Completion case details are collapsed;
 source records remain in the repository documentation. Language and view changes retain the case, divider position, and
 super-resolution factor. On phones, the comparison and ground truth stack vertically.
 Each source image can be enlarged within its native dimensions.
@@ -45,9 +45,7 @@ original 128 × 128 images. It scrolls horizontally on narrow screens. The panel
 only angle and measured/generated labels. Sources and polarization settings are documented
 in [FAIR-SAR-2M](fair-sar-2m.md).
 
-Cross-season Generation and Super-resolution retain collapsed quantitative-results
-tables. Their TerraWorld test-set results and evaluation protocols are recorded
-in [results.md](results.md), separately from the supplied single-image PSNR-Y / SSIM-Y values.
+A shared Quantitative Results section follows Generation scale and precedes Downstream Applications. It presents the Cross-season Generation and Super-resolution test-set tables, with dataset names and evaluation scope. Case galleries do not contain individual metric panels. Full evaluation protocols and the distinction from single-image PSNR-Y / SSIM-Y values remain in [results.md](results.md).
 
 Temporal Interpolation loops while its active panel is visible and its images have loaded.
 A pause control remains available, and reduced-motion preferences retain a static completed sequence.
@@ -91,9 +89,7 @@ accuracy claim. Source mappings and hashes are documented in
 Completion results use the supplied composite: generated content inside the mask
 and original observed pixels outside it. Raw model output is linked separately.
 The old completion examples and their baseline images remain archived and are
-no longer mixed into the active gallery. Super-resolution PSNR-Y / SSIM-Y values
-are the provided per-case values; the original comparison image is linked as
-their source. No unverified spatial-completion or cross-season metrics are shown.
+no longer mixed into the active gallery. Supplied per-case super-resolution PSNR-Y / SSIM-Y values and source comparison images remain in the asset records; they are not displayed beside the examples. The shared results section uses the reported test-set values.
 
 ### Future Prediction
 
@@ -115,10 +111,7 @@ and 4 modalities. Their product is 1,200,000 combinations. The production estima
 supplied film and report is about two weeks on one server with eight A100 GPUs;
 the Generation scale section is always visible and retains the hardware and estimate context.
 
-The object-insertion gallery uses four user-provided before/after pairs in the order
-960, 2596, 2069, and 1992. Each pair has an independent comparison slider. All four
-appear in one row on desktop and a two-column grid on narrow screens. The eight original
-512×512 PNGs are copied unchanged, without cropping, resizing, or retouching.
+Object Insertion opens first within Multi-condition Generation. Its Optical sub-tab uses four user-provided before/after pairs in the order 960, 2596, 2069, and 1992. Its SAR sub-tab adds four ship-insertion pairs from `SAR舰船插入前后原图.zip`. Each modality shows four independent sliders in one desktop row and two columns on narrow screens. Both images of every pair can be enlarged. All sixteen 512×512 PNGs are copied unchanged. SAR file mappings and hashes are recorded in [the source record](../static/images/cases/object-insertion-sar/README.md).
 
 The supplied folders map to files under `static/images/` as follows:
 

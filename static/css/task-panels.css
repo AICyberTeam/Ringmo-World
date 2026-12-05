@@ -7,6 +7,18 @@
 .task-panel.generation-example, .task-panel.temporal-example { margin: 0 auto; }
 .task-panel > h3.visually-hidden { margin: -1px; }
 .task-panel .tf-prediction-timeline { margin-top: 6px; }
+.insertion-tabs { margin: 0 auto 18px; border: 0; padding: 3px; gap: 4px; background: #f1f3f6; border-radius: 7px; }
+.insertion-tabs a { padding: 5px 20px; border: 0; border-radius: 4px; font-size: 16px; }
+.insertion-tabs a[aria-selected=true] { color: #fff; background: #363c44; }
+.insertion-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.insertion-comparison input[type=range] { touch-action: pan-y; }
+.evaluation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; max-width: var(--figure-width); margin: 0 auto; }
+.evaluation-result { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 6px; }
+.evaluation-result h3 { font-size: var(--card-size); margin-bottom: 14px; }
+.evaluation-result table { width: 100%; border-collapse: collapse; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+.evaluation-result caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+.evaluation-result th, .evaluation-result td { padding: 8px; border-bottom: 1px solid var(--line); }
+.evaluation-result p { margin-top: 14px; color: var(--muted); font-size: 16px; }
 .generation-scale { margin: 32px auto 0; max-width: var(--figure-width); }
 .generation-scale > h3 { margin: 0 auto 18px; text-align: center; font-size: var(--card-size); }
 .generation-scale .condition-panel { margin-bottom: 0; }
@@ -44,8 +56,12 @@
   .application-result h3, .result-scope { min-height: 0; }
 }
 @media (max-width: 640px) {
+  .evaluation-grid { grid-template-columns: 1fr; gap: 18px; }
+  .evaluation-result { padding: 20px; }
   .task-tabs { justify-content: flex-start; width: 100%; margin-bottom: 22px; gap: 0; }
   .task-tabs a { font-size: 16px; padding: 10px 13px; }
+  .insertion-tabs { width: fit-content; margin: 0 auto 18px; gap: 4px; }
+  .insertion-tabs a { padding: 5px 20px; }
   .sar-grid { margin-left: 0; }
   .application-result { padding: 24px; }
   .framework-tasks { display: flex; flex-direction: column; gap: 6px; }

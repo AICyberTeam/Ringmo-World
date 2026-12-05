@@ -53,11 +53,14 @@
     try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
     const target = document.getElementById(id);
     if (!target) return;
-    const panel = target.closest('.task-panel');
-    if (!panel) return;
-    for (const group of groups) {
-      const index = group.panels.indexOf(panel);
-      if (index >= 0) group.select(index);
+    const panels = [];
+    for (let panel = target.closest('.task-panel'); panel; panel = panel.parentElement?.closest('.task-panel')) panels.unshift(panel);
+    if (!panels.length) return;
+    for (const panel of panels) {
+      for (const group of groups) {
+        const index = group.panels.indexOf(panel);
+        if (index >= 0) group.select(index);
+      }
     }
     if (scroll) window.requestAnimationFrame(() => {
       target.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth'});

@@ -33,8 +33,6 @@
 .case-details summary { width: fit-content; margin: auto; color: var(--blue); cursor: pointer; }
 .case-details-body { padding: 16px 18px; margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; }
 .case-details-body p { margin-bottom: 8px; }
-.current-case-metrics { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.current-case-metrics h4 { font-size: 17px; }
 @media (max-width: 640px) {
   .case-gallery-controls { gap: 8px; margin-bottom: 16px; }
   .case-gallery-progress { min-width: 132px; font-size: 15px; }
