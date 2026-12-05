@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "source": {
+    "filename": "TPAMI-2026-09-3756_Proof_hi.pdf",
+    "sha256": "172043eecefd8deae2862cb3a1925667af83a2e7e1c2cef1a4bdbb8953e4507c",
+    "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
+    "source_type": "author-supplied manuscript PDF",
+    "pdf_page_1_based": 16,
+    "printed_manuscript_page": 11,
+    "figure": 8,
+    "dataset": "SAR-Airplane",
+    "figure_caption": "Visual comparison of generated results from SPhy-DiT and baseline models, using the SAR-Airplane dataset as an example (interpolation and extrapolation results are both included)."
+  },
+  "extraction": {
+    "method": "PyMuPDF extract_image followed by Pillow JPEG decoding and lossless PNG encoding at the embedded dimensions.",
+    "pymupdf_version": "1.26.6",
+    "pillow_version": "13.0.0",
+    "resampling": false,
+    "cropping": false,
+    "retouching": false,
+    "orientation": "The selected image display matrices have positive horizontal and vertical scale, with no rotation or reflection. Decoded pixels retain the PDF display orientation.",
+    "verification": "Figure 8 was rendered and checked visually for row, prompt, protocol, and image-column correspondence. PNG decoded pixels were verified equal to the decoded embedded JPEG pixels.",
+    "coordinates": "Page rectangles and matrices use PyMuPDF page coordinates in points (72 points per inch)."
+  },
+  "interpretation": {
+    "presentation": "Individual angle-conditioned DZX cases.",
+    "shared_physical_target_identity": "Not specified by the selected figure rows.",
+    "continuous_sequence": false,
+    "polarization_comparison": false,
+    "polarization": "Not specified by the selected figure rows.",
+    "display_max_css_pixels": 128
+  },
+  "cases": [
+    {
+      "id": "dzx-angle-010",
+      "target_label": "DZX",
+      "target_type_in_prompt": "dzx-72",
+      "angle_degrees": 10,
+      "protocol": "interpolation",
+      "figure_row_1_based": 1,
+      "prompt": "A SAR image of an airplane with angle 10, type named dzx-72.",
+      "images": {
+        "generated": {
+          "file": "dzx-angle-010-generated.png",
+          "column_label": "SPhy-DiT (Ours)",
+          "image_column_1_based": 7,
+          "xref": 2171,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "91ae05b47ba16270e40d7866a528783286b86e450fd5729540cb96e0bb3e2255",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            507.378479,
+            85.016075,
+            543.513184,
+            121.150757
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            507.378479,
+            85.016075
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "a1e1561bf76c4de9f2624b1d97d78e0f7bdaa573ca673e73e9a995907369e65f",
+          "decoded_pixel_sha256": "995f8a0e52290461b4517f8bc05f08bf41e7f14eee6188b773c9f77df8abe3d2"
+        },
+        "measured": {
+          "file": "dzx-angle-010-measured.png",
+          "column_label": "True",
+          "image_column_1_based": 1,
+          "xref": 2137,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "af0ebf60bac9b50278d797a4d6d4aaf4cfcbf093bea11963de447c2792ea778e",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            170.020248,
+            85.016075,
+            206.154938,
+            121.150757
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            170.020248,
+            85.016075
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "d751bd1046a09d4e03ecba2cae013f047dedc38be57c6ffb25442987a947b10e",
+          "decoded_pixel_sha256": "995061a37191d8271f5466aa18de8ae4b250919f861374677202f17b8031c77a"
+        }
+      }
+    },
+    {
+      "id": "dzx-angle-340",
+      "target_label": "DZX",
+      "target_type_in_prompt": "dzx-72",
+      "angle_degrees": 340,
+      "protocol": "interpolation",
+      "figure_row_1_based": 2,
+      "prompt": "A SAR image of an airplane with angle 340, type named dzx-72.",
+      "images": {
+        "generated": {
+          "file": "dzx-angle-340-generated.png",
+          "column_label": "SPhy-DiT (Ours)",
+          "image_column_1_based": 7,
+          "xref": 2161,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "9bf85d3b03a36c90a688c5e6609344267399c66e0c88e6428bb54d1c2b86837e",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            507.378479,
+            130.665222,
+            543.513184,
+            166.799896
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            507.378479,
+            130.665222
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "7f1d92e606ad27f68ce114d264d6c32c8e96b838cf61a3390ad4935de6f54c38",
+          "decoded_pixel_sha256": "0b4482dbba37667120051aabf4a3c26f037018edae2bd5cc887e2ba1467a25ff"
+        },
+        "measured": {
+          "file": "dzx-angle-340-measured.png",
+          "column_label": "True",
+          "image_column_1_based": 1,
+          "xref": 2138,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "843787cc2eee9ddd231b9feca0898e882338f7c7e84c04ffeaedcfc023793f63",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            170.020248,
+            130.665222,
+            206.154938,
+            166.799896
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            170.020248,
+            130.665222
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "ee19df9e2a943bf1a89bd83ba3208ef1558095f1efa575c1463a06aa356e618f",
+          "decoded_pixel_sha256": "9a654d385b9fbcd6e4fda7f377b77ef62dc71d01473878ceed3dd7377ca99d63"
+        }
+      }
+    },
+    {
+      "id": "dzx-angle-310",
+      "target_label": "DZX",
+      "target_type_in_prompt": "dzx-72",
+      "angle_degrees": 310,
+      "protocol": "extrapolation",
+      "figure_row_1_based": 4,
+      "prompt": "A SAR image of an airplane with angle 310, type named dzx-72.",
+      "images": {
+        "generated": {
+          "file": "dzx-angle-310-generated.png",
+          "column_label": "SPhy-DiT (Ours)",
+          "image_column_1_based": 7,
+          "xref": 2163,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "58523f4737e2283b0e7c69db0911b0f381b688751f8de393387352daa81b3d5d",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            507.378479,
+            221.052521,
+            543.513184,
+            257.187195
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            507.378479,
+            221.052521
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "eb907c67bc053d9b8dee19a777d9c064c9b1669e5b8daec20003cebf8ca3ea2a",
+          "decoded_pixel_sha256": "aefc0d85b919222cff0c55445a4e82c32661f56406fa38931a0d5751e0b79443"
+        },
+        "measured": {
+          "file": "dzx-angle-310-measured.png",
+          "column_label": "True",
+          "image_column_1_based": 1,
+          "xref": 2139,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "e8af5675ceaa2e09931b71a6ac18a67ecf037d6dd1291317e91ab3984766ba55",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            170.020248,
+            221.052521,
+            206.154938,
+            257.187195
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            170.020248,
+            221.052521
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "85cf2e55684ec900cbf1bf8c143c9fc96e616db3a9cc54fd1d4801bb561c2268",
+          "decoded_pixel_sha256": "791e2b8ab58ed23328f339446cada583590e6450e13b0fd6fd2ee88e6dd128f0"
+        }
+      }
+    },
+    {
+      "id": "dzx-angle-315",
+      "target_label": "DZX",
+      "target_type_in_prompt": "dzx-72",
+      "angle_degrees": 315,
+      "protocol": "extrapolation",
+      "figure_row_1_based": 5,
+      "prompt": "A SAR image of an airplane with angle 315, type named dzx-72.",
+      "images": {
+        "generated": {
+          "file": "dzx-angle-315-generated.png",
+          "column_label": "SPhy-DiT (Ours)",
+          "image_column_1_based": 7,
+          "xref": 2164,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "a3d1b12c0032abb9075a284f66217356ceafe0a9d4ac54a903b9c9ff26bff143",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            507.378479,
+            266.296783,
+            543.513184,
+            302.431458
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            507.378479,
+            266.296783
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "af3fa10611b2c0f609bc24a2e7788a5a38f6a434612a193f242cb0a2948b03a0",
+          "decoded_pixel_sha256": "708ec55f1ab26c024b86f0f48a550edd7af26e17cd302e9446e1f8b5d0abaceb"
+        },
+        "measured": {
+          "file": "dzx-angle-315-measured.png",
+          "column_label": "True",
+          "image_column_1_based": 1,
+          "xref": 2140,
+          "source_encoding": "jpeg",
+          "source_image_sha256": "68373ec498e36cd215c99fe885eb0b6d388cf3edee6f6fa1386f53bc0ac845e7",
+          "source_pixel_dimensions": [
+            128,
+            128
+          ],
+          "output_pixel_dimensions": [
+            128,
+            128
+          ],
+          "pixel_mode": "RGB",
+          "page_rect_points": [
+            170.020248,
+            266.296783,
+            206.154938,
+            302.431458
+          ],
+          "page_display_matrix": [
+            36.134682,
+            0.0,
+            -0.0,
+            36.134682,
+            170.020248,
+            266.296783
+          ],
+          "pixel_orientation_transform": "none",
+          "output_sha256": "4a32c81b4048a44cf2aa80ebe2990cd3f7895f49a4f2f37f51f3d7cf3efc70aa",
+          "decoded_pixel_sha256": "313cd89a48426a5813e23a4ef48e651857e5fd705a0090d2a76f380d370cddc6"
+        }
+      }
+    }
+  ]
+}

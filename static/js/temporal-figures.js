@@ -11,17 +11,11 @@
     en: {
       prediction: 'Future Prediction',
       input: 'Observed input', truth: 'Ground truth',
-      timeline: 'Observed sequence t₀–t₃ → Future sequence t₄–t₇',
-      history: 'Observed · t₀–t₃', future: 'Predicted · t₄–t₇',
-      reference: 'Observed · t₄–t₇', methods: 'Compare methods',
+      timeline: 'Observed t₀–t₃ → Future t₄–t₇', methods: 'Compare methods',
       predictionFrame: (label, time) => label + ', t' + time,
       short: 'Short-term video interpolation', long: 'Long-term urban expansion',
       observed: 'Observed imagery', generated: 'RingMoWorld generated', missing: 'Missing observation',
       pending: 'To generate', pause: 'Pause animation', play: 'Play animation',
-      initial: 'Observations at t1 and t5; three intermediate frames are missing.',
-      filling: t => 'RingMoWorld fills the missing observation at t' + t + '.',
-      playback: (t, observed) => 'Continuous playback: t' + t + ' (' + (observed ? 'observed' : 'generated') + ').',
-      complete: 'Completed temporal sequence without observation gaps.',
       scroll: 'Scroll horizontally to compare all frames.',
       frame: (column, row) => column + ', frame ' + row,
       cell: (row, t, observed) => row + ', t' + t + ', ' + (observed ? 'observed imagery' : 'generated imagery')
@@ -29,17 +23,11 @@
     zh: {
       prediction: '未来预测',
       input: '输入观测', truth: '实测影像',
-      timeline: '已知观测 t₀–t₃ → 未来序列 t₄–t₇',
-      history: '已知观测 · t₀–t₃', future: '预测结果 · t₄–t₇',
-      reference: '未来实测 · t₄–t₇', methods: '方法对比',
+      timeline: '已知 t₀–t₃ → 未来 t₄–t₇', methods: '方法对比',
       predictionFrame: (label, time) => label + '，t' + time,
       short: '短期视频插帧', long: '长期城市扩张',
       observed: '观测影像', generated: 'RingMoWorld 生成', missing: '缺失观测',
       pending: '待生成', pause: '暂停动画', play: '播放动画',
-      initial: '已知 t1 和 t5 的观测，中间三个时刻的影像缺失。',
-      filling: t => 'RingMoWorld 补全 t' + t + ' 时刻的观测。',
-      playback: (t, observed) => '连续播放：t' + t + '（' + (observed ? '观测' : '生成') + '）。',
-      complete: '缺失时刻已补全，形成连续时间序列。',
       scroll: '横向滑动，查看全部时刻和方法。',
       frame: (column, row) => column + '，第 ' + row + ' 帧',
       cell: (row, t, observed) => row + '，t' + t + '，' + (observed ? '观测影像' : '生成影像')
@@ -104,11 +92,11 @@
     const main = element('div', 'tf-prediction-main');
     // The paper protocol uses four observed frames to predict the following four.
     // Transpose the original columns into sequences; preserve each 210 × 210 crop.
-    [[0, text.history, 'tf-history'], [6, text.future, 'tf-forecast'], [1, text.reference, 'tf-reference']]
-      .forEach(([column, description, className]) => {
+    [[0, 'tf-history'], [6, 'tf-forecast'], [1, 'tf-reference']]
+      .forEach(([column, className]) => {
         const sequence = element('figure', 'tf-prediction-sequence ' + className);
         const heading = element('figcaption', 'tf-prediction-label');
-        heading.append(element('strong', '', labels[column]), element('span', '', description));
+        heading.append(element('strong', '', labels[column]));
         const frames = element('div', 'tf-prediction-frames');
         ys.forEach((_, row) => frames.append(frame(column, row)));
         sequence.append(heading, frames);
@@ -132,6 +120,9 @@
   }
 
   function renderCompletion(root, text) {
+    window.clearTimeout(timer);
+    if (observer) observer.disconnect();
+    inView = false;
     const block = element('div', 'tf-completion');
     const toolbar = element('div', 'tf-toolbar');
     const button = element('button', 'tf-animation-toggle', paused ? text.play : text.pause);
@@ -172,8 +163,6 @@
       rows.append(row);
     });
     scroller.append(rows);
-    const status = element('p', 'tf-animation-description');
-    // The description changes with the visual; do not announce every animation frame.
     const legend = element('div', 'tf-legend');
     [['observed', text.observed], ['generated', text.generated], ['missing', text.missing]].forEach(([kind, label]) => {
       const item = element('span', 'tf-legend-item');
@@ -182,7 +171,7 @@
       item.append(marker, document.createTextNode(label));
       legend.append(item);
     });
-    block.append(toolbar, scroller, status, legend, element('p', 'tf-scroll-hint', text.scroll));
+    block.append(toolbar, scroller, legend, element('p', 'tf-scroll-hint', text.scroll));
     root.replaceChildren(block);
     completion = block;
     const firstImage = block.querySelector('img');
@@ -195,9 +184,9 @@
       schedule();
     }, {once: true});
     updateAnimation();
-    if (observer) observer.disconnect();
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => {
+        if (completion !== block) return;
         inView = entries.some(entry => entry.isIntersecting);
         if (inView) block.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
         schedule();
@@ -212,7 +201,6 @@
 
   function updateAnimation() {
     if (!completion) return;
-    const text = COPY[lang];
     const active = step >= 4 && step <= 13 ? (step - 4) % 5 : step >= 1 && step <= 3 ? step : -1;
     completion.classList.toggle('tf-highlighting', active >= 0);
     completion.querySelectorAll('.tf-cell').forEach(cell => {
@@ -223,17 +211,20 @@
       const image = cell.querySelector('.tf-crop');
       image.setAttribute('aria-hidden', missing ? 'true' : 'false');
     });
-    let description = text.complete;
-    if (step === 0) description = text.initial;
-    else if (step <= 3) description = text.filling(step + 1);
-    else if (step <= 13) description = text.playback(active + 1, active === 0 || active === 4);
-    completion.querySelector('.tf-animation-description').textContent = description;
+  }
+
+  function canAnimate() {
+    return completion && assetsReady && !paused && inView && !document.hidden && !completion.closest('[hidden]');
   }
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!completion || !assetsReady || paused || !inView || document.hidden) return;
+    timer = 0;
+    if (!canAnimate()) return;
     timer = window.setTimeout(() => {
+      timer = 0;
+      // A tab can be hidden before its IntersectionObserver callback arrives.
+      if (!canAnimate()) return;
       step = (step + 1) % durations.length;
       updateAnimation();
       schedule();

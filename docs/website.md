@@ -12,44 +12,45 @@ English is the default language; the language control remembers the visitor's ch
 
 ## Page structure
 
-The showcase follows the research capabilities rather than individual papers:
+The overview leads into three data-generation sections:
 
-- Data generation: image completion, temporal modeling, and multi-condition generation.
-  Temporal modeling includes Temporal Interpolation, Future Prediction, and Cross-season Generation.
-  Multi-condition generation includes Super-resolution, Cross-modal Generation
-  (SAR-to-optical and near-infrared-to-optical), and Object Insertion.
-- Applications: training data augmentation, followed by urban 3D reconstruction.
-- Framework: after the Hefei example, one RingMoWorld generation area connects sparse observations and generation requirements to generated data and downstream applications.
-- Publications: a compact reference list; full titles expand on demand.
-- Outlook: one sentence about moving from on-demand data generation to on-demand geographic knowledge.
+| Section | Task views |
+| --- | --- |
+| Spatial Completion | Completion examples |
+| Temporal Modeling | Temporal Interpolation · Future Prediction · Cross-season Generation |
+| Multi-condition Generation | Super-resolution · Cross-modal Generation · SAR Angle & Polarization · Object Insertion |
+
+Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Super-resolution. Existing task anchors open the corresponding panel on initial load and when following a link. The `#capabilities` anchor leads into these generation sections.
+
+Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram shows the three generation categories; its method disclosure covers TerraWorld, WR/WG, SPhy-DiT, and PDA. Publications use a compact reference list with expandable titles, followed by the outlook.
 
 `index.html` contains the page structure. `static/js/content.js` holds bilingual text,
 publication information, and media paths. `static/js/site.js` handles language selection,
-comparison controls, media playback, and the paper list. Temporal figures use
+comparison controls, media playback, and the paper list. Task selection and anchor navigation use
+`static/js/task-panels.js` and `static/css/task-panels.css`. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
-The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
-Curated image galleries use `static/js/case-data.js`, `static/js/case-galleries.js`,
-and `static/css/case-galleries.css`. The default view uses a draggable input/result
-divider with ground truth alongside it; a side-by-side view is also available.
-Each case occupies one carousel page, with arrows, progress, swipe navigation,
-and keyboard controls. The comparison slider handles its own drag gestures.
-Language and view changes retain the case, divider position, and super-resolution
-factor. On phones, the default comparison and ground truth stack vertically.
-Each source image can be enlarged.
-The overview and main figure identify RingMoWorld as a framework of task-specific
-models and checkpoints. The figure presents all seven generation capabilities together,
-with interpolation shown once. Method details identify the TerraWorld, WR/WG, and PDA implementations
-in a collapsed disclosure. The figure does not imply shared weights, joint training, or a
-serial pipeline between components. On narrow screens, inputs stack and capability labels
-wrap into two columns.
+The framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
 
-Cross-season Generation and Super-resolution have collapsed quantitative-results
+Curated comparison galleries use `static/js/case-data.js`, `static/js/case-galleries.js`,
+and `static/css/case-galleries.css`. A single control row contains case navigation and view selection.
+The default view uses a draggable input/result divider with ground truth alongside it;
+a side-by-side view is also available. Each case occupies one carousel page, with
+swipe navigation and keyboard controls. Case details, sources, and per-image metrics
+are collapsed. Language and view changes retain the case, divider position, and
+super-resolution factor. On phones, the comparison and ground truth stack vertically.
+Each source image can be enlarged within its native dimensions.
+
+The SAR panel shows four angle columns with measured and generated rows, using the
+original 128 × 128 images. It scrolls horizontally on narrow screens. Conditions and
+sources are available in a collapsed disclosure. The images show separate angle cases;
+polarization settings are documented separately in [FAIR-SAR-2M](fair-sar-2m.md).
+
+Cross-season Generation and Super-resolution retain collapsed quantitative-results
 tables. Their TerraWorld test-set results and evaluation protocols are recorded
 in [results.md](results.md), separately from the supplied single-image PSNR-Y / SSIM-Y values.
 
-Temporal Interpolation and Future Prediction are both visible without selecting a tab. Interpolation
-automatically loops when visible and its images have loaded; a pause control remains
-available, and reduced-motion preferences retain a static completed sequence.
+Temporal Interpolation loops while its active panel is visible and its images have loaded.
+A pause control remains available, and reduced-motion preferences retain a static completed sequence.
 
 Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
 A local installation is required; the repository does not distribute a proprietary font file.
@@ -81,7 +82,7 @@ repositories. Image crops preserve source pixels; no generated replacement image
 
 ### Curated completion, seasonal and super-resolution examples
 
-The page presents four spatial-completion cases, four cross-season pairs, and
+The page presents four Spatial Completion cases, four cross-season pairs, and
 three super-resolution scenes with ×2 / ×4 controls. The supplied PNGs are copied
 unchanged. Case selection supports a compact presentation, not a dataset-wide
 accuracy claim. Source mappings and hashes are documented in
@@ -111,7 +112,7 @@ scenes 164/62, times 244/62, resolutions 324/44, and modalities 404/62.
 The five conditions are 200 target instances, 50 scenes, 10 time points, 3 resolutions,
 and 4 modalities. Their product is 1,200,000 combinations. The production estimate in the
 supplied film and report is about two weeks on one server with eight A100 GPUs;
-the website retains that hardware and estimate context.
+the collapsed Generation scale disclosure retains that hardware and estimate context.
 
 The object-insertion gallery uses four user-provided before/after pairs in the order
 960, 2596, 2069, and 1992. Each pair has an independent comparison slider. All four
@@ -151,8 +152,24 @@ Archived crop coordinates are `(left, top, right, bottom)`:
 | NIR / urban | 63,73,203,213 | 1393,73,1533,213 | 211,73,351,213 |
 | NIR / farmland | 63,517,203,657 | 1393,517,1533,657 | 211,517,351,657 |
 
+### SAR Angle & Polarization
+
+The four DZX cases are taken from Figure 8 of the supplied FAIR-SAR-2M manuscript
+(PDF p. 16, manuscript p. 11). The measured row comes from the figure's True column,
+and the generated row from SPhy-DiT (Ours). Angles 10° and 340° are interpolation
+cases; 310° and 315° are extrapolation cases. Each original JPEG image object was
+decoded to PNG at 128 × 128 pixels, with no resampling or orientation change.
+Prompts, xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md).
+
+The manuscript includes angle and available polarization metadata in its generation conditions.
+Its Figure 4 illustrates DZX angle coverage, while Figure 8 supplies the angle examples
+shown here. Neither figure provides a matched polarization comparison. The four selected
+rows also do not establish a continuous rotation of one physical target. Method and dataset
+details are recorded in [FAIR-SAR-2M](fair-sar-2m.md).
+
 ### Downstream results
 
+- SAR classification: generated-data augmentation improves mean accuracy by **23.72 percentage points** across 72 few-shot settings (12 classifiers × 3 subsets × 2 angle protocols). Source and protocol: [SAR target classification results](results.md#sar-target-classification).
 - Detection: average mAP50 gain of **17.07 percentage points**, compared with training
   on real data alone; four detectors on MAR20-11-FewShot. Source:
   https://proceedings.mlr.press/v306/hou26a.html (Table 3 and abstract).
@@ -167,6 +184,7 @@ following the project owner's update. Their links will be added after formal pub
 PDA links to the ICML proceedings. PDA++ links to arXiv 2609.18329 and CityRecast to
 arXiv 2611.32863. The supplied RingMo-Embedding manuscript establishes its exact title;
 no venue, acceptance status, or public link is assigned without a verified source.
+FAIR-SAR-2M is documented from the supplied manuscript in [research notes](fair-sar-2m.md) and the [citation entry](citations.md#fair-sar-2m).
 Author lists are not displayed.
 
 ## Publishing and attribution

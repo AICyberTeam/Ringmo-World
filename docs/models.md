@@ -1,6 +1,8 @@
 # Models and Data
 
-Prepare the checkpoints and inputs for the task names used in the [project page](https://aicyberteam.github.io/Ringmo-World/), [README](../README.md), and [Quick Start](quickstart.md). Download base models from their original publishers and follow the terms on each model card.
+Prepare the checkpoints and inputs for the implementations in [Quick Start](quickstart.md). Download base models from their original publishers and follow the terms on each model card.
+
+The project page also presents [SAR Angle & Polarization research](fair-sar-2m.md). Its SPhy-DiT implementation and weights are not included in the task resources below.
 
 ## Project checkpoints
 
@@ -10,7 +12,7 @@ Keep each task checkpoint with its training configuration and base-model revisio
 
 | Category | Task | Required resources |
 | --- | --- | --- |
-| Image Completion | [Image Completion](#image-completion) | Task Transformer; trained adapters, control weights, and metadata weights |
+| Spatial Completion | [Spatial Completion](#spatial-completion) | Task Transformer; trained adapters, control weights, and metadata weights |
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Complete FLUX pipeline; matching seasonal adapters, run configuration, optional GLoR weights, and a geolocated reference image |
@@ -23,25 +25,27 @@ Keep each task checkpoint with its training configuration and base-model revisio
 
 ## Shared Image Model
 
-Image Completion, the fMOW temporal examples, Cross-season Generation, Super-resolution, and Cross-modal Generation use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). The image-task launchers use `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`; the standalone Cross-season Generation launcher reads the saved run configuration and an optional `--flux-model` override directly.
+Spatial Completion, the fMOW temporal examples, Cross-season Generation, Super-resolution, and Cross-modal Generation use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). The image-task launchers use `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`; the standalone Cross-season Generation launcher reads the saved run configuration and an optional `--flux-model` override directly.
 
 Keep the VAE, text encoders, tokenizers, transformer, and scheduler. Copy `paths.env.example` to `paths.env` once, then configure the task Transformer and dataset paths listed under each task. NIR-to-optical generation uses the transformer bundled in the base pipeline.
 
 The [shared image environment](quickstart.md#shared-image-environment) is installed once for these tasks. Source references: [path configuration](../modules/terraworld/paths.env.example), [image-task implementation](../modules/terraworld/README.md).
 
-## Image Completion
+<a id="image-completion"></a>
+
+## Spatial Completion
 
 | Resource | Local configuration |
 | --- | --- |
 | Shared base pipeline | `FLUX_MODEL_DIR` |
-| Image Completion Transformer | `INPAINT_TRANSFORMER_DIR` |
+| Spatial Completion Transformer | `INPAINT_TRANSFORMER_DIR` |
 | Trained task checkpoint | `CKPT` containing `text.safetensors`, `main.safetensors`, `condition.safetensors`, `glor_control.pt`, and `metadata_qkv.pt` |
 | fMOW training data and index | `FMOW_TRAIN_ROOT`, `FMOW_TRAIN_INDEX` |
 | fMOW test data and index | `FMOW_TEST_ROOT`, `FMOW_TEST_INDEX` |
 
 Prepare the fMOW image files and their `index.jsonl` records with the splits and transforms used by the selected experiment. The checkpoint must match the task configuration.
 
-[Run Image Completion](quickstart.md#image-completion).
+[Run Spatial Completion](quickstart.md#spatial-completion).
 
 <a id="ringmoworld"></a>
 

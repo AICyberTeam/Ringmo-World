@@ -26,14 +26,14 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It combines representation learning and task-specific generative models, each with its corresponding implementation and weights, to turn sparse Earth observations into continuous data.",
-      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集成时空表征与多种生成模型。各任务采用对应的模型与权重，从稀疏观测中生成所需数据，支撑遥感数据由离散走向连续。"
+      "en": "RingMoWorld is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.",
+      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，让稀疏观测走向连续。"
     }
   },
   "spatial": {
     "title": {
-      "en": "Image Completion",
-      "zh": "影像补全"
+      "en": "Spatial Completion",
+      "zh": "空间补全"
     },
     "body": {
       "en": "Recover missing regions from partial observations across different scenes and mask patterns.",
@@ -217,6 +217,17 @@ window.RINGMO_CONTENT = {
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
         "url": null
+      },
+      {
+        "id": "paper-fair-sar-2m",
+        "name": "FAIR-SAR-2M",
+        "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
+        "url": null,
+        "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
+        "resourceLabel": {
+          "en": "Dataset",
+          "zh": "数据集"
+        }
       }
     ]
   },
@@ -332,8 +343,8 @@ window.RINGMO_CONTENT = {
       "zh": "正式发表后更新链接"
     },
     "spatialExamples": {
-      "en": "Image completion examples",
-      "zh": "影像补全案例"
+      "en": "Spatial completion examples",
+      "zh": "空间补全案例"
     },
     "temporalResults": {
       "en": "Temporal modeling examples",
@@ -378,6 +389,34 @@ window.RINGMO_CONTENT = {
     "generationExamples": {
       "en": "Generation examples",
       "zh": "生成案例导航"
+    },
+    "caseDetails": {
+      "en": "Case details",
+      "zh": "案例信息"
+    },
+    "experimentDetails": {
+      "en": "Experiment details",
+      "zh": "实验详情"
+    },
+    "generationScale": {
+      "en": "Generation scale",
+      "zh": "生成规模"
+    },
+    "points": {
+      "en": "percentage points",
+      "zh": "个百分点"
+    },
+    "measured": {
+      "en": "Measured",
+      "zh": "实测"
+    },
+    "generated": {
+      "en": "Generated",
+      "zh": "生成"
+    },
+    "downloadData": {
+      "en": "Dataset",
+      "zh": "数据集"
     }
   },
   "media": {
@@ -505,35 +544,35 @@ window.RINGMO_CONTENT = {
       "zh": "将生成观测用于模型训练与场景重建，改善下游任务表现。"
     },
     "detectionTitle": {
-      "en": "Few-shot Detection & Recognition",
-      "zh": "小样本检测识别"
+      "en": "Few-shot Object Detection",
+      "zh": "小样本目标检测"
     },
     "detectionBody": {
       "en": "Generated samples supplement scarce real training data.",
       "zh": "生成样本补充稀缺的实测训练数据。"
     },
     "detectionGain": {
-      "en": "+17.07 points",
-      "zh": "+17.07 个百分点"
+      "en": "+17.07",
+      "zh": "+17.07"
     },
     "detectionMetric": {
-      "en": "Average detection mAP50",
-      "zh": "平均检测 mAP50"
+      "en": "Mean mAP50 gain",
+      "zh": "平均 mAP50 提升"
     },
     "detectionNote": {
-      "en": "Mean over four detectors on MAR20-11-FewShot, compared with training on real data alone.",
-      "zh": "MAR20-11-FewShot 上四类检测器的平均结果，相较仅使用实测数据训练。"
+      "en": "MAR20-11-FewShot · Mean over four detectors; measured + generated training data versus measured data alone.",
+      "zh": "MAR20-11-FewShot，四类检测器的平均结果；实测与生成数据混合训练，对比仅用实测数据。"
     },
     "reconstructionTitle": {
-      "en": "Clearer 3D Reconstructions",
-      "zh": "三维重建质量提升"
+      "en": "3D Reconstruction",
+      "zh": "三维重建"
     },
     "reconstructionBody": {
       "en": "Reduce ghosting and streaks to recover building detail in low-elevation views.",
       "zh": "抑制低视角下的重影与条纹，恢复建筑细节。"
     },
     "reconstructionMetric": {
-      "en": "Lower FID-CLIP",
+      "en": "FID-CLIP reduction",
       "zh": "FID-CLIP 降低"
     },
     "reconstructionNote": {
@@ -547,6 +586,42 @@ window.RINGMO_CONTENT = {
     "watchReconstruction": {
       "en": "Explore the 3D demo",
       "zh": "查看三维演示"
+    },
+    "classificationTitle": {
+      "en": "Few-shot SAR Classification",
+      "zh": "小样本 SAR 分类"
+    },
+    "classificationGain": {
+      "en": "+23.72",
+      "zh": "+23.72"
+    },
+    "classificationMetric": {
+      "en": "Mean accuracy gain",
+      "zh": "平均分类准确率提升"
+    },
+    "classificationScope": {
+      "en": "FAIR-SAR-2M · 72 settings",
+      "zh": "FAIR-SAR-2M · 72 组设置"
+    },
+    "classificationNote": {
+      "en": "12 classifiers × 3 subsets × 2 angle protocols. Each class uses 5 measured training images; augmentation adds 15 generated images for HR or 50 for MR/LR. Both runs share the same measured training and test splits.",
+      "zh": "12 种分类器 × 3 个子集 × 2 种角度设置。每类使用 5 张实测训练图，HR 额外加入 15 张生成图，MR/LR 额外加入 50 张；两组共用同一实测训练与测试划分。"
+    },
+    "classificationSource": {
+      "en": "FAIR-SAR-2M, Fig. 10 and supplementary Table IV.",
+      "zh": "结果见 FAIR-SAR-2M 图 10、补充材料表 IV。"
+    },
+    "classificationLink": {
+      "en": "Full results",
+      "zh": "完整结果"
+    },
+    "detectionScope": {
+      "en": "MAR20-11-FewShot · 4 detectors",
+      "zh": "MAR20-11-FewShot · 4 类检测器"
+    },
+    "reconstructionScope": {
+      "en": "Relative to Skyfall-GS",
+      "zh": "相较 Skyfall-GS"
     }
   },
   "framework": {
@@ -567,16 +642,16 @@ window.RINGMO_CONTENT = {
       "zh": "生成需求"
     },
     "requirementsBody": {
-      "en": "Time, resolution, modality, objects and placement",
-      "zh": "时相、分辨率、模态、目标与位置"
+      "en": "Time, resolution, modality, viewing angle, polarization and objects",
+      "zh": "时相、分辨率、模态、角度、极化与目标"
     },
     "modelLabel": {
       "en": "Task-specific models and checkpoints",
       "zh": "各任务使用对应模型与权重"
     },
     "completion": {
-      "en": "Image Completion",
-      "zh": "影像补全"
+      "en": "Spatial Completion",
+      "zh": "空间补全"
     },
     "superresolution": {
       "en": "Super-resolution",
@@ -619,16 +694,16 @@ window.RINGMO_CONTENT = {
       "zh": "方法说明"
     },
     "conditionDetails": {
-      "en": "TerraWorld uses reference imagery and task conditions to support image completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.",
-      "zh": "TerraWorld 根据参考影像和目标观测条件，支持影像补全、超分辨率、跨模态生成、时序插帧及跨季节生成。"
+      "en": "TerraWorld supports spatial completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.",
+      "zh": "TerraWorld 支持空间补全、超分辨率、跨模态生成、时序插帧与跨季节生成。"
     },
     "temporalDetails": {
-      "en": "The WR/WG component introduced in the RingMo-World paper learns spatiotemporal representations with WR-Model and uses WG-Model for sequence interpolation and future prediction.",
-      "zh": "RingMo-World 论文提出的 WR/WG 组件通过 WR-Model 学习时空表征，由 WG-Model 完成序列插帧与未来预测。"
+      "en": "RingMo-World uses WR-Model for spatiotemporal representation and WG-Model for interpolation and future prediction.",
+      "zh": "RingMo-World 通过 WR-Model 学习时空表征，由 WG-Model 完成插帧与未来预测。"
     },
     "objectDetails": {
-      "en": "The PDA methods plan object placement from the reference object and scene conditions, then insert the object and harmonize its appearance with the scene.",
-      "zh": "PDA 系列方法根据参考目标与场景条件规划插入位置，通过目标插入与外观融合构建指定场景。"
+      "en": "PDA methods insert a specified object and harmonize its appearance with the scene.",
+      "zh": "PDA 系列方法完成指定目标的插入与场景融合。"
     },
     "name": {
       "en": "RingMoWorld Framework",
@@ -637,6 +712,10 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "The framework brings together spatiotemporal representation, conditional generation, and object insertion to produce remote sensing data on demand.",
       "zh": "框架组织时空表征、条件生成和目标插入等技术组件，围绕稀疏观测与生成需求提供所需的遥感数据。"
+    },
+    "sarDetails": {
+      "en": "SPhy-DiT generates SAR targets from observation conditions, including angle and polarization, for FAIR-SAR-2M.",
+      "zh": "SPhy-DiT 根据角度、极化等观测条件生成 SAR 目标影像，用于构建 FAIR-SAR-2M。"
     }
   },
   "seasonal": {
@@ -661,8 +740,8 @@ window.RINGMO_CONTENT = {
   },
   "results": {
     "title": {
-      "en": "Quantitative results",
-      "zh": "论文定量结果"
+      "en": "Experimental results",
+      "zh": "实验结果"
     },
     "metric": {
       "en": "Metric",
@@ -693,8 +772,38 @@ window.RINGMO_CONTENT = {
       "zh": "AID · 2,000 张测试影像，采用 bicubic 下采样。结果见 TerraWorld 表 VIII。"
     },
     "srScope": {
-      "en": "Test-set results; the PSNR-Y / SSIM-Y values above belong to the selected example.",
-      "zh": "这里列出测试集结果；上方 PSNR-Y／SSIM-Y 对应当前单张案例。"
+      "en": "Test-set results. Individual case metrics are in Case details.",
+      "zh": "以上为测试集结果，单案例指标见“案例信息”。"
+    }
+  },
+  "sar": {
+    "title": {
+      "en": "SAR Angle & Polarization",
+      "zh": "SAR 角度与极化"
+    },
+    "examples": {
+      "en": "SAR generation at different angles",
+      "zh": "SAR 多角度生成案例"
+    },
+    "caseLabel": {
+      "en": "SAR-Airplane · DZX",
+      "zh": "SAR-Airplane · DZX"
+    },
+    "conditions": {
+      "en": "Conditions and source",
+      "zh": "条件与来源"
+    },
+    "polarization": {
+      "en": "Polarization conditions: HH, HV, VH and VV.",
+      "zh": "极化条件：HH、HV、VH、VV。"
+    },
+    "source": {
+      "en": "Angle examples: FAIR-SAR-2M, Fig. 8. The four columns show measured images and SPhy-DiT outputs at their labeled azimuths.",
+      "zh": "角度案例取自 FAIR-SAR-2M 图 8，按标注方位角对照实测影像与 SPhy-DiT 生成结果。"
+    },
+    "scope": {
+      "en": "The polarization conditions are recorded in the generation captions. The examples above illustrate angle-conditioned generation.",
+      "zh": "极化作为生成文本中的观测条件；上方展示的是角度生成案例。"
     }
   }
 };

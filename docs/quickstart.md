@@ -1,10 +1,12 @@
 # Quick Start
 
-The task groups and names below match the [project page](https://aicyberteam.github.io/Ringmo-World/) and [README](../README.md). Prepare the files listed in [Models and data](models.md), then follow the task entry point. Inference requires the task checkpoint and its matching configuration; the base-model links do not supply those trained task files. See [release status](release-status.md) for the remaining release information.
+This guide covers the implementations included in this repository. Prepare the files listed in [Models and data](models.md), including the task checkpoint and its matching configuration. See [release status](release-status.md) for checkpoint availability.
+
+The project page also presents [SAR Angle & Polarization research](fair-sar-2m.md). The SPhy-DiT implementation and weights have not been imported into this repository.
 
 | Category | Tasks |
 | --- | --- |
-| [Image Completion](#image-completion) | Image Completion |
+| [Spatial Completion](#spatial-completion) | Spatial Completion |
 | [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation) · [Future Prediction](#future-prediction) · [Cross-season Generation](#cross-season-generation) |
 | [Multi-condition Generation](#multi-condition-generation) | [Super-resolution](#super-resolution) · [Cross-modal Generation](#cross-modal-generation) · [Object Insertion](#object-insertion) |
 
@@ -23,7 +25,7 @@ Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch build. Temporal prepr
 
 ## Shared Image Environment
 
-Install this environment once for Image Completion, Cross-season Generation, Super-resolution, Cross-modal Generation, and the fMOW temporal examples.
+Install this environment once for Spatial Completion, Cross-season Generation, Super-resolution, Cross-modal Generation, and the fMOW temporal examples.
 
 ### Install and configure
 
@@ -48,9 +50,11 @@ Relative `CKPT`, `CONFIG`, and `OUTPUT_DIR` values resolve from the task directo
 
 Training launchers initialize new LoRA weights. Full-state resumption requires a separate training entry point.
 
-## Image Completion
+<a id="image-completion"></a>
 
-Recover missing image regions using reference observations. Use the [shared image environment](#shared-image-environment) and prepare the [Image Completion models and data](models.md#image-completion).
+## Spatial Completion
+
+Recover missing image regions using reference observations. Use the [shared image environment](#shared-image-environment) and prepare the [Spatial Completion models and data](models.md#spatial-completion).
 
 ```bash
 conda activate ringmoworld-completion
@@ -60,7 +64,7 @@ CKPT=/path/to/checkpoints/inpaint GPU_IDS=0 \
   --max-samples 1
 ```
 
-Source and training: [image completion implementation](../modules/terraworld/README.md).
+Source and training: [spatial completion implementation](../modules/terraworld/README.md).
 
 <a id="ringmoworld"></a>
 

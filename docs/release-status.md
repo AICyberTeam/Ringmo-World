@@ -6,7 +6,8 @@ Updated 2026-12-05. The canonical repository is [AICyberTeam/Ringmo-World](https
 
 | Item | Current state |
 | --- | --- |
-| Framework and task descriptions | The website, both root READMEs, Quick Start, and models guide use the same task groups. Cross-season Generation belongs to Temporal Modeling. Each task uses its corresponding implementation and weights. |
+| Framework and task descriptions | The website, both root READMEs, Quick Start, and models guide use Spatial Completion, Temporal Modeling, and Multi-condition Generation. Cross-season Generation belongs to Temporal Modeling. Each task uses its corresponding implementation and weights. |
+| FAIR-SAR-2M research showcase | The project page and READMEs present SPhy-DiT angle examples, polarization conditions, and reported few-shot SAR classification results. See [research notes](fair-sar-2m.md). SPhy-DiT code and weights have not been imported into this repository. |
 | Cross-season Generation entry point | [Single-image inference script](../modules/terraworld/translation/tools/infer_cross_season.py) and [shell launcher](../modules/terraworld/translation/train/script/infer_cross_season.sh), with a resource-check mode. The [Quick Start](quickstart.md#cross-season-generation) describes the required real training configuration, seasonal checkpoint, reference image, and coordinates. |
 | Verified third-party license records | Original component notices are retained. OminiControl and Meta SAM3 license material and file-level source comparisons have been added; the incorrect SAM3 MIT package classifier has been removed. See [licenses and attribution](licenses.md). |
 | Base-model references | Original publisher links are listed in [Models and data](models.md). The linked base models do not supply the project's trained task adapters or checkpoints. |

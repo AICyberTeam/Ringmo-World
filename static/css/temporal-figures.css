@@ -14,9 +14,7 @@
 .tf-prediction-timeline { margin: 0 0 22px; color: var(--muted); text-align: center; text-wrap: balance; }
 .tf-prediction-main { min-width: 660px; display: grid; gap: 22px; }
 .tf-prediction-sequence { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 16px; }
-.tf-prediction-label strong, .tf-prediction-label span { display: block; }
-.tf-prediction-label strong { font-weight: 600; }
-.tf-prediction-label span { margin-top: 5px; color: var(--muted); font-size: 14px; }
+.tf-prediction-label strong { display: block; font-weight: 600; }
 .tf-prediction-frames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .tf-prediction-frame { margin: 0; min-width: 0; }
 .tf-prediction-frame .tf-crop { max-width: 210px; margin-inline: auto; }
@@ -57,8 +55,7 @@
 .tf-highlighting .tf-cell:not(.is-active):not(.is-missing) .tf-crop { opacity: .55; }
 .tf-cell.is-active .tf-cell-visual { box-shadow: 0 0 0 2px var(--tf-color) inset; }
 .tf-cell.is-active .tf-time-dot { outline: 2px solid var(--tf-color); outline-offset: 2px; }
-.tf-animation-description { margin: 18px 0 12px; min-height: 1.5em; text-align: center; font: inherit; }
-.tf-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
+.tf-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 18px; }
 .tf-legend-item { display: inline-flex; align-items: center; gap: 8px; font: inherit; }
 .tf-legend-marker { display: inline-block; width: 24px; height: 13px; border: 2px solid; flex: 0 0 auto; }
 .tf-legend-observed { border-color: #1b61ac; }
@@ -72,5 +69,4 @@
   .tf-prediction-frames { gap: 10px; }
   .tf-completion-rows { min-width: 760px; max-width: 890px; margin-inline: auto; }
   .tf-legend { gap: 8px 18px; }
-  .tf-animation-description { min-height: 3em; }
 }

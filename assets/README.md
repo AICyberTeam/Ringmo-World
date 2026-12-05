@@ -19,7 +19,7 @@ Paths in this table are relative to the repository root.
 | Files | Source and selection |
 | --- | --- |
 | `static/images/overview-earth.jpg` | Unmodified Earth poster from the overview video |
-| `static/images/cases/spatial/12_0010627_0_rgb/{input,output,truth}.png` | First current website Image Completion case; original 512 × 512 input, restored composite, and ground truth |
+| `static/images/cases/spatial/12_0010627_0_rgb/{input,output,truth}.png` | First current website Spatial Completion case; original 512 × 512 input, restored composite, and ground truth |
 | `static/images/cases/seasonal/SEQ4120059202/{input,output,truth}.png` | First current website Cross-season Generation case; winter input and summer output/ground truth at 256 × 256 |
 | `static/images/cases/superresolution/008031/{input-x2,output-x2,input-x4,output-x4,truth}.png` | First current website Super-resolution scene at ×2 and ×4; native inputs at 256 × 256 and 128 × 128, outputs and ground truth at 512 × 512 |
 | `assets/interpolation-t1.png` through `interpolation-t5.png` | Short-term sequence from `static/images/temporal-completion-source-frame.png`; observed endpoints and generated intermediate frames |
@@ -27,11 +27,12 @@ Paths in this table are relative to the repository root.
 | `assets/future-prediction-en.png`, `assets/future-prediction-zh.png` | Rendered from the same source coordinates and sequence layout as the website, with English or Chinese labels |
 | `static/images/cases/crossmodal/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | Native 256 × 256 image objects from the author-supplied TerraWorld manuscript, p. 19, Figure 10, rows (a) and (c) |
 | `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
+| `static/images/cases/sar-conditions/dzx-angle-{010,340,310,315}-{generated,measured}.png` | Native 128 × 128 DZX images from the author-supplied FAIR-SAR-2M manuscript, PDF p. 16 (manuscript p. 11), Figure 8, rows 1, 2, 4, and 5; embedded JPEG pixels decoded to PNG |
 | `static/images/insertion-{960,2596,2069,1992}-{before,after}.png` | Four original 512 × 512 before/after pairs supplied by the project authors, in the same case order as the website |
 
-The latest Image Completion, Cross-season Generation, and Super-resolution
+The latest Spatial Completion, Cross-season Generation, and Super-resolution
 examples are documented in [case sources and provenance](../static/images/cases/README.md).
-Selections follow `static/js/case-data.js`. The Image Completion output is the
+Selections follow `static/js/case-data.js`. The Spatial Completion output is the
 supplied restored composite, containing generated pixels within the mask and
 original pixels outside it. The ×4 super-resolution input is shown at its native
 128 × 128 size within the same comparison cell; other current case images are
@@ -45,6 +46,8 @@ contains the four observed inputs, t₀–t₃. The second and third rows contai
 RingMoWorld predictions and ground truth at t₄–t₇. Crop coordinates are defined in
 `static/js/temporal-figures.js`. Labels identify the time of every frame; the
 scientific image content is unchanged.
+
+The SAR angle examples retain their native 128 × 128 dimensions. Each measured/generated pair comes from the same Figure 8 row; 10° and 340° use interpolation, while 310° and 315° use extrapolation. Original prompts, PDF xrefs, and hashes are recorded in [SAR example sources](../static/images/cases/sar-conditions/README.md). These are individual angle examples; polarization settings and a shared physical target identity are not specified for these rows.
 
 The object-insertion source folders correspond to cases 1–4 as follows:
 `01_960_A11`, `02_2596_A8`, `03_2069_A11`, and `04_1992_A14`.

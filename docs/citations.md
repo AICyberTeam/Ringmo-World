@@ -42,6 +42,29 @@ Earth Observation.**
 }
 ```
 
+## FAIR-SAR-2M
+
+Yingyan Hou, Yuhong Huang, Zhenghao Lu, Chao Ren, Wanxuan Lu, Yixiao Wang,
+Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bing Han, and Xian Sun.
+**FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition.**
+Manuscript submitted to *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 2026.
+
+Official dataset: [SolrenLenira/FAIR_SAR_2M](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
+See [research scope and repository status](fair-sar-2m.md) and the [classification results](results.md#sar-target-classification).
+
+```bibtex
+@misc{hou2026fairsar2m,
+  title        = {{FAIR-SAR-2M}: A Measured-Generated Full-Aspect SAR Dataset
+                  for Automatic Target Recognition},
+  author       = {Yingyan Hou and Yuhong Huang and Zhenghao Lu and Chao Ren and
+                  Wanxuan Lu and Yixiao Wang and Fangjie Tan and Zihan Wei and
+                  Hongfeng Yu and Youming Wu and Bing Han and Xian Sun},
+  year         = {2026},
+  howpublished = {Manuscript},
+  note         = {Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence}
+}
+```
+
 ## PDA++
 
 Xianchi Dong, Yingyan Hou, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,

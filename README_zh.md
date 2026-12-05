@@ -15,20 +15,22 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 
 | 能力分类 | 具体任务 |
 | --- | --- |
-| 影像补全 | [影像补全](docs/quickstart.md#image-completion) |
+| 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation) · [未来预测](docs/quickstart.md#future-prediction) · [跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 多条件生成 | [超分辨率](docs/quickstart.md#super-resolution) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [目标插入](docs/quickstart.md#object-insertion) |
+| 多条件生成 | [超分辨率](docs/quickstart.md#super-resolution) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [目标插入](docs/quickstart.md#object-insertion) |
 
-## 影像补全
+<a id="影像补全"></a>
+
+## 空间补全
 
 从局部观测中补全缺失区域，展示不同场景与遮挡形态下的生成效果。
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="影像补全：缺失区域输入"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="影像补全：生成结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="影像补全：实测影像"></td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="空间补全：缺失区域输入"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="空间补全：生成结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="空间补全：实测影像"></td></tr>
 </table>
 
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) · [运行影像补全](docs/quickstart.md#image-completion)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) · [运行空间补全](docs/quickstart.md#spatial-completion)
 
 ## 时序建模
 
@@ -89,7 +91,7 @@ SSL4EO-S12 测试集结果：2,000 对影像，覆盖 12 个季节转换方向�
 
 ## 多条件生成
 
-按指定的分辨率、模态或目标位置生成所需观测。
+按指定的分辨率、模态、角度、极化或目标位置生成所需观测。
 
 ### 超分辨率
 
@@ -134,6 +136,20 @@ AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样�
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
+<a id="sar-conditions"></a>
+
+### SAR 角度与极化
+
+SPhy-DiT 根据目标类别、角度及可用的极化信息生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)。以下为四个 DZX 角度插值与外推案例。
+
+<table width="800" align="center">
+    <tr><th></th><th align="center">10°<br>插值</th><th align="center">340°<br>插值</th><th align="center">310°<br>外推</th><th align="center">315°<br>外推</th></tr>
+    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX 10° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX 340° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX 310° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX 315° · 实测"></td></tr>
+    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX 10° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX 340° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX 310° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX 315° · 生成"></td></tr>
+</table>
+
+[查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [方法与数据](docs/fair-sar-2m.md)
+
 ### 目标插入
 
 指定参考目标的位置与姿态，将目标插入场景并使其外观与周围环境相适应。
@@ -149,7 +165,11 @@ AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样�
 
 [拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
 
-生成观测用于[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications)，补充训练样本并支持[合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)。各项任务的联系见[整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)。
+## 下游应用
+
+**小样本 SAR 分类：** 在 72 组分类设置中，加入生成数据后平均准确率提升 **23.72 个百分点**。[实验设置与结果](docs/results.md#sar-target-classification)。
+
+生成观测用于[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications)，补充分类与检测训练样本，并支持[合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)。各项任务的联系见[整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)。
 
 ## 快速开始
 

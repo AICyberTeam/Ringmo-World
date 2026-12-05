@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMoWorld: a spatiotemporal world modeling framework for remote-sensing data generation. Image Completion, Temporal Modeling, and Multi-condition Generation.">
+<meta name="description" content="RingMoWorld: a spatiotemporal world modeling framework for remote-sensing data generation. Spatial Completion, Temporal Modeling, and Multi-condition Generation.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261205n"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261205n"><link rel="stylesheet" href="static/css/framework.css?v=20261205n"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205n">
-<script defer src="static/js/content.js?v=20261205n"></script><script defer src="static/js/temporal-figures.js?v=20261205n"></script><script defer src="static/js/case-data.js?v=20261205n"></script><script defer src="static/js/case-galleries.js?v=20261205n"></script><script defer src="static/js/site.js?v=20261205n"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261205p"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261205p"><link rel="stylesheet" href="static/css/framework.css?v=20261205p"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261205p"><link rel="stylesheet" href="static/css/task-panels.css?v=20261205p">
+<script defer src="static/js/content.js?v=20261205p"></script><script defer src="static/js/temporal-figures.js?v=20261205p"></script><script defer src="static/js/case-data.js?v=20261205p"></script><script defer src="static/js/case-galleries.js?v=20261205p"></script><script defer src="static/js/site.js?v=20261205p"></script><script defer src="static/js/task-panels.js?v=20261205p"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -21,58 +21,74 @@
 <a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
 <a class="resource-link" href="https://github.com/AICyberTeam/Ringmo-World" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><span data-i18n="ui.code">Code</span></a>
 </div>
-<nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#capabilities" data-i18n="capabilities.title">Capabilities</a><a href="#spatial" data-i18n="spatial.title">Image Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a><a href="#framework" data-i18n="framework.title">Framework</a></nav>
+<nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#spatial" data-i18n="spatial.title">Spatial Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a></nav>
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It combines representation learning and task-specific generative models, each with its corresponding implementation and weights, to turn sparse Earth observations into continuous data.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMoWorld is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMoWorld overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Unable to play here.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
-<section class="research-section" id="capabilities" aria-labelledby="capabilities-heading"><div class="page-width">
-<h2 id="capabilities-heading" data-i18n="capabilities.title">Capabilities</h2>
-<h3 class="capability-group-title" data-i18n="capabilities.generationTitle">Data Generation</h3>
-<div class="capability-grid generation-grid"><a class="capability-card" href="#spatial"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="5"/><path d="M10 32h44M32 10v44"/><path class="accent-stroke" d="M36 36h14v14H36z"/></svg><div><h4 data-i18n="spatial.title"></h4><p data-i18n="capabilities.spatial"></p></div></a><a class="capability-card" href="#temporal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="19" width="16" height="26" rx="3"/><rect x="24" y="13" width="16" height="32" rx="3"/><path class="accent-stroke" d="M43 19h16v26H43zM7 52h48m-6-5 6 5-6 5"/></svg><div><h4 data-i18n="temporal.title"></h4><p data-i18n="capabilities.temporal"></p></div></a><a class="capability-card" href="#synthesis"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="46" height="46" rx="5"/><path d="m13 45 12-13 10 8 9-9 7 8"/><path class="accent-stroke" d="M37 15v14M30 22h14"/></svg><div><h4 data-i18n="synthesis.title"></h4><p data-i18n="capabilities.synthesis"></p></div></a></div><h3 class="capability-group-title application-group-title" data-i18n="capabilities.applicationTitle">Application Gains</h3><div class="capability-grid application-grid"><a class="capability-card" href="#applications"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 24V10h14m18 0h14v14M9 40v14h14m18 0h14V40"/><rect class="accent-stroke" x="21" y="21" width="22" height="22" rx="3"/><path d="m25 32 5 5 10-11"/></svg><div><h4 data-i18n="capabilities.detectionTitle"></h4><p data-i18n="capabilities.detection"></p></div></a><a class="capability-card" href="#hefei"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m10 20 22-13 22 13v25L32 57 10 45V20Zm0 0 22 13 22-13M32 33v24"/><path class="accent-stroke" d="m21 14 22 13v16"/></svg><div><h4 data-i18n="capabilities.reconstructionTitle"></h4><p data-i18n="capabilities.reconstruction"></p></div></a></div></div></section>
+<span id="capabilities" class="anchor-alias" aria-hidden="true"></span>
 <section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
-<h2 id="spatial-heading" data-i18n="spatial.title">Image Completion</h2><p class="section-description" data-i18n="spatial.body">Recover missing regions from partial observations across different scenes and mask patterns.</p>
+<h2 id="spatial-heading" data-i18n="spatial.title">Spatial Completion</h2>
 <div class="case-gallery" id="spatial-gallery"></div>
 </div></section>
-<section class="research-section" id="temporal" aria-labelledby="temporal-heading"><div class="page-width">
+<section class="research-section" id="temporal" data-task-group aria-labelledby="temporal-heading"><div class="page-width">
 <h2 id="temporal-heading" data-i18n="temporal.title">Temporal Modeling</h2>
-<nav class="generation-jump-links" aria-label="Temporal modeling examples" data-label="ui.temporalResults"><a href="#temporal-interpolation" data-i18n="ui.completion">Temporal Interpolation</a><a href="#temporal-prediction" data-i18n="ui.prediction">Future Prediction</a><a href="#seasonal" data-i18n="seasonal.title">Cross-season Generation</a></nav>
-<span id="temporal-interpolation" class="anchor-alias" aria-hidden="true"></span>
-<div class="temporal-example" id="temporal-completion" aria-labelledby="temporal-completion-heading"><h3 id="temporal-completion-heading" data-i18n="ui.completion">Temporal Interpolation</h3><div id="temporal-completion-content"></div></div>
-<div class="temporal-example" id="temporal-prediction" aria-labelledby="temporal-prediction-heading"><h3 id="temporal-prediction-heading" data-i18n="ui.prediction">Future Prediction</h3><div id="temporal-prediction-content"></div></div>
-<div class="temporal-example" id="seasonal" aria-labelledby="seasonal-heading">
-<h3 id="seasonal-heading" data-i18n="seasonal.title">Cross-season Generation</h3>
-<p class="example-description" data-i18n="seasonal.body">Generate the appearance of a target season from a reference observation.</p>
+<nav class="task-tabs" role="tablist" aria-label="Temporal modeling examples" data-label="ui.temporalResults"><a id="tab-interpolation" role="tab" href="#temporal-completion" aria-controls="temporal-completion" aria-selected="true" data-i18n="ui.completion">Temporal Interpolation</a><a id="tab-prediction" role="tab" href="#temporal-prediction" aria-controls="temporal-prediction" aria-selected="false" tabindex="-1" data-i18n="ui.prediction">Future Prediction</a><a id="tab-seasonal" role="tab" href="#seasonal" aria-controls="seasonal" aria-selected="false" tabindex="-1" data-i18n="seasonal.title">Cross-season Generation</a></nav>
+<div class="temporal-example task-panel" id="temporal-completion" role="tabpanel" aria-labelledby="tab-interpolation"><h3 class="visually-hidden" id="temporal-completion-heading" data-i18n="ui.completion">Temporal Interpolation</h3><span id="temporal-interpolation" class="anchor-alias" aria-hidden="true"></span><div id="temporal-completion-content"></div></div>
+<div class="temporal-example task-panel" id="temporal-prediction" role="tabpanel" aria-labelledby="tab-prediction" hidden><h3 class="visually-hidden" id="temporal-prediction-heading" data-i18n="ui.prediction">Future Prediction</h3><div id="temporal-prediction-content"></div></div>
+<div class="temporal-example task-panel" id="seasonal" role="tabpanel" aria-labelledby="tab-seasonal" hidden>
+<h3 class="visually-hidden" id="seasonal-heading" data-i18n="seasonal.title">Cross-season Generation</h3>
+
 <div class="case-gallery" id="seasonal-gallery"></div>
-<details class="task-metrics"><summary data-i18n="results.title">Quantitative results</summary><div class="task-metrics-body">
+<details class="task-metrics"><summary data-i18n="results.title">Experimental results</summary><div class="task-metrics-body">
 <table><caption data-i18n="results.seasonalCaption">Cross-season Generation · TerraWorld</caption><thead><tr><th scope="col" data-i18n="results.metric">Metric</th><th scope="col" data-i18n="results.value">Reported result</th></tr></thead><tbody><tr><th scope="row">FID ↓</th><td>29.7877</td></tr><tr><th scope="row">LPIPS ↓</th><td>0.2983</td></tr></tbody></table>
 <p data-i18n="results.seasonalProtocol">SSL4EO-S12 · 2,000 held-out image pairs across 12 seasonal directions. TerraWorld, Table VI.</p>
 </div></details>
 </div>
 </div></section>
-<section class="research-section" id="synthesis" aria-labelledby="synthesis-heading"><div class="page-width">
-<h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2><p class="section-description" data-i18n="synthesis.body">Generate observations for a specified resolution, modality, or object placement.</p>
-<nav class="generation-jump-links" aria-label="Generation examples" data-label="ui.generationExamples"><a href="#superresolution" data-i18n="superresolution.title">Super-resolution</a><a href="#crossmodal" data-i18n="crossmodal.title">Cross-modal Generation</a><a href="#insertion" data-i18n="synthesis.caption">Object Insertion</a></nav>
-<div class="condition-panel"><h3 data-i18n="synthesis.conditionsTitle">Condition Combinations</h3><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects"></figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes"></figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times"></figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions"></figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities"></figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div><div class="production-scale"><div><span class="scale-label" data-i18n="synthesis.scaleLabel">Estimated production scale</span><strong data-i18n="synthesis.scaleNumber">1.2 million images</strong></div><p data-i18n="synthesis.scaleBody"></p></div></div>
-<div class="generation-example" id="superresolution" aria-labelledby="superresolution-heading">
-<h3 id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
-<p class="example-description" data-i18n="superresolution.body">Recover finer spatial detail at ×2 and ×4 resolution.</p>
+<section class="research-section" id="synthesis" data-task-group aria-labelledby="synthesis-heading"><div class="page-width">
+<h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2>
+<nav class="task-tabs" role="tablist" aria-label="Generation examples" data-label="ui.generationExamples"><a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="true" data-i18n="superresolution.title">Super-resolution</a><a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a><a id="tab-sar" role="tab" href="#sar-conditions" aria-controls="sar-conditions" aria-selected="false" tabindex="-1" data-i18n="sar.title">SAR Angle &amp; Polarization</a><a id="tab-insertion" role="tab" href="#insertion" aria-controls="insertion" aria-selected="false" tabindex="-1" data-i18n="synthesis.caption">Object Insertion</a></nav>
+<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution">
+<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
+
 <div class="case-gallery" id="superresolution-gallery"></div>
-<details class="task-metrics"><summary data-i18n="results.title">Quantitative results</summary><div class="task-metrics-body">
+<details class="task-metrics"><summary data-i18n="results.title">Experimental results</summary><div class="task-metrics-body">
 <table><caption data-i18n="results.srCaption">Super-resolution · TerraWorld</caption><thead><tr><th scope="col" data-i18n="results.scale">Scale</th><th scope="col">PSNR ↑ (dB)</th><th scope="col">SSIM ↑</th></tr></thead><tbody><tr><th scope="row">×2</th><td>35.2288</td><td>0.9268</td></tr><tr><th scope="row">×4</th><td>29.4586</td><td>0.7944</td></tr></tbody></table>
-<p data-i18n="results.srProtocol">AID · 2,000 test images with bicubic downsampling. TerraWorld, Table VIII.</p><p data-i18n="results.srScope">Test-set results; the PSNR-Y / SSIM-Y values above belong to the selected example.</p>
+<p data-i18n="results.srProtocol">AID · 2,000 test images with bicubic downsampling. TerraWorld, Table VIII.</p><p data-i18n="results.srScope">Test-set results. Individual case metrics are in Case details.</p>
 </div></details>
 </div>
-<div class="generation-example crossmodal-examples" id="crossmodal" aria-labelledby="crossmodal-heading">
-<h3 id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
-<p class="example-description" data-i18n="crossmodal.body"></p>
+<div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
+<h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
+
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
 </div>
-<div class="generation-example insertion-examples" id="insertion" aria-labelledby="insertion-heading">
-<h3 id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
+<div class="generation-example task-panel sar-examples" id="sar-conditions" role="tabpanel" aria-labelledby="tab-sar" hidden>
+<h3 class="visually-hidden" data-i18n="sar.title">SAR Angle &amp; Polarization</h3>
+<div class="sar-grid-scroll" role="region" tabindex="0" aria-label="SAR generation at different angles" data-label="sar.examples"><div class="sar-grid"><span></span>
+<span class="sar-angle">10°</span>
+<span class="sar-angle">340°</span>
+<span class="sar-angle">310°</span>
+<span class="sar-angle">315°</span>
+<span class="sar-row-label" data-i18n="ui.measured">Measured</span>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-010-measured" aria-label="Enlarge DZX 10 degrees, measured"><img id="sar-dzx-010-measured" src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" loading="lazy" alt="DZX 10 degrees, measured"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-340-measured" aria-label="Enlarge DZX 340 degrees, measured"><img id="sar-dzx-340-measured" src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" loading="lazy" alt="DZX 340 degrees, measured"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-310-measured" aria-label="Enlarge DZX 310 degrees, measured"><img id="sar-dzx-310-measured" src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" loading="lazy" alt="DZX 310 degrees, measured"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-315-measured" aria-label="Enlarge DZX 315 degrees, measured"><img id="sar-dzx-315-measured" src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" loading="lazy" alt="DZX 315 degrees, measured"></button>
+<span class="sar-row-label" data-i18n="ui.generated">Generated</span>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-010-generated" aria-label="Enlarge DZX 10 degrees, generated"><img id="sar-dzx-010-generated" src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" loading="lazy" alt="DZX 10 degrees, generated"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-340-generated" aria-label="Enlarge DZX 340 degrees, generated"><img id="sar-dzx-340-generated" src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" loading="lazy" alt="DZX 340 degrees, generated"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-310-generated" aria-label="Enlarge DZX 310 degrees, generated"><img id="sar-dzx-310-generated" src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" loading="lazy" alt="DZX 310 degrees, generated"></button>
+<button class="zoom-button" type="button" data-zoom-target="sar-dzx-315-generated" aria-label="Enlarge DZX 315 degrees, generated"><img id="sar-dzx-315-generated" src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" loading="lazy" alt="DZX 315 degrees, generated"></button>
+</div></div>
+<p class="sar-case-label" data-i18n="sar.caseLabel">SAR-Airplane · DZX</p>
+<details class="task-metrics"><summary data-i18n="sar.conditions">Conditions and source</summary><div class="task-metrics-body"><p data-i18n="sar.polarization">Polarization conditions: HH, HV, VH and VV.</p><p data-i18n="sar.source">Angle examples: FAIR-SAR-2M, Fig. 8. The four columns show measured images and SPhy-DiT outputs at their labeled azimuths.</p><p data-i18n="sar.scope">The polarization conditions are recorded in the generation captions. The examples above illustrate angle-conditioned generation.</p><a href="https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M" target="_blank" rel="noopener noreferrer" data-i18n="ui.downloadData">Dataset</a></div></details>
+</div>
+<div class="generation-example insertion-examples task-panel" id="insertion" role="tabpanel" aria-labelledby="tab-insertion" hidden>
+<h3 class="visually-hidden" id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
 <div class="insertion-grid">
 <figure class="insertion-example">
 <div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 12%">
@@ -103,39 +119,34 @@
 <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-4" min="0" max="100" value="30" aria-label="Compare aircraft insertion case 4" data-label="synthesis.case4Reveal">
 </div><figcaption data-i18n="synthesis.case4">Case 4</figcaption></figure>
 </div></div>
+<details class="generation-scale"><summary data-i18n="ui.generationScale">Generation scale</summary><div class="condition-panel"><h3 data-i18n="synthesis.conditionsTitle">Condition Combinations</h3><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects">200 object instances</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes">50 scenes</figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times">10 time points</figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions">3 resolutions</figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities">4 modalities</figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div><div class="production-scale"><div><span class="scale-label" data-i18n="synthesis.scaleLabel">Estimated production scale</span><strong data-i18n="synthesis.scaleNumber">1.2 million images</strong></div><p data-i18n="synthesis.scaleBody">About two weeks on one server with 8 A100 GPUs, for the condition combinations shown.</p></div></div></details>
 </div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
-<h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2><p class="section-description" data-i18n="applications.body"></p>
+<h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2>
 <div class="application-results">
-<article class="application-result"><h3 data-i18n="applications.detectionTitle">Few-shot Detection &amp; Recognition</h3><p class="result-description" data-i18n="applications.detectionBody"></p><div class="result-number" data-i18n="applications.detectionGain">+17.07 points</div><p class="result-metric" data-i18n="applications.detectionMetric">Average detection mAP50</p><p class="result-note" data-i18n="applications.detectionNote"></p><a class="evidence-link" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.viewEvidence">Results and evaluation</a></article>
-<article class="application-result"><h3 data-i18n="applications.reconstructionTitle">Clearer 3D Reconstructions</h3><p class="result-description" data-i18n="applications.reconstructionBody"></p><div class="reconstruction-metrics"><div><strong>25.3%</strong><span>DFC2019</span></div><div><strong>51.8%</strong><span>IARPA</span></div></div><p class="result-metric" data-i18n="applications.reconstructionMetric">Lower FID-CLIP</p><p class="result-note" data-i18n="applications.reconstructionNote"></p><a class="evidence-link" href="https://arxiv.org/html/2611.32863v1#S4.T1" target="_blank" rel="noopener noreferrer" data-i18n="applications.viewEvidence">Results and evaluation</a></article>
-</div></div></section>
+<article class="application-result"><h3 data-i18n="applications.detectionTitle">Few-shot Object Detection</h3><div class="result-number"><strong data-i18n="applications.detectionGain">+17.07</strong><span data-i18n="ui.points">percentage points</span></div><p class="result-metric" data-i18n="applications.detectionMetric">Mean mAP50 gain</p><p class="result-scope" data-i18n="applications.detectionScope">MAR20-11-FewShot · 4 detectors</p><details class="application-details"><summary data-i18n="ui.experimentDetails">Experiment details</summary><p data-i18n="applications.detectionNote">MAR20-11-FewShot · Mean over four detectors; measured + generated training data versus measured data alone.</p><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.viewEvidence">Results and evaluation</a></details></article>
+<article class="application-result"><h3 data-i18n="applications.classificationTitle">Few-shot SAR Classification</h3><div class="result-number"><strong data-i18n="applications.classificationGain">+23.72</strong><span data-i18n="ui.points">percentage points</span></div><p class="result-metric" data-i18n="applications.classificationMetric">Mean accuracy gain</p><p class="result-scope" data-i18n="applications.classificationScope">FAIR-SAR-2M · 72 settings</p><details class="application-details"><summary data-i18n="ui.experimentDetails">Experiment details</summary><p data-i18n="applications.classificationNote">12 classifiers × 3 subsets × 2 angle protocols. Each class uses 5 measured training images; augmentation adds 15 generated images for HR or 50 for MR/LR. Both runs share the same measured training and test splits.</p><p data-i18n="applications.classificationSource">FAIR-SAR-2M, Fig. 10 and supplementary Table IV.</p><a href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#sar-target-classification" target="_blank" rel="noopener noreferrer" data-i18n="applications.classificationLink">Full results</a></details></article>
+<article class="application-result"><h3 data-i18n="applications.reconstructionTitle">3D Reconstruction</h3><div class="reconstruction-metrics"><div><strong>25.3%</strong><span>DFC2019</span></div><div><strong>51.8%</strong><span>IARPA</span></div></div><p class="result-metric" data-i18n="applications.reconstructionMetric">FID-CLIP reduction</p><p class="result-scope" data-i18n="applications.reconstructionScope">Relative to Skyfall-GS</p><details class="application-details"><summary data-i18n="ui.experimentDetails">Experiment details</summary><p data-i18n="applications.reconstructionNote">Low-elevation rendering quality relative to Skyfall-GS.</p><a href="https://arxiv.org/html/2611.32863v1#S4.T1" target="_blank" rel="noopener noreferrer" data-i18n="applications.viewEvidence">Results and evaluation</a></details></article>
+</div>
+</div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">
-<h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2><p class="section-description" data-i18n="hefei.body">Explore urban structure and building detail from satellite imagery.</p>
+<h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2>
 <div class="video-shell"><video id="hefei-video" class="demo-video" controls playsinline preload="none" poster="static/images/hefei-poster.jpg" aria-label="Hefei 3D reconstruction and spatial analysis"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="hefei-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchHefei">Watch Hefei demo</span></button></div>
 <p class="video-error" id="hefei-error" role="status" hidden><span data-i18n="ui.videoError">Unable to play here.</span> <a id="hefei-video-link" href="static/videos/hefei-en.mp4" data-i18n="ui.openVideo" target="_blank" rel="noopener noreferrer">Open video</a></p>
 </div></section>
 <section class="research-section framework-section" id="framework" aria-labelledby="framework-heading"><div class="page-width">
 <h2 data-i18n="framework.title" id="framework-heading">Framework</h2>
-<p class="section-description" data-i18n="framework.body">The framework brings together spatiotemporal representation, conditional generation, and object insertion to produce remote sensing data on demand.</p>
+
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
 <div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Reference images and image sequences</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and placement</p></div>
+<div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, viewing angle, polarization and objects</p></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
 <div class="framework-model-heading"><strong data-i18n="framework.name">RingMoWorld Framework</strong><p data-i18n="framework.modelLabel">Task-specific models and checkpoints</p></div>
-<ul class="framework-tasks">
-<li><a data-i18n="framework.completion" href="#spatial">Image Completion</a></li>
-<li><a data-i18n="framework.interpolation" href="#temporal-completion">Temporal Interpolation</a></li>
-<li><a data-i18n="framework.prediction" href="#temporal-prediction">Future Prediction</a></li>
-<li><a data-i18n="framework.seasonal" href="#seasonal">Cross-season Generation</a></li>
-<li><a data-i18n="framework.superresolution" href="#superresolution">Super-resolution</a></li>
-<li><a data-i18n="framework.crossmodal" href="#crossmodal">Cross-modal Generation</a></li>
-<li><a data-i18n="framework.insertion" href="#insertion">Object Insertion</a></li>
-</ul>
+<ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <figcaption class="framework-output">
@@ -144,9 +155,10 @@
 </figcaption></figure>
 <details class="framework-details"><summary data-i18n="framework.details">Method details</summary>
 <div class="framework-details-body">
-<p data-i18n="framework.conditionDetails">TerraWorld uses reference imagery and task conditions to support image completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.</p>
-<p data-i18n="framework.temporalDetails">The WR/WG component introduced in the RingMo-World paper learns spatiotemporal representations with WR-Model and uses WG-Model for sequence interpolation and future prediction.</p>
-<p data-i18n="framework.objectDetails">The PDA methods plan object placement from the reference object and scene conditions, then insert the object and harmonize its appearance with the scene.</p>
+<p data-i18n="framework.conditionDetails">TerraWorld supports spatial completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.</p>
+<p data-i18n="framework.temporalDetails">RingMo-World uses WR-Model for spatiotemporal representation and WG-Model for interpolation and future prediction.</p>
+<p data-i18n="framework.sarDetails">SPhy-DiT generates SAR targets from observation conditions, including angle and polarization, for FAIR-SAR-2M.</p>
+<p data-i18n="framework.objectDetails">PDA methods insert a specified object and harmonize its appearance with the scene.</p>
 </div></details>
 </div></section>
 <section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Related Papers</h2><div class="paper-list" id="paper-list"></div></div></section>

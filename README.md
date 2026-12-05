@@ -15,20 +15,22 @@ RingMoWorld is a spatiotemporal world modeling framework for on-demand remote se
 
 | Capability | Tasks |
 | --- | --- |
-| Image Completion | [Image Completion](docs/quickstart.md#image-completion) |
+| Spatial Completion | [Spatial Completion](docs/quickstart.md#spatial-completion) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation) · [Future Prediction](docs/quickstart.md#future-prediction) · [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Multi-condition Generation | [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [Object Insertion](docs/quickstart.md#object-insertion) |
+| Multi-condition Generation | [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) · [Object Insertion](docs/quickstart.md#object-insertion) |
 
-## Image Completion
+<a id="image-completion"></a>
+
+## Spatial Completion
 
 Recover missing regions from partial observations across different scenes and mask patterns.
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="Image Completion: masked input"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Image Completion: generated result"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Image Completion: ground truth"></td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="Spatial Completion: masked input"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Spatial Completion: generated result"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Spatial Completion: ground truth"></td></tr>
 </table>
 
-[View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) · [Run Image Completion](docs/quickstart.md#image-completion)
+[View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) · [Run Spatial Completion](docs/quickstart.md#spatial-completion)
 
 ## Temporal Modeling
 
@@ -89,7 +91,7 @@ Source: [TerraWorld](docs/citations.md#terraworld), Table VI, p. 13. [Evaluation
 
 ## Multi-condition Generation
 
-Generate observations for a specified resolution, modality, or object placement.
+Generate observations for a specified resolution, modality, angle, polarization, or object placement.
 
 ### Super-resolution
 
@@ -134,6 +136,20 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) · [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) · [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png) · [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
 
+<a id="sar-conditions"></a>
+
+### SAR Angle & Polarization
+
+SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category, angle, and available polarization conditions. The four DZX cases below show angle interpolation and extrapolation.
+
+<table width="800" align="center">
+    <tr><th></th><th align="center">10°<br>Interpolation</th><th align="center">340°<br>Interpolation</th><th align="center">310°<br>Extrapolation</th><th align="center">315°<br>Extrapolation</th></tr>
+    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX 10° · Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX 340° · Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX 310° · Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX 315° · Measured"></td></tr>
+    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX 10° · Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX 340° · Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX 310° · Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX 315° · Generated"></td></tr>
+</table>
+
+[View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) · [Method and dataset](docs/fair-sar-2m.md)
+
 ### Object Insertion
 
 Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
@@ -149,7 +165,11 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 
 [Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
 
-Generated observations support [downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications), including training data augmentation and [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei). The [framework](https://aicyberteam.github.io/Ringmo-World/#framework) connects these tasks within the project.
+## Downstream Applications
+
+**Few-shot SAR classification:** Generated-data augmentation improves mean accuracy by **23.72 percentage points across 72 settings**. [Evaluation and results](docs/results.md#sar-target-classification).
+
+Generated observations support [downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications), including classification, detection, and [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei). The [framework](https://aicyberteam.github.io/Ringmo-World/#framework) connects these tasks within the project.
 
 ## Quick Start
 

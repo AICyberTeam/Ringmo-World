@@ -34,6 +34,11 @@ function renderPapers() {
     const details = el('details', 'paper-details');
     details.append(el('summary', '', t('ui.paperDetails')), el('p', 'paper-title', paper.title));
     if (paper.publicationPending) details.append(el('p', 'paper-pending', t('ui.publicationPending')));
+    if (paper.resourceUrl) {
+      const resource = el('a', 'paper-resource', textFor(paper.resourceLabel));
+      resource.href = paper.resourceUrl; resource.target = '_blank'; resource.rel = 'noopener noreferrer';
+      details.append(resource);
+    }
     article.append(details); parent.append(article);
   }
 }
@@ -90,7 +95,6 @@ function renderCrossmodal() {
         button.setAttribute('aria-label', `${t('ui.enlarge')} · ${image.alt}`); return button;
       };
       const comparisonFigure = el('figure', 'crossmodal-image');
-      comparisonFigure.append(el('figcaption', 'crossmodal-caption', labels.compare));
       const reveal = el('div', 'comparison crossmodal-reveal');
       const generated = makeImage('generated'); generated.className = 'comparison-output';
       const input = makeImage('input'); input.className = 'comparison-input';
@@ -106,11 +110,10 @@ function renderCrossmodal() {
       reveal.append(generated, input, el('span', 'comparison-label label-left', inputLabel),
         el('span', 'comparison-label label-right', labels.generated), handle, range);
       const zoomLinks = el('div', 'crossmodal-zoom-links');
-      zoomLinks.append(makeZoom(input, labels.inputZoom, 'crossmodal-zoom-link'), makeZoom(generated, labels.outputZoom, 'crossmodal-zoom-link'));
+      zoomLinks.append(makeZoom(input, '⤢', 'crossmodal-zoom-link'), makeZoom(generated, '⤢', 'crossmodal-zoom-link'));
       comparisonFigure.append(reveal, zoomLinks);
       const truthFigure = el('figure', 'crossmodal-image');
-      truthFigure.append(el('figcaption', 'crossmodal-caption', labels.truth));
-      const truth = makeImage('truth'); const truthZoom = makeZoom(truth, undefined, 'zoom-button'); truthZoom.append(truth); truthFigure.append(truthZoom);
+      const truth = makeImage('truth'); const truthZoom = makeZoom(truth, undefined, 'zoom-button'); truthZoom.append(truth); truthFigure.append(truthZoom, el('figcaption', 'crossmodal-caption', labels.truth));
       layout.append(comparisonFigure, truthFigure); stage.replaceChildren(layout); fitNativeSize();
     };
     const select = index => {
@@ -240,22 +243,17 @@ function setLanguage(next) {
   renderPapers(); renderCrossmodal(); updateVideos();
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
+  all('#sar-conditions img').forEach(image => {
+    const parts = image.id.split('-');
+    image.alt = `DZX · ${Number(parts[2])}° · ${t('ui.' + parts[3])}`;
+    image.closest('button').setAttribute('aria-label', `${t('ui.enlarge')} · ${image.alt}`);
+  });
   document.title = lang === 'zh' ? '时空世界模型RingMo-World' : 'RingMo-World';
 }
 all('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 all('.comparison input[type=range]').forEach(slider => {
   slider.addEventListener('input', () => slider.closest('.comparison').style.setProperty('--split', slider.value + '%'));
 });
-all('[role=tablist]').forEach(list => list.addEventListener('keydown', event => {
-  const tabs = Array.from(list.querySelectorAll('[role=tab]'));
-  const current = tabs.indexOf(document.activeElement); if (current < 0) return;
-  let next;
-  if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
-  if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
-  if (event.key === 'Home') next = 0;
-  if (event.key === 'End') next = tabs.length - 1;
-  if (next !== undefined) { event.preventDefault(); tabs[next].focus(); tabs[next].click(); }
-}));
 const dialog = $('#image-dialog'); let lastFocus = null;
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-zoom-target]');
