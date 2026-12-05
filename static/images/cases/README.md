@@ -1,6 +1,6 @@
 # Curated demonstration examples
 
-This directory contains selected spatial completion, cross-season generation, and super-resolution examples supplied for the RingMoWorld project page. The original PNG files are copied byte-for-byte. Images have not been resized, re-encoded, or retouched during website assembly. Display order supports the presentation and is not an accuracy ranking.
+The `spatial/`, `seasonal/`, and `superresolution/` directories contain selected examples supplied for the RingMoWorld project page. Their original PNG files are copied byte-for-byte and have not been resized, re-encoded, or retouched during website assembly. Display order supports the presentation and is not an accuracy ranking.
 
 ## Sources and scope
 
@@ -36,3 +36,7 @@ The per-case PSNR-Y (dB) and SSIM-Y values in `static/js/case-data.js` are trans
 ## Provenance
 
 `provenance.json` records each published source file, its source archive member, byte count, source SHA-256, and published SHA-256. A shared super-resolution ground-truth file records both equivalent source members. All copied source and published hashes match. The website-facing case metadata lives in `static/js/case-data.js`; paths are relative to the website root.
+
+## Cross-modal generation
+
+The `crossmodal/` directory contains native image objects extracted from the author-supplied TerraWorld manuscript. Its [source notes](crossmodal/README.md) and [provenance](crossmodal/provenance.json) separately document PDF page orientation and hashes.

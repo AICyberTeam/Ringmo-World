@@ -133,16 +133,16 @@ The GIF showed appearance harmonization of an already inserted aircraft.
 
 ### Cross-modal generation
 
-Sources from the authors' TerraWorld repository:
+The active examples are native image objects from the author-supplied TerraWorld manuscript, extracted without resampling. SAR scenes use Figure 10, page 19, rows (a) and (c), at 256 × 256 pixels. NIR scenes use Figure 11, page 20, rows (a) and (d), at 512 × 512 pixels. The NIR images are vertically flipped as a lossless pixel permutation to match the PDF display matrix. These are embedded image dimensions, not a claim about sensor resolution.
+
+Both modalities remain side by side within multi-condition generation. Each has two independently selectable cases with an input/generated slider and same-case observed optical target. Case selection and divider position survive language changes. Display dimensions do not exceed the original image dimensions. Files and extraction hashes are documented in [cross-modal sources](../static/images/cases/crossmodal/README.md).
+
+The earlier 137 × 137 SAR and 140 × 140 NIR crops remain archived and are unused. They came from these complete comparison figures, also retained in `modules/terraworld/docs/figures/`:
 
 - https://github.com/lisheyu972/terraworld/blob/main/docs/figures/sar-to-optical.png
 - https://github.com/lisheyu972/terraworld/blob/main/docs/figures/nir-to-optical.png
 
-The website shows both modalities side by side within multi-condition generation, with
-two examples per modality and input, generated optical, and observed optical images. `crossmodal-sar-*` crops are 137×137 pixels and `crossmodal-nir-*`
-crops are 140×140 pixels. Display size is capped at 140 pixels.
-
-Crop coordinates are `(left, top, right, bottom)`:
+Archived crop coordinates are `(left, top, right, bottom)`:
 
 | Source / scene | Input | Generated | Observed optical |
 | --- | --- | --- | --- |

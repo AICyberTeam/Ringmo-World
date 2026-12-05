@@ -38,37 +38,97 @@ function renderPapers() {
   }
 }
 function renderCrossmodal() {
-  const panel = $('#crossmodal-panel'); panel.replaceChildren();
+  const panel = $('#crossmodal-panel');
+  const memory = renderCrossmodal.memory ||= {sar: {selected: 0, splits: {}}, nir: {selected: 0, splits: {}}};
+  const labels = lang === 'zh' ? {
+    generated: '生成结果', truth: '真实观测（GT）', compare: '滑动对比',
+    previous: '上一个案例', next: '下一个案例', browse: '浏览案例',
+    inputZoom: '放大输入', outputZoom: '放大结果',
+    divider: '拖动分界线，对比输入与生成结果'
+  } : {
+    generated: 'Generated', truth: 'Ground truth', compare: 'Slide to compare',
+    previous: 'Previous case', next: 'Next case', browse: 'Browse cases',
+    inputZoom: 'Enlarge input', outputZoom: 'Enlarge output',
+    divider: 'Drag the divider to compare input and generated output'
+  };
+  const groups = [];
   for (const modality of ['sar', 'nir']) {
-    const group = el('div', 'crossmodal-group');
-    const title = el('h4', '', t('crossmodal.' + modality));
-    title.id = 'crossmodal-title-' + modality;
-    const table = el('table', 'crossmodal-table');
-    table.setAttribute('aria-labelledby', title.id);
-    const head = el('thead'), header = el('tr');
-    header.append(el('th', 'crossmodal-row-label', ''));
-    [t('crossmodal.' + modality + 'Input'), t('crossmodal.generated'), t('crossmodal.truth')].forEach(label => {
-      const cell = el('th', '', label); cell.scope = 'col'; header.append(cell);
-    });
-    head.append(header); table.append(head);
-    const body = el('tbody');
+    const state = memory[modality];
     const scenes = modality === 'sar' ? ['harbor', 'urban'] : ['urban', 'fields'];
-    for (const name of scenes) {
-      const row = el('tr'), label = el('th', 'crossmodal-row-label', t('crossmodal.' + name)); label.scope = 'row'; row.append(label);
-      for (const type of ['input', 'generated', 'truth']) {
-        const cell = el('td'), image = el('img');
-        image.src = 'static/images/crossmodal-' + modality + '-' + name + '-' + type + '.png';
-        const key = type === 'input' ? modality + 'Input' : type;
-        image.alt = t('crossmodal.' + name) + ' · ' + t('crossmodal.' + key);
-        image.width = modality === 'sar' ? 137 : 140; image.height = image.width;
-        image.loading = 'lazy'; image.decoding = 'async';
-        cell.append(image); row.append(cell);
-      }
-      body.append(row);
-    }
-    table.append(body); group.append(title, table); panel.append(group);
+    const group = el('div', 'crossmodal-group'); group.id = `crossmodal-group-${modality}`;
+    const title = el('h4', '', t('crossmodal.' + modality)); title.id = 'crossmodal-title-' + modality;
+    group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', title.id);
+    const controls = el('div', 'crossmodal-controls'); controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', `${t('crossmodal.' + modality)} · ${labels.browse}`); controls.tabIndex = 0;
+    const previous = el('button', 'crossmodal-arrow', '←'); previous.type = 'button'; previous.setAttribute('aria-label', labels.previous);
+    const next = el('button', 'crossmodal-arrow', '→'); next.type = 'button'; next.setAttribute('aria-label', labels.next);
+    const progress = el('p', 'crossmodal-progress'); progress.setAttribute('aria-live', 'polite'); progress.setAttribute('aria-atomic', 'true');
+    const stage = el('div', 'crossmodal-case'); stage.id = `crossmodal-case-${modality}`;
+    previous.setAttribute('aria-controls', stage.id); next.setAttribute('aria-controls', stage.id);
+    controls.append(previous, progress, next); group.append(title, controls, stage); groups.push(group);
+    const renderScene = () => {
+      const name = scenes[state.selected], sceneLabel = t('crossmodal.' + name);
+      const inputLabel = `${modality.toUpperCase()} ${t('ui.input')}`;
+      progress.textContent = `${sceneLabel} · ${state.selected + 1} / ${scenes.length}`;
+      previous.disabled = state.selected === 0; next.disabled = state.selected === scenes.length - 1;
+      const layout = el('div', 'crossmodal-case-layout');
+      const media = [];
+      const fitNativeSize = () => {
+        const sizes = media.map(image => image.naturalWidth).filter(size => size > 0);
+        if (sizes.length) layout.style.setProperty('--crossmodal-native-size', Math.min(...sizes) + 'px');
+        media.forEach(image => { if (image.naturalWidth) { image.width = image.naturalWidth; image.height = image.naturalHeight; } });
+      };
+      const makeImage = type => {
+        const image = el('img'); image.id = `crossmodal-${modality}-${name}-${type}`;
+        image.src = `static/images/cases/crossmodal/crossmodal-${modality}-${name}-${type}.png`;
+        image.alt = `${sceneLabel} · ${type === 'input' ? t('crossmodal.' + modality + 'Input') : labels[type]}`;
+        image.loading = 'lazy'; image.decoding = 'async'; image.draggable = false;
+        image.addEventListener('load', fitNativeSize, {once: true}); media.push(image); return image;
+      };
+      const makeZoom = (image, text, className) => {
+        const button = el('button', className, text); button.type = 'button'; button.dataset.zoomTarget = image.id;
+        button.setAttribute('aria-label', `${t('ui.enlarge')} · ${image.alt}`); return button;
+      };
+      const comparisonFigure = el('figure', 'crossmodal-image');
+      comparisonFigure.append(el('figcaption', 'crossmodal-caption', labels.compare));
+      const reveal = el('div', 'comparison crossmodal-reveal');
+      const generated = makeImage('generated'); generated.className = 'comparison-output';
+      const input = makeImage('input'); input.className = 'comparison-input';
+      const handle = el('span', 'comparison-handle'); handle.setAttribute('aria-hidden', 'true'); handle.append(el('span', '', '↔'));
+      const range = el('input', 'crossmodal-range'); range.type = 'range'; range.id = `crossmodal-${modality}-range`;
+      range.min = '0'; range.max = '100'; range.step = '1'; range.value = String(state.splits[name] ?? 50);
+      range.setAttribute('aria-label', `${labels.divider} · ${t('crossmodal.' + modality)} · ${sceneLabel}`);
+      const updateSplit = () => {
+        state.splits[name] = Number(range.value); reveal.style.setProperty('--split', range.value + '%');
+        range.setAttribute('aria-valuetext', `${inputLabel} ${range.value}% · ${labels.generated} ${100 - Number(range.value)}%`);
+      };
+      range.addEventListener('input', updateSplit); updateSplit();
+      reveal.append(generated, input, el('span', 'comparison-label label-left', inputLabel),
+        el('span', 'comparison-label label-right', labels.generated), handle, range);
+      const zoomLinks = el('div', 'crossmodal-zoom-links');
+      zoomLinks.append(makeZoom(input, labels.inputZoom, 'crossmodal-zoom-link'), makeZoom(generated, labels.outputZoom, 'crossmodal-zoom-link'));
+      comparisonFigure.append(reveal, zoomLinks);
+      const truthFigure = el('figure', 'crossmodal-image');
+      truthFigure.append(el('figcaption', 'crossmodal-caption', labels.truth));
+      const truth = makeImage('truth'); const truthZoom = makeZoom(truth, undefined, 'zoom-button'); truthZoom.append(truth); truthFigure.append(truthZoom);
+      layout.append(comparisonFigure, truthFigure); stage.replaceChildren(layout); fitNativeSize();
+    };
+    const select = index => {
+      index = Math.max(0, Math.min(scenes.length - 1, index));
+      if (index !== state.selected) { state.selected = index; renderScene(); }
+    };
+    previous.addEventListener('click', () => select(state.selected - 1));
+    next.addEventListener('click', () => select(state.selected + 1));
+    controls.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.key === 'ArrowRight' ? state.selected + 1 : event.key === 'ArrowLeft' ? state.selected - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? scenes.length - 1 : undefined;
+      if (target !== undefined) { event.preventDefault(); controls.focus({preventScroll: true}); select(target); }
+    });
+    renderScene();
   }
+  panel.replaceChildren(...groups);
 }
+
 const videos = [
   {id: 'overview-video', key: 'overviewVideo', poster: 'overviewPoster', label: 'overviewLabel', error: 'overview-error', links: []},
   {id: 'hefei-video', key: 'hefeiVideo', poster: 'hefeiPoster', label: 'hefeiLabel', error: 'hefei-error', links: ['hefei-video-link']}

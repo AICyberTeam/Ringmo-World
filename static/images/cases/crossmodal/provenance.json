@@ -1,0 +1,265 @@
+{
+  "source_title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
+  "source_type": "Author manuscript supplied by the project owner",
+  "source_sha256": "0b0754333da6e30c91ba225f59b0ae8c4147442ced139ed878e6d6b42a2f5472",
+  "page_numbering": "One-based PDF page numbers",
+  "roles": {
+    "column_1": "SAR or NIR input",
+    "column_2": "Ground truth optical",
+    "column_10": "Generated optical (Ours in the source figure)"
+  },
+  "images": [
+    {
+      "path": "crossmodal-sar-harbor-input.png",
+      "page": 19,
+      "figure": 10,
+      "row": "a",
+      "column": 1,
+      "pdf_image_xref": 512,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        71.1888,
+        74.5847,
+        118.5901,
+        121.9859
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "ffc58c660158e0c9056322d4a03905526d7ec9fb2d25398e014c7246edcdd510",
+      "published_sha256": "ffc58c660158e0c9056322d4a03905526d7ec9fb2d25398e014c7246edcdd510"
+    },
+    {
+      "path": "crossmodal-sar-harbor-truth.png",
+      "page": 19,
+      "figure": 10,
+      "row": "a",
+      "column": 2,
+      "pdf_image_xref": 513,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        120.4417,
+        74.5847,
+        167.843,
+        121.9859
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "1b8f3a890d6479ace2c01031fe44e2f7012e279c2f5648ef86416720916275c2",
+      "published_sha256": "1b8f3a890d6479ace2c01031fe44e2f7012e279c2f5648ef86416720916275c2"
+    },
+    {
+      "path": "crossmodal-sar-harbor-generated.png",
+      "page": 19,
+      "figure": 10,
+      "row": "a",
+      "column": 10,
+      "pdf_image_xref": 521,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        514.4648,
+        74.5847,
+        561.866,
+        121.9859
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "1367d3e5e743269968b1f061d4d94823560880dc242351bb155d9a5f72e1645c",
+      "published_sha256": "1367d3e5e743269968b1f061d4d94823560880dc242351bb155d9a5f72e1645c"
+    },
+    {
+      "path": "crossmodal-sar-urban-input.png",
+      "page": 19,
+      "figure": 10,
+      "row": "c",
+      "column": 1,
+      "pdf_image_xref": 532,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        71.1888,
+        173.0904,
+        118.5901,
+        220.4917
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "40aa968f5d48606dbe6cf15e4c713c1717cd0360da94e3fadcdaaa3e70463daf",
+      "published_sha256": "40aa968f5d48606dbe6cf15e4c713c1717cd0360da94e3fadcdaaa3e70463daf"
+    },
+    {
+      "path": "crossmodal-sar-urban-truth.png",
+      "page": 19,
+      "figure": 10,
+      "row": "c",
+      "column": 2,
+      "pdf_image_xref": 533,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        120.4417,
+        173.0904,
+        167.843,
+        220.4917
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "74d8903a664c907c59402f2e20db7c6a568644779f962e9bdc14916d198ecf90",
+      "published_sha256": "74d8903a664c907c59402f2e20db7c6a568644779f962e9bdc14916d198ecf90"
+    },
+    {
+      "path": "crossmodal-sar-urban-generated.png",
+      "page": 19,
+      "figure": 10,
+      "row": "c",
+      "column": 10,
+      "pdf_image_xref": 541,
+      "native_dimensions": [
+        256,
+        256
+      ],
+      "pdf_rect_points": [
+        514.4648,
+        173.0904,
+        561.866,
+        220.4917
+      ],
+      "orientation": "None; PNG bytes returned by PyMuPDF extract_image are unchanged.",
+      "extracted_sha256": "23acffd01796cc0b563c13cbbeb7258ebd1c1fea4b52ecbb131759151d96ddd2",
+      "published_sha256": "23acffd01796cc0b563c13cbbeb7258ebd1c1fea4b52ecbb131759151d96ddd2"
+    },
+    {
+      "path": "crossmodal-nir-urban-input.png",
+      "page": 20,
+      "figure": 11,
+      "row": "a",
+      "column": 1,
+      "pdf_image_xref": 578,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        60.9859,
+        242.8814,
+        109.1711,
+        291.0666
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "a83b639fea26e9900e7b8f6960b2f24a81909ab4309a61c10ba4768594494d74",
+      "published_sha256": "d5bb776168668090d7028032c71afe15fcd2b6341683420560d4c3360fb11404"
+    },
+    {
+      "path": "crossmodal-nir-urban-truth.png",
+      "page": 20,
+      "figure": 11,
+      "row": "a",
+      "column": 2,
+      "pdf_image_xref": 579,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        111.3394,
+        242.8814,
+        159.5246,
+        291.0666
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "bb1b80c57d931c5a39e220f02cd64cd915737a7b77712ae6e8b465ce49ca0591",
+      "published_sha256": "f6eff2919e18b26b18581208a9aaf3d1c5920ae0fc7996c83d544a72980e82b2"
+    },
+    {
+      "path": "crossmodal-nir-urban-generated.png",
+      "page": 20,
+      "figure": 11,
+      "row": "a",
+      "column": 10,
+      "pdf_image_xref": 587,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        514.1677,
+        242.8814,
+        562.3528,
+        291.0666
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "fbe5b0e091570a8379c71824ae510f52dc1bafcb53a5f40e7e80a52665c22f0a",
+      "published_sha256": "1b22158479fed87cea15ccc3deee4361c0e8d3130678e257dcc55fc9a541f803"
+    },
+    {
+      "path": "crossmodal-nir-fields-input.png",
+      "page": 20,
+      "figure": 11,
+      "row": "d",
+      "column": 1,
+      "pdf_image_xref": 608,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        60.9859,
+        393.942,
+        109.1711,
+        442.1272
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "9b679d51c8ead3fb7699a2f670d4cccb0cbd1b7bf66aad78af2098584c398eab",
+      "published_sha256": "12c0e9dbc39dbba2338452942f71135b77afa0a9ba6f2cdbc4a462633c3301c7"
+    },
+    {
+      "path": "crossmodal-nir-fields-truth.png",
+      "page": 20,
+      "figure": 11,
+      "row": "d",
+      "column": 2,
+      "pdf_image_xref": 609,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        111.3394,
+        393.942,
+        159.5246,
+        442.1272
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "b058b1a2e09b4a1c9ab4b59b8f33d1c1c75e5763c7cfe938f61643920d0abb43",
+      "published_sha256": "1d91529b1e80b42c6211540b4115ca33a588ca79e0c6210bfc3f8d057ace0e2b"
+    },
+    {
+      "path": "crossmodal-nir-fields-generated.png",
+      "page": 20,
+      "figure": 11,
+      "row": "d",
+      "column": 10,
+      "pdf_image_xref": 617,
+      "native_dimensions": [
+        512,
+        512
+      ],
+      "pdf_rect_points": [
+        514.1677,
+        393.942,
+        562.3528,
+        442.1272
+      ],
+      "orientation": "Vertical flip to follow the PDF image display matrix; pixel permutation only.",
+      "extracted_sha256": "c76f87c733e58c32c3a160c403e19cec243db928d51a0e7da8dea0e31890e106",
+      "published_sha256": "2d5a3590d412b56735f3ce54f52b0794ef080e513e24ede920937e20ad552bfc"
+    }
+  ]
+}

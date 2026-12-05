@@ -10,7 +10,7 @@ native dimensions. Labels use HTML text, except in the exported prediction figur
 
 - Website media: [revision `a994b0b`](https://github.com/AICyberTeam/Ringmo-World/tree/a994b0b7c0b2c0c2223781bbf8435bda4b8bb0c7).
 - Temporal source and earlier crops: [revision `f01ea07`](https://github.com/AICyberTeam/Ringmo-World/tree/f01ea07265d0aac14756758acefbed700734bad6).
-- Cross-modal source figures: [revision `8c9d7f1`](https://github.com/AICyberTeam/RingmoWorld/tree/8c9d7f156eb0fa0d4a83dd3d6334cd1230f0a60e/modules/terraworld/docs/figures).
+- Archived cross-modal comparison figures: [revision `8c9d7f1`](https://github.com/AICyberTeam/RingmoWorld/tree/8c9d7f156eb0fa0d4a83dd3d6334cd1230f0a60e/modules/terraworld/docs/figures).
 
 ## Images used in the README
 
@@ -25,8 +25,8 @@ Paths in this table are relative to the repository root.
 | `assets/interpolation-t1.png` through `interpolation-t5.png` | Short-term sequence from `static/images/temporal-completion-source-frame.png`; observed endpoints and generated intermediate frames |
 | `assets/urban-expansion-t1.png` through `urban-expansion-t5.png` | Long-term sequence from the same temporal source |
 | `assets/future-prediction-en.png`, `assets/future-prediction-zh.png` | Rendered from the same source coordinates and sequence layout as the website, with English or Chinese labels |
-| `static/images/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | The website's SAR-to-optical examples, from `modules/terraworld/docs/figures/sar-to-optical.png` |
-| `static/images/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | The website's NIR-to-optical examples, from `modules/terraworld/docs/figures/nir-to-optical.png` |
+| `static/images/cases/crossmodal/crossmodal-sar-{harbor,urban}-{input,generated,truth}.png` | Native 256 × 256 image objects from the author-supplied TerraWorld manuscript, p. 19, Figure 10, rows (a) and (c) |
+| `static/images/cases/crossmodal/crossmodal-nir-{urban,fields}-{input,generated,truth}.png` | Native 512 × 512 image objects from the same manuscript, p. 20, Figure 11, rows (a) and (d), oriented to match the PDF page |
 | `static/images/insertion-{960,2596,2069,1992}-{before,after}.png` | Four original 512 × 512 before/after pairs supplied by the project authors, in the same case order as the website |
 
 The latest Image Completion, Cross-season Generation, and Super-resolution
@@ -76,3 +76,5 @@ examples listed above.
 Research media retain the rights of their respective owners. See the
 [website attribution notice](../THIRD_PARTY_NOTICES.md) and
 [licenses and attribution](../docs/licenses.md).
+
+Cross-modal image extraction and hashes are documented in [cross-modal sources](../static/images/cases/crossmodal/README.md). No resampling or generated detail is used.
