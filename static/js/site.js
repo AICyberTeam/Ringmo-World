@@ -38,38 +38,37 @@ function renderPapers() {
     article.append(details); parent.append(article);
   }
 }
-let currentModality = 'sar';
-function renderCrossmodal(modality = currentModality) {
-  currentModality = modality;
+function renderCrossmodal() {
   const panel = $('#crossmodal-panel'); panel.replaceChildren();
-  panel.setAttribute('aria-labelledby', 'crossmodal-tab-' + modality);
-  all('[data-crossmodal]').forEach(tab => {
-    const active = tab.dataset.crossmodal === modality;
-    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
-  });
-  const table = el('table', 'crossmodal-table');
-  const head = el('thead'), header = el('tr');
-  header.append(el('th', 'crossmodal-row-label', ''));
-  [t('crossmodal.' + modality + 'Input'), t('crossmodal.generated'), t('crossmodal.truth')].forEach(label => {
-    const cell = el('th', '', label); cell.scope = 'col'; header.append(cell);
-  });
-  head.append(header); table.append(head);
-  const body = el('tbody');
-  const scenes = modality === 'sar' ? ['harbor', 'urban'] : ['urban', 'fields'];
-  for (const name of scenes) {
-    const row = el('tr'), label = el('th', 'crossmodal-row-label', t('crossmodal.' + name)); label.scope = 'row'; row.append(label);
-    for (const type of ['input', 'generated', 'truth']) {
-      const cell = el('td'), image = el('img');
-      image.src = 'static/images/crossmodal-' + modality + '-' + name + '-' + type + '.png';
-      const key = type === 'input' ? modality + 'Input' : type;
-      image.alt = t('crossmodal.' + name) + ' · ' + t('crossmodal.' + key);
-      image.width = modality === 'sar' ? 137 : 140; image.height = image.width;
-      image.loading = 'lazy'; image.decoding = 'async';
-      cell.append(image); row.append(cell);
+  for (const modality of ['sar', 'nir']) {
+    const group = el('div', 'crossmodal-group');
+    const title = el('h4', '', t('crossmodal.' + modality));
+    title.id = 'crossmodal-title-' + modality;
+    const table = el('table', 'crossmodal-table');
+    table.setAttribute('aria-labelledby', title.id);
+    const head = el('thead'), header = el('tr');
+    header.append(el('th', 'crossmodal-row-label', ''));
+    [t('crossmodal.' + modality + 'Input'), t('crossmodal.generated'), t('crossmodal.truth')].forEach(label => {
+      const cell = el('th', '', label); cell.scope = 'col'; header.append(cell);
+    });
+    head.append(header); table.append(head);
+    const body = el('tbody');
+    const scenes = modality === 'sar' ? ['harbor', 'urban'] : ['urban', 'fields'];
+    for (const name of scenes) {
+      const row = el('tr'), label = el('th', 'crossmodal-row-label', t('crossmodal.' + name)); label.scope = 'row'; row.append(label);
+      for (const type of ['input', 'generated', 'truth']) {
+        const cell = el('td'), image = el('img');
+        image.src = 'static/images/crossmodal-' + modality + '-' + name + '-' + type + '.png';
+        const key = type === 'input' ? modality + 'Input' : type;
+        image.alt = t('crossmodal.' + name) + ' · ' + t('crossmodal.' + key);
+        image.width = modality === 'sar' ? 137 : 140; image.height = image.width;
+        image.loading = 'lazy'; image.decoding = 'async';
+        cell.append(image); row.append(cell);
+      }
+      body.append(row);
     }
-    body.append(row);
+    table.append(body); group.append(title, table); panel.append(group);
   }
-  table.append(body); panel.append(table);
 }
 function setCase(index) {
   currentCase = index;
@@ -192,25 +191,6 @@ videos.forEach(config => {
 all('[data-retry]').forEach(button => button.addEventListener('click', () => {
   $('[data-play="' + button.dataset.retry + '"]').click();
 }));
-const scene = $('#synthesis-figure'), sceneButton = $('#toggle-scene');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let sceneVisible = false, scenePaused = reducedMotion.matches, scenePlaying = false;
-function updateScene() {
-  scenePlaying = sceneVisible && !scenePaused && !document.hidden;
-  const src = scenePlaying ? content.media.sceneAnimation : content.media.scenePoster;
-  if (scene.getAttribute('src') !== src) scene.src = src;
-  sceneButton.textContent = t(scenePlaying ? 'ui.pauseAnimation' : 'ui.playAnimation');
-  sceneButton.setAttribute('aria-pressed', String(scenePlaying));
-}
-sceneButton.addEventListener('click', () => { scenePaused = !scenePaused; updateScene(); });
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    sceneVisible = entries.some(entry => entry.isIntersecting); updateScene();
-  }, {threshold: 0.05});
-  observer.observe(scene);
-} else { sceneVisible = true; }
-document.addEventListener('visibilitychange', updateScene);
-reducedMotion.addEventListener('change', event => { if (event.matches) scenePaused = true; updateScene(); });
 function setLanguage(next) {
   lang = next; document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
   try { localStorage.setItem('ringmo-world-language-v2', lang); } catch (_) {}
@@ -221,14 +201,15 @@ function setLanguage(next) {
   all('[data-zoom-target]').forEach(button => button.setAttribute('aria-label', t('ui.enlarge')));
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
-  renderPapers(); renderCrossmodal(); setCase(currentCase); updateVideos(); updateScene();
+  renderPapers(); renderCrossmodal(); setCase(currentCase); updateVideos();
   window.renderTemporalFigures?.(lang);
   document.title = lang === 'zh' ? 'RingMoWorld · 时空世界模型' : 'RingMoWorld';
 }
 all('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-all('[data-crossmodal]').forEach(button => button.addEventListener('click', () => renderCrossmodal(button.dataset.crossmodal)));
 all('[data-case]').forEach(button => button.addEventListener('click', () => setCase(Number(button.dataset.case))));
-$('#reveal').addEventListener('input', event => $('#comparison').style.setProperty('--split', event.target.value + '%'));
+all('.comparison input[type=range]').forEach(slider => {
+  slider.addEventListener('input', () => slider.closest('.comparison').style.setProperty('--split', slider.value + '%'));
+});
 all('[data-temporal]').forEach(button => button.addEventListener('click', () => {
   all('[data-temporal]').forEach(tab => {
     const active = tab === button; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;

@@ -44,24 +44,20 @@ window.RINGMO_CONTENT = {
   },
   "synthesis": {
     "title": {
-      "en": "Scene Generation",
-      "zh": "场景生成"
+      "en": "Multi-condition Generation",
+      "zh": "多条件生成"
     },
     "body": {
       "en": "Specify the target, scene, time, resolution, and modality to generate the required observations.",
       "zh": "按目标、场景、时相、分辨率和模态组织生成需求。"
     },
     "caption": {
-      "en": "An example: object insertion across scenes",
-      "zh": "跨场景目标插入示例"
-    },
-    "alt": {
-      "en": "Aircraft insertion and appearance harmonization in a remote-sensing scene",
-      "zh": "遥感场景中的飞机目标插入与外观融合示例"
+      "en": "Object Insertion",
+      "zh": "目标插入"
     },
     "conditionsTitle": {
-      "en": "Generation under Multiple Conditions",
-      "zh": "多条件生成"
+      "en": "Condition Combinations",
+      "zh": "条件组合"
     },
     "objects": {
       "en": "200 object instances",
@@ -94,6 +90,26 @@ window.RINGMO_CONTENT = {
     "scaleBody": {
       "en": "About two weeks on one server with 8 A100 GPUs, for the condition combinations shown.",
       "zh": "按上述条件组合，单台 8 卡 A100 服务器约两周可完成生成。"
+    },
+    "beforeLabel": {
+      "en": "No target",
+      "zh": "没有目标"
+    },
+    "afterLabel": {
+      "en": "Inserted aircraft",
+      "zh": "插入飞机"
+    },
+    "beforeAlt": {
+      "en": "The empty apron before aircraft insertion",
+      "zh": "插入前没有目标的停机坪"
+    },
+    "afterAlt": {
+      "en": "The same apron after aircraft insertion",
+      "zh": "同一停机坪插入飞机后的结果"
+    },
+    "reveal": {
+      "en": "Compare before and after aircraft insertion",
+      "zh": "拖动对比没有目标与插入飞机的场景"
     }
   },
   "hefei": {
@@ -279,14 +295,6 @@ window.RINGMO_CONTENT = {
       "en": "Open video",
       "zh": "打开视频"
     },
-    "playAnimation": {
-      "en": "Play animation",
-      "zh": "播放动画"
-    },
-    "pauseAnimation": {
-      "en": "Pause animation",
-      "zh": "暂停动画"
-    },
     "publicationPending": {
       "en": "Link after publication",
       "zh": "正式发表后更新链接"
@@ -303,10 +311,6 @@ window.RINGMO_CONTENT = {
       "en": "Earth from space",
       "zh": "太空视角下的地球"
     },
-    "templateCredit": {
-      "en": "Website template:",
-      "zh": "网页模板："
-    },
     "overviewLabel": {
       "en": "RingMoWorld overview in English",
       "zh": "RingMoWorld 概览视频（中文）"
@@ -322,10 +326,6 @@ window.RINGMO_CONTENT = {
     "figure": {
       "en": "Research figure",
       "zh": "研究图像"
-    },
-    "overviewQuality": {
-      "en": "Original quality · English",
-      "zh": "原版画质 · 中文"
     },
     "openOriginal": {
       "en": "Open original video",
@@ -353,9 +353,7 @@ window.RINGMO_CONTENT = {
     "hefeiPoster": {
       "en": "static/images/hefei-poster-en.jpg",
       "zh": "static/images/hefei-poster.jpg"
-    },
-    "sceneAnimation": "static/images/scene-generation.gif",
-    "scenePoster": "static/images/scene-generation-poster.jpg"
+    }
   },
   "capabilities": {
     "title": {
@@ -375,8 +373,8 @@ window.RINGMO_CONTENT = {
       "zh": "补全缺失时刻，预测未来影像。"
     },
     "synthesis": {
-      "en": "Generate scenes under specified target and observation conditions.",
-      "zh": "按目标、场景与观测条件生成数据。"
+      "en": "Generate data under specified target, scene, time, resolution, and modality conditions.",
+      "zh": "按目标、场景、时相、分辨率与模态生成数据。"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -399,12 +397,12 @@ window.RINGMO_CONTENT = {
       "zh": "由 SAR、近红外观测生成可见光影像。"
     },
     "detectionTitle": {
-      "en": "Detection & Recognition",
-      "zh": "检测与识别"
+      "en": "Training Data Augmentation",
+      "zh": "补充训练样本"
     },
     "detection": {
-      "en": "Use generated samples to improve learning from limited real data.",
-      "zh": "补充训练样本，提升小样本检测识别精度。"
+      "en": "Improve few-shot detection and recognition accuracy.",
+      "zh": "提升小样本检测识别精度"
     }
   },
   "crossmodal": {

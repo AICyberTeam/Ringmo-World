@@ -14,8 +14,9 @@ English is the default language; the language control remembers the visitor's ch
 
 The showcase follows the research capabilities rather than individual papers:
 
-- Data generation: image completion, cross-modal generation, temporal modeling, and scene generation.
-- Applications: detection and recognition, followed by urban 3D reconstruction.
+- Data generation: image completion, temporal modeling, and multi-condition generation.
+  The multi-condition section includes both SAR-to-optical and near-infrared-to-optical examples.
+- Applications: training data augmentation, followed by urban 3D reconstruction.
 - Publications: a compact reference list; full titles expand on demand.
 - Outlook: one sentence about moving from on-demand data generation to on-demand geographic knowledge.
 
@@ -62,9 +63,16 @@ and 4 modalities. Their product is 1,200,000 combinations. The production estima
 supplied film and report is about two weeks on one server with eight A100 GPUs;
 the website retains that hardware and estimate context.
 
-The existing scene-generation GIF is the object-insertion example at 124–130.75 s,
-cropped to remove embedded text. HTML supplies its caption. It complements the broader
-multi-condition example.
+The aircraft insertion slider uses a genuine before/after pair from the supplied
+`PDA__Camera_ready_(2).pdf`, page 4, Figure 2. Embedded images xref 54 (background)
+and xref 61 (output) are 512×512 pixels. Both are cropped to the identical rectangle
+`(0,152,224,408)`, producing `aircraft-insertion-before.png` and
+`aircraft-insertion-after.png` at 224×256 pixels. The crop includes the newly inserted
+aircraft and excludes the aircraft already present elsewhere in the original scene.
+The paper's red result annotation is retained. No object removal, retouching, or
+synthetic replacement is applied. The original background and output are aligned.
+The older scene-generation GIF remains archived; it showed appearance harmonization
+of an already inserted aircraft and is no longer used as the insertion comparison.
 
 ### Cross-modal generation
 
@@ -73,8 +81,8 @@ Sources from the authors' TerraWorld repository:
 - https://github.com/lisheyu972/terraworld/blob/main/docs/figures/sar-to-optical.png
 - https://github.com/lisheyu972/terraworld/blob/main/docs/figures/nir-to-optical.png
 
-The website shows two examples for each modality, with input, generated optical, and
-observed optical images. `crossmodal-sar-*` crops are 137×137 pixels and `crossmodal-nir-*`
+The website shows both modalities side by side within multi-condition generation, with
+two examples per modality and input, generated optical, and observed optical images. `crossmodal-sar-*` crops are 137×137 pixels and `crossmodal-nir-*`
 crops are 140×140 pixels. Display size is capped at 140 pixels.
 
 Crop coordinates are `(left, top, right, bottom)`:
