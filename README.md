@@ -5,13 +5,13 @@
 Aerospace Information Research Institute, Chinese Academy of Sciences<br>
 National Key Laboratory of Target Cognition and Application Technology
 
-[Project page](https://aicyberteam.github.io/ringmo-world/) · [Overview video](https://aicyberteam.github.io/ringmo-world/#overview) · [Quick Start](docs/quickstart.md) · [简体中文](README_zh.md)
+[Project page](https://aicyberteam.github.io/Ringmo-World/) · [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) · [Quick Start](docs/quickstart.md) · [简体中文](README_zh.md)
 
-RingMoWorld is a spatiotemporal world modeling framework for generating remote-sensing data on demand, turning sparse Earth observations into continuous data.
+RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It combines representation learning and task-specific generative models, each with its corresponding implementation and weights, to turn sparse Earth observations into continuous data.
 
-<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMoWorld overview video"></a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMoWorld overview video"></a></p>
 
-<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/#overview">Watch overview video</a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview">Watch overview video</a></p>
 
 | Capability | Tasks |
 | --- | --- |
@@ -24,11 +24,11 @@ RingMoWorld is a spatiotemporal world modeling framework for generating remote-s
 Recover missing regions from partial observations across different scenes and mask patterns.
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="Image Completion: masked input"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Image Completion: generated result"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Image Completion: ground truth"></td></tr>
 </table>
 
-[View comparisons](https://aicyberteam.github.io/ringmo-world/#spatial) · [Run Image Completion](docs/quickstart.md#image-completion)
+[View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) · [Run Image Completion](docs/quickstart.md#image-completion)
 
 ## Temporal Modeling
 
@@ -52,7 +52,7 @@ Observations at t₁ and t₅ guide the generation of the three intermediate fra
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="Long-term urban expansion, t1, Observed"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="Long-term urban expansion, t2, Generated"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="Long-term urban expansion, t3, Generated"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="Long-term urban expansion, t4, Generated"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="Long-term urban expansion, t5, Observed"></td></tr>
 </table>
 
-[View animation](https://aicyberteam.github.io/ringmo-world/#temporal-completion) · [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
+[View animation](https://aicyberteam.github.io/Ringmo-World/#temporal-completion) · [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
 
 ### Future Prediction
 
@@ -60,18 +60,32 @@ Four observed frames at t₀–t₃ provide the input for predicting t₄–t₇
 
 <p align="center"><img src="assets/future-prediction-en.png" width="800" alt="Future Prediction: observed inputs t0 to t3, RingMoWorld predictions t4 to t7, and ground truth at t4 to t7"></p>
 
-[View method comparisons](https://aicyberteam.github.io/ringmo-world/#temporal-prediction) · [Run Future Prediction](docs/quickstart.md#future-prediction)
+[View method comparisons](https://aicyberteam.github.io/Ringmo-World/#temporal-prediction) · [Run Future Prediction](docs/quickstart.md#future-prediction)
 
 ### Cross-season Generation
 
 Generate the summer appearance of the same area from a winter observation.
 
 <table width="800" align="center">
-    <tr><th align="center">Input<br>Winter</th><th align="center">RingMoWorld<br>Summer</th><th align="center">Ground truth<br>Summer</th></tr>
+    <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Ground truth<br>Summer</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
 </table>
 
-[View seasonal examples](https://aicyberteam.github.io/ringmo-world/#seasonal) · [Cross-season Generation implementation](docs/quickstart.md#cross-season-generation)
+[View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) · [Cross-season Generation implementation](docs/quickstart.md#cross-season-generation)
+
+<details>
+<summary>Quantitative results</summary>
+
+SSL4EO-S12 test-set results: 2,000 image pairs covering 12 seasonal transition directions.
+
+| Metric | TerraWorld |
+| --- | ---: |
+| FID ↓ | 29.7877 |
+| LPIPS ↓ | 0.2983 |
+
+Source: [TerraWorld](docs/citations.md#terraworld), Table VI, p. 13. [Evaluation protocol](docs/results.md#cross-season-generation).
+
+</details>
 
 ## Multi-condition Generation
 
@@ -82,14 +96,28 @@ Generate observations for a specified resolution, modality, or object placement.
 Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales, with high-resolution observations of the same area for comparison.
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
     <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
 </table>
 
-[View super-resolution examples](https://aicyberteam.github.io/ringmo-world/#superresolution) · [Run Super-resolution](docs/quickstart.md#super-resolution)
+[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) · [Run Super-resolution](docs/quickstart.md#super-resolution)
+
+<details>
+<summary>Quantitative results</summary>
+
+AID test-set results: 2,000 images with low-resolution inputs produced by bicubic downsampling.
+
+| Scale | PSNR ↑ (dB) | SSIM ↑ |
+| --- | ---: | ---: |
+| ×2 | 35.2288 | 0.9268 |
+| ×4 | 29.4586 | 0.7944 |
+
+Source: [TerraWorld](docs/citations.md#terraworld), Table VIII, p. 15. The PSNR-Y and SSIM-Y labels on the project page describe individual examples. [Evaluation protocol and metric definitions](docs/results.md#super-resolution).
+
+</details>
 
 ### Cross-modal Generation
 
@@ -97,14 +125,14 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 <table width="800" align="center">
     <tr><th colspan="3" align="center">SAR → Optical</th><th colspan="3" align="center">NIR → Optical</th></tr>
-    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><td colspan="3" align="center">Harbor</td><td colspan="3" align="center">Urban area</td></tr>
     <tr><td align="center"><img src="static/images/crossmodal-sar-harbor-input.png" width="108" alt="Harbor · Input"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-generated.png" width="108" alt="Harbor · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-truth.png" width="108" alt="Harbor · Ground truth"></td><td align="center"><img src="static/images/crossmodal-nir-urban-input.png" width="108" alt="Urban area · Input"></td><td align="center"><img src="static/images/crossmodal-nir-urban-generated.png" width="108" alt="Urban area · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-urban-truth.png" width="108" alt="Urban area · Ground truth"></td></tr>
     <tr><td colspan="3" align="center">Urban area</td><td colspan="3" align="center">Farmland</td></tr>
     <tr><td align="center"><img src="static/images/crossmodal-sar-urban-input.png" width="108" alt="Urban area · Input"></td><td align="center"><img src="static/images/crossmodal-sar-urban-generated.png" width="108" alt="Urban area · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-urban-truth.png" width="108" alt="Urban area · Ground truth"></td><td align="center"><img src="static/images/crossmodal-nir-fields-input.png" width="108" alt="Farmland · Input"></td><td align="center"><img src="static/images/crossmodal-nir-fields-generated.png" width="108" alt="Farmland · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-fields-truth.png" width="108" alt="Farmland · Ground truth"></td></tr>
 </table>
 
-[View comparisons](https://aicyberteam.github.io/ringmo-world/#crossmodal) · [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) · [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png) · [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
+[View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) · [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) · [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png) · [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
 
 ### Object Insertion
 
@@ -119,15 +147,15 @@ Control the placement and pose of a reference object. Its appearance adapts to t
     <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="170" alt="Case 3 · Before"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="170" alt="Case 3 · After"></td><td align="center"><img src="static/images/insertion-1992-before.png" width="170" alt="Case 4 · Before"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="170" alt="Case 4 · After"></td></tr>
 </table>
 
-[Compare before and after](https://aicyberteam.github.io/ringmo-world/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
+[Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
 
-Generated observations support [downstream applications](https://aicyberteam.github.io/ringmo-world/#applications), including training data augmentation and [Hefei 3D reconstruction](https://aicyberteam.github.io/ringmo-world/#hefei). The [framework](https://aicyberteam.github.io/ringmo-world/#framework) connects these tasks within the project.
+Generated observations support [downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications), including training data augmentation and [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei). The [framework](https://aicyberteam.github.io/Ringmo-World/#framework) connects these tasks within the project.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/AICyberTeam/ringmo-world.git
-cd ringmo-world
+git clone https://github.com/AICyberTeam/Ringmo-World.git
+cd Ringmo-World
 ```
 
 Follow the [Quick Start guide](docs/quickstart.md) for task-specific setup and inference. Model checkpoints and input formats are described in [Models and data](docs/models.md).

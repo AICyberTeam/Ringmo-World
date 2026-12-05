@@ -5,13 +5,13 @@
 中国科学院空天信息创新研究院<br>
 目标认知与应用技术国家级重点实验室
 
-[项目主页](https://aicyberteam.github.io/ringmo-world/?lang=zh) · [总览视频](https://aicyberteam.github.io/ringmo-world/?lang=zh#overview) · [快速开始](docs/quickstart.md) · [English](README.md)
+[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) · [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) · [快速开始](docs/quickstart.md) · [English](README.md)
 
-RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从稀疏遥感观测中生成所需数据，支撑遥感数据由离散走向连续。
+RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集成时空表征与多种生成模型。各任务采用对应的模型与权重，从稀疏观测中生成所需数据，支撑遥感数据由离散走向连续。
 
-<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMoWorld 总览视频"></a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMoWorld 总览视频"></a></p>
 
-<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/?lang=zh#overview">播放总览视频</a></p>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview">播放总览视频</a></p>
 
 | 能力分类 | 具体任务 |
 | --- | --- |
@@ -24,11 +24,11 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 从局部观测中补全缺失区域，展示不同场景与遮挡形态下的生成效果。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">RingMoWorld</th><th align="center">实测影像</th></tr>
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="影像补全：缺失区域输入"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="影像补全：生成结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="影像补全：实测影像"></td></tr>
 </table>
 
-[查看方法对比](https://aicyberteam.github.io/ringmo-world/?lang=zh#spatial) · [运行影像补全](docs/quickstart.md#image-completion)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) · [运行影像补全](docs/quickstart.md#image-completion)
 
 ## 时序建模
 
@@ -52,7 +52,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
 </table>
 
-[查看插帧动画](https://aicyberteam.github.io/ringmo-world/?lang=zh#temporal-completion) · [运行时序插帧](docs/quickstart.md#temporal-interpolation)
+[查看插帧动画](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) · [运行时序插帧](docs/quickstart.md#temporal-interpolation)
 
 ### 未来预测
 
@@ -60,18 +60,32 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 
 <p align="center"><img src="assets/future-prediction-zh.png" width="800" alt="未来预测：t0至t3的输入观测、t4至t7的RingMoWorld预测与对应时刻的实测影像"></p>
 
-[查看方法对比](https://aicyberteam.github.io/ringmo-world/?lang=zh#temporal-prediction) · [运行未来预测](docs/quickstart.md#future-prediction)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-prediction) · [运行未来预测](docs/quickstart.md#future-prediction)
 
 ### 跨季节生成
 
 以冬季观测为条件，生成同一区域的夏季场景外观。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像<br>冬季</th><th align="center">RingMoWorld<br>夏季</th><th align="center">实测影像<br>夏季</th></tr>
+    <tr><th align="center">输入影像<br>冬季</th><th align="center">生成结果<br>夏季</th><th align="center">实测影像<br>夏季</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
 </table>
 
-[查看跨季节案例](https://aicyberteam.github.io/ringmo-world/?lang=zh#seasonal) · [跨季节生成实现说明](docs/quickstart.md#cross-season-generation)
+[查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) · [跨季节生成实现说明](docs/quickstart.md#cross-season-generation)
+
+<details>
+<summary>定量结果</summary>
+
+SSL4EO-S12 测试集结果：2,000 对影像，覆盖 12 个季节转换方向。
+
+| 指标 | TerraWorld |
+| --- | ---: |
+| FID ↓ | 29.7877 |
+| LPIPS ↓ | 0.2983 |
+
+来源：[TerraWorld](docs/citations.md#terraworld)，表 VI，第 13 页。[测试设置](docs/results.md#cross-season-generation)。
+
+</details>
 
 ## 多条件生成
 
@@ -82,14 +96,28 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 以低分辨率影像为输入，分别进行 ×2 与 ×4 超分辨率生成，并与同一区域的高分辨率实测影像对比。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">RingMoWorld</th><th align="center">实测影像</th></tr>
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
     <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
     <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
 </table>
 
-[查看超分辨率案例](https://aicyberteam.github.io/ringmo-world/?lang=zh#superresolution) · [运行超分辨率](docs/quickstart.md#super-resolution)
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) · [运行超分辨率](docs/quickstart.md#super-resolution)
+
+<details>
+<summary>定量结果</summary>
+
+AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样构建。
+
+| 倍率 | PSNR ↑（dB） | SSIM ↑ |
+| --- | ---: | ---: |
+| ×2 | 35.2288 | 0.9268 |
+| ×4 | 29.4586 | 0.7944 |
+
+来源：[TerraWorld](docs/citations.md#terraworld)，表 VIII，第 15 页。网页案例中的 PSNR-Y、SSIM-Y 为对应单张影像的数值。[测试设置与指标口径](docs/results.md#super-resolution)。
+
+</details>
 
 ### 跨模态生成
 
@@ -97,14 +125,14 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 
 <table width="800" align="center">
     <tr><th colspan="3" align="center">SAR → 光学</th><th colspan="3" align="center">近红外 → 光学</th></tr>
-    <tr><th align="center">输入影像</th><th align="center">RingMoWorld</th><th align="center">实测影像</th><th align="center">输入影像</th><th align="center">RingMoWorld</th><th align="center">实测影像</th></tr>
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
     <tr><td colspan="3" align="center">港口码头</td><td colspan="3" align="center">城市场景</td></tr>
     <tr><td align="center"><img src="static/images/crossmodal-sar-harbor-input.png" width="108" alt="港口码头 · 输入影像"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-generated.png" width="108" alt="港口码头 · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-truth.png" width="108" alt="港口码头 · 实测影像"></td><td align="center"><img src="static/images/crossmodal-nir-urban-input.png" width="108" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/crossmodal-nir-urban-generated.png" width="108" alt="城市场景 · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-urban-truth.png" width="108" alt="城市场景 · 实测影像"></td></tr>
     <tr><td colspan="3" align="center">城市场景</td><td colspan="3" align="center">农田</td></tr>
     <tr><td align="center"><img src="static/images/crossmodal-sar-urban-input.png" width="108" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/crossmodal-sar-urban-generated.png" width="108" alt="城市场景 · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-urban-truth.png" width="108" alt="城市场景 · 实测影像"></td><td align="center"><img src="static/images/crossmodal-nir-fields-input.png" width="108" alt="农田 · 输入影像"></td><td align="center"><img src="static/images/crossmodal-nir-fields-generated.png" width="108" alt="农田 · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-fields-truth.png" width="108" alt="农田 · 实测影像"></td></tr>
 </table>
 
-[查看方法对比](https://aicyberteam.github.io/ringmo-world/?lang=zh#crossmodal) · [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
 ### 目标插入
 
@@ -119,15 +147,15 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
     <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="170" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="170" alt="案例 3 · 插入后"></td><td align="center"><img src="static/images/insertion-1992-before.png" width="170" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="170" alt="案例 4 · 插入后"></td></tr>
 </table>
 
-[拖动查看插入前后](https://aicyberteam.github.io/ringmo-world/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
+[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
 
-生成观测用于[下游应用](https://aicyberteam.github.io/ringmo-world/?lang=zh#applications)，补充训练样本并支持[合肥三维重建](https://aicyberteam.github.io/ringmo-world/?lang=zh#hefei)。各项任务的联系见[整体框架](https://aicyberteam.github.io/ringmo-world/?lang=zh#framework)。
+生成观测用于[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications)，补充训练样本并支持[合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)。各项任务的联系见[整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)。
 
 ## 快速开始
 
 ```bash
-git clone https://github.com/AICyberTeam/ringmo-world.git
-cd ringmo-world
+git clone https://github.com/AICyberTeam/Ringmo-World.git
+cd Ringmo-World
 ```
 
 [快速开始指南](docs/quickstart.md)提供各项任务的环境配置与推理步骤。所需模型权重和输入格式见[模型与数据](docs/models.md)。

@@ -1,7 +1,7 @@
 # RingMoWorld project website
 
-Bilingual project showcase at https://aicyberteam.github.io/ringmo-world/.
-Research code: https://github.com/AICyberTeam/ringmo-world.
+Bilingual project showcase at https://aicyberteam.github.io/Ringmo-World/.
+Research code: https://github.com/AICyberTeam/Ringmo-World.
 
 ## Run locally
 
@@ -29,14 +29,23 @@ comparison controls, media playback, and the paper list. Temporal figures use
 `static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
 The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
 Curated image galleries use `static/js/case-data.js`, `static/js/case-galleries.js`,
-and `static/css/case-galleries.css`. Language changes retain the selected case and
-super-resolution factor. On phones, generated images and ground truth remain
-side by side, with the input directly below. Each image can be enlarged.
-The main figure presents all seven generation capabilities together, with interpolation shown
-once. Method details identify the TerraWorld, RingMoWorld temporal, and PDA implementations
+and `static/css/case-galleries.css`. The default view uses a draggable input/result
+divider with ground truth alongside it; a side-by-side view is also available.
+Each case occupies one carousel page, with arrows, progress, swipe navigation,
+and keyboard controls. The comparison slider handles its own drag gestures.
+Language and view changes retain the case, divider position, and super-resolution
+factor. On phones, the default comparison and ground truth stack vertically.
+Each source image can be enlarged.
+The overview and main figure identify RingMoWorld as a framework of task-specific
+models and checkpoints. The figure presents all seven generation capabilities together,
+with interpolation shown once. Method details identify the TerraWorld, WR/WG, and PDA implementations
 in a collapsed disclosure. The figure does not imply shared weights, joint training, or a
 serial pipeline between components. On narrow screens, inputs stack and capability labels
 wrap into two columns.
+
+Cross-season Generation and Super-resolution have collapsed quantitative-results
+tables. Their TerraWorld test-set results and evaluation protocols are recorded
+in [results.md](results.md), separately from the supplied single-image PSNR-Y / SSIM-Y values.
 
 Temporal Interpolation and Future Prediction are both visible without selecting a tab. Interpolation
 automatically loops when visible and its images have loaded; a pause control remains

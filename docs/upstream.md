@@ -1,6 +1,6 @@
 # Source history
 
-The three projects were imported into the original code repository as ordinary source directories using subtree merges. Code and the project website are now maintained together at `AICyberTeam/ringmo-world`. The original commits and author information remain in the [original code repository history](https://github.com/AICyberTeam/RingmoWorld/commits/3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9). Each imported directory initially matches the source tree below, including its file modes, licenses, and notices.
+The three projects were imported into the original code repository as ordinary source directories using subtree merges. Code and the project website are now maintained together at `AICyberTeam/Ringmo-World`. The original commits and author information remain in the [original code repository history](https://github.com/AICyberTeam/RingmoWorld/commits/3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9). Each imported directory initially matches the source tree below, including its file modes, licenses, and notices.
 
 | Module | Original repository | Imported commit | Directory | Files |
 | --- | --- | --- | --- | --- |
@@ -35,4 +35,7 @@ See [licenses](licenses.md) for code provenance and terms, and [citations](citat
 
 The website repository now includes the complete code snapshot from [revision `3ea4cee`](https://github.com/AICyberTeam/RingmoWorld/tree/3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9). All three `modules/` directories, file modes, and license notices are copied unchanged. The original code repository retains its complete commit history; its README directs new users to this unified repository.
 
-GitHub Pages continues to serve `index.html` and `static/` from the repository root at the existing project URL. Website maintenance notes are in [website.md](website.md).
+GitHub Pages serves `index.html` and `static/` from the repository root at
+https://aicyberteam.github.io/Ringmo-World/. The repository's display name and
+canonical URL use `Ringmo-World`; the earlier lowercase Pages path is no longer
+served. Website maintenance notes are in [website.md](website.md).

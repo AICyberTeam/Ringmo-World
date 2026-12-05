@@ -18,19 +18,28 @@ stated scope. The source records below identify the remaining license material.
 
 ### RingMo-World
 
-The [original NOTICE](../modules/ringmoworld/NOTICE) records:
+Component and upstream license records, alongside the retained
+[original NOTICE](../modules/ringmoworld/NOTICE):
 
 - **I-JEPA**, adapted from [Meta's source repository](https://github.com/facebookresearch/ijepa),
   under CC BY-NC 4.0. Its original license remains in
   `modules/ringmoworld/external/ijepa/LICENSE`.
-- **CogVideoX-Fun / VideoX-Fun**, an external dependency from
-  [Alibaba PAI](https://github.com/aigc-apps/VideoX-Fun), identified there as
-  Apache License 2.0. The module includes a training overlay and installation
-  instructions for a separately obtained checkout.
-- **CogVideoX-Fun model weights**, covered by their model-specific terms rather
-  than this repository's integration documents. The original README links the
-  [model repository](https://huggingface.co/alibaba-pai/CogVideoX-Fun-V1.1-2b-InP)
-  and the [CogVideoX model license](https://huggingface.co/THUDM/CogVideoX-2b/blob/main/LICENSE).
+- **CogVideoX-Fun / VideoX-Fun**, from
+  [Alibaba PAI](https://github.com/aigc-apps/VideoX-Fun), under Apache License 2.0.
+  The included [training overlay](../modules/ringmoworld/external/cogvideox_fun_training/README.md)
+  records upstream revision `6c39567168`, patches to training and dataset files,
+  and additional implementation files. The full upstream checkout is obtained
+  separately. Its [license at that revision](https://github.com/aigc-apps/VideoX-Fun/blob/6c39567168/LICENSE)
+  is retained in [third-party/VIDEOX-FUN-LICENSE.txt](../third-party/VIDEOX-FUN-LICENSE.txt)
+  for the upstream portions used by the overlay. The overlay README and diff
+  files record the modifications.
+- **CogVideoX-Fun model weights** follow the terms of the selected model and
+  revision. The linked [2B model card](https://huggingface.co/alibaba-pai/CogVideoX-Fun-V1.1-2b-InP)
+  identifies the CogVideoX-2B Transformer and VAE as Apache 2.0 and separately
+  identifies the 5B Transformer's CogVideoX license. Check the files and terms
+  accompanying the exact downloaded revision. The original component NOTICE
+  remains as an imported source record; its general reference to the CogVideoX
+  model license does not distinguish these model variants.
 
 ### TerraWorld
 
@@ -63,6 +72,14 @@ The original `generation/LICENSE.md` is preserved with the imported code.
 Datasets, base-model weights, and LoRA checkpoints are obtained separately; their
 terms are not changed by the consolidation.
 
+## Repository-specific files
+
+The root LICENSE is a component index. An explicit license scope for original
+integration scripts and documentation, including `scripts/render_prediction_figure.cjs`,
+has not yet been recorded. The existing website-template terms continue to apply
+to the corresponding adaptations. This inventory does not assign new terms to
+files whose licensing scope remains unresolved.
+
 ## Outstanding license records
 
 The following records remain to be completed by the relevant maintainers:
@@ -75,6 +92,9 @@ The following records remain to be completed by the relevant maintainers:
    bundled SAM3 source and SegEarth-OV-3-derived code.
 4. The license and distribution terms for each task checkpoint when a checkpoint
    is added to the release's download list.
+5. The copyright ownership, file scope, and intended license for original
+   integration scripts and documentation not covered by the existing component
+   or website-template terms.
 
 Preserve existing notices when these records are completed. Record any new
 license decision against its specific files and revision.

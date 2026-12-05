@@ -22,6 +22,12 @@ RingMo-World
   Inc. and affiliates. The original NOTICE also records the external
   CogVideoX-Fun / VideoX-Fun dependency from Alibaba PAI and separate model terms.
 
+  The included temporal-training overlay records VideoX-Fun revision 6c39567168
+  as its upstream baseline. Its upstream Apache License 2.0 text is retained in
+  third-party/VIDEOX-FUN-LICENSE.txt. The overlay README and diff files describe
+  the modifications. Model-specific licensing clarifications are recorded in
+  docs/licenses.md without replacing the imported component NOTICE.
+
 TerraWorld
   Imported into: modules/terraworld/
   Source: https://github.com/lisheyu972/terraworld

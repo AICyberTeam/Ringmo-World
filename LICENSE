@@ -22,6 +22,13 @@ PDA++ — generation
   License: Apache License 2.0
   License text: modules/pda_plus/generation/LICENSE.md
 
+CogVideoX-Fun / VideoX-Fun upstream portions used by the temporal training overlay
+  License: Apache License 2.0
+  Source revision: 6c39567168
+  License text: third-party/VIDEOX-FUN-LICENSE.txt
+  Modifications and source mapping:
+  modules/ringmoworld/external/cogvideox_fun_training/README.md
+
 The licenses above apply within the scope of their respective components and
 notices. Third-party material retains its applicable original terms and
 attribution. License-scope and source records for other components are recorded

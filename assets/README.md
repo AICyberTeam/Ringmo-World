@@ -1,15 +1,15 @@
 # Research media
 
 The English and Chinese READMEs use the same research examples as the
-[project website](https://aicyberteam.github.io/ringmo-world/). Most images are
+[project website](https://aicyberteam.github.io/Ringmo-World/). Most images are
 referenced directly from `static/images/`; temporal thumbnails are retained here.
 Comparison tables share an 800-pixel layout, with each image scaled within its
 native dimensions. Labels use HTML text, except in the exported prediction figure.
 
 ## Source revisions
 
-- Website media: [revision `a994b0b`](https://github.com/AICyberTeam/ringmo-world/tree/a994b0b7c0b2c0c2223781bbf8435bda4b8bb0c7).
-- Temporal source and earlier crops: [revision `f01ea07`](https://github.com/AICyberTeam/ringmo-world/tree/f01ea07265d0aac14756758acefbed700734bad6).
+- Website media: [revision `a994b0b`](https://github.com/AICyberTeam/Ringmo-World/tree/a994b0b7c0b2c0c2223781bbf8435bda4b8bb0c7).
+- Temporal source and earlier crops: [revision `f01ea07`](https://github.com/AICyberTeam/Ringmo-World/tree/f01ea07265d0aac14756758acefbed700734bad6).
 - Cross-modal source figures: [revision `8c9d7f1`](https://github.com/AICyberTeam/RingmoWorld/tree/8c9d7f156eb0fa0d4a83dd3d6334cd1230f0a60e/modules/terraworld/docs/figures).
 
 ## Images used in the README

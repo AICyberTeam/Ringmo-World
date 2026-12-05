@@ -1,6 +1,6 @@
 # Quick Start
 
-The task groups and names below match the [project page](https://aicyberteam.github.io/ringmo-world/) and [README](../README.md). Prepare the files listed in [Models and data](models.md), then follow the task entry point.
+The task groups and names below match the [project page](https://aicyberteam.github.io/Ringmo-World/) and [README](../README.md). Prepare the files listed in [Models and data](models.md), then follow the task entry point.
 
 | Category | Tasks |
 | --- | --- |
@@ -11,8 +11,8 @@ The task groups and names below match the [project page](https://aicyberteam.git
 ## Get the code
 
 ```bash
-git clone https://github.com/AICyberTeam/ringmo-world.git
-cd ringmo-world
+git clone https://github.com/AICyberTeam/Ringmo-World.git
+cd Ringmo-World
 export RINGMOWORLD_REPO="$(pwd)"
 ```
 

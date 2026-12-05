@@ -1,6 +1,6 @@
 # Models and Data
 
-Prepare the checkpoints and inputs for the task names used in the [project page](https://aicyberteam.github.io/ringmo-world/), [README](../README.md), and [Quick Start](quickstart.md). Download base models from their original publishers and follow the terms on each model card.
+Prepare the checkpoints and inputs for the task names used in the [project page](https://aicyberteam.github.io/Ringmo-World/), [README](../README.md), and [Quick Start](quickstart.md). Download base models from their original publishers and follow the terms on each model card.
 
 ## Project checkpoints
 

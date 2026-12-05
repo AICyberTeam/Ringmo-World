@@ -26,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMoWorld is a spatiotemporal world modeling framework for generating remote-sensing data on demand, turning sparse Earth observations into continuous data.",
-      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从稀疏遥感观测中生成所需数据，支撑遥感数据由离散走向连续。"
+      "en": "RingMoWorld is a spatiotemporal world modeling framework for on-demand remote sensing data generation. It combines representation learning and task-specific generative models, each with its corresponding implementation and weights, to turn sparse Earth observations into continuous data.",
+      "zh": "RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集成时空表征与多种生成模型。各任务采用对应的模型与权重，从稀疏观测中生成所需数据，支撑遥感数据由离散走向连续。"
     }
   },
   "spatial": {
@@ -571,8 +571,8 @@ window.RINGMO_CONTENT = {
       "zh": "时相、分辨率、模态、目标与位置"
     },
     "modelLabel": {
-      "en": "Spatiotemporal World Modeling Framework",
-      "zh": "时空世界模型框架"
+      "en": "Task-specific models and checkpoints",
+      "zh": "各任务使用对应模型与权重"
     },
     "completion": {
       "en": "Image Completion",
@@ -620,15 +620,23 @@ window.RINGMO_CONTENT = {
     },
     "conditionDetails": {
       "en": "TerraWorld uses reference imagery and task conditions to support image completion, super-resolution, cross-modal generation, temporal interpolation, and cross-season generation.",
-      "zh": "TerraWorld 利用参考影像与任务条件生成所需观测，支持空间补全、超分辨率、跨模态生成、插帧及跨季节生成。"
+      "zh": "TerraWorld 根据参考影像和目标观测条件，支持影像补全、超分辨率、跨模态生成、时序插帧及跨季节生成。"
     },
     "temporalDetails": {
-      "en": "The RingMoWorld temporal component learns spatiotemporal representations with the WR-Model and uses the WG-Model for temporal interpolation and future prediction.",
-      "zh": "RingMoWorld 的时序组件通过 WR-Model 学习时空表征，由 WG-Model 完成时序插帧与后续变化预测。"
+      "en": "The WR/WG component introduced in the RingMo-World paper learns spatiotemporal representations with WR-Model and uses WG-Model for sequence interpolation and future prediction.",
+      "zh": "RingMo-World 论文提出的 WR/WG 组件通过 WR-Model 学习时空表征，由 WG-Model 完成序列插帧与未来预测。"
     },
     "objectDetails": {
       "en": "The PDA methods plan object placement from the reference object and scene conditions, then insert the object and harmonize its appearance with the scene.",
       "zh": "PDA 系列方法根据参考目标与场景条件规划插入位置，通过目标插入与外观融合构建指定场景。"
+    },
+    "name": {
+      "en": "RingMoWorld Framework",
+      "zh": "RingMoWorld 框架"
+    },
+    "body": {
+      "en": "The framework brings together spatiotemporal representation, conditional generation, and object insertion to produce remote sensing data on demand.",
+      "zh": "框架组织时空表征、条件生成和目标插入等技术组件，围绕稀疏观测与生成需求提供所需的遥感数据。"
     }
   },
   "seasonal": {
@@ -649,6 +657,44 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Recover finer spatial detail at ×2 and ×4 resolution.",
       "zh": "通过 ×2 与 ×4 超分辨率生成，恢复更精细的空间细节。"
+    }
+  },
+  "results": {
+    "title": {
+      "en": "Quantitative results",
+      "zh": "论文定量结果"
+    },
+    "metric": {
+      "en": "Metric",
+      "zh": "指标"
+    },
+    "value": {
+      "en": "Reported result",
+      "zh": "论文结果"
+    },
+    "scale": {
+      "en": "Scale",
+      "zh": "倍率"
+    },
+    "seasonalCaption": {
+      "en": "Cross-season Generation · TerraWorld",
+      "zh": "跨季节生成 · TerraWorld"
+    },
+    "seasonalProtocol": {
+      "en": "SSL4EO-S12 · 2,000 held-out image pairs across 12 seasonal directions. TerraWorld, Table VI.",
+      "zh": "SSL4EO-S12 · 2,000 对测试影像，覆盖 12 个季节转换方向。结果见 TerraWorld 表 VI。"
+    },
+    "srCaption": {
+      "en": "Super-resolution · TerraWorld",
+      "zh": "超分辨率 · TerraWorld"
+    },
+    "srProtocol": {
+      "en": "AID · 2,000 test images with bicubic downsampling. TerraWorld, Table VIII.",
+      "zh": "AID · 2,000 张测试影像，采用 bicubic 下采样。结果见 TerraWorld 表 VIII。"
+    },
+    "srScope": {
+      "en": "Test-set results; the PSNR-Y / SSIM-Y values above belong to the selected example.",
+      "zh": "这里列出测试集结果；上方 PSNR-Y／SSIM-Y 对应当前单张案例。"
     }
   }
 };
