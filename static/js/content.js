@@ -370,6 +370,10 @@ window.RINGMO_CONTENT = {
     "retryVideo": {
       "en": "Retry playback",
       "zh": "重新播放"
+    },
+    "codeLicense": {
+      "en": "Code license: CC BY-NC 4.0",
+      "zh": "代码许可：CC BY-NC 4.0"
     }
   },
   "media": {
