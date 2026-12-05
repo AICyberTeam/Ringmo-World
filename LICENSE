@@ -29,6 +29,18 @@ CogVideoX-Fun / VideoX-Fun upstream portions used by the temporal training overl
   Modifications and source mapping:
   modules/ringmoworld/external/cogvideox_fun_training/README.md
 
+OminiControl upstream portions retained in TerraWorld
+  License: Apache License 2.0
+  Verified comparison revision: 21e7d8203ffb609c470a0719494e147097ae562f
+  License text: third-party/OMINICONTROL-LICENSE.txt
+  Exact matches and modified source: third-party/OMINICONTROL-SOURCE.md
+
+Meta SAM3 original materials bundled with PDA++ planning
+  License: SAM License, last updated November 19, 2025
+  License text: modules/pda_plus/Plan/sam3/LICENSE
+  Source correspondence and separately unresolved SegEarth additions:
+  third-party/SAM3-SEG-EARTH-SOURCE.md
+
 The licenses above apply within the scope of their respective components and
 notices. Third-party material retains its applicable original terms and
 attribution. License-scope and source records for other components are recorded

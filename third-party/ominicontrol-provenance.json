@@ -1,0 +1,215 @@
+{
+  "reference_commit": "21e7d8203ffb609c470a0719494e147097ae562f",
+  "files": [
+    {
+      "path": "modules/terraworld/super_resolution/LICENSE",
+      "reference_path": "LICENSE",
+      "upstream_blob": "7b2de994465d5d0c1f37fc6aecd065f8849ed2d8",
+      "local_blob": "7b2de994465d5d0c1f37fc6aecd065f8849ed2d8",
+      "exact_match": true
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/train_custom.py",
+      "reference_path": "omini/train_flux/train_custom.py",
+      "upstream_blob": "0450ea5d602776c1229b87dbb96e0169de325213",
+      "local_blob": "0450ea5d602776c1229b87dbb96e0169de325213",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "CustomDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/train_custom.py",
+      "reference_path": "omini/train_flux/train_custom.py",
+      "upstream_blob": "0450ea5d602776c1229b87dbb96e0169de325213",
+      "local_blob": "0450ea5d602776c1229b87dbb96e0169de325213",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "CustomDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/train_multi_condition.py",
+      "reference_path": "omini/train_flux/train_multi_condition.py",
+      "upstream_blob": "73dde88b31ade48e8c9f0b7980b5e2219bfc116d",
+      "local_blob": "73dde88b31ade48e8c9f0b7980b5e2219bfc116d",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "ImageMultiConditionDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/train_multi_condition.py",
+      "reference_path": "omini/train_flux/train_multi_condition.py",
+      "upstream_blob": "73dde88b31ade48e8c9f0b7980b5e2219bfc116d",
+      "local_blob": "73dde88b31ade48e8c9f0b7980b5e2219bfc116d",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "ImageMultiConditionDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/train_spatial_alignment.py",
+      "reference_path": "omini/train_flux/train_spatial_alignment.py",
+      "upstream_blob": "5ffd4573a3f0e670ebef6fa587223ae38644772e",
+      "local_blob": "5ffd4573a3f0e670ebef6fa587223ae38644772e",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "ImageConditionDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/train_spatial_alignment.py",
+      "reference_path": "omini/train_flux/train_spatial_alignment.py",
+      "upstream_blob": "5ffd4573a3f0e670ebef6fa587223ae38644772e",
+      "local_blob": "5ffd4573a3f0e670ebef6fa587223ae38644772e",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "ImageConditionDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/train_subject.py",
+      "reference_path": "omini/train_flux/train_subject.py",
+      "upstream_blob": "033edfa92edd4a80d5a58e81abb36a28f13f862c",
+      "local_blob": "033edfa92edd4a80d5a58e81abb36a28f13f862c",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "Subject200KDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/train_subject.py",
+      "reference_path": "omini/train_flux/train_subject.py",
+      "upstream_blob": "033edfa92edd4a80d5a58e81abb36a28f13f862c",
+      "local_blob": "033edfa92edd4a80d5a58e81abb36a28f13f862c",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "Subject200KDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/train_token_integration.py",
+      "reference_path": "omini/train_flux/train_token_integration.py",
+      "upstream_blob": "6dd315ec0cc983376aea9edf9a4b06537cbb539e",
+      "local_blob": "6dd315ec0cc983376aea9edf9a4b06537cbb539e",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "TokenIntergrationDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/train_token_integration.py",
+      "reference_path": "omini/train_flux/train_token_integration.py",
+      "upstream_blob": "6dd315ec0cc983376aea9edf9a4b06537cbb539e",
+      "local_blob": "6dd315ec0cc983376aea9edf9a4b06537cbb539e",
+      "exact_match": true,
+      "unchanged_top_level_definitions": [
+        "TokenIntergrationDataset",
+        "test_function",
+        "main"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/pipeline/flux_omini.py",
+      "reference_path": "omini/pipeline/flux_omini.py",
+      "upstream_blob": "f5bdda84ef7d1f4a1dabc59f0c0e59dd26215a93",
+      "local_blob": "864b82cdd7d4eb84b14daa459a24ffaff4a32b3a",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "seed_everything",
+        "clip_hidden_states",
+        "convert_to_condition"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/pipeline/flux_omini.py",
+      "reference_path": "omini/pipeline/flux_omini.py",
+      "upstream_blob": "f5bdda84ef7d1f4a1dabc59f0c0e59dd26215a93",
+      "local_blob": "e4a6b404b194b7f0aa676b446f63262166b4c4f4",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "seed_everything",
+        "clip_hidden_states",
+        "convert_to_condition"
+      ]
+    },
+    {
+      "path": "modules/terraworld/super_resolution/omini/pipeline/flux_omini.py",
+      "reference_path": "omini/pipeline/flux_omini.py",
+      "upstream_blob": "f5bdda84ef7d1f4a1dabc59f0c0e59dd26215a93",
+      "local_blob": "6772e250446972d3c08b467c81e3f4568301e18f",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "seed_everything",
+        "clip_hidden_states",
+        "encode_images",
+        "convert_to_condition",
+        "Condition"
+      ]
+    },
+    {
+      "path": "modules/terraworld/translation/omini/train_flux/trainer.py",
+      "reference_path": "omini/train_flux/trainer.py",
+      "upstream_blob": "3dc06da7cd16b36cd9003778b565ff429c7db025",
+      "local_blob": "43b8092c1ab661ddca139c36fe6a3cb38e9fb58c",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "get_rank",
+        "get_config",
+        "init_wandb"
+      ]
+    },
+    {
+      "path": "modules/terraworld/inpaint/omini/train_flux/trainer.py",
+      "reference_path": "omini/train_flux/trainer.py",
+      "upstream_blob": "3dc06da7cd16b36cd9003778b565ff429c7db025",
+      "local_blob": "cd81364f6675505773c642bc6c86670011f4c2c4",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "get_rank",
+        "get_config",
+        "init_wandb"
+      ]
+    },
+    {
+      "path": "modules/terraworld/super_resolution/omini/train_flux/trainer.py",
+      "reference_path": "omini/train_flux/trainer.py",
+      "upstream_blob": "3dc06da7cd16b36cd9003778b565ff429c7db025",
+      "local_blob": "18e42e71a50f5e322321049dd63f36b23767351d",
+      "exact_match": false,
+      "unchanged_top_level_definitions": [
+        "get_rank",
+        "init_wandb"
+      ]
+    }
+  ],
+  "upstream_repository": "Yuanshi9815/OminiControl",
+  "comparison_date": "2026-12-05",
+  "reference_role": "Verified comparison revision; the exact historical fork point is not established.",
+  "license": {
+    "name": "Apache License 2.0",
+    "path": "third-party/OMINICONTROL-LICENSE.txt",
+    "upstream_path": "LICENSE",
+    "blob": "7b2de994465d5d0c1f37fc6aecd065f8849ed2d8"
+  },
+  "definition_comparison": "Python AST equality for top-level functions/classes, excluding source positions. This identifies matching definitions and does not establish an exhaustive license boundary."
+}

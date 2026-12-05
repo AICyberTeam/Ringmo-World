@@ -35,9 +35,15 @@ TerraWorld
   Retained license file: modules/terraworld/super_resolution/LICENSE
 
   The retained file contains Apache License 2.0 text and the original attribution
-  Copyright [2024] [Zhenxiong Tan]. The imported source contains no root license
-  file. The scope of other TerraWorld code is recorded as awaiting clarification
-  in docs/licenses.md.
+  Copyright [2024] [Zhenxiong Tan]. Its bytes match OminiControl's upstream
+  LICENSE. Ten translation/inpainting training examples are exact copies of
+  Yuanshi9815/OminiControl revision 21e7d8203ffb609c470a0719494e147097ae562f;
+  the corresponding pipelines and trainers contain modified implementations.
+  The complete upstream license is also retained in
+  third-party/OMINICONTROL-LICENSE.txt, and file-level correspondence is recorded
+  in third-party/OMINICONTROL-SOURCE.md. This comparison revision is not a claim
+  about the historical fork point. The imported TerraWorld source has no root
+  license; the scope for task-specific additions remains to be recorded.
 
 PDA++
   Imported into: modules/pda_plus/
@@ -47,8 +53,14 @@ PDA++
 
   The planning README acknowledges SegEarth-OV-3 from Earth Insights and
   identifies bundled SAM3 source from Meta. Existing copyright headers remain
-  with that source. The SAM3 package metadata references a LICENSE file that is
-  absent from the imported tree; see docs/licenses.md for the outstanding record.
+  with that source. Meta's SAM License supplied with the matched original
+  materials is restored in modules/pda_plus/Plan/sam3/LICENSE. An inaccurate MIT
+  package classifier has been removed without changing build or dependency
+  settings. The exact source correspondence, including eight SegEarth-modified
+  SAM3 files and the separate adapter, is recorded in
+  third-party/SAM3-SEG-EARTH-SOURCE.md. Permission and applicable terms for those
+  SegEarth additions remain to be confirmed; restoring Meta's license does not
+  supply that separate grant.
 
   The generation README acknowledges Black Forest Labs' FLUX.2 implementation.
   Its Apache License 2.0 text remains at the retained location above. The imported

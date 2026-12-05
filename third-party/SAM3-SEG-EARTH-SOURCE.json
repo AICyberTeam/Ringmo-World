@@ -1,0 +1,1498 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-05",
+  "purpose": "Source and license evidence only; this record does not grant rights to SegEarth-OV-3 additions or resolve their license.",
+  "local_prefix": "modules/pda_plus/Plan/sam3",
+  "imported_pda_plus": {
+    "repository": "https://github.com/lisheyu972/PDA_PLUS",
+    "commit": "8513861c97150fabb498df1656e170bcdb08ff0e"
+  },
+  "segearth": {
+    "repository": "https://github.com/earth-insights/SegEarth-OV-3",
+    "first_commit": "8832935c15f70f0616f30afea2ee9418f9236051",
+    "first_root_tree": "b070cfa8b130a686ed48820e276eec1cfc5a8155",
+    "audited_head": "87e5cc18c8bc9c0b4713b975587281ac1c97c79a",
+    "audited_head_root_tree": "ede606af73273e931c9be3c3ddcb212f88c2029d",
+    "sam3_tree": "68b1c68e0301c5a1f82e682dadcff6872ab847d8",
+    "reachable_commits_checked": 21,
+    "distinct_readme_blobs_checked": 17,
+    "sam3_file_count": 175,
+    "sam3_same_tree_at_all_checked_commits": true,
+    "license_record": "No LICENSE, LICENCE, NOTICE, COPYING or COPYRIGHT named file was found in the 21 checked trees, and no license grant was found in their README versions. Exact historical checkout selected by PDA++ is not recorded."
+  },
+  "meta": {
+    "repository": "https://github.com/facebookresearch/sam3",
+    "comparison_commit": "e0e2968a179fdab2ec6ad497320bae4a4e297a02",
+    "comparison_root_tree": "51f05ad7c9ec4b98975e449a02f9bd5d69636e93",
+    "identical_files": 167,
+    "modified_files": 8,
+    "not_bundled": [
+      "sam3/train/data/__init__.py",
+      "sam3/train/data/coco_json_loaders.py",
+      "sam3/train/data/collator.py",
+      "sam3/train/data/sam3_image_dataset.py",
+      "sam3/train/data/sam3_video_dataset.py",
+      "sam3/train/data/torch_dataset.py"
+    ],
+    "scope": "Comparison baseline, not a claimed exact full-directory import commit; package files were supplied via SegEarth-OV-3."
+  },
+  "restored_license": {
+    "upstream_path": "LICENSE",
+    "source_commit": "e0e2968a179fdab2ec6ad497320bae4a4e297a02",
+    "first_commit": "a13e358df479a80938c8bfed0e0754bea8fdb277",
+    "verified_head": "31cb7e624e4fe95301b1be1d4e809111593d2e45",
+    "git_blob": "00030caa37d1d1714b2eb0d7f55c50c5805ed4ce",
+    "bytes": 7353,
+    "local_path": "modules/pda_plus/Plan/sam3/LICENSE",
+    "title": "SAM License",
+    "document_date": "2025-11-19",
+    "license_path_history_entries": 1,
+    "source_url": "https://github.com/facebookresearch/sam3/blob/e0e2968a179fdab2ec6ad497320bae4a4e297a02/LICENSE",
+    "scope": "Retained terms for Meta SAM Materials; no separate grant from SegEarth contributors is established by restoring this file."
+  },
+  "packaging_metadata": {
+    "local_path": "modules/pda_plus/Plan/sam3/pyproject.toml",
+    "upstream_path": "pyproject.toml",
+    "upstream_commit": "5eb25fb54b70ec0cb16f949289053be091e16705",
+    "upstream_root_tree": "3b965c76bc29ab48176889a36393d5f2d9e7a6f5",
+    "imported_git_blob": "9df1b678079348544ba585fe293533d063dd81b8",
+    "upstream_git_blob": "9df1b678079348544ba585fe293533d063dd81b8",
+    "corrected_git_blob": "79a97ea4b4bfbdcd7677cd820f538721f718ffd2",
+    "imported_match": "identical",
+    "repository_change": "Removed only the inaccurate License :: OSI Approved :: MIT License classifier. Preserved license = {file = \"LICENSE\"} and all dependency/build metadata."
+  },
+  "adapter": {
+    "local_path": "modules/pda_plus/Plan/segearthov3_segmentor.py",
+    "imported_git_blob": "531065676f872d7dd6f6a7b7aa4ef4f7a0aad2da",
+    "upstream_path": "segearthov3_segmentor.py",
+    "exact_match": false,
+    "exact_import_commit": "not recorded",
+    "upstream_versions": [
+      {
+        "commit": "8832935c15f70f0616f30afea2ee9418f9236051",
+        "git_blob": "797544a161d2cbc68d5794fe84d9976d432a274b"
+      },
+      {
+        "commit": "46fc8d9f08d70fae6aac32a17b5c897a855a87dd",
+        "git_blob": "618cfa153dd22038801b8cb6a4aff448b999a20e"
+      },
+      {
+        "commit": "3d40b29f189efa5d6d8b8a634e2e6279bda102f7",
+        "git_blob": "126e634d10eb6d17f05281dde3ebdb4765da2636"
+      },
+      {
+        "commit": "7bb134d6145d4d0fb7b2d89852417187d3e53356",
+        "git_blob": "7b991fb32306c7dadc62216c5359b4849b6455fc"
+      }
+    ],
+    "license_status": "No explicit license grant found in the checked upstream records."
+  },
+  "batch_adapter_caller": {
+    "local_path": "modules/pda_plus/Plan/batch_Seg_AAP.py",
+    "imported_git_blob": "b4dea4fa1215ea5dcc850dd4f9159fa79833ec0c",
+    "segearth_match": "No corresponding file was found in the 21 checked SegEarth trees; it imports the local SegEarth adapter.",
+    "license_status": "Remains within the PDA++ planning license-scope gap; this record does not assign authorship or a license."
+  },
+  "files": [
+    {
+      "relative_path": "__init__.py",
+      "imported_git_blob": "14270a6fdbd0198784934a0399f7a19b7405c65a",
+      "segearth_git_blob": "14270a6fdbd0198784934a0399f7a19b7405c65a",
+      "meta_path": "sam3/__init__.py",
+      "meta_git_blob": "14270a6fdbd0198784934a0399f7a19b7405c65a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/agent/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/agent_core.py",
+      "imported_git_blob": "f0016c7ca668b651b09a609d518432ff6307867a",
+      "segearth_git_blob": "f0016c7ca668b651b09a609d518432ff6307867a",
+      "meta_path": "sam3/agent/agent_core.py",
+      "meta_git_blob": "f0016c7ca668b651b09a609d518432ff6307867a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/client_llm.py",
+      "imported_git_blob": "85e513c4c90aeb32cf596f04d94eb7ee7867bedd",
+      "segearth_git_blob": "85e513c4c90aeb32cf596f04d94eb7ee7867bedd",
+      "meta_path": "sam3/agent/client_llm.py",
+      "meta_git_blob": "85e513c4c90aeb32cf596f04d94eb7ee7867bedd",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/client_sam3.py",
+      "imported_git_blob": "d2f64b7713589104ca815824396f2599768e4ec4",
+      "segearth_git_blob": "d2f64b7713589104ca815824396f2599768e4ec4",
+      "meta_path": "sam3/agent/client_sam3.py",
+      "meta_git_blob": "d2f64b7713589104ca815824396f2599768e4ec4",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/agent/helpers/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/boxes.py",
+      "imported_git_blob": "6cfef58b843281363ac6cb5994d203f972221836",
+      "segearth_git_blob": "6cfef58b843281363ac6cb5994d203f972221836",
+      "meta_path": "sam3/agent/helpers/boxes.py",
+      "meta_git_blob": "6cfef58b843281363ac6cb5994d203f972221836",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/color_map.py",
+      "imported_git_blob": "1ea1b29b37231819549cacea0d815c5ffda118c9",
+      "segearth_git_blob": "1ea1b29b37231819549cacea0d815c5ffda118c9",
+      "meta_path": "sam3/agent/helpers/color_map.py",
+      "meta_git_blob": "1ea1b29b37231819549cacea0d815c5ffda118c9",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/keypoints.py",
+      "imported_git_blob": "040810fd0a7c1e693175d3cf8eee2a5951ff4cab",
+      "segearth_git_blob": "040810fd0a7c1e693175d3cf8eee2a5951ff4cab",
+      "meta_path": "sam3/agent/helpers/keypoints.py",
+      "meta_git_blob": "040810fd0a7c1e693175d3cf8eee2a5951ff4cab",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/mask_overlap_removal.py",
+      "imported_git_blob": "386706d0ea0773ef61a0011aa926a72cd0dddd21",
+      "segearth_git_blob": "386706d0ea0773ef61a0011aa926a72cd0dddd21",
+      "meta_path": "sam3/agent/helpers/mask_overlap_removal.py",
+      "meta_git_blob": "386706d0ea0773ef61a0011aa926a72cd0dddd21",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/masks.py",
+      "imported_git_blob": "dc78140fa7528b3d1e093522a3de96313dad3ddc",
+      "segearth_git_blob": "dc78140fa7528b3d1e093522a3de96313dad3ddc",
+      "meta_path": "sam3/agent/helpers/masks.py",
+      "meta_git_blob": "dc78140fa7528b3d1e093522a3de96313dad3ddc",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/memory.py",
+      "imported_git_blob": "5d51f1b0b1a1ba7008304973d5c631d001ae3c85",
+      "segearth_git_blob": "5d51f1b0b1a1ba7008304973d5c631d001ae3c85",
+      "meta_path": "sam3/agent/helpers/memory.py",
+      "meta_git_blob": "5d51f1b0b1a1ba7008304973d5c631d001ae3c85",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/rle.py",
+      "imported_git_blob": "277be79b3d762f4f5dd10f01639c3fb4cc8af956",
+      "segearth_git_blob": "277be79b3d762f4f5dd10f01639c3fb4cc8af956",
+      "meta_path": "sam3/agent/helpers/rle.py",
+      "meta_git_blob": "277be79b3d762f4f5dd10f01639c3fb4cc8af956",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/roi_align.py",
+      "imported_git_blob": "640f8534594670b5622ada5980569b1833ecc1be",
+      "segearth_git_blob": "640f8534594670b5622ada5980569b1833ecc1be",
+      "meta_path": "sam3/agent/helpers/roi_align.py",
+      "meta_git_blob": "640f8534594670b5622ada5980569b1833ecc1be",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/rotated_boxes.py",
+      "imported_git_blob": "151a96f6628f9947aeea3ac0b85d8303a4d4294f",
+      "segearth_git_blob": "151a96f6628f9947aeea3ac0b85d8303a4d4294f",
+      "meta_path": "sam3/agent/helpers/rotated_boxes.py",
+      "meta_git_blob": "151a96f6628f9947aeea3ac0b85d8303a4d4294f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/som_utils.py",
+      "imported_git_blob": "0ca96d66210f0c0af8dd28c39f6d011b644b7ae0",
+      "segearth_git_blob": "0ca96d66210f0c0af8dd28c39f6d011b644b7ae0",
+      "meta_path": "sam3/agent/helpers/som_utils.py",
+      "meta_git_blob": "0ca96d66210f0c0af8dd28c39f6d011b644b7ae0",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/visualizer.py",
+      "imported_git_blob": "3e134d3dcf98feea736926ab2d8748a3e061c69b",
+      "segearth_git_blob": "3e134d3dcf98feea736926ab2d8748a3e061c69b",
+      "meta_path": "sam3/agent/helpers/visualizer.py",
+      "meta_git_blob": "3e134d3dcf98feea736926ab2d8748a3e061c69b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/helpers/zoom_in.py",
+      "imported_git_blob": "dc60700e58c9d4319cfdfa90876bca92fd9aa1a6",
+      "segearth_git_blob": "dc60700e58c9d4319cfdfa90876bca92fd9aa1a6",
+      "meta_path": "sam3/agent/helpers/zoom_in.py",
+      "meta_git_blob": "dc60700e58c9d4319cfdfa90876bca92fd9aa1a6",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/inference.py",
+      "imported_git_blob": "0aac1165121ce3abac5d6e49225e3fdbddfa08b1",
+      "segearth_git_blob": "0aac1165121ce3abac5d6e49225e3fdbddfa08b1",
+      "meta_path": "sam3/agent/inference.py",
+      "meta_git_blob": "0aac1165121ce3abac5d6e49225e3fdbddfa08b1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/system_prompts/system_prompt.txt",
+      "imported_git_blob": "a1a6915cb16dc0d7dc3377ad58764d4cf49be34c",
+      "segearth_git_blob": "a1a6915cb16dc0d7dc3377ad58764d4cf49be34c",
+      "meta_path": "sam3/agent/system_prompts/system_prompt.txt",
+      "meta_git_blob": "a1a6915cb16dc0d7dc3377ad58764d4cf49be34c",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/system_prompts/system_prompt_iterative_checking.txt",
+      "imported_git_blob": "f6f9b881dbf4390984f5c9d60a2a8cfd8e6520c8",
+      "segearth_git_blob": "f6f9b881dbf4390984f5c9d60a2a8cfd8e6520c8",
+      "meta_path": "sam3/agent/system_prompts/system_prompt_iterative_checking.txt",
+      "meta_git_blob": "f6f9b881dbf4390984f5c9d60a2a8cfd8e6520c8",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "agent/viz.py",
+      "imported_git_blob": "286d823718d83489136356a34f27c64a49bdaf37",
+      "segearth_git_blob": "286d823718d83489136356a34f27c64a49bdaf37",
+      "meta_path": "sam3/agent/viz.py",
+      "meta_git_blob": "286d823718d83489136356a34f27c64a49bdaf37",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "assets/bpe_simple_vocab_16e6.txt.gz",
+      "imported_git_blob": "7b5088a527f720063f044eb928eee315f63b2fc0",
+      "segearth_git_blob": "7b5088a527f720063f044eb928eee315f63b2fc0",
+      "meta_path": "assets/bpe_simple_vocab_16e6.txt.gz",
+      "meta_git_blob": "7b5088a527f720063f044eb928eee315f63b2fc0",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/eval/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/cgf1_eval.py",
+      "imported_git_blob": "6a0d59f5ffb47eacc13d40c5b0d3e2ff0a8919df",
+      "segearth_git_blob": "6a0d59f5ffb47eacc13d40c5b0d3e2ff0a8919df",
+      "meta_path": "sam3/eval/cgf1_eval.py",
+      "meta_git_blob": "6a0d59f5ffb47eacc13d40c5b0d3e2ff0a8919df",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/coco_eval.py",
+      "imported_git_blob": "167f8ef770d2009c2aee0352822528c09a1a9cad",
+      "segearth_git_blob": "167f8ef770d2009c2aee0352822528c09a1a9cad",
+      "meta_path": "sam3/eval/coco_eval.py",
+      "meta_git_blob": "167f8ef770d2009c2aee0352822528c09a1a9cad",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/coco_eval_offline.py",
+      "imported_git_blob": "7b072285c22af89d9466eb60bcbfac817af2139a",
+      "segearth_git_blob": "7b072285c22af89d9466eb60bcbfac817af2139a",
+      "meta_path": "sam3/eval/coco_eval_offline.py",
+      "meta_git_blob": "7b072285c22af89d9466eb60bcbfac817af2139a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/coco_reindex.py",
+      "imported_git_blob": "49cd94429d0bd6d6b23e6a732028922ae5b17c38",
+      "segearth_git_blob": "49cd94429d0bd6d6b23e6a732028922ae5b17c38",
+      "meta_path": "sam3/eval/coco_reindex.py",
+      "meta_git_blob": "49cd94429d0bd6d6b23e6a732028922ae5b17c38",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/coco_writer.py",
+      "imported_git_blob": "5134e63c39532a56a2744fd8b18e74a29959c399",
+      "segearth_git_blob": "5134e63c39532a56a2744fd8b18e74a29959c399",
+      "meta_path": "sam3/eval/coco_writer.py",
+      "meta_git_blob": "5134e63c39532a56a2744fd8b18e74a29959c399",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/conversion_util.py",
+      "imported_git_blob": "68942b6a52a1e8d71661408a8c3d885398e919cc",
+      "segearth_git_blob": "68942b6a52a1e8d71661408a8c3d885398e919cc",
+      "meta_path": "sam3/eval/conversion_util.py",
+      "meta_git_blob": "68942b6a52a1e8d71661408a8c3d885398e919cc",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/demo_eval.py",
+      "imported_git_blob": "70804ccd17a3b4772490e0c21ef2ff6e2307ef97",
+      "segearth_git_blob": "70804ccd17a3b4772490e0c21ef2ff6e2307ef97",
+      "meta_path": "sam3/eval/demo_eval.py",
+      "meta_git_blob": "70804ccd17a3b4772490e0c21ef2ff6e2307ef97",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/__init__.py",
+      "imported_git_blob": "9c0fa90a19fd599d0fe6668b8f3b75d6c368c500",
+      "segearth_git_blob": "9c0fa90a19fd599d0fe6668b8f3b75d6c368c500",
+      "meta_path": "sam3/eval/hota_eval_toolkit/__init__.py",
+      "meta_git_blob": "9c0fa90a19fd599d0fe6668b8f3b75d6c368c500",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/run_ytvis_eval.py",
+      "imported_git_blob": "c39dd05b20299942137189bd5371f54217ac9738",
+      "segearth_git_blob": "c39dd05b20299942137189bd5371f54217ac9738",
+      "meta_path": "sam3/eval/hota_eval_toolkit/run_ytvis_eval.py",
+      "meta_git_blob": "c39dd05b20299942137189bd5371f54217ac9738",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/__init__.py",
+      "imported_git_blob": "131e2b787973b4117f446ef78df1af3b91040068",
+      "segearth_git_blob": "131e2b787973b4117f446ef78df1af3b91040068",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/__init__.py",
+      "meta_git_blob": "131e2b787973b4117f446ef78df1af3b91040068",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/_timing.py",
+      "imported_git_blob": "ad414dd547f0b70fead8bc3e45c3d494d53601fb",
+      "segearth_git_blob": "ad414dd547f0b70fead8bc3e45c3d494d53601fb",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/_timing.py",
+      "meta_git_blob": "ad414dd547f0b70fead8bc3e45c3d494d53601fb",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/datasets/__init__.py",
+      "imported_git_blob": "42f1620b0dcc1f5481658bb63b00bba0b6cc953d",
+      "segearth_git_blob": "42f1620b0dcc1f5481658bb63b00bba0b6cc953d",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/datasets/__init__.py",
+      "meta_git_blob": "42f1620b0dcc1f5481658bb63b00bba0b6cc953d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/datasets/_base_dataset.py",
+      "imported_git_blob": "fb68025e4cb38b3d50436d8a95850f8ad62e9268",
+      "segearth_git_blob": "fb68025e4cb38b3d50436d8a95850f8ad62e9268",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/datasets/_base_dataset.py",
+      "meta_git_blob": "fb68025e4cb38b3d50436d8a95850f8ad62e9268",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/datasets/tao_ow.py",
+      "imported_git_blob": "06bc93bce27b756dffb6cef4724cb1caa3aecdd8",
+      "segearth_git_blob": "06bc93bce27b756dffb6cef4724cb1caa3aecdd8",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/datasets/tao_ow.py",
+      "meta_git_blob": "06bc93bce27b756dffb6cef4724cb1caa3aecdd8",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/datasets/youtube_vis.py",
+      "imported_git_blob": "e611398164c720eced1e7e6c49de9f66be4c6d0c",
+      "segearth_git_blob": "e611398164c720eced1e7e6c49de9f66be4c6d0c",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/datasets/youtube_vis.py",
+      "meta_git_blob": "e611398164c720eced1e7e6c49de9f66be4c6d0c",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/eval.py",
+      "imported_git_blob": "d2d7205bc895b3932b2140ee3b74d3ccb5e40215",
+      "segearth_git_blob": "d2d7205bc895b3932b2140ee3b74d3ccb5e40215",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/eval.py",
+      "meta_git_blob": "d2d7205bc895b3932b2140ee3b74d3ccb5e40215",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/metrics/__init__.py",
+      "imported_git_blob": "6c8434237107d370f0778658c52d3d7ebc25a37d",
+      "segearth_git_blob": "6c8434237107d370f0778658c52d3d7ebc25a37d",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/metrics/__init__.py",
+      "meta_git_blob": "6c8434237107d370f0778658c52d3d7ebc25a37d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/metrics/_base_metric.py",
+      "imported_git_blob": "afbfaca0cdf7d1f428edcedc6035cc63f9b17078",
+      "segearth_git_blob": "afbfaca0cdf7d1f428edcedc6035cc63f9b17078",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/metrics/_base_metric.py",
+      "meta_git_blob": "afbfaca0cdf7d1f428edcedc6035cc63f9b17078",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/metrics/count.py",
+      "imported_git_blob": "a37260572d9316d78bf5069e573eb08561a1ca63",
+      "segearth_git_blob": "a37260572d9316d78bf5069e573eb08561a1ca63",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/metrics/count.py",
+      "meta_git_blob": "a37260572d9316d78bf5069e573eb08561a1ca63",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/metrics/hota.py",
+      "imported_git_blob": "4cd95010ef804d333c59496f4f67e6213ba74dcd",
+      "segearth_git_blob": "4cd95010ef804d333c59496f4f67e6213ba74dcd",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/metrics/hota.py",
+      "meta_git_blob": "4cd95010ef804d333c59496f4f67e6213ba74dcd",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/hota_eval_toolkit/trackeval/utils.py",
+      "imported_git_blob": "8cdf77e78707617d49eb305827fb628e9361c170",
+      "segearth_git_blob": "8cdf77e78707617d49eb305827fb628e9361c170",
+      "meta_path": "sam3/eval/hota_eval_toolkit/trackeval/utils.py",
+      "meta_git_blob": "8cdf77e78707617d49eb305827fb628e9361c170",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/postprocessors.py",
+      "imported_git_blob": "973da118541d21441550b149c4243d8d39095a8b",
+      "segearth_git_blob": "973da118541d21441550b149c4243d8d39095a8b",
+      "meta_path": "sam3/eval/postprocessors.py",
+      "meta_git_blob": "973da118541d21441550b149c4243d8d39095a8b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/saco_veval_eval.py",
+      "imported_git_blob": "4f0ed2b61503455e879d3b2fc095adced3131f8f",
+      "segearth_git_blob": "4f0ed2b61503455e879d3b2fc095adced3131f8f",
+      "meta_path": "sam3/eval/saco_veval_eval.py",
+      "meta_git_blob": "4f0ed2b61503455e879d3b2fc095adced3131f8f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/saco_veval_evaluators.py",
+      "imported_git_blob": "4947472c9238cd791f6d06e710b6d064bf11822f",
+      "segearth_git_blob": "4947472c9238cd791f6d06e710b6d064bf11822f",
+      "meta_path": "sam3/eval/saco_veval_evaluators.py",
+      "meta_git_blob": "4947472c9238cd791f6d06e710b6d064bf11822f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/__init__.py",
+      "imported_git_blob": "1609f80c9688602f1db5e9fe09cdd2cc1a65c8ca",
+      "segearth_git_blob": "1609f80c9688602f1db5e9fe09cdd2cc1a65c8ca",
+      "meta_path": "sam3/eval/teta_eval_toolkit/__init__.py",
+      "meta_git_blob": "1609f80c9688602f1db5e9fe09cdd2cc1a65c8ca",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/_timing.py",
+      "imported_git_blob": "1c6fbfab8121700f76edda6459020db990da3e03",
+      "segearth_git_blob": "1c6fbfab8121700f76edda6459020db990da3e03",
+      "meta_path": "sam3/eval/teta_eval_toolkit/_timing.py",
+      "meta_git_blob": "1c6fbfab8121700f76edda6459020db990da3e03",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/config.py",
+      "imported_git_blob": "6342fa2074b79477f0dbf421bcac5e560d64a2f0",
+      "segearth_git_blob": "6342fa2074b79477f0dbf421bcac5e560d64a2f0",
+      "meta_path": "sam3/eval/teta_eval_toolkit/config.py",
+      "meta_git_blob": "6342fa2074b79477f0dbf421bcac5e560d64a2f0",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/datasets/__init__.py",
+      "imported_git_blob": "97087d7d53edf5128c7365a34ad0fd646cdfa54b",
+      "segearth_git_blob": "97087d7d53edf5128c7365a34ad0fd646cdfa54b",
+      "meta_path": "sam3/eval/teta_eval_toolkit/datasets/__init__.py",
+      "meta_git_blob": "97087d7d53edf5128c7365a34ad0fd646cdfa54b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/datasets/_base_dataset.py",
+      "imported_git_blob": "fc2c30ce501f4bec9573ff2df0358374dacc109c",
+      "segearth_git_blob": "fc2c30ce501f4bec9573ff2df0358374dacc109c",
+      "meta_path": "sam3/eval/teta_eval_toolkit/datasets/_base_dataset.py",
+      "meta_git_blob": "fc2c30ce501f4bec9573ff2df0358374dacc109c",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/datasets/coco.py",
+      "imported_git_blob": "ca3d8239f6c42c311fa1c593b79315c318b71a07",
+      "segearth_git_blob": "ca3d8239f6c42c311fa1c593b79315c318b71a07",
+      "meta_path": "sam3/eval/teta_eval_toolkit/datasets/coco.py",
+      "meta_git_blob": "ca3d8239f6c42c311fa1c593b79315c318b71a07",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/datasets/tao.py",
+      "imported_git_blob": "7d2bbcc5fa07d668ac6d1391584a15a1491da8dd",
+      "segearth_git_blob": "7d2bbcc5fa07d668ac6d1391584a15a1491da8dd",
+      "meta_path": "sam3/eval/teta_eval_toolkit/datasets/tao.py",
+      "meta_git_blob": "7d2bbcc5fa07d668ac6d1391584a15a1491da8dd",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/eval.py",
+      "imported_git_blob": "336f10b0f8978fc93c1fcce73314a8f0f3c19415",
+      "segearth_git_blob": "336f10b0f8978fc93c1fcce73314a8f0f3c19415",
+      "meta_path": "sam3/eval/teta_eval_toolkit/eval.py",
+      "meta_git_blob": "336f10b0f8978fc93c1fcce73314a8f0f3c19415",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/metrics/__init__.py",
+      "imported_git_blob": "8352cd45990e70e14d76ad053018e48c65e9f994",
+      "segearth_git_blob": "8352cd45990e70e14d76ad053018e48c65e9f994",
+      "meta_path": "sam3/eval/teta_eval_toolkit/metrics/__init__.py",
+      "meta_git_blob": "8352cd45990e70e14d76ad053018e48c65e9f994",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/metrics/_base_metric.py",
+      "imported_git_blob": "521a76d72bcaac84042fa24413c377214c1086a9",
+      "segearth_git_blob": "521a76d72bcaac84042fa24413c377214c1086a9",
+      "meta_path": "sam3/eval/teta_eval_toolkit/metrics/_base_metric.py",
+      "meta_git_blob": "521a76d72bcaac84042fa24413c377214c1086a9",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/metrics/teta.py",
+      "imported_git_blob": "329626fbeb56dc4ce82ac813e1fc69c2d74080f6",
+      "segearth_git_blob": "329626fbeb56dc4ce82ac813e1fc69c2d74080f6",
+      "meta_path": "sam3/eval/teta_eval_toolkit/metrics/teta.py",
+      "meta_git_blob": "329626fbeb56dc4ce82ac813e1fc69c2d74080f6",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/teta_eval_toolkit/utils.py",
+      "imported_git_blob": "aa688e777afd3ed774ae200ff355b3418b1d389f",
+      "segearth_git_blob": "aa688e777afd3ed774ae200ff355b3418b1d389f",
+      "meta_path": "sam3/eval/teta_eval_toolkit/utils.py",
+      "meta_git_blob": "aa688e777afd3ed774ae200ff355b3418b1d389f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/ytvis_coco_wrapper.py",
+      "imported_git_blob": "ced58993028984b3c7c51b84279afc01099e2de6",
+      "segearth_git_blob": "ced58993028984b3c7c51b84279afc01099e2de6",
+      "meta_path": "sam3/eval/ytvis_coco_wrapper.py",
+      "meta_git_blob": "ced58993028984b3c7c51b84279afc01099e2de6",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "eval/ytvis_eval.py",
+      "imported_git_blob": "93f1cd6cda8e3d49fc50eb578ac62353c1bb713f",
+      "segearth_git_blob": "93f1cd6cda8e3d49fc50eb578ac62353c1bb713f",
+      "meta_path": "sam3/eval/ytvis_eval.py",
+      "meta_git_blob": "93f1cd6cda8e3d49fc50eb578ac62353c1bb713f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "logger.py",
+      "imported_git_blob": "db9c0a61b76292e941804b233cc6c184b641158a",
+      "segearth_git_blob": "db9c0a61b76292e941804b233cc6c184b641158a",
+      "meta_path": "sam3/logger.py",
+      "meta_git_blob": "db9c0a61b76292e941804b233cc6c184b641158a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/model/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/act_ckpt_utils.py",
+      "imported_git_blob": "c935cfc9ccdba8de3790422dacf8d77cbb2fbe8c",
+      "segearth_git_blob": "c935cfc9ccdba8de3790422dacf8d77cbb2fbe8c",
+      "meta_path": "sam3/model/act_ckpt_utils.py",
+      "meta_git_blob": "c935cfc9ccdba8de3790422dacf8d77cbb2fbe8c",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/box_ops.py",
+      "imported_git_blob": "f88e4adff393ca8ef8100319fdb95ced6a9b4f6e",
+      "segearth_git_blob": "f88e4adff393ca8ef8100319fdb95ced6a9b4f6e",
+      "meta_path": "sam3/model/box_ops.py",
+      "meta_git_blob": "f88e4adff393ca8ef8100319fdb95ced6a9b4f6e",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/data_misc.py",
+      "imported_git_blob": "4bbcf551b90c691cbb583055995815d62cd89bed",
+      "segearth_git_blob": "4bbcf551b90c691cbb583055995815d62cd89bed",
+      "meta_path": "sam3/model/data_misc.py",
+      "meta_git_blob": "4bbcf551b90c691cbb583055995815d62cd89bed",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/decoder.py",
+      "imported_git_blob": "dfd73bb9588b267908aa231d41fa1e3e3cb1b84b",
+      "segearth_git_blob": "dfd73bb9588b267908aa231d41fa1e3e3cb1b84b",
+      "meta_path": "sam3/model/decoder.py",
+      "meta_git_blob": "c8b1657ebd5706d901c84101012bb4c6e2fa4519",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/edt.py",
+      "imported_git_blob": "9448c1d3b0ee26d05f203dd6050abfa62e9a0846",
+      "segearth_git_blob": "9448c1d3b0ee26d05f203dd6050abfa62e9a0846",
+      "meta_path": "sam3/model/edt.py",
+      "meta_git_blob": "9448c1d3b0ee26d05f203dd6050abfa62e9a0846",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/encoder.py",
+      "imported_git_blob": "842bc56c59e59406a3c6f50096d542ccc2db033d",
+      "segearth_git_blob": "842bc56c59e59406a3c6f50096d542ccc2db033d",
+      "meta_path": "sam3/model/encoder.py",
+      "meta_git_blob": "842bc56c59e59406a3c6f50096d542ccc2db033d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/geometry_encoders.py",
+      "imported_git_blob": "b881784278e642291086919d7a0061934f109b5e",
+      "segearth_git_blob": "b881784278e642291086919d7a0061934f109b5e",
+      "meta_path": "sam3/model/geometry_encoders.py",
+      "meta_git_blob": "bff29172b96d0ab5d4b2fc795da1d282d1c5f541",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/io_utils.py",
+      "imported_git_blob": "0a225842e4dca6eac64d84f262bddde2ee29d27b",
+      "segearth_git_blob": "0a225842e4dca6eac64d84f262bddde2ee29d27b",
+      "meta_path": "sam3/model/io_utils.py",
+      "meta_git_blob": "0a225842e4dca6eac64d84f262bddde2ee29d27b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/maskformer_segmentation.py",
+      "imported_git_blob": "d04fb7f54cfc79074a7f1b44553acb3dfe04914f",
+      "segearth_git_blob": "d04fb7f54cfc79074a7f1b44553acb3dfe04914f",
+      "meta_path": "sam3/model/maskformer_segmentation.py",
+      "meta_git_blob": "e1f5ae8f2f1e3626f78a2752f540424f0c92aab2",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/memory.py",
+      "imported_git_blob": "bfde5487d85006ab1aa35044fd431260dff2870e",
+      "segearth_git_blob": "bfde5487d85006ab1aa35044fd431260dff2870e",
+      "meta_path": "sam3/model/memory.py",
+      "meta_git_blob": "bfde5487d85006ab1aa35044fd431260dff2870e",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/model_misc.py",
+      "imported_git_blob": "2cb44b3fc4e422f087d923f5449990fc86c60b39",
+      "segearth_git_blob": "2cb44b3fc4e422f087d923f5449990fc86c60b39",
+      "meta_path": "sam3/model/model_misc.py",
+      "meta_git_blob": "2cb44b3fc4e422f087d923f5449990fc86c60b39",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/necks.py",
+      "imported_git_blob": "21bf9b850ca8629940d1f2ee262912dafc3a7d78",
+      "segearth_git_blob": "21bf9b850ca8629940d1f2ee262912dafc3a7d78",
+      "meta_path": "sam3/model/necks.py",
+      "meta_git_blob": "21bf9b850ca8629940d1f2ee262912dafc3a7d78",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/position_encoding.py",
+      "imported_git_blob": "eb3f4055a7bae489de46368d9b94cf9d33595370",
+      "segearth_git_blob": "eb3f4055a7bae489de46368d9b94cf9d33595370",
+      "meta_path": "sam3/model/position_encoding.py",
+      "meta_git_blob": "eb3f4055a7bae489de46368d9b94cf9d33595370",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam1_task_predictor.py",
+      "imported_git_blob": "f5e49b1ebc8f342c57ba265c0023f906608a93a1",
+      "segearth_git_blob": "f5e49b1ebc8f342c57ba265c0023f906608a93a1",
+      "meta_path": "sam3/model/sam1_task_predictor.py",
+      "meta_git_blob": "f5e49b1ebc8f342c57ba265c0023f906608a93a1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam3_image.py",
+      "imported_git_blob": "4f3d0b0ba1641cdeec638743a07e2ac63f2559ec",
+      "segearth_git_blob": "4f3d0b0ba1641cdeec638743a07e2ac63f2559ec",
+      "meta_path": "sam3/model/sam3_image.py",
+      "meta_git_blob": "aafe520b9b923564cd8f048e4bfab6fef79417ae",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/sam3_image_processor.py",
+      "imported_git_blob": "58f87f85caaf45f1b66ddbfb6bb1546dd49467f2",
+      "segearth_git_blob": "58f87f85caaf45f1b66ddbfb6bb1546dd49467f2",
+      "meta_path": "sam3/model/sam3_image_processor.py",
+      "meta_git_blob": "4d98fbfbbd3487f2d6f6047e9b9e1bc56190c9cf",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/sam3_tracker_base.py",
+      "imported_git_blob": "8f66d75e137cd7677cc85675d889b7ca49ab347c",
+      "segearth_git_blob": "8f66d75e137cd7677cc85675d889b7ca49ab347c",
+      "meta_path": "sam3/model/sam3_tracker_base.py",
+      "meta_git_blob": "1591f32591d96e3060668e2330bf79475e46b1e0",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model/sam3_tracker_utils.py",
+      "imported_git_blob": "7afc70aab716b4ad22370350ac836fbc46c9012f",
+      "segearth_git_blob": "7afc70aab716b4ad22370350ac836fbc46c9012f",
+      "meta_path": "sam3/model/sam3_tracker_utils.py",
+      "meta_git_blob": "7afc70aab716b4ad22370350ac836fbc46c9012f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam3_tracking_predictor.py",
+      "imported_git_blob": "28ab2bd32c4c19f7f2fa93b5360f24485c65ca2d",
+      "segearth_git_blob": "28ab2bd32c4c19f7f2fa93b5360f24485c65ca2d",
+      "meta_path": "sam3/model/sam3_tracking_predictor.py",
+      "meta_git_blob": "28ab2bd32c4c19f7f2fa93b5360f24485c65ca2d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam3_video_base.py",
+      "imported_git_blob": "e61969f6d581101bb49e8eeb604a0d38d88da5bb",
+      "segearth_git_blob": "e61969f6d581101bb49e8eeb604a0d38d88da5bb",
+      "meta_path": "sam3/model/sam3_video_base.py",
+      "meta_git_blob": "e61969f6d581101bb49e8eeb604a0d38d88da5bb",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam3_video_inference.py",
+      "imported_git_blob": "7fb87d016a28efe63de2837692a4ba8fa01c004d",
+      "segearth_git_blob": "7fb87d016a28efe63de2837692a4ba8fa01c004d",
+      "meta_path": "sam3/model/sam3_video_inference.py",
+      "meta_git_blob": "7fb87d016a28efe63de2837692a4ba8fa01c004d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/sam3_video_predictor.py",
+      "imported_git_blob": "c639e1d058eb7389aef914e0b7de27c86b693230",
+      "segearth_git_blob": "c639e1d058eb7389aef914e0b7de27c86b693230",
+      "meta_path": "sam3/model/sam3_video_predictor.py",
+      "meta_git_blob": "c639e1d058eb7389aef914e0b7de27c86b693230",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/text_encoder_ve.py",
+      "imported_git_blob": "b1cf145ca5eae383e0ecce8d7358570125eaadb3",
+      "segearth_git_blob": "b1cf145ca5eae383e0ecce8d7358570125eaadb3",
+      "meta_path": "sam3/model/text_encoder_ve.py",
+      "meta_git_blob": "b1cf145ca5eae383e0ecce8d7358570125eaadb3",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/tokenizer_ve.py",
+      "imported_git_blob": "ef42773db37e84ad8fe165e7f334dab617d47f35",
+      "segearth_git_blob": "ef42773db37e84ad8fe165e7f334dab617d47f35",
+      "meta_path": "sam3/model/tokenizer_ve.py",
+      "meta_git_blob": "ef42773db37e84ad8fe165e7f334dab617d47f35",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/utils/__init__.py",
+      "imported_git_blob": "47d98588ca232dc5bbaa771a23e5afe3e5deaa13",
+      "segearth_git_blob": "47d98588ca232dc5bbaa771a23e5afe3e5deaa13",
+      "meta_path": "sam3/model/utils/__init__.py",
+      "meta_git_blob": "47d98588ca232dc5bbaa771a23e5afe3e5deaa13",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/utils/misc.py",
+      "imported_git_blob": "4f072067d5c91e34bd8a98beea9ff2f02e986189",
+      "segearth_git_blob": "4f072067d5c91e34bd8a98beea9ff2f02e986189",
+      "meta_path": "sam3/model/utils/misc.py",
+      "meta_git_blob": "4f072067d5c91e34bd8a98beea9ff2f02e986189",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/utils/sam1_utils.py",
+      "imported_git_blob": "18f0d04c91bb0e12904a58d3553b20a97b0f6f35",
+      "segearth_git_blob": "18f0d04c91bb0e12904a58d3553b20a97b0f6f35",
+      "meta_path": "sam3/model/utils/sam1_utils.py",
+      "meta_git_blob": "18f0d04c91bb0e12904a58d3553b20a97b0f6f35",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/utils/sam2_utils.py",
+      "imported_git_blob": "cc3d12e8c49ba96a2d375d4b95898f88290fa6a9",
+      "segearth_git_blob": "cc3d12e8c49ba96a2d375d4b95898f88290fa6a9",
+      "meta_path": "sam3/model/utils/sam2_utils.py",
+      "meta_git_blob": "cc3d12e8c49ba96a2d375d4b95898f88290fa6a9",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/vitdet.py",
+      "imported_git_blob": "aa56664d8f011e2d9bc9f3004e1240dda835c2ac",
+      "segearth_git_blob": "aa56664d8f011e2d9bc9f3004e1240dda835c2ac",
+      "meta_path": "sam3/model/vitdet.py",
+      "meta_git_blob": "aa56664d8f011e2d9bc9f3004e1240dda835c2ac",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "model/vl_combiner.py",
+      "imported_git_blob": "a53f821427a8edda303af9d42bff94ac0eddbeab",
+      "segearth_git_blob": "a53f821427a8edda303af9d42bff94ac0eddbeab",
+      "meta_path": "sam3/model/vl_combiner.py",
+      "meta_git_blob": "43bc7bd5e8fda4f4ed1e96cd7931b254f013616c",
+      "meta_match": "modified_in_segearth"
+    },
+    {
+      "relative_path": "model_builder.py",
+      "imported_git_blob": "058bbec3c2f0bbba6df0aefb5d513ff0d8aa9937",
+      "segearth_git_blob": "058bbec3c2f0bbba6df0aefb5d513ff0d8aa9937",
+      "meta_path": "sam3/model_builder.py",
+      "meta_git_blob": "058bbec3c2f0bbba6df0aefb5d513ff0d8aa9937",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/__init__.py",
+      "imported_git_blob": "5c3823b937eb21830e435700c972ea8f6a0efa9b",
+      "segearth_git_blob": "5c3823b937eb21830e435700c972ea8f6a0efa9b",
+      "meta_path": "sam3/perflib/__init__.py",
+      "meta_git_blob": "5c3823b937eb21830e435700c972ea8f6a0efa9b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/associate_det_trk.py",
+      "imported_git_blob": "508ae817dcd60d835e3581cf0e7883163af0688e",
+      "segearth_git_blob": "508ae817dcd60d835e3581cf0e7883163af0688e",
+      "meta_path": "sam3/perflib/associate_det_trk.py",
+      "meta_git_blob": "508ae817dcd60d835e3581cf0e7883163af0688e",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/compile.py",
+      "imported_git_blob": "f427aa7b066ca366b3650e331b22072d4e07c4c5",
+      "segearth_git_blob": "f427aa7b066ca366b3650e331b22072d4e07c4c5",
+      "meta_path": "sam3/perflib/compile.py",
+      "meta_git_blob": "f427aa7b066ca366b3650e331b22072d4e07c4c5",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/connected_components.py",
+      "imported_git_blob": "c96932a4ae31092872a0c50b7fec3c53662df354",
+      "segearth_git_blob": "c96932a4ae31092872a0c50b7fec3c53662df354",
+      "meta_path": "sam3/perflib/connected_components.py",
+      "meta_git_blob": "c96932a4ae31092872a0c50b7fec3c53662df354",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/fa3.py",
+      "imported_git_blob": "8f8c9bd544679d01963c8df2594a0184a93f72c8",
+      "segearth_git_blob": "8f8c9bd544679d01963c8df2594a0184a93f72c8",
+      "meta_path": "sam3/perflib/fa3.py",
+      "meta_git_blob": "8f8c9bd544679d01963c8df2594a0184a93f72c8",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/masks_ops.py",
+      "imported_git_blob": "48299d585df170ac67cdf5e66d6108668cf6cd97",
+      "segearth_git_blob": "48299d585df170ac67cdf5e66d6108668cf6cd97",
+      "meta_path": "sam3/perflib/masks_ops.py",
+      "meta_git_blob": "48299d585df170ac67cdf5e66d6108668cf6cd97",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/nms.py",
+      "imported_git_blob": "b3efc5995c33005d4ec9f683096eb1a8f63660c5",
+      "segearth_git_blob": "b3efc5995c33005d4ec9f683096eb1a8f63660c5",
+      "meta_path": "sam3/perflib/nms.py",
+      "meta_git_blob": "b3efc5995c33005d4ec9f683096eb1a8f63660c5",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/tests/assets/masks.tiff",
+      "imported_git_blob": "7a8efc6dd0ee958b3ebf2733a0bfb32d39449478",
+      "segearth_git_blob": "7a8efc6dd0ee958b3ebf2733a0bfb32d39449478",
+      "meta_path": "sam3/perflib/tests/assets/masks.tiff",
+      "meta_git_blob": "7a8efc6dd0ee958b3ebf2733a0bfb32d39449478",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/tests/tests.py",
+      "imported_git_blob": "0fb88ad007951b69405be012f1fb0b242155c6cc",
+      "segearth_git_blob": "0fb88ad007951b69405be012f1fb0b242155c6cc",
+      "meta_path": "sam3/perflib/tests/tests.py",
+      "meta_git_blob": "0fb88ad007951b69405be012f1fb0b242155c6cc",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/triton/connected_components.py",
+      "imported_git_blob": "253ca9d54bdf3b47dbff54721a4cfe78aa443f09",
+      "segearth_git_blob": "253ca9d54bdf3b47dbff54721a4cfe78aa443f09",
+      "meta_path": "sam3/perflib/triton/connected_components.py",
+      "meta_git_blob": "253ca9d54bdf3b47dbff54721a4cfe78aa443f09",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "perflib/triton/nms.py",
+      "imported_git_blob": "ed800a1e9b5c131386d530df9bbe2be8ad670161",
+      "segearth_git_blob": "ed800a1e9b5c131386d530df9bbe2be8ad670161",
+      "meta_path": "sam3/perflib/triton/nms.py",
+      "meta_git_blob": "ed800a1e9b5c131386d530df9bbe2be8ad670161",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/__init__.py",
+      "imported_git_blob": "8b35da6d52b0366b4ff26fa508c34f5d281e0dfa",
+      "segearth_git_blob": "8b35da6d52b0366b4ff26fa508c34f5d281e0dfa",
+      "meta_path": "sam3/sam/__init__.py",
+      "meta_git_blob": "8b35da6d52b0366b4ff26fa508c34f5d281e0dfa",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/common.py",
+      "imported_git_blob": "b6d1587d3394377a8e4b3fd80475d49775da7ccb",
+      "segearth_git_blob": "b6d1587d3394377a8e4b3fd80475d49775da7ccb",
+      "meta_path": "sam3/sam/common.py",
+      "meta_git_blob": "b6d1587d3394377a8e4b3fd80475d49775da7ccb",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/mask_decoder.py",
+      "imported_git_blob": "b4ac397bf5f433d58bcafd79f00a4e285f89f140",
+      "segearth_git_blob": "b4ac397bf5f433d58bcafd79f00a4e285f89f140",
+      "meta_path": "sam3/sam/mask_decoder.py",
+      "meta_git_blob": "b4ac397bf5f433d58bcafd79f00a4e285f89f140",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/prompt_encoder.py",
+      "imported_git_blob": "145ea9fff05d2d0ec55007bd8c08662c725d362a",
+      "segearth_git_blob": "145ea9fff05d2d0ec55007bd8c08662c725d362a",
+      "meta_path": "sam3/sam/prompt_encoder.py",
+      "meta_git_blob": "145ea9fff05d2d0ec55007bd8c08662c725d362a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/rope.py",
+      "imported_git_blob": "2db01b66765fca3cc074e883076bedf2a345d1f5",
+      "segearth_git_blob": "2db01b66765fca3cc074e883076bedf2a345d1f5",
+      "meta_path": "sam3/sam/rope.py",
+      "meta_git_blob": "2db01b66765fca3cc074e883076bedf2a345d1f5",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "sam/transformer.py",
+      "imported_git_blob": "3e96c28331bfa6726f3bec6dc216137c9a92a30c",
+      "segearth_git_blob": "3e96c28331bfa6726f3bec6dc216137c9a92a30c",
+      "meta_path": "sam3/sam/transformer.py",
+      "meta_git_blob": "3e96c28331bfa6726f3bec6dc216137c9a92a30c",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/train/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/eval_base.yaml",
+      "imported_git_blob": "20890d86459218b95340ab6fd7f931f689e1a100",
+      "segearth_git_blob": "20890d86459218b95340ab6fd7f931f689e1a100",
+      "meta_path": "sam3/train/configs/eval_base.yaml",
+      "meta_git_blob": "20890d86459218b95340ab6fd7f931f689e1a100",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_attributes.yaml",
+      "imported_git_blob": "8646b691734e1dd191d53e700d9b7dcb2c23de72",
+      "segearth_git_blob": "8646b691734e1dd191d53e700d9b7dcb2c23de72",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_attributes.yaml",
+      "meta_git_blob": "8646b691734e1dd191d53e700d9b7dcb2c23de72",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_crowded.yaml",
+      "imported_git_blob": "fef74a6ee56c901c258a8ced2beff773a38ec545",
+      "segearth_git_blob": "fef74a6ee56c901c258a8ced2beff773a38ec545",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_crowded.yaml",
+      "meta_git_blob": "fef74a6ee56c901c258a8ced2beff773a38ec545",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_fg_food.yaml",
+      "imported_git_blob": "b08c4a46921db2123f2540a63536140ea641320e",
+      "segearth_git_blob": "b08c4a46921db2123f2540a63536140ea641320e",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_fg_food.yaml",
+      "meta_git_blob": "b08c4a46921db2123f2540a63536140ea641320e",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_fg_sports.yaml",
+      "imported_git_blob": "89a93be2acf36ab0f84481dfded86340da97b9a6",
+      "segearth_git_blob": "89a93be2acf36ab0f84481dfded86340da97b9a6",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_fg_sports.yaml",
+      "meta_git_blob": "89a93be2acf36ab0f84481dfded86340da97b9a6",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_metaclip_nps.yaml",
+      "imported_git_blob": "e9c276f4299d4a53d5b44cea5194918541a0d25d",
+      "segearth_git_blob": "e9c276f4299d4a53d5b44cea5194918541a0d25d",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_metaclip_nps.yaml",
+      "meta_git_blob": "e9c276f4299d4a53d5b44cea5194918541a0d25d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_sa1b_nps.yaml",
+      "imported_git_blob": "52c87ee30545d24502160e7e8e3a565ce8d83bf2",
+      "segearth_git_blob": "52c87ee30545d24502160e7e8e3a565ce8d83bf2",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_sa1b_nps.yaml",
+      "meta_git_blob": "52c87ee30545d24502160e7e8e3a565ce8d83bf2",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/gold_image_evals/sam3_gold_image_wiki_common.yaml",
+      "imported_git_blob": "630495423c3840f0e795ee3c501ee5f5b44a3505",
+      "segearth_git_blob": "630495423c3840f0e795ee3c501ee5f5b44a3505",
+      "meta_path": "sam3/train/configs/gold_image_evals/sam3_gold_image_wiki_common.yaml",
+      "meta_git_blob": "630495423c3840f0e795ee3c501ee5f5b44a3505",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/odinw13/odinw_text_and_visual.yaml",
+      "imported_git_blob": "51e93b457c471c861fc6a3a4fd65ced25119aca1",
+      "segearth_git_blob": "51e93b457c471c861fc6a3a4fd65ced25119aca1",
+      "meta_path": "sam3/train/configs/odinw13/odinw_text_and_visual.yaml",
+      "meta_git_blob": "51e93b457c471c861fc6a3a4fd65ced25119aca1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/odinw13/odinw_text_only.yaml",
+      "imported_git_blob": "e28fa5df5308a550fccb14f66de4f67a928aff8f",
+      "segearth_git_blob": "e28fa5df5308a550fccb14f66de4f67a928aff8f",
+      "meta_path": "sam3/train/configs/odinw13/odinw_text_only.yaml",
+      "meta_git_blob": "e28fa5df5308a550fccb14f66de4f67a928aff8f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/odinw13/odinw_text_only_positive.yaml",
+      "imported_git_blob": "9a86a5230935a1a5dc5b15c14066bb811f3a21de",
+      "segearth_git_blob": "9a86a5230935a1a5dc5b15c14066bb811f3a21de",
+      "meta_path": "sam3/train/configs/odinw13/odinw_text_only_positive.yaml",
+      "meta_git_blob": "9a86a5230935a1a5dc5b15c14066bb811f3a21de",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/odinw13/odinw_text_only_train.yaml",
+      "imported_git_blob": "eb03cdf908df88e95c74742e68cb7f243db1ebe1",
+      "segearth_git_blob": "eb03cdf908df88e95c74742e68cb7f243db1ebe1",
+      "meta_path": "sam3/train/configs/odinw13/odinw_text_only_train.yaml",
+      "meta_git_blob": "eb03cdf908df88e95c74742e68cb7f243db1ebe1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/odinw13/odinw_visual_only.yaml",
+      "imported_git_blob": "e724f2d871e3af412078d744220f781a11b6f56f",
+      "segearth_git_blob": "e724f2d871e3af412078d744220f781a11b6f56f",
+      "meta_path": "sam3/train/configs/odinw13/odinw_visual_only.yaml",
+      "meta_git_blob": "e724f2d871e3af412078d744220f781a11b6f56f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/roboflow_v100/roboflow_v100_eval.yaml",
+      "imported_git_blob": "361e622bc0dd57ce361b449972d61d7dad6042e4",
+      "segearth_git_blob": "361e622bc0dd57ce361b449972d61d7dad6042e4",
+      "meta_path": "sam3/train/configs/roboflow_v100/roboflow_v100_eval.yaml",
+      "meta_git_blob": "361e622bc0dd57ce361b449972d61d7dad6042e4",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml",
+      "imported_git_blob": "6b95f628431298ec637a9b29c892bb0e2599bd80",
+      "segearth_git_blob": "6b95f628431298ec637a9b29c892bb0e2599bd80",
+      "meta_path": "sam3/train/configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml",
+      "meta_git_blob": "6b95f628431298ec637a9b29c892bb0e2599bd80",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_sav_test.yaml",
+      "imported_git_blob": "b5bed477a1d6fa5e54797db0177eb08eb279d2e5",
+      "segearth_git_blob": "b5bed477a1d6fa5e54797db0177eb08eb279d2e5",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_sav_test.yaml",
+      "meta_git_blob": "b5bed477a1d6fa5e54797db0177eb08eb279d2e5",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_sav_test_noheur.yaml",
+      "imported_git_blob": "abc3289c6cb6606e7ec7607d167bccf04150751a",
+      "segearth_git_blob": "abc3289c6cb6606e7ec7607d167bccf04150751a",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_sav_test_noheur.yaml",
+      "meta_git_blob": "abc3289c6cb6606e7ec7607d167bccf04150751a",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_sav_val.yaml",
+      "imported_git_blob": "25c6e609217a637e3633e8d21d503cdb56e0f720",
+      "segearth_git_blob": "25c6e609217a637e3633e8d21d503cdb56e0f720",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_sav_val.yaml",
+      "meta_git_blob": "25c6e609217a637e3633e8d21d503cdb56e0f720",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_sav_val_noheur.yaml",
+      "imported_git_blob": "9a89ebaa3eb295534a8d09e17b4f6003cadb8a12",
+      "segearth_git_blob": "9a89ebaa3eb295534a8d09e17b4f6003cadb8a12",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_sav_val_noheur.yaml",
+      "meta_git_blob": "9a89ebaa3eb295534a8d09e17b4f6003cadb8a12",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_smartglasses_test.yaml",
+      "imported_git_blob": "fdc818538143bbd69b11df026cb072cc4a385483",
+      "segearth_git_blob": "fdc818538143bbd69b11df026cb072cc4a385483",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_smartglasses_test.yaml",
+      "meta_git_blob": "fdc818538143bbd69b11df026cb072cc4a385483",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_smartglasses_test_noheur.yaml",
+      "imported_git_blob": "2d6150e5cf9adde269a98061bff2332fb4f73866",
+      "segearth_git_blob": "2d6150e5cf9adde269a98061bff2332fb4f73866",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_smartglasses_test_noheur.yaml",
+      "meta_git_blob": "2d6150e5cf9adde269a98061bff2332fb4f73866",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_smartglasses_val.yaml",
+      "imported_git_blob": "a9bffda589381a9785eecf5cef4b3958a7840816",
+      "segearth_git_blob": "a9bffda589381a9785eecf5cef4b3958a7840816",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_smartglasses_val.yaml",
+      "meta_git_blob": "a9bffda589381a9785eecf5cef4b3958a7840816",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_smartglasses_val_noheur.yaml",
+      "imported_git_blob": "e1f64436d606cbd6fc82f103397e147f3e65345f",
+      "segearth_git_blob": "e1f64436d606cbd6fc82f103397e147f3e65345f",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_smartglasses_val_noheur.yaml",
+      "meta_git_blob": "e1f64436d606cbd6fc82f103397e147f3e65345f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_yt1b_test.yaml",
+      "imported_git_blob": "71e50347e0ffa390bac299385d8be93e6bdffedc",
+      "segearth_git_blob": "71e50347e0ffa390bac299385d8be93e6bdffedc",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_yt1b_test.yaml",
+      "meta_git_blob": "71e50347e0ffa390bac299385d8be93e6bdffedc",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_yt1b_test_noheur.yaml",
+      "imported_git_blob": "f8df6aeec0b574a767255b027aa68a8336c60e8e",
+      "segearth_git_blob": "f8df6aeec0b574a767255b027aa68a8336c60e8e",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_yt1b_test_noheur.yaml",
+      "meta_git_blob": "f8df6aeec0b574a767255b027aa68a8336c60e8e",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_yt1b_val.yaml",
+      "imported_git_blob": "5816952ebb253b098b5ebe0a4e41edf4ffed57ee",
+      "segearth_git_blob": "5816952ebb253b098b5ebe0a4e41edf4ffed57ee",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_yt1b_val.yaml",
+      "meta_git_blob": "5816952ebb253b098b5ebe0a4e41edf4ffed57ee",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/saco_video_evals/saco_veval_yt1b_val_noheur.yaml",
+      "imported_git_blob": "374e5e22b91003b2c8bcbcf6f7dc9462ec3038c3",
+      "segearth_git_blob": "374e5e22b91003b2c8bcbcf6f7dc9462ec3038c3",
+      "meta_path": "sam3/train/configs/saco_video_evals/saco_veval_yt1b_val_noheur.yaml",
+      "meta_git_blob": "374e5e22b91003b2c8bcbcf6f7dc9462ec3038c3",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_bdd100k.yaml",
+      "imported_git_blob": "e5587cfb76237bfa6db8b5467632b2691f876cdf",
+      "segearth_git_blob": "e5587cfb76237bfa6db8b5467632b2691f876cdf",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_bdd100k.yaml",
+      "meta_git_blob": "e5587cfb76237bfa6db8b5467632b2691f876cdf",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_droid.yaml",
+      "imported_git_blob": "c0d62341ba915d5a04f9fc4d88d057aed15848f7",
+      "segearth_git_blob": "c0d62341ba915d5a04f9fc4d88d057aed15848f7",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_droid.yaml",
+      "meta_git_blob": "c0d62341ba915d5a04f9fc4d88d057aed15848f7",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_ego4d.yaml",
+      "imported_git_blob": "d5a036d93d44a093755462cf748b2ed66a1e8a4f",
+      "segearth_git_blob": "d5a036d93d44a093755462cf748b2ed66a1e8a4f",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_ego4d.yaml",
+      "meta_git_blob": "d5a036d93d44a093755462cf748b2ed66a1e8a4f",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_fathomnet.yaml",
+      "imported_git_blob": "b15d0c82328171d8ed0c9d4b52c35477813ca389",
+      "segearth_git_blob": "b15d0c82328171d8ed0c9d4b52c35477813ca389",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_fathomnet.yaml",
+      "meta_git_blob": "b15d0c82328171d8ed0c9d4b52c35477813ca389",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_food_rec.yaml",
+      "imported_git_blob": "5158ff551e5d2babb1100ba1978e0da4613bac8d",
+      "segearth_git_blob": "5158ff551e5d2babb1100ba1978e0da4613bac8d",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_food_rec.yaml",
+      "meta_git_blob": "5158ff551e5d2babb1100ba1978e0da4613bac8d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_geode.yaml",
+      "imported_git_blob": "08f159fe9bc80072d8bd4a95f911bc70a555588d",
+      "segearth_git_blob": "08f159fe9bc80072d8bd4a95f911bc70a555588d",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_geode.yaml",
+      "meta_git_blob": "08f159fe9bc80072d8bd4a95f911bc70a555588d",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_inaturalist.yaml",
+      "imported_git_blob": "1d56d9758d8cb5711911b60278fe454c975a8456",
+      "segearth_git_blob": "1d56d9758d8cb5711911b60278fe454c975a8456",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_inaturalist.yaml",
+      "meta_git_blob": "1d56d9758d8cb5711911b60278fe454c975a8456",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_nga.yaml",
+      "imported_git_blob": "b2de0afed4289272ca36634a911a7a1d38e03aa3",
+      "segearth_git_blob": "b2de0afed4289272ca36634a911a7a1d38e03aa3",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_nga.yaml",
+      "meta_git_blob": "b2de0afed4289272ca36634a911a7a1d38e03aa3",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_sav.yaml",
+      "imported_git_blob": "7ebbb0f2bbee9b06221a46d362b8ca719bed9b4b",
+      "segearth_git_blob": "7ebbb0f2bbee9b06221a46d362b8ca719bed9b4b",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_sav.yaml",
+      "meta_git_blob": "7ebbb0f2bbee9b06221a46d362b8ca719bed9b4b",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/configs/silver_image_evals/sam3_silver_image_yt1b.yaml",
+      "imported_git_blob": "901bd3a050f4041364b36299fa01648ce576d0af",
+      "segearth_git_blob": "901bd3a050f4041364b36299fa01648ce576d0af",
+      "meta_path": "sam3/train/configs/silver_image_evals/sam3_silver_image_yt1b.yaml",
+      "meta_git_blob": "901bd3a050f4041364b36299fa01648ce576d0af",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/loss/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/train/loss/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/loss/loss_fns.py",
+      "imported_git_blob": "3b61d7f59f9b9bd2c155d1e118954d6215fefefe",
+      "segearth_git_blob": "3b61d7f59f9b9bd2c155d1e118954d6215fefefe",
+      "meta_path": "sam3/train/loss/loss_fns.py",
+      "meta_git_blob": "3b61d7f59f9b9bd2c155d1e118954d6215fefefe",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/loss/mask_sampling.py",
+      "imported_git_blob": "aeba3fe7ff3ede863a3b3135b036220074010243",
+      "segearth_git_blob": "aeba3fe7ff3ede863a3b3135b036220074010243",
+      "meta_path": "sam3/train/loss/mask_sampling.py",
+      "meta_git_blob": "aeba3fe7ff3ede863a3b3135b036220074010243",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/loss/sam3_loss.py",
+      "imported_git_blob": "7ef59dc9e00206aa51efb44391e81ea5d3d665e9",
+      "segearth_git_blob": "7ef59dc9e00206aa51efb44391e81ea5d3d665e9",
+      "meta_path": "sam3/train/loss/sam3_loss.py",
+      "meta_git_blob": "7ef59dc9e00206aa51efb44391e81ea5d3d665e9",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/loss/sigmoid_focal_loss.py",
+      "imported_git_blob": "15e6db43d48488f35d5ba28ea13d47348315ff46",
+      "segearth_git_blob": "15e6db43d48488f35d5ba28ea13d47348315ff46",
+      "meta_path": "sam3/train/loss/sigmoid_focal_loss.py",
+      "meta_git_blob": "15e6db43d48488f35d5ba28ea13d47348315ff46",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/masks_ops.py",
+      "imported_git_blob": "f9d2fd7c23396722a738a92393b92621943708dd",
+      "segearth_git_blob": "f9d2fd7c23396722a738a92393b92621943708dd",
+      "meta_path": "sam3/train/masks_ops.py",
+      "meta_git_blob": "f9d2fd7c23396722a738a92393b92621943708dd",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/matcher.py",
+      "imported_git_blob": "b0b8d62a5279c0694fa079d004269f50996f76a1",
+      "segearth_git_blob": "b0b8d62a5279c0694fa079d004269f50996f76a1",
+      "meta_path": "sam3/train/matcher.py",
+      "meta_git_blob": "b0b8d62a5279c0694fa079d004269f50996f76a1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/nms_helper.py",
+      "imported_git_blob": "cd5b6dc7b3f28878494bf06ac7ec71c879253304",
+      "segearth_git_blob": "cd5b6dc7b3f28878494bf06ac7ec71c879253304",
+      "meta_path": "sam3/train/nms_helper.py",
+      "meta_git_blob": "cd5b6dc7b3f28878494bf06ac7ec71c879253304",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/optim/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/train/optim/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/optim/optimizer.py",
+      "imported_git_blob": "d401b98f2fff967cdbe5bf5c9db7c78f21b30503",
+      "segearth_git_blob": "d401b98f2fff967cdbe5bf5c9db7c78f21b30503",
+      "meta_path": "sam3/train/optim/optimizer.py",
+      "meta_git_blob": "d401b98f2fff967cdbe5bf5c9db7c78f21b30503",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/optim/schedulers.py",
+      "imported_git_blob": "59da840f1d0a854e816710273f341c471490b788",
+      "segearth_git_blob": "59da840f1d0a854e816710273f341c471490b788",
+      "meta_path": "sam3/train/optim/schedulers.py",
+      "meta_git_blob": "59da840f1d0a854e816710273f341c471490b788",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/train.py",
+      "imported_git_blob": "b3e995c5e615f1c9bd8c6c8a1f93611166443e33",
+      "segearth_git_blob": "b3e995c5e615f1c9bd8c6c8a1f93611166443e33",
+      "meta_path": "sam3/train/train.py",
+      "meta_git_blob": "b3e995c5e615f1c9bd8c6c8a1f93611166443e33",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/trainer.py",
+      "imported_git_blob": "ac7c1b52321ec08c69ba90b3c8bee6d428669013",
+      "segearth_git_blob": "ac7c1b52321ec08c69ba90b3c8bee6d428669013",
+      "meta_path": "sam3/train/trainer.py",
+      "meta_git_blob": "ac7c1b52321ec08c69ba90b3c8bee6d428669013",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/train/transforms/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/basic.py",
+      "imported_git_blob": "3e8cf1f9da3ebe9da53bad8987d05232735c5f67",
+      "segearth_git_blob": "3e8cf1f9da3ebe9da53bad8987d05232735c5f67",
+      "meta_path": "sam3/train/transforms/basic.py",
+      "meta_git_blob": "3e8cf1f9da3ebe9da53bad8987d05232735c5f67",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/basic_for_api.py",
+      "imported_git_blob": "e0ec2af4c482116e591f27c0e6676102469367c1",
+      "segearth_git_blob": "e0ec2af4c482116e591f27c0e6676102469367c1",
+      "meta_path": "sam3/train/transforms/basic_for_api.py",
+      "meta_git_blob": "e0ec2af4c482116e591f27c0e6676102469367c1",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/filter_query_transforms.py",
+      "imported_git_blob": "2d6708f453d34a1ba05de8a461c9aee5d0636f45",
+      "segearth_git_blob": "2d6708f453d34a1ba05de8a461c9aee5d0636f45",
+      "meta_path": "sam3/train/transforms/filter_query_transforms.py",
+      "meta_git_blob": "2d6708f453d34a1ba05de8a461c9aee5d0636f45",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/point_sampling.py",
+      "imported_git_blob": "e083fde416467fb73a1321b2d6734f591a567eab",
+      "segearth_git_blob": "e083fde416467fb73a1321b2d6734f591a567eab",
+      "meta_path": "sam3/train/transforms/point_sampling.py",
+      "meta_git_blob": "e083fde416467fb73a1321b2d6734f591a567eab",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/transforms/segmentation.py",
+      "imported_git_blob": "3e97db0f36b46ac99ad750c3bd4b8e55810f8f15",
+      "segearth_git_blob": "3e97db0f36b46ac99ad750c3bd4b8e55810f8f15",
+      "meta_path": "sam3/train/transforms/segmentation.py",
+      "meta_git_blob": "3e97db0f36b46ac99ad750c3bd4b8e55810f8f15",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/utils/__init__.py",
+      "imported_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "segearth_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_path": "sam3/train/utils/__init__.py",
+      "meta_git_blob": "46d37d2aaef52ec7de01999516a2b8c3e1fa4986",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/utils/checkpoint_utils.py",
+      "imported_git_blob": "7f2736adfd593d50afb91afd57e391423979d173",
+      "segearth_git_blob": "7f2736adfd593d50afb91afd57e391423979d173",
+      "meta_path": "sam3/train/utils/checkpoint_utils.py",
+      "meta_git_blob": "7f2736adfd593d50afb91afd57e391423979d173",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/utils/distributed.py",
+      "imported_git_blob": "3c87a91119c1fa1ebee78cf476c8db6c737053a6",
+      "segearth_git_blob": "3c87a91119c1fa1ebee78cf476c8db6c737053a6",
+      "meta_path": "sam3/train/utils/distributed.py",
+      "meta_git_blob": "3c87a91119c1fa1ebee78cf476c8db6c737053a6",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/utils/logger.py",
+      "imported_git_blob": "127f6c8c93d05be6a8654f39a0c428d0d911bf13",
+      "segearth_git_blob": "127f6c8c93d05be6a8654f39a0c428d0d911bf13",
+      "meta_path": "sam3/train/utils/logger.py",
+      "meta_git_blob": "127f6c8c93d05be6a8654f39a0c428d0d911bf13",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "train/utils/train_utils.py",
+      "imported_git_blob": "43a80782760a3ebb81878f985e4ac5804ba14f21",
+      "segearth_git_blob": "43a80782760a3ebb81878f985e4ac5804ba14f21",
+      "meta_path": "sam3/train/utils/train_utils.py",
+      "meta_git_blob": "43a80782760a3ebb81878f985e4ac5804ba14f21",
+      "meta_match": "identical"
+    },
+    {
+      "relative_path": "visualization_utils.py",
+      "imported_git_blob": "8f4112def19d32c5137a15fc9a3b34ad7bad7763",
+      "segearth_git_blob": "8f4112def19d32c5137a15fc9a3b34ad7bad7763",
+      "meta_path": "sam3/visualization_utils.py",
+      "meta_git_blob": "090f0860768b020942920f8efcc6bffa808e63a5",
+      "meta_match": "modified_in_segearth"
+    }
+  ]
+}
