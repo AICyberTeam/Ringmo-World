@@ -71,7 +71,7 @@ Generate the summer appearance of the same area from a winter observation.
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
 </table>
 
-[View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) · [Cross-season Generation implementation](docs/quickstart.md#cross-season-generation)
+[View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) · [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
 
 <details>
 <summary>Quantitative results</summary>
@@ -158,7 +158,7 @@ git clone https://github.com/AICyberTeam/Ringmo-World.git
 cd Ringmo-World
 ```
 
-Follow the [Quick Start guide](docs/quickstart.md) for task-specific setup and inference. Model checkpoints and input formats are described in [Models and data](docs/models.md).
+Follow the [Quick Start guide](docs/quickstart.md) for task-specific setup and inference. Model checkpoints and input formats are described in [Models and data](docs/models.md). Task checkpoints are configured from local files; [release status](docs/release-status.md) distinguishes the supplied code, external base models, and checkpoint information still to be provided.
 
 Licensing follows the applicable component licenses and third-party notices; see [LICENSE](LICENSE).
 

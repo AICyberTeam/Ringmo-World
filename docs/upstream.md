@@ -33,9 +33,19 @@ See [licenses](licenses.md) for code provenance and terms, and [citations](citat
 
 ## Unified repository
 
-The website repository now includes the complete code snapshot from [revision `3ea4cee`](https://github.com/AICyberTeam/RingmoWorld/tree/3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9). All three `modules/` directories, file modes, and license notices are copied unchanged. The original code repository retains its complete commit history; its README directs new users to this unified repository.
+The website repository now includes the complete code snapshot from [revision `3ea4cee`](https://github.com/AICyberTeam/RingmoWorld/tree/3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9). At that migration, all three `modules/` directories, file modes, and license notices were copied unchanged. Subsequent maintenance is recorded below. The original code repository retains its complete commit history; its README directs new users to this unified repository.
 
 GitHub Pages serves `index.html` and `static/` from the repository root at
 https://aicyberteam.github.io/Ringmo-World/. The repository's display name and
 canonical URL use `Ringmo-World`; the earlier lowercase Pages path is no longer
 served. Website maintenance notes are in [website.md](website.md).
+
+## Maintenance after the initial copy
+
+On 2026-12-05, the following changes were made in the combined repository:
+
+- Restored the original Meta SAM3 license at `modules/pda_plus/Plan/sam3/LICENSE`, based on verified upstream file correspondence, and removed an incorrect MIT classifier from that package's `pyproject.toml`. The 175 bundled SAM3 source/resource files remain unchanged. [Source evidence](../third-party/SAM3-SEG-EARTH-SOURCE.md).
+- Added the original OminiControl license and source correspondence under `third-party/`, identifying unchanged examples and modified implementations without relabeling all TerraWorld additions. [Source evidence](../third-party/OMINICONTROL-SOURCE.md).
+- Added the Cross-season Generation single-image inference script and shell launcher in `modules/terraworld/translation/`, with usage documentation. The original training code and historical source hashes above remain unchanged.
+
+The [source manifest](upstream.json) records these local additions separately from the historical imports. [Release status](release-status.md) distinguishes implemented entry points from checkpoint availability and model-inference verification.

@@ -1,6 +1,6 @@
 # Quick Start
 
-The task groups and names below match the [project page](https://aicyberteam.github.io/Ringmo-World/) and [README](../README.md). Prepare the files listed in [Models and data](models.md), then follow the task entry point.
+The task groups and names below match the [project page](https://aicyberteam.github.io/Ringmo-World/) and [README](../README.md). Prepare the files listed in [Models and data](models.md), then follow the task entry point. Inference requires the task checkpoint and its matching configuration; the base-model links do not supply those trained task files. See [release status](release-status.md) for the remaining release information.
 
 | Category | Tasks |
 | --- | --- |
@@ -23,7 +23,7 @@ Use Linux with an NVIDIA GPU and a CUDA-compatible PyTorch build. Temporal prepr
 
 ## Shared Image Environment
 
-Install this environment once for Image Completion, Super-resolution, Cross-modal Generation, and the fMOW temporal examples.
+Install this environment once for Image Completion, Cross-season Generation, Super-resolution, Cross-modal Generation, and the fMOW temporal examples.
 
 ### Install and configure
 
@@ -66,7 +66,7 @@ Source and training: [image completion implementation](../modules/terraworld/REA
 
 ## Temporal Modeling
 
-Temporal Interpolation and Future Prediction use the sequence or fMOW routes below. Cross-season Generation uses the separate FLUX seasonal training implementation in its [task section](#cross-season-generation).
+Temporal Interpolation and Future Prediction use the sequence or fMOW routes below. Cross-season Generation uses the separate FLUX seasonal implementation and single-image entry point in its [task section](#cross-season-generation).
 
 ### Temporal environment
 
@@ -198,9 +198,36 @@ Source and training: [RingMo-World implementation](../modules/ringmoworld/README
 
 ### Cross-season Generation
 
-Generate the same location in a specified season from a reference observation. The seasonal implementation provides [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and a [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py).
+Generate a specified target season from one RGB reference image using the [shared image environment](#shared-image-environment). The [standalone entry point](../modules/terraworld/translation/tools/infer_cross_season.py) reuses the seasonal training implementation's center crop, season/geographic prompts, and image-condition path.
 
-Prepare registered source/target seasonal images, a `season_translation` index, and the matching training configuration described in [Cross-season Generation models and data](models.md#cross-season-generation). The repository currently provides the seasonal training implementation; a standalone seasonal inference launcher and its task configuration are not included.
+Prepare the actual training run's `config.yaml`, the matching seasonal checkpoint, the local FLUX pipeline, and the reference image's real center coordinates. This launcher reads paths from `--config` and explicit command-line options, not `paths.env`. Relative command-line paths resolve from the calling directory; relative model paths saved in the training config require `--flux-model` or `--transformer` to locate them explicitly. For a joint SAR/NIR/seasonal checkpoint, use its exported `season/` directory and `season/config.yaml`. The joint training configuration itself is not an inference configuration.
+
+Set `SCENE_LATITUDE` and `SCENE_LONGITUDE` from the reference image's metadata, replace the local paths, and run the resource check:
+
+```bash
+conda activate ringmoworld-completion
+cd "$RINGMOWORLD_REPO/modules/terraworld"
+bash translation/train/script/infer_cross_season.sh \
+  --config /path/to/season/config.yaml \
+  --checkpoint /path/to/season/checkpoint \
+  --flux-model /path/to/FLUX.1-dev \
+  --reference /path/to/source-winter.png \
+  --source-season winter --target-season summer \
+  --latitude "${SCENE_LATITUDE:?Set the reference image center latitude}" \
+  --longitude "${SCENE_LONGITUDE:?Set the reference image center longitude}" \
+  --output /path/to/season-results/summer.png \
+  --check-only
+```
+
+After the check passes, remove `--check-only` from the same command to run generation. `--check-only` inspects local resources, configuration, LoRA tensor headers, and the reference crop. It does not load the model or verify a generated result. `--help` runs with the Python standard library; resource checks also require PyYAML and Pillow. Full inference needs the shared image environment and the real checkpoint bundle.
+
+Use `--transformer` only to relocate a separate Transformer already recorded in the run configuration. If the run uses GLoR, its matching control weights must be present; `--glor-checkpoint` selects them explicitly when needed. This entry point supports the plain seasonal and optional GLoR paths, and rejects enabled control branches it does not implement, including MIQ-MMA metadata injection. It does not silently drop those branches.
+
+Season names are `spring`, `summer`, `autumn`, and `winter`. The saved configuration determines image size and architecture. An input smaller than the training crop is rejected. Optional `--steps`, `--seed`, `--guidance-scale`, and `--image-guidance-scale` control sampling. Successful inference writes the PNG and a sibling JSON run record. Existing results require `--overwrite`; outputs must stay outside model/checkpoint directories.
+
+No matching seasonal task checkpoint was available for model-inference verification during this maintenance pass. See [models and data](models.md#cross-season-generation) for checkpoint contents and [release status](release-status.md) for the remaining release information.
+
+The original [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) remain available for training on registered source/target observations.
 
 ## Multi-condition Generation
 

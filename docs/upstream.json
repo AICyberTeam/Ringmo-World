@@ -41,5 +41,36 @@
     "repository": "AICyberTeam/RingmoWorld",
     "commit": "3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9",
     "tree": "5ee0219825cfc2c62b37860e66114c3f6a0fe889"
-  }
+  },
+  "post_import_maintenance": [
+    {
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "path": "modules/pda_plus/Plan/sam3/LICENSE",
+          "action": "Restore the original Meta SAM License; source hashes are recorded in third-party/SAM3-SEG-EARTH-SOURCE.json."
+        },
+        {
+          "path": "modules/pda_plus/Plan/sam3/pyproject.toml",
+          "action": "Remove only the inaccurate MIT classifier; retain the license file reference and dependency/build settings."
+        },
+        {
+          "path": "third-party/OMINICONTROL-SOURCE.md",
+          "action": "Record verified OminiControl source correspondence and retain its original Apache 2.0 text."
+        },
+        {
+          "path": "modules/terraworld/translation/tools/infer_cross_season.py",
+          "action": "Add a single-image seasonal inference entry point and resource preflight."
+        },
+        {
+          "path": "modules/terraworld/translation/train/script/infer_cross_season.sh",
+          "action": "Add a location-independent shell launcher."
+        },
+        {
+          "path": "modules/terraworld/README.md",
+          "action": "Document the added seasonal entry point and its validation boundary."
+        }
+      ]
+    }
+  ]
 }

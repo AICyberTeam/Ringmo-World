@@ -71,7 +71,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
 </table>
 
-[查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) · [跨季节生成实现说明](docs/quickstart.md#cross-season-generation)
+[查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) · [运行跨季节生成](docs/quickstart.md#cross-season-generation)
 
 <details>
 <summary>定量结果</summary>
@@ -158,7 +158,7 @@ git clone https://github.com/AICyberTeam/Ringmo-World.git
 cd Ringmo-World
 ```
 
-[快速开始指南](docs/quickstart.md)提供各项任务的环境配置与推理步骤。所需模型权重和输入格式见[模型与数据](docs/models.md)。
+[快速开始指南](docs/quickstart.md)提供各项任务的环境配置与推理步骤。所需模型权重和输入格式见[模型与数据](docs/models.md)。各任务权重目前通过本地文件配置；[发布状态](docs/release-status.md)分别列明已提供的代码、外部基础模型，以及仍需补齐的任务权重信息。
 
 各组件及第三方材料遵循各自的许可与声明，详见 [LICENSE](LICENSE)。
 

@@ -124,6 +124,37 @@ CKPT=/path/to/checkpoints/inpaint GPU_IDS=0,1,2,3 \
 
 You can append inference arguments to a launcher command, for example `--max-samples 100`.
 
+### Cross-season Generation from one reference image
+
+The [standalone seasonal entry point](translation/tools/infer_cross_season.py) reuses the seasonal training code's geographic/season prompts, RGB center crop, and Omini image conditioning. It also supports the matching GLoR control path when enabled in the saved training configuration. It does not provide a trained seasonal checkpoint.
+
+Prepare the actual training run's `config.yaml`, its seasonal LoRA checkpoint, the complete local FLUX pipeline, and any separate Transformer or GLoR weights used by that run. Adapter names, target modules, rank, image size, dtype, and enabled branches come from the run configuration. For a joint SAR/NIR/seasonal checkpoint, use the exported `season/` directory and its `config.yaml`, rather than the full joint configuration. See the [checkpoint requirements](../../docs/models.md#cross-season-generation).
+
+Run this command from `modules/terraworld`. Set `SCENE_LATITUDE` and `SCENE_LONGITUDE` to the reference image's actual center coordinates and replace the example paths:
+
+```bash
+bash translation/train/script/infer_cross_season.sh \
+  --config /path/to/seasonal-run/config.yaml \
+  --checkpoint /path/to/seasonal-checkpoint \
+  --flux-model /path/to/models/FLUX.1-dev \
+  --reference /path/to/source-winter.png \
+  --source-season winter --target-season summer \
+  --latitude "${SCENE_LATITUDE:?Set the reference image center latitude}" \
+  --longitude "${SCENE_LONGITUDE:?Set the reference image center longitude}" \
+  --output /path/to/season-results/summer.png \
+  --check-only
+```
+
+`--check-only` requires PyYAML and Pillow. It checks local resource presence, supported configuration, LoRA tensor headers/ranks/A–B pairs, and the reference crop, then prints a JSON report without creating output files. It does not load model weights, check full backbone compatibility or tensor values, or generate an image. `--help` and required-argument checks use only the Python standard library.
+
+After the resource check passes, remove `--check-only` to run inference in the full TerraWorld environment. The image must be at least as large as the training crop; the entry point center-crops it without resizing. Seasons are `spring`, `summer`, `autumn`, and `winter`, and the source and target must differ. Sampling options include `--steps`, `--seed`, `--guidance-scale`, and `--image-guidance-scale`; image guidance must remain `1` when the saved run disables the Omini image branch. The default device is `cuda`, and `CUDA_VISIBLE_DEVICES` can select the visible GPU.
+
+Use `--transformer` only to relocate a separate `transformer_path` already recorded in the run configuration. When GLoR is enabled, supply its matching weights beside the LoRA files or select them with `--glor-checkpoint`. Missing adapters/control weights, incomplete or incompatible loaded LoRA targets/tensors, and GLoR state mismatches cause an error. Enabled metadata-QKV/MIQ-MMA and other unsupported control branches are rejected instead of being dropped. The entry point preserves the shared Omini forward implementation's adapter selection and scaling.
+
+Successful inference writes the output PNG and a sibling JSON record containing the training-config path/hash, selected model and weight paths, crop, prompts, and sampling settings. Outputs must be outside model/checkpoint directories; replacing existing results requires `--overwrite`. This launcher does not read `paths.env` or change directory: all CLI paths resolve from the calling directory. If a saved config contains a relative model path, pass its actual location explicitly with `--flux-model` or `--transformer`.
+
+Argument/resource checks and preprocessing have been validated without loading a learned model. No matching seasonal checkpoint was available for a full inference run during this maintenance pass, so generated-image quality and paper metrics have not been verified by this entry point. See [release status](../../docs/release-status.md).
+
 ## Super-resolution on AID
 
 FluxSR-FTD with GLoR supports ×2, ×4, and ×8 super-resolution at an output size of 512 × 512 pixels.
@@ -142,3 +173,4 @@ For LoRA-only inference, set `CONFIG` to the matching YAML, such as `train/confi
 - Launchers generate runtime configurations in `runtime/config/` from the `train/config/` templates under the corresponding task directory.
 - Training runs are saved under `runs/` and inference results under `outputs/` in the corresponding task directory.
 - Relative paths supplied through `CKPT`, `CONFIG`, or `OUTPUT_DIR` are resolved from the corresponding task directory.
+- The standalone Cross-season Generation launcher instead takes explicit CLI paths relative to the calling directory, as described above.

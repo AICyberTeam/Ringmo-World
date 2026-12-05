@@ -4,14 +4,16 @@ Prepare the checkpoints and inputs for the task names used in the [project page]
 
 ## Project checkpoints
 
-Configure task checkpoints from local files. Base-model download links and input requirements are listed below.
+Configure task checkpoints from local files. The links below identify external base models; a verified download entry for each project-trained task checkpoint has not yet been added to this guide. A base model alone does not contain the task adapters, control weights, or WR features required by the corresponding command.
+
+Keep each task checkpoint with its training configuration and base-model revision. [Release status](release-status.md) records the remaining checkpoint and licensing information.
 
 | Category | Task | Required resources |
 | --- | --- | --- |
 | Image Completion | [Image Completion](#image-completion) | Task Transformer; trained adapters, control weights, and metadata weights |
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
-| Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Base pipeline, paired seasonal data, and task configuration for the seasonal training source |
+| Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Complete FLUX pipeline; matching seasonal adapters, run configuration, optional GLoR weights, and a geolocated reference image |
 | Multi-condition Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
 | Multi-condition Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
 | Multi-condition Generation | [Object Insertion](#object-insertion) | Insertion LoRA adapter and trained condition-type embedding |
@@ -21,7 +23,7 @@ Configure task checkpoints from local files. Base-model download links and input
 
 ## Shared Image Model
 
-Image Completion, the fMOW temporal examples, Super-resolution, and Cross-modal Generation use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). Set `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`.
+Image Completion, the fMOW temporal examples, Cross-season Generation, Super-resolution, and Cross-modal Generation use the complete [FLUX.1-dev Diffusers pipeline](https://huggingface.co/black-forest-labs/FLUX.1-dev). The image-task launchers use `FLUX_MODEL_DIR` in `modules/terraworld/paths.env`; the standalone Cross-season Generation launcher reads the saved run configuration and an optional `--flux-model` override directly.
 
 Keep the VAE, text encoders, tokenizers, transformer, and scheduler. Copy `paths.env.example` to `paths.env` once, then configure the task Transformer and dataset paths listed under each task. NIR-to-optical generation uses the transformer bundled in the base pipeline.
 
@@ -95,9 +97,26 @@ Source references: [RingMo-World implementation](../modules/ringmoworld/README.m
 
 ### Cross-season Generation
 
-The [seasonal training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) uses a complete FLUX pipeline selected by `flux_path` in the training configuration, with an optional separate `transformer_path`. Configure the model, optimizer, adapters, and dataset for the intended experiment.
+#### Single-image inference resources
 
-The [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) reads registered source and target seasonal images from a JSON index:
+| Resource | Required content |
+| --- | --- |
+| Saved training configuration | The actual run's `config.yaml`, including `flux_path`, optional `transformer_path`, `dtype`, `model`, `train.dataset`, and `train.lora_config`. Adapter names, target modules, rank, image size, and enabled control branches must match the checkpoint. |
+| Base model | Complete local FLUX pipeline. Use `--flux-model` to relocate the path recorded in the saved configuration. |
+| Task Transformer, if used in training | The matching local Transformer; `--transformer` relocates only a `transformer_path` that the training configuration already records. |
+| Seasonal task adapters | One `<adapter_name>.safetensors` file for every active adapter in the saved configuration. Standard seasonal exports use `text.safetensors`, `main.safetensors`, and, when the Omini image branch is active, `condition.safetensors`. |
+| GLoR weights, if enabled | The matching `glor_control.pt`, `.pth`, or `.safetensors` file. Use `--glor-checkpoint` to choose explicitly if more than one candidate is present. |
+| Reference observation | RGB source image at least as large as the configured center crop, its source season, and actual center latitude/longitude. Target season must differ from the source season. |
+
+For joint SAR/NIR/seasonal training, use the saved **`season/` task export and its `config.yaml`**. The full joint checkpoint/configuration is not accepted by the single-task entry point. The entry point supports seasonal Omini image conditioning and optional GLoR with the branch layout saved during training. Enabled metadata-QKV/MIQ-MMA and other unsupported control paths are rejected.
+
+The inference script does not supply a trained checkpoint or reconstruct missing training hyperparameters from the paper. It validates the declared adapter files and, during full model loading, checks complete target-layer coverage and loaded tensor values. Its `--check-only` mode verifies resource/configuration/header consistency without loading the model or generating an image.
+
+[Run Cross-season Generation](quickstart.md#cross-season-generation).
+
+#### Paired data for training
+
+The original [seasonal training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) read registered source and target observations from a JSON index:
 
 | Index field | Content |
 | --- | --- |
@@ -107,11 +126,7 @@ The [paired-season data loader](../modules/terraworld/translation/omini/train_fl
 | `season_by_frame_index` | Season name for each frame index |
 | `coordinates_by_sequence` or image metadata | Latitude and longitude for each location |
 
-Image and metadata filenames follow the index's path patterns. When metadata conditioning is enabled, prepare the acquisition dates and coordinates for both source and target frames.
-
-The repository includes this training source and data loader. A standalone seasonal inference launcher and its task configuration are not included.
-
-[Cross-season Generation guide](quickstart.md#cross-season-generation).
+Image and metadata filenames follow the index's path patterns. Training recipes with metadata conditioning also need the source/target acquisition dates and coordinates. Those extra trained branches require their corresponding inference implementation; the standalone seasonal entry point does not accept them.
 
 ## Multi-condition Generation
 
