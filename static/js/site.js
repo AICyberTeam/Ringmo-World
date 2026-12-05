@@ -46,7 +46,7 @@ function renderCrossmodal() {
   const panel = $('#crossmodal-panel');
   const memory = renderCrossmodal.memory ||= {sar: {selected: 0, splits: {}}, nir: {selected: 0, splits: {}}};
   const labels = lang === 'zh' ? {
-    generated: '生成结果', truth: '真实观测（GT）', compare: '滑动对比',
+    generated: '生成结果', truth: '实测影像', compare: '滑动对比',
     previous: '上一个案例', next: '下一个案例', browse: '浏览案例',
     inputZoom: '放大输入', outputZoom: '放大结果',
     divider: '拖动分界线，对比输入与生成结果'

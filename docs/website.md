@@ -20,7 +20,7 @@ The overview leads into three data-generation sections:
 | Temporal Modeling | Temporal Interpolation · Future Prediction · Cross-season Generation |
 | Multi-condition Generation | Super-resolution · Cross-modal Generation · SAR Angle & Polarization · Object Insertion |
 
-Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Super-resolution. Existing task anchors open the corresponding panel on initial load and when following a link. The `#capabilities` anchor leads into these generation sections.
+Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Super-resolution. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
 Downstream Applications presents three result cards for SAR classification, object detection, and 3D reconstruction, followed by the Hefei reconstruction video. Experiment details are collapsed within each card. The framework diagram shows the three generation categories; its method disclosure covers TerraWorld, WR/WG, SPhy-DiT, and PDA. Publications use a compact reference list with expandable titles, followed by the outlook.
 

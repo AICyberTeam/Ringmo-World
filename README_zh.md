@@ -11,8 +11,6 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMoWorld 总览视频"></a></p>
 
-<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview">播放总览视频</a></p>
-
 | 能力分类 | 具体任务 |
 | --- | --- |
 | 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
@@ -40,17 +38,11 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，集�
 
 利用 t₁、t₅ 的观测生成中间三个时刻的影像。
 
-**短期视频插帧**
-
 <table width="800" align="center">
     <tr><th align="center">t₁<br>观测</th><th align="center">t₂<br>生成</th><th align="center">t₃<br>生成</th><th align="center">t₄<br>生成</th><th align="center">t₅<br>观测</th></tr>
+    <tr><th colspan="5" align="center">短期视频插帧</th></tr>
     <tr><td align="center"><img src="assets/interpolation-t1.png" width="130" alt="短期视频插帧, t1, 观测"></td><td align="center"><img src="assets/interpolation-t2.png" width="130" alt="短期视频插帧, t2, 生成"></td><td align="center"><img src="assets/interpolation-t3.png" width="130" alt="短期视频插帧, t3, 生成"></td><td align="center"><img src="assets/interpolation-t4.png" width="130" alt="短期视频插帧, t4, 生成"></td><td align="center"><img src="assets/interpolation-t5.png" width="130" alt="短期视频插帧, t5, 观测"></td></tr>
-</table>
-
-**长期城市扩张**
-
-<table width="800" align="center">
-    <tr><th align="center">t₁<br>观测</th><th align="center">t₂<br>生成</th><th align="center">t₃<br>生成</th><th align="center">t₄<br>生成</th><th align="center">t₅<br>观测</th></tr>
+    <tr><th colspan="5" align="center">长期城市扩张</th></tr>
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
 </table>
 
@@ -126,21 +118,35 @@ AID 测试集结果：2,000 张影像，低分辨率输入由双三次下采样�
 以 SAR 或近红外观测为条件，生成同一区域的可见光影像。
 
 <table width="800" align="center">
-    <tr><th colspan="3" align="center">SAR → 光学</th><th colspan="3" align="center">近红外 → 光学</th></tr>
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">港口码头</td><td colspan="3" align="center">城市场景</td></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="108" alt="港口码头 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="108" alt="港口码头 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="108" alt="港口码头 · 实测影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="108" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="108" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="108" alt="城市场景 · 实测影像"></td></tr>
-    <tr><td colspan="3" align="center">城市场景</td><td colspan="3" align="center">农田</td></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="108" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="108" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="108" alt="城市场景 · 实测影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="108" alt="农田 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="108" alt="农田 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="108" alt="农田 · 实测影像"></td></tr>
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th colspan="3" align="center">SAR → 光学 · 港口码头</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="240" alt="港口码头 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="240" alt="港口码头 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="240" alt="港口码头 · 实测影像"></td></tr>
+    <tr><th colspan="3" align="center">近红外 → 光学 · 城市场景</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="240" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="240" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="240" alt="城市场景 · 实测影像"></td></tr>
 </table>
 
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
+<details>
+<summary>更多案例与完整对比图</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th colspan="3" align="center">SAR → 光学 · 城市场景</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="240" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="240" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="240" alt="城市场景 · 实测影像"></td></tr>
+    <tr><th colspan="3" align="center">近红外 → 光学 · 农田</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="240" alt="农田 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="240" alt="农田 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="240" alt="农田 · 实测影像"></td></tr>
+</table>
+
+[SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
+
+</details>
+
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
 <a id="sar-conditions"></a>
 
 ### SAR 角度与极化
 
-SPhy-DiT 根据目标类别、角度及可用的极化信息生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)。以下为四个 DZX 角度插值与外推案例。
+SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)；FAIR-SAR-MR/LR 还提供极化条件。以下为四个 DZX 角度插值与外推案例。
 
 <table width="800" align="center">
     <tr><th></th><th align="center">10°<br>插值</th><th align="center">340°<br>插值</th><th align="center">310°<br>外推</th><th align="center">315°<br>外推</th></tr>
@@ -152,24 +158,40 @@ SPhy-DiT 根据目标类别、角度及可用的极化信息生成 SAR 影像，
 
 ### 目标插入
 
-指定参考目标的位置与姿态，将目标插入场景并使其外观与周围环境相适应。
+指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
 
 <table width="800" align="center">
-    <tr><th colspan="2" align="center">案例 1</th><th colspan="2" align="center">案例 2</th></tr>
-    <tr><th align="center">插入前</th><th align="center">插入后</th><th align="center">插入前</th><th align="center">插入后</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="170" alt="案例 1 · 插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="170" alt="案例 1 · 插入后"></td><td align="center"><img src="static/images/insertion-2596-before.png" width="170" alt="案例 2 · 插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="170" alt="案例 2 · 插入后"></td></tr>
-    <tr><th colspan="2" align="center">案例 3</th><th colspan="2" align="center">案例 4</th></tr>
-    <tr><th align="center">插入前</th><th align="center">插入后</th><th align="center">插入前</th><th align="center">插入后</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="170" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="170" alt="案例 3 · 插入后"></td><td align="center"><img src="static/images/insertion-1992-before.png" width="170" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="170" alt="案例 4 · 插入后"></td></tr>
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 1</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1 · 插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1 · 插入后"></td></tr>
 </table>
+
+<details>
+<summary>更多目标插入案例（2–4）</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th colspan="2" align="center">案例 2</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2 · 插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2 · 插入后"></td></tr>
+    <tr><th colspan="2" align="center">案例 3</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3 · 插入后"></td></tr>
+    <tr><th colspan="2" align="center">案例 4</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4 · 插入后"></td></tr>
+</table>
+
+</details>
 
 [拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
 
 ## 下游应用
 
-**小样本 SAR 分类：** 在 72 组分类设置中，加入生成数据后平均准确率提升 **23.72 个百分点**。[实验设置与结果](docs/results.md#sar-target-classification)。
+| 应用 | 结果 | 评估范围 |
+| --- | --- | --- |
+| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot · 4 类检测器 |
+| [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M · 72 组设置 |
+| [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
 
-生成观测用于[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications)，补充分类与检测训练样本，并支持[合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)。各项任务的联系见[整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)。
+[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) · [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei) · [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)
 
 ## 快速开始
 

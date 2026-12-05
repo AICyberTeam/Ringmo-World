@@ -7,15 +7,21 @@
     const list = section.querySelector('.task-tabs');
     const tabs = Array.from(list.querySelectorAll('[role=tab]'));
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    let selected = 0;
+    const keepSelectedVisible = () => {
+      if (!list.clientWidth) return;
+      const active = tabs[selected].getBoundingClientRect(), bounds = list.getBoundingClientRect();
+      if (active.left < bounds.left) list.scrollLeft -= bounds.left - active.left;
+      else if (active.right > bounds.right) list.scrollLeft += active.right - bounds.right;
+    };
     const select = index => {
+      selected = index;
       tabs.forEach((tab, i) => {
         tab.setAttribute('aria-selected', String(i === index));
         tab.tabIndex = i === index ? 0 : -1;
         panels[i].hidden = i !== index;
       });
-      const active = tabs[index].getBoundingClientRect(), bounds = list.getBoundingClientRect();
-      if (active.left < bounds.left) list.scrollLeft -= bounds.left - active.left;
-      else if (active.right > bounds.right) list.scrollLeft += active.right - bounds.right;
+      keepSelectedVisible();
     };
     tabs.forEach((tab, index) => tab.addEventListener('click', event => {
       event.preventDefault();
@@ -36,6 +42,10 @@
       tabs[next].click();
     });
     select(0);
+    if (window.ResizeObserver) {
+      const resize = new ResizeObserver(keepSelectedVisible);
+      [list, ...tabs].forEach(node => resize.observe(node));
+    }
     groups.push({panels, select});
   }
   function reveal(hash, scroll) {

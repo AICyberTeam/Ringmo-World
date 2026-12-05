@@ -794,8 +794,8 @@ window.RINGMO_CONTENT = {
       "zh": "条件与来源"
     },
     "polarization": {
-      "en": "Polarization conditions: HH, HV, VH and VV.",
-      "zh": "极化条件：HH、HV、VH、VV。"
+      "en": "FAIR-SAR-MR/LR polarization conditions: HH, HV, VH and VV.",
+      "zh": "FAIR-SAR-MR/LR 极化条件：HH、HV、VH、VV。"
     },
     "source": {
       "en": "Angle examples: FAIR-SAR-2M, Fig. 8. The four columns show measured images and SPhy-DiT outputs at their labeled azimuths.",
