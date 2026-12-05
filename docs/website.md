@@ -15,8 +15,9 @@ English is the default language; the language control remembers the visitor's ch
 The showcase follows the research capabilities rather than individual papers:
 
 - Data generation: image completion, temporal modeling, and multi-condition generation.
-  The multi-condition section includes cross-season generation, super-resolution,
-  SAR-to-optical and near-infrared-to-optical generation, and object insertion.
+  Temporal modeling includes Temporal Interpolation, Future Prediction, and Cross-season Generation.
+  Multi-condition generation includes Super-resolution, Cross-modal Generation
+  (SAR-to-optical and near-infrared-to-optical), and Object Insertion.
 - Applications: training data augmentation, followed by urban 3D reconstruction.
 - Framework: after the Hefei example, one RingMoWorld generation area connects sparse observations and generation requirements to generated data and downstream applications.
 - Publications: a compact reference list; full titles expand on demand.

@@ -11,7 +11,7 @@ Configure task checkpoints from local files. Base-model download links and input
 | Image Completion | [Image Completion](#image-completion) | Task Transformer; trained adapters, control weights, and metadata weights |
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
-| Multi-condition Generation | [Cross-season Generation](#cross-season-generation) | Base pipeline, paired seasonal data, and task configuration for the seasonal training source |
+| Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Base pipeline, paired seasonal data, and task configuration for the seasonal training source |
 | Multi-condition Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
 | Multi-condition Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
 | Multi-condition Generation | [Object Insertion](#object-insertion) | Insertion LoRA adapter and trained condition-type embedding |
@@ -46,6 +46,8 @@ Prepare the fMOW image files and their `index.jsonl` records with the splits and
 ## Temporal Modeling
 
 ### Sequence model and features
+
+These sequence-model resources apply to Temporal Interpolation and Future Prediction. Cross-season Generation uses the FLUX seasonal implementation described in its [task section](#cross-season-generation).
 
 | Model | Download | Configuration |
 | --- | --- | --- |
@@ -91,8 +93,6 @@ Supply the input imagery separately. Representation pretraining and LoRA trainin
 
 Source references: [RingMo-World implementation](../modules/ringmoworld/README.md), [data preparation](../modules/ringmoworld/docs/datasets.md), [anchor format](../modules/ringmoworld/src/README.md), [weight manifest](../modules/ringmoworld/docs/manifests/model_weights.tsv), [code license](../modules/ringmoworld/LICENSE), [third-party notice](../modules/ringmoworld/NOTICE).
 
-## Multi-condition Generation
-
 ### Cross-season Generation
 
 The [seasonal training implementation](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) uses a complete FLUX pipeline selected by `flux_path` in the training configuration, with an optional separate `transformer_path`. Configure the model, optimizer, adapters, and dataset for the intended experiment.
@@ -112,6 +112,8 @@ Image and metadata filenames follow the index's path patterns. When metadata con
 The repository includes this training source and data loader. A standalone seasonal inference launcher and its task configuration are not included.
 
 [Cross-season Generation guide](quickstart.md#cross-season-generation).
+
+## Multi-condition Generation
 
 ### Super-resolution
 

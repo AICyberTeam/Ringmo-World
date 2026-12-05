@@ -5,8 +5,8 @@ The task groups and names below match the [project page](https://aicyberteam.git
 | Category | Tasks |
 | --- | --- |
 | [Image Completion](#image-completion) | Image Completion |
-| [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation) · [Future Prediction](#future-prediction) |
-| [Multi-condition Generation](#multi-condition-generation) | [Cross-season Generation](#cross-season-generation) · [Super-resolution](#super-resolution) · [Cross-modal Generation](#cross-modal-generation) · [Object Insertion](#object-insertion) |
+| [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation) · [Future Prediction](#future-prediction) · [Cross-season Generation](#cross-season-generation) |
+| [Multi-condition Generation](#multi-condition-generation) | [Super-resolution](#super-resolution) · [Cross-modal Generation](#cross-modal-generation) · [Object Insertion](#object-insertion) |
 
 ## Get the code
 
@@ -66,9 +66,11 @@ Source and training: [image completion implementation](../modules/terraworld/REA
 
 ## Temporal Modeling
 
+Temporal Interpolation and Future Prediction use the sequence or fMOW routes below. Cross-season Generation uses the separate FLUX seasonal training implementation in its [task section](#cross-season-generation).
+
 ### Temporal environment
 
-The temporal runtime uses Python 3.10 or later, PyTorch 2.5.1 with CUDA 12.1, Diffusers 0.31.0, and Transformers 4.46.3.
+The sequence runtime for Temporal Interpolation and Future Prediction uses Python 3.10 or later, PyTorch 2.5.1 with CUDA 12.1, Diffusers 0.31.0, and Transformers 4.46.3.
 
 ```bash
 conda create -n ringmoworld-temporal python=3.10 -y
@@ -103,7 +105,7 @@ cp -r "$RINGMOWORLD_ROOT/external/cogvideox_fun_training/overlay/." "$COGVIDEOX_
 
 ### Set model and data paths
 
-Prepare the base model, task checkpoint, I-JEPA features, and input images described in [Temporal models and data](models.md#temporal-modeling). Create the local configuration:
+For sequence interpolation and prediction, prepare the base model, task checkpoint, I-JEPA features, and input images described in [Sequence model and features](models.md#sequence-model-and-features). Create the local configuration:
 
 ```bash
 cd "$RINGMOWORLD_ROOT"
@@ -194,15 +196,15 @@ Use the [fMOW temporal data and checkpoint requirements](models.md#fmow-temporal
 
 Source and training: [RingMo-World implementation](../modules/ringmoworld/README.md), [LoRA training](../modules/ringmoworld/external/cogvideox_fun_training/README.md), [representation pretraining](../modules/ringmoworld/external/ijepa/README.md).
 
-## Multi-condition Generation
-
-Choose the task and prepare its model and input conditions.
-
 ### Cross-season Generation
 
 Generate the same location in a specified season from a reference observation. The seasonal implementation provides [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and a [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py).
 
 Prepare registered source/target seasonal images, a `season_translation` index, and the matching training configuration described in [Cross-season Generation models and data](models.md#cross-season-generation). The repository currently provides the seasonal training implementation; a standalone seasonal inference launcher and its task configuration are not included.
+
+## Multi-condition Generation
+
+Choose the task and prepare its model and input conditions.
 
 ### Super-resolution
 

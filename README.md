@@ -16,8 +16,8 @@ RingMoWorld is a spatiotemporal world modeling framework for generating remote-s
 | Capability | Tasks |
 | --- | --- |
 | Image Completion | [Image Completion](docs/quickstart.md#image-completion) |
-| Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation) · [Future Prediction](docs/quickstart.md#future-prediction) |
-| Multi-condition Generation | [Cross-season Generation](docs/quickstart.md#cross-season-generation) · [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [Object Insertion](docs/quickstart.md#object-insertion) |
+| Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation) · [Future Prediction](docs/quickstart.md#future-prediction) · [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
+| Multi-condition Generation | [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [Object Insertion](docs/quickstart.md#object-insertion) |
 
 ## Image Completion
 
@@ -32,7 +32,7 @@ Recover missing regions from partial observations across different scenes and ma
 
 ## Temporal Modeling
 
-Observed frames anchor a scene in time. Temporal Interpolation fills the intervals between them, and Future Prediction extends the sequence beyond the observed frames.
+Observed frames anchor a scene in time. Temporal Interpolation fills the intervals between them, Future Prediction extends the sequence, and Cross-season Generation produces observations for a specified season.
 
 ### Temporal Interpolation
 
@@ -62,10 +62,6 @@ Four observed frames at t₀–t₃ provide the input for predicting t₄–t₇
 
 [View method comparisons](https://aicyberteam.github.io/ringmo-world/#temporal-prediction) · [Run Future Prediction](docs/quickstart.md#future-prediction)
 
-## Multi-condition Generation
-
-Generate observations for a specified season, resolution, modality, or object placement.
-
 ### Cross-season Generation
 
 Generate the summer appearance of the same area from a winter observation.
@@ -76,6 +72,10 @@ Generate the summer appearance of the same area from a winter observation.
 </table>
 
 [View seasonal examples](https://aicyberteam.github.io/ringmo-world/#seasonal) · [Cross-season Generation implementation](docs/quickstart.md#cross-season-generation)
+
+## Multi-condition Generation
+
+Generate observations for a specified resolution, modality, or object placement.
 
 ### Super-resolution
 

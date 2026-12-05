@@ -16,8 +16,8 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 | 能力分类 | 具体任务 |
 | --- | --- |
 | 影像补全 | [影像补全](docs/quickstart.md#image-completion) |
-| 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation) · [未来预测](docs/quickstart.md#future-prediction) |
-| 多条件生成 | [跨季节生成](docs/quickstart.md#cross-season-generation) · [超分辨率](docs/quickstart.md#super-resolution) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [目标插入](docs/quickstart.md#object-insertion) |
+| 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation) · [未来预测](docs/quickstart.md#future-prediction) · [跨季节生成](docs/quickstart.md#cross-season-generation) |
+| 多条件生成 | [超分辨率](docs/quickstart.md#super-resolution) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [目标插入](docs/quickstart.md#object-insertion) |
 
 ## 影像补全
 
@@ -32,7 +32,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 
 ## 时序建模
 
-已有影像记录了地表在不同时刻的状态。时序插帧补全这些时刻之间的变化，未来预测将影像序列延伸至后续时刻。
+已有影像记录了地表在不同时刻的状态。时序插帧补全观测间隔，未来预测延伸影像序列，跨季节生成呈现指定季节的场景外观。
 
 ### 时序插帧
 
@@ -62,10 +62,6 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 
 [查看方法对比](https://aicyberteam.github.io/ringmo-world/?lang=zh#temporal-prediction) · [运行未来预测](docs/quickstart.md#future-prediction)
 
-## 多条件生成
-
-按指定的季节、分辨率、模态或目标位置生成所需观测。
-
 ### 跨季节生成
 
 以冬季观测为条件，生成同一区域的夏季场景外观。
@@ -76,6 +72,10 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架。从�
 </table>
 
 [查看跨季节案例](https://aicyberteam.github.io/ringmo-world/?lang=zh#seasonal) · [跨季节生成实现说明](docs/quickstart.md#cross-season-generation)
+
+## 多条件生成
+
+按指定的分辨率、模态或目标位置生成所需观测。
 
 ### 超分辨率
 

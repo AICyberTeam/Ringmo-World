@@ -52,8 +52,8 @@ window.RINGMO_CONTENT = {
       "zh": "多条件生成"
     },
     "body": {
-      "en": "Generate observations for a specified season, resolution, modality, or object placement.",
-      "zh": "按季节、分辨率、模态或目标插入需求生成影像。"
+      "en": "Generate observations for a specified resolution, modality, or object placement.",
+      "zh": "按分辨率、模态或目标插入需求生成影像。"
     },
     "caption": {
       "en": "Object Insertion",
@@ -409,12 +409,12 @@ window.RINGMO_CONTENT = {
       "zh": "恢复缺失区域的空间观测。"
     },
     "temporal": {
-      "en": "Temporal Interpolation · Future Prediction",
-      "zh": "时序插帧 · 未来预测"
+      "en": "Temporal Interpolation · Future Prediction · Cross-season Generation",
+      "zh": "时序插帧 · 未来预测 · 跨季节生成"
     },
     "synthesis": {
-      "en": "Cross-season Generation · Super-resolution · Cross-modal Generation · Object Insertion",
-      "zh": "跨季节生成 · 超分辨率 · 跨模态生成 · 目标插入"
+      "en": "Super-resolution · Cross-modal Generation · Object Insertion",
+      "zh": "超分辨率 · 跨模态生成 · 目标插入"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
