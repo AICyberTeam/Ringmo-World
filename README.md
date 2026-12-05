@@ -1,160 +1,139 @@
-# RingMoWorld project website
+# RingMo-World:
 
-Bilingual project showcase at https://aicyberteam.github.io/ringmo-world/.
-Research code: https://github.com/AICyberTeam/RingmoWorld.
+**Bridging Real and Virtual Worlds for Remote Sensing Data Generation**
 
-## Run locally
+Aerospace Information Research Institute, Chinese Academy of Sciences<br>
+National Key Laboratory of Target Cognition and Application Technology
 
-Run `python3 -m http.server 8000` from this repository, then open `http://localhost:8000`.
-The website requires no build step or external JavaScript/CDN dependency.
-English is the default language; the language control remembers the visitor's choice.
-`?lang=zh` and `?lang=en` select a language explicitly.
+[Project page](https://aicyberteam.github.io/ringmo-world/) · [Overview video](https://aicyberteam.github.io/ringmo-world/#overview) · [Quick Start](docs/quickstart.md) · [简体中文](README_zh.md)
 
-## Page structure
+RingMoWorld is a spatiotemporal world modeling framework for generating remote-sensing data on demand, turning sparse Earth observations into continuous data.
 
-The showcase follows the research capabilities rather than individual papers:
+<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMoWorld overview video"></a></p>
 
-- Data generation: image completion, temporal modeling, and multi-condition generation.
-  The multi-condition section includes cross-season generation, super-resolution,
-  SAR-to-optical and near-infrared-to-optical generation, and object insertion.
-- Applications: training data augmentation, followed by urban 3D reconstruction.
-- Framework: after the Hefei example, one RingMoWorld generation area connects sparse observations and generation requirements to generated data and downstream applications.
-- Publications: a compact reference list; full titles expand on demand.
-- Outlook: one sentence about moving from on-demand data generation to on-demand geographic knowledge.
+<p align="center"><a href="https://aicyberteam.github.io/ringmo-world/#overview">Watch overview video</a></p>
 
-`index.html` contains the page structure. `static/js/content.js` holds bilingual text,
-publication information, and media paths. `static/js/site.js` handles language selection,
-comparison controls, media playback, and the paper list. Temporal figures use
-`static/js/temporal-figures.js` and `static/css/temporal-figures.css`.
-The bilingual framework diagram uses semantic HTML, SVG connectors, and `static/css/framework.css`.
-Curated image galleries use `static/js/case-data.js`, `static/js/case-galleries.js`,
-and `static/css/case-galleries.css`. Language changes retain the selected case and
-super-resolution factor. On phones, generated images and ground truth remain
-side by side, with the input directly below. Each image can be enlarged.
-The main figure presents all seven generation capabilities together, with interpolation shown
-once. Method details identify the TerraWorld, RingMoWorld temporal, and PDA implementations
-in a collapsed disclosure. The figure does not imply shared weights, joint training, or a
-serial pipeline between components. On narrow screens, inputs stack and capability labels
-wrap into two columns.
+| Capability | Tasks |
+| --- | --- |
+| Image Completion | [Image Completion](docs/quickstart.md#image-completion) |
+| Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation) · [Future Prediction](docs/quickstart.md#future-prediction) |
+| Multi-condition Generation | [Cross-season Generation](docs/quickstart.md#cross-season-generation) · [Super-resolution](docs/quickstart.md#super-resolution) · [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) · [Object Insertion](docs/quickstart.md#object-insertion) |
 
-Temporal completion and prediction are both visible without selecting a tab. Completion
-automatically loops when visible and its images have loaded; a pause control remains
-available, and reduced-motion preferences retain a static completed sequence.
+## Image Completion
 
-Display text uses Microsoft YaHei (微软雅黑) as the first-choice system font.
-A local installation is required; the repository does not distribute a proprietary font file.
-Labels around research images are live HTML so they share the page typography and language.
-Existing video typography is preserved.
+Recover missing regions from partial observations across different scenes and mask patterns.
 
-## Video delivery
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="Image Completion: masked input"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Image Completion: generated result"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Image Completion: ground truth"></td></tr>
+</table>
 
-The overview uses the original H.264/yuv420p video and AAC audio streams in HLS containers.
-Both languages retain the source video and audio bitstreams exactly: stream hashes match
-the original films. No re-encoding or upscaling is applied.
+[View comparisons](https://aicyberteam.github.io/ringmo-world/#spatial) · [Run Image Completion](docs/quickstart.md#image-completion)
 
-English uses `static/videos/overview/playlist.m3u8`; Chinese uses
-`static/videos/overview-zh-stream/playlist.m3u8`. Both are 960×544, 28 fps, approximately 148.036 s.
-English stream assets total about 30 MB and Chinese stream assets about 22.6 MB.
-The player loads the selected stream only after Play, using native HLS where available
-or the locally hosted hls.js library. Changing language stops and destroys the old player,
-then selects the new stream. The overview is capped at its native display width. Chinese media uses three-second fragments without an independent-segments flag; the source keyframe interval is retained, so a cold seek may need adjacent fragments for decoder preroll.
+## Temporal Modeling
 
-Hefei retains the native MP4 player, with matching video and poster for each language:
-`static/videos/hefei-en.mp4` and `static/videos/hefei-zh.mp4` (1280×720, about 71 s each).
-The older compressed `static/videos/overview.mp4` remains archived and is not requested.
-The Earth cover is taken from the overview at 45.3 s.
+Observed frames anchor a scene in time. Temporal Interpolation fills the intervals between them, and Future Prediction extends the sequence beyond the observed frames.
 
-## Research media and evidence
+### Temporal Interpolation
 
-All displayed research images are taken from supplied research materials or the authors'
-repositories. Image crops preserve source pixels; no generated replacement imagery is used.
+Observations at t₁ and t₅ guide the generation of the three intermediate frames.
 
-### Curated completion, seasonal and super-resolution examples
+**Short-term video interpolation**
 
-The page presents four spatial-completion cases, four cross-season pairs, and
-three super-resolution scenes with ×2 / ×4 controls. The supplied PNGs are copied
-unchanged. Case selection supports a compact presentation, not a dataset-wide
-accuracy claim. Source mappings and hashes are documented in
-[`static/images/cases/README.md`](static/images/cases/README.md) and its provenance file.
+<table width="800" align="center">
+    <tr><th align="center">t₁<br>Observed</th><th align="center">t₂<br>Generated</th><th align="center">t₃<br>Generated</th><th align="center">t₄<br>Generated</th><th align="center">t₅<br>Observed</th></tr>
+    <tr><td align="center"><img src="assets/interpolation-t1.png" width="130" alt="Short-term video interpolation, t1, Observed"></td><td align="center"><img src="assets/interpolation-t2.png" width="130" alt="Short-term video interpolation, t2, Generated"></td><td align="center"><img src="assets/interpolation-t3.png" width="130" alt="Short-term video interpolation, t3, Generated"></td><td align="center"><img src="assets/interpolation-t4.png" width="130" alt="Short-term video interpolation, t4, Generated"></td><td align="center"><img src="assets/interpolation-t5.png" width="130" alt="Short-term video interpolation, t5, Observed"></td></tr>
+</table>
 
-Completion results use the supplied composite: generated content inside the mask
-and original observed pixels outside it. Raw model output is linked separately.
-The old completion examples and their baseline images remain archived and are
-no longer mixed into the active gallery. Super-resolution PSNR-Y / SSIM-Y values
-are the provided per-case values; the original comparison image is linked as
-their source. No unverified spatial-completion or cross-season metrics are shown.
+**Long-term urban expansion**
 
-### Multi-condition generation
+<table width="800" align="center">
+    <tr><th align="center">t₁<br>Observed</th><th align="center">t₂<br>Generated</th><th align="center">t₃<br>Generated</th><th align="center">t₄<br>Generated</th><th align="center">t₅<br>Observed</th></tr>
+    <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="Long-term urban expansion, t1, Observed"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="Long-term urban expansion, t2, Generated"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="Long-term urban expansion, t3, Generated"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="Long-term urban expansion, t4, Generated"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="Long-term urban expansion, t5, Observed"></td></tr>
+</table>
 
-`condition-*.png` contains the image strips from the original Chinese overview at 134.5 s.
-Each crop starts at x=214 and has width 674. The y/height pairs are: objects 84/62,
-scenes 164/62, times 244/62, resolutions 324/44, and modalities 404/62.
-The five conditions are 200 target instances, 50 scenes, 10 time points, 3 resolutions,
-and 4 modalities. Their product is 1,200,000 combinations. The production estimate in the
-supplied film and report is about two weeks on one server with eight A100 GPUs;
-the website retains that hardware and estimate context.
+[View animation](https://aicyberteam.github.io/ringmo-world/#temporal-completion) · [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
 
-The object-insertion gallery uses four user-provided before/after pairs in the order
-960, 2596, 2069, and 1992. Each pair has an independent comparison slider. All four
-appear in one row, with horizontal scrolling on narrow screens. The eight original
-512×512 PNGs are copied unchanged, without cropping, resizing, or retouching.
+### Future Prediction
 
-The supplied folders map to files under `static/images/` as follows:
+Four observed frames at t₀–t₃ provide the input for predicting t₄–t₇. Each prediction is compared with the observed image at the same future time.
 
-| Case | Source folder | Before image | After image |
-| --- | --- | --- | --- |
-| 1 | `01_960_A11` | `insertion-960-before.png` | `insertion-960-after.png` |
-| 2 | `02_2596_A8` | `insertion-2596-before.png` | `insertion-2596-after.png` |
-| 3 | `03_2069_A11` | `insertion-2069-before.png` | `insertion-2069-after.png` |
-| 4 | `04_1992_A14` | `insertion-1992-before.png` | `insertion-1992-after.png` |
+<p align="center"><img src="assets/future-prediction-en.png" width="800" alt="Future Prediction: observed inputs t0 to t3, RingMoWorld predictions t4 to t7, and ground truth at t4 to t7"></p>
 
-The previous three cropped pairs, older scene-generation GIF, and single-example
-PNGs remain archived and are unused.
-The GIF showed appearance harmonization of an already inserted aircraft.
+[View method comparisons](https://aicyberteam.github.io/ringmo-world/#temporal-prediction) · [Run Future Prediction](docs/quickstart.md#future-prediction)
 
-### Cross-modal generation
+## Multi-condition Generation
 
-Sources from the authors' TerraWorld repository:
+Generate observations for a specified season, resolution, modality, or object placement.
 
-- https://github.com/lisheyu972/terraworld/blob/main/docs/figures/sar-to-optical.png
-- https://github.com/lisheyu972/terraworld/blob/main/docs/figures/nir-to-optical.png
+### Cross-season Generation
 
-The website shows both modalities side by side within multi-condition generation, with
-two examples per modality and input, generated optical, and observed optical images. `crossmodal-sar-*` crops are 137×137 pixels and `crossmodal-nir-*`
-crops are 140×140 pixels. Display size is capped at 140 pixels.
+Generate the summer appearance of the same area from a winter observation.
 
-Crop coordinates are `(left, top, right, bottom)`:
+<table width="800" align="center">
+    <tr><th align="center">Input<br>Winter</th><th align="center">RingMoWorld<br>Summer</th><th align="center">Ground truth<br>Summer</th></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
+</table>
 
-| Source / scene | Input | Generated | Observed optical |
-| --- | --- | --- | --- |
-| SAR / harbor | 87,64,224,201 | 1388,64,1525,201 | 232,64,369,201 |
-| SAR / urban | 87,353,224,490 | 1388,353,1525,490 | 232,353,369,490 |
-| NIR / urban | 63,73,203,213 | 1393,73,1533,213 | 211,73,351,213 |
-| NIR / farmland | 63,517,203,657 | 1393,517,1533,657 | 211,517,351,657 |
+[View seasonal examples](https://aicyberteam.github.io/ringmo-world/#seasonal) · [Cross-season Generation implementation](docs/quickstart.md#cross-season-generation)
 
-### Downstream results
+### Super-resolution
 
-- Detection: average mAP50 gain of **17.07 percentage points**, compared with training
-  on real data alone; four detectors on MAR20-11-FewShot. Source:
-  https://proceedings.mlr.press/v306/hou26a.html (Table 3 and abstract).
-- Reconstruction: relative FID-CLIP reductions of **25.3% on DFC2019** and **51.8% on IARPA**
-  compared with Skyfall-GS. These are low-elevation rendering quality results, not
-  geometric positioning accuracy. Source: https://arxiv.org/html/2611.32863v1 (Table 1).
+Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales, with high-resolution observations of the same area for comparison.
 
-## Publication information
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+</table>
 
-RingMoWorld and TerraWorld are marked accepted at IEEE TGRS and IEEE GRSM respectively,
-following the project owner's update. Their links will be added after formal publication.
-PDA links to the ICML proceedings. PDA++ links to arXiv 2609.18329 and CityRecast to
-arXiv 2611.32863. The supplied RingMo-Embedding manuscript establishes its exact title;
-no venue, acceptance status, or public link is assigned without a verified source.
-Author lists are not displayed.
+[View super-resolution examples](https://aicyberteam.github.io/ringmo-world/#superresolution) · [Run Super-resolution](docs/quickstart.md#super-resolution)
 
-## Publishing and attribution
+### Cross-modal Generation
 
-GitHub Pages serves the `main` branch at the repository root. Preserve `.nojekyll`.
-See `THIRD_PARTY_NOTICES.md` and `third-party/` for retained template and asset notices.
-Research media remain the property of their respective rights holders.
-The footer links to the research repository's component-level license inventory;
-it does not label all research code under one license. The Nerfies template
-attribution remains separate.
+Generate optical imagery of the same area from SAR or near-infrared observations.
+
+<table width="800" align="center">
+    <tr><th colspan="3" align="center">SAR → Optical</th><th colspan="3" align="center">NIR → Optical</th></tr>
+    <tr><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th><th align="center">Input</th><th align="center">RingMoWorld</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">Harbor</td><td colspan="3" align="center">Urban area</td></tr>
+    <tr><td align="center"><img src="static/images/crossmodal-sar-harbor-input.png" width="108" alt="Harbor · Input"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-generated.png" width="108" alt="Harbor · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-harbor-truth.png" width="108" alt="Harbor · Ground truth"></td><td align="center"><img src="static/images/crossmodal-nir-urban-input.png" width="108" alt="Urban area · Input"></td><td align="center"><img src="static/images/crossmodal-nir-urban-generated.png" width="108" alt="Urban area · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-urban-truth.png" width="108" alt="Urban area · Ground truth"></td></tr>
+    <tr><td colspan="3" align="center">Urban area</td><td colspan="3" align="center">Farmland</td></tr>
+    <tr><td align="center"><img src="static/images/crossmodal-sar-urban-input.png" width="108" alt="Urban area · Input"></td><td align="center"><img src="static/images/crossmodal-sar-urban-generated.png" width="108" alt="Urban area · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-sar-urban-truth.png" width="108" alt="Urban area · Ground truth"></td><td align="center"><img src="static/images/crossmodal-nir-fields-input.png" width="108" alt="Farmland · Input"></td><td align="center"><img src="static/images/crossmodal-nir-fields-generated.png" width="108" alt="Farmland · RingMoWorld"></td><td align="center"><img src="static/images/crossmodal-nir-fields-truth.png" width="108" alt="Farmland · Ground truth"></td></tr>
+</table>
+
+[View comparisons](https://aicyberteam.github.io/ringmo-world/#crossmodal) · [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) · [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png) · [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
+
+### Object Insertion
+
+Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
+
+<table width="800" align="center">
+    <tr><th colspan="2" align="center">Case 1</th><th colspan="2" align="center">Case 2</th></tr>
+    <tr><th align="center">Before</th><th align="center">After</th><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="170" alt="Case 1 · Before"></td><td align="center"><img src="static/images/insertion-960-after.png" width="170" alt="Case 1 · After"></td><td align="center"><img src="static/images/insertion-2596-before.png" width="170" alt="Case 2 · Before"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="170" alt="Case 2 · After"></td></tr>
+    <tr><th colspan="2" align="center">Case 3</th><th colspan="2" align="center">Case 4</th></tr>
+    <tr><th align="center">Before</th><th align="center">After</th><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="170" alt="Case 3 · Before"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="170" alt="Case 3 · After"></td><td align="center"><img src="static/images/insertion-1992-before.png" width="170" alt="Case 4 · Before"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="170" alt="Case 4 · After"></td></tr>
+</table>
+
+[Compare before and after](https://aicyberteam.github.io/ringmo-world/#insertion) · [Run Object Insertion](docs/quickstart.md#object-insertion)
+
+Generated observations support [downstream applications](https://aicyberteam.github.io/ringmo-world/#applications), including training data augmentation and [Hefei 3D reconstruction](https://aicyberteam.github.io/ringmo-world/#hefei). The [framework](https://aicyberteam.github.io/ringmo-world/#framework) connects these tasks within the project.
+
+## Quick Start
+
+```bash
+git clone https://github.com/AICyberTeam/ringmo-world.git
+cd ringmo-world
+```
+
+Follow the [Quick Start guide](docs/quickstart.md) for task-specific setup and inference. Model checkpoints and input formats are described in [Models and data](docs/models.md).
+
+Licensing follows the applicable component licenses and third-party notices; see [LICENSE](LICENSE).
+
+---
+
+[Papers and citation](docs/citations.md) · [Licenses and attribution](docs/licenses.md)

@@ -1,0 +1,45 @@
+{
+  "repository": "AICyberTeam/ringmo-world",
+  "original_target_commit": "bb5d9528150445d5f6b02fcfa33376e49d20c7ec",
+  "imported_on": "2026-12-05",
+  "sources": [
+    {
+      "name": "RingMo-World",
+      "repository": "ybiu/RingMo-World",
+      "url": "https://github.com/ybiu/RingMo-World.git",
+      "branch": "main",
+      "commit": "15d17f6cf95fda2eb5c12ff7958f3ef248cfad5e",
+      "tree": "5f1f6d0768bf3e0dfc6e756f1e90f554ed50fb29",
+      "prefix": "modules/ringmoworld",
+      "file_count": 86,
+      "commit_count": 4
+    },
+    {
+      "name": "TerraWorld",
+      "repository": "lisheyu972/terraworld",
+      "url": "https://github.com/lisheyu972/terraworld.git",
+      "branch": "main",
+      "commit": "cdaeb2290e9ca7cdd9260e676195c8f8131b5881",
+      "tree": "b9aba11d1ef92eea4ec949b5fabbc29b21804f77",
+      "prefix": "modules/terraworld",
+      "file_count": 153,
+      "commit_count": 4
+    },
+    {
+      "name": "PDA++",
+      "repository": "lisheyu972/PDA_PLUS",
+      "url": "https://github.com/lisheyu972/PDA_PLUS.git",
+      "branch": "main",
+      "commit": "8513861c97150fabb498df1656e170bcdb08ff0e",
+      "tree": "c219ceeda190b2b4c46379143c4e4644c33c9b38",
+      "prefix": "modules/pda_plus",
+      "file_count": 202,
+      "commit_count": 7
+    }
+  ],
+  "code_snapshot": {
+    "repository": "AICyberTeam/RingmoWorld",
+    "commit": "3ea4cee62ab76f0f0b9e9528ed24dd8e15b9b7d9",
+    "tree": "5ee0219825cfc2c62b37860e66114c3f6a0fe889"
+  }
+}

@@ -1,0 +1,59 @@
+RingMoWorld
+
+Source, copyright, and license records for the code included in RingMoWorld.
+Original notices are retained with their implementations. See docs/licenses.md
+for the license inventory and assets/README.md for research-media sources.
+
+RingMo-World
+  Imported into: modules/ringmoworld/
+  Source: https://github.com/ybiu/RingMo-World
+  Revision: 15d17f6cf95fda2eb5c12ff7958f3ef248cfad5e
+  Original license: modules/ringmoworld/LICENSE
+  Original notice: modules/ringmoworld/NOTICE
+
+  Attribution retained from the original NOTICE:
+  Copyright (c) 2026 Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang,
+  Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun
+  Aerospace Information Research Institute, Chinese Academy of Sciences
+
+  The original NOTICE identifies CC BY-NC 4.0 for RingMo-World and its adapted
+  I-JEPA component. The I-JEPA license is retained at
+  modules/ringmoworld/external/ijepa/LICENSE, with attribution to Meta Platforms,
+  Inc. and affiliates. The original NOTICE also records the external
+  CogVideoX-Fun / VideoX-Fun dependency from Alibaba PAI and separate model terms.
+
+TerraWorld
+  Imported into: modules/terraworld/
+  Source: https://github.com/lisheyu972/terraworld
+  Revision: cdaeb2290e9ca7cdd9260e676195c8f8131b5881
+  Retained license file: modules/terraworld/super_resolution/LICENSE
+
+  The retained file contains Apache License 2.0 text and the original attribution
+  Copyright [2024] [Zhenxiong Tan]. The imported source contains no root license
+  file. The scope of other TerraWorld code is recorded as awaiting clarification
+  in docs/licenses.md.
+
+PDA++
+  Imported into: modules/pda_plus/
+  Source: https://github.com/lisheyu972/PDA_PLUS
+  Revision: 8513861c97150fabb498df1656e170bcdb08ff0e
+  Retained license file: modules/pda_plus/generation/LICENSE.md
+
+  The planning README acknowledges SegEarth-OV-3 from Earth Insights and
+  identifies bundled SAM3 source from Meta. Existing copyright headers remain
+  with that source. The SAM3 package metadata references a LICENSE file that is
+  absent from the imported tree; see docs/licenses.md for the outstanding record.
+
+  The generation README acknowledges Black Forest Labs' FLUX.2 implementation.
+  Its Apache License 2.0 text remains at the retained location above. The imported
+  source contains no root license file covering all PDA++ directories.
+
+Research citations
+  Original citation entries are retained in the component READMEs and collected
+  in docs/citations.md. Authors, paper titles, and source publication records are
+  preserved independently of the account hosting this combined repository.
+
+Project website
+  Website template and dependency notices: THIRD_PARTY_NOTICES.md
+  Applicable Nerfies template adaptations: CC BY-SA 4.0
+  Bulma and hls.js retain their notices in third-party/.

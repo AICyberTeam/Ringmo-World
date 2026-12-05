@@ -1,0 +1,32 @@
+RingMoWorld — license scope
+
+This repository contains components from multiple sources under different
+licenses. Each applicable component or source-file license and its copyright
+notices govern the corresponding material. This file is an index of those
+records; it does not replace them or grant a single license for the repository.
+
+Retained component licenses
+
+RingMo-World (temporal modeling)
+  License: Creative Commons Attribution-NonCommercial 4.0 International
+  License text: modules/ringmoworld/LICENSE
+  Component and third-party notices: modules/ringmoworld/NOTICE
+  The included I-JEPA code retains its own CC BY-NC 4.0 license at
+  modules/ringmoworld/external/ijepa/LICENSE.
+
+TerraWorld — super resolution
+  License: Apache License 2.0
+  License text: modules/terraworld/super_resolution/LICENSE
+
+PDA++ — generation
+  License: Apache License 2.0
+  License text: modules/pda_plus/generation/LICENSE.md
+
+The licenses above apply within the scope of their respective components and
+notices. Third-party material retains its applicable original terms and
+attribution. License-scope and source records for other components are recorded
+in docs/licenses.md; this index does not assign new terms to them.
+
+See NOTICE for source and copyright attribution and docs/licenses.md for the
+full inventory. Research media is documented in assets/README.md. Model weights,
+checkpoints, and datasets remain subject to their own applicable terms.

@@ -1,6 +1,6 @@
 .generation-jump-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px 24px; margin: -8px auto 28px; font-size: 15px; }
 .generation-jump-links a { border-bottom: 1px solid #bdd3eb; }
-.case-gallery { max-width: 1064px; margin: 0 auto; }
+.case-gallery { max-width: var(--figure-width, 960px); margin: 0 auto; }
 .case-gallery-toolbar { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0 auto 18px; }
 .case-gallery-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .case-gallery-tab { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 15px 5px 5px; background: #fff; color: var(--muted); font-size: 15px; line-height: 1.4; }

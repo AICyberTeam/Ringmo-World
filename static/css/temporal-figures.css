@@ -3,23 +3,41 @@
 .temporal-example + .temporal-example { margin-top: 40px; }
 #temporal-prediction-content,
 #temporal-completion-content {
-  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
-  font-size: 16px;
+  max-width: var(--figure-width, 960px);
+  margin-inline: auto;
+  font-family: var(--font);
+  font-size: var(--label-size);
   line-height: 1.5;
 }
-.tf-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.tf-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 .tf-scroll:focus-visible { outline: 3px solid #7ba7dd; outline-offset: 4px; }
+.tf-prediction-timeline { margin: 0 0 22px; color: var(--muted); text-align: center; text-wrap: balance; }
+.tf-prediction-main { min-width: 660px; display: grid; gap: 22px; }
+.tf-prediction-sequence { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 16px; }
+.tf-prediction-label strong, .tf-prediction-label span { display: block; }
+.tf-prediction-label strong { font-weight: 600; }
+.tf-prediction-label span { margin-top: 5px; color: var(--muted); font-size: 14px; }
+.tf-prediction-frames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tf-prediction-frame { margin: 0; min-width: 0; }
+.tf-prediction-frame .tf-crop { max-width: 210px; margin-inline: auto; }
+.tf-frame-time { margin-top: 5px; text-align: center; font: inherit; }
+.tf-history .tf-frame-time { color: #1b61ac; }
+.tf-forecast .tf-frame-time { color: #4f722c; }
+.tf-prediction-details { margin: 24px auto 0; }
+.tf-prediction-details summary { text-align: center; list-style-position: inside; color: var(--blue); cursor: pointer; }
+.tf-prediction-details > .tf-scroll { margin-top: 22px; }
 .tf-prediction-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; min-width: 910px; }
 .tf-prediction-column { margin: 0; min-width: 0; }
-.tf-prediction-column figcaption { margin: 10px 0 0; text-align: center; font: inherit; white-space: nowrap; }
-.tf-prediction-column:last-child figcaption { font-weight: 700; }
+.tf-method-name { min-height: 3em; margin: 0 0 10px; display: flex; align-items: end; justify-content: center; text-align: center; font: inherit; }
+.tf-prediction-column:last-child .tf-method-name { font-weight: 700; }
+.tf-prediction-column .tf-prediction-frame + .tf-prediction-frame { margin-top: 12px; }
 .tf-crop { position: relative; width: 100%; overflow: hidden; }
 .tf-crop img { position: absolute; display: block; max-width: none; object-fit: fill; pointer-events: none; user-select: none; }
 .tf-scroll-hint { display: none; margin: 12px 0 0; text-align: center; color: #62676e; font: inherit; }
 .tf-toolbar { display: flex; justify-content: flex-end; margin: 0 0 14px; }
 .tf-animation-toggle { border: 1px solid #c9cdd3; border-radius: 20px; padding: 5px 16px; background: white; color: #363636; font: inherit; cursor: pointer; }
 .tf-animation-toggle:hover { border-color: #3273c5; }
-.tf-completion-rows { min-width: 760px; }
+.tf-completion-rows { min-width: 760px; max-width: 890px; margin-inline: auto; }
 .tf-sequence { margin: 0 0 22px; }
 .tf-sequence:last-child { margin-bottom: 0; }
 .tf-sequence-title { text-align: left; margin: 0 0 12px; font: inherit; font-weight: 600; }
@@ -47,9 +65,12 @@
 .tf-legend-generated { border-color: #4f722c; }
 .tf-legend-missing { border-color: #a3a6aa; border-style: dashed; }
 @media (max-width: 960px) { .tf-scroll-hint { display: block; } }
+@media (min-width: 721px) { .tf-main-hint { display: none; } }
 @media (max-width: 600px) {
   .tf-prediction-grid { min-width: 910px; }
-  .tf-completion-rows { min-width: 760px; }
+  .tf-prediction-sequence { grid-template-columns: 118px minmax(0, 1fr); gap: 12px; }
+  .tf-prediction-frames { gap: 10px; }
+  .tf-completion-rows { min-width: 760px; max-width: 890px; margin-inline: auto; }
   .tf-legend { gap: 8px 18px; }
   .tf-animation-description { min-height: 3em; }
 }

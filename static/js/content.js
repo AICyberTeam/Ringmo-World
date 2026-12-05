@@ -52,8 +52,8 @@ window.RINGMO_CONTENT = {
       "zh": "多条件生成"
     },
     "body": {
-      "en": "Specify the target, scene, time, resolution, and modality to generate the required observations.",
-      "zh": "按目标、场景、时相、分辨率和模态组织生成需求。"
+      "en": "Generate observations for a specified season, resolution, modality, or object placement.",
+      "zh": "按季节、分辨率、模态或目标插入需求生成影像。"
     },
     "caption": {
       "en": "Object Insertion",
@@ -277,11 +277,11 @@ window.RINGMO_CONTENT = {
     },
     "prediction": {
       "en": "Future Prediction",
-      "zh": "未来帧预测"
+      "zh": "未来预测"
     },
     "completion": {
-      "en": "Temporal Completion",
-      "zh": "时序补全"
+      "en": "Temporal Interpolation",
+      "zh": "时序插帧"
     },
     "paperLink": {
       "en": "Paper",
@@ -409,12 +409,12 @@ window.RINGMO_CONTENT = {
       "zh": "恢复缺失区域的空间观测。"
     },
     "temporal": {
-      "en": "Complete time series and predict future frames.",
-      "zh": "补全缺失时刻，预测未来影像。"
+      "en": "Temporal Interpolation · Future Prediction",
+      "zh": "时序插帧 · 未来预测"
     },
     "synthesis": {
-      "en": "Generate data under specified target, scene, time, resolution, and modality conditions.",
-      "zh": "按目标、场景、时相、分辨率与模态生成数据。"
+      "en": "Cross-season Generation · Super-resolution · Cross-modal Generation · Object Insertion",
+      "zh": "跨季节生成 · 超分辨率 · 跨模态生成 · 目标插入"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -575,31 +575,31 @@ window.RINGMO_CONTENT = {
       "zh": "时空世界模型框架"
     },
     "completion": {
-      "en": "Image completion",
-      "zh": "空间补全"
+      "en": "Image Completion",
+      "zh": "影像补全"
     },
     "superresolution": {
       "en": "Super-resolution",
       "zh": "超分辨率"
     },
     "interpolation": {
-      "en": "Temporal interpolation",
+      "en": "Temporal Interpolation",
       "zh": "时序插帧"
     },
     "seasonal": {
-      "en": "Cross-season generation",
+      "en": "Cross-season Generation",
       "zh": "跨季节生成"
     },
     "crossmodal": {
-      "en": "Cross-modal generation",
+      "en": "Cross-modal Generation",
       "zh": "跨模态生成"
     },
     "prediction": {
-      "en": "Future prediction",
+      "en": "Future Prediction",
       "zh": "未来预测"
     },
     "insertion": {
-      "en": "Object insertion",
+      "en": "Object Insertion",
       "zh": "目标插入"
     },
     "output": {

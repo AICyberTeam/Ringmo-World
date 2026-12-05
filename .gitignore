@@ -1,0 +1,21 @@
+# Local Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Local configuration (keep the committed examples)
+.env
+paths.env
+modules/ringmoworld/configs/ringmoworld.env
+
+# Downloaded model weights and local outputs
+*.safetensors
+*.ckpt
+*.pth
+*.pth.tar
+/checkpoints/
+/outputs/

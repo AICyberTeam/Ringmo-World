@@ -9,8 +9,12 @@
   };
   const COPY = {
     en: {
-      prediction: 'Future-frame prediction comparison',
-      input: 'Input', truth: 'Ground truth',
+      prediction: 'Future Prediction',
+      input: 'Observed input', truth: 'Ground truth',
+      timeline: 'Observed sequence t₀–t₃ → Future sequence t₄–t₇',
+      history: 'Observed · t₀–t₃', future: 'Predicted · t₄–t₇',
+      reference: 'Observed · t₄–t₇', methods: 'Compare methods',
+      predictionFrame: (label, time) => label + ', t' + time,
       short: 'Short-term video interpolation', long: 'Long-term urban expansion',
       observed: 'Observed imagery', generated: 'RingMoWorld generated', missing: 'Missing observation',
       pending: 'To generate', pause: 'Pause animation', play: 'Play animation',
@@ -23,9 +27,13 @@
       cell: (row, t, observed) => row + ', t' + t + ', ' + (observed ? 'observed imagery' : 'generated imagery')
     },
     zh: {
-      prediction: '未来帧预测对比',
-      input: '输入影像', truth: '实测影像',
-      short: '短期视频插值', long: '长期城市扩张',
+      prediction: '未来预测',
+      input: '输入观测', truth: '实测影像',
+      timeline: '已知观测 t₀–t₃ → 未来序列 t₄–t₇',
+      history: '已知观测 · t₀–t₃', future: '预测结果 · t₄–t₇',
+      reference: '未来实测 · t₄–t₇', methods: '方法对比',
+      predictionFrame: (label, time) => label + '，t' + time,
+      short: '短期视频插帧', long: '长期城市扩张',
       observed: '观测影像', generated: 'RingMoWorld 生成', missing: '缺失观测',
       pending: '待生成', pause: '暂停动画', play: '播放动画',
       initial: '已知 t1 和 t5 的观测，中间三个时刻的影像缺失。',
@@ -70,23 +78,57 @@
   }
 
   function renderPrediction(root, text) {
-    const scroller = element('div', 'tf-scroll');
-    scroller.tabIndex = 0;
-    scroller.setAttribute('role', 'region');
-    scroller.setAttribute('aria-label', text.prediction);
-    const grid = element('div', 'tf-prediction-grid');
-    const labels = [text.input, text.truth, 'ConvLSTM', 'PhyDNet', 'MIM', 'SimVP', 'RingMoWorld'];
     const xs = [36, 256, 477, 697, 918, 1138, 1359];
-    labels.forEach((label, index) => {
-      const figure = element('figure', 'tf-prediction-column');
-      // Four unmodified 210 × 210 results, preserving their order and gaps.
-      figure.append(crop(source.prediction, 1596, 959, xs[index], 26, 210, 871, label));
-      figure.append(element('figcaption', '', label));
+    const ys = [26, 246, 467, 687];
+    const times = ['t₀', 't₁', 't₂', 't₃', 't₄', 't₅', 't₆', 't₇'];
+    const labels = [text.input, text.truth, 'ConvLSTM', 'PhyDNet', 'MIM', 'SimVP', 'RingMoWorld'];
+    const scroller = () => {
+      const node = element('div', 'tf-scroll');
+      node.tabIndex = 0;
+      node.setAttribute('role', 'region');
+      node.setAttribute('aria-label', text.prediction);
+      return node;
+    };
+    const frame = (column, row) => {
+      const time = column === 0 ? row : row + 4;
+      const cell = element('figure', 'tf-prediction-frame');
+      cell.dataset.time = String(time);
+      cell.append(crop(source.prediction, 1596, 959, xs[column], ys[row], 210, 210,
+        text.predictionFrame(labels[column], time)));
+      cell.append(element('figcaption', 'tf-frame-time', times[time]));
+      return cell;
+    };
+
+    const timeline = element('p', 'tf-prediction-timeline', text.timeline);
+    const mainScroll = scroller();
+    const main = element('div', 'tf-prediction-main');
+    // The paper protocol uses four observed frames to predict the following four.
+    // Transpose the original columns into sequences; preserve each 210 × 210 crop.
+    [[0, text.history, 'tf-history'], [6, text.future, 'tf-forecast'], [1, text.reference, 'tf-reference']]
+      .forEach(([column, description, className]) => {
+        const sequence = element('figure', 'tf-prediction-sequence ' + className);
+        const heading = element('figcaption', 'tf-prediction-label');
+        heading.append(element('strong', '', labels[column]), element('span', '', description));
+        const frames = element('div', 'tf-prediction-frames');
+        ys.forEach((_, row) => frames.append(frame(column, row)));
+        sequence.append(heading, frames);
+        main.append(sequence);
+      });
+    mainScroll.append(main);
+
+    const details = element('details', 'tf-prediction-details');
+    details.append(element('summary', '', text.methods));
+    const fullScroll = scroller();
+    const grid = element('div', 'tf-prediction-grid');
+    labels.forEach((label, column) => {
+      const figure = element('figure', 'tf-prediction-column' + (column === 6 ? ' tf-forecast' : ''));
+      figure.append(element('figcaption', 'tf-method-name', label));
+      ys.forEach((_, row) => figure.append(frame(column, row)));
       grid.append(figure);
     });
-    scroller.append(grid);
-    const hint = element('p', 'tf-scroll-hint', text.scroll);
-    root.replaceChildren(scroller, hint);
+    fullScroll.append(grid);
+    details.append(fullScroll, element('p', 'tf-scroll-hint', text.scroll));
+    root.replaceChildren(timeline, mainScroll, element('p', 'tf-scroll-hint tf-main-hint', text.scroll), details);
   }
 
   function renderCompletion(root, text) {
@@ -105,7 +147,7 @@
     const scroller = element('div', 'tf-scroll');
     scroller.tabIndex = 0;
     scroller.setAttribute('role', 'region');
-    scroller.setAttribute('aria-label', lang === 'zh' ? '时序补全动画' : 'Temporal completion animation');
+    scroller.setAttribute('aria-label', lang === 'zh' ? '时序插帧动画' : 'Temporal Interpolation animation');
     const rows = element('div', 'tf-completion-rows');
     const xs = [40, 220, 399, 577, 752];
     [text.short, text.long].forEach((heading, rowIndex) => {
