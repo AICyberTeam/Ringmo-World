@@ -45,4 +45,4 @@ The generated videos are named `predict_<group>.mp4` under the configured output
 
 `run_months.py` conditions generation on observed anchor pairs. The built-in Chengdu example uses two configured intervals and generates 45 frames per interval. For another area, supply square PNG observations and a segments JSON file using the format in `configs/segments_example.json`.
 
-The urban expansion experiment uses the inpainting protocol described in Section IV-D of the RingMo-World paper. Its 300-city image collection and task checkpoints are configured as local research resources. The repository provides the processing and inference code; resource access is listed in [Code and model access](../../../docs/release-status.md).
+The interpolation workflow uses an inpainting model conditioned on the anchor images. Source imagery and task checkpoints are configured through local paths; resource access is listed in [Code and model access](../../../docs/release-status.md).

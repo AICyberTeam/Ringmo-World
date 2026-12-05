@@ -1,15 +1,15 @@
 # WG-Model 解耦生成与光流路由
 
-论文 **RingMo-World**（TGRS-2026-03871）Method 第 III-B 节 "WG-Model" 的参考实现。
+WG-Model 通过对象与背景分解、光流路由和 LoRA 专家完成时序生成。
 
-## 对应论文公式
+## 运算与实现
 
-| 论文 | 本包实现 |
+| 运算 | 本包实现 |
 |---|---|
-| Eq.8 $V_t = B_t\odot(1-M_t) + O_t\odot M_t$ | `decompose.decompose_frame` / `compose_frame` |
-| Eq.9 $B_t = \mathcal{W}(B_{t-1}, F_t)$ | `flow.estimate_flow`（光流）+ `flow.warp`（扭曲算子 $\mathcal{W}$） |
-| Eq.10 $O_t = G(z, P_t, S_t)$ | `decompose.sinusoidal_position_encoding`（$P_t$）+ `TargetMotionState`（$S_t$） |
-| Eq.11 $S_t = f(S_{t-1}) + \epsilon_t$ | `TargetMotionState.step`（匀加速状态转移 + 扰动） |
+| $V_t = B_t\odot(1-M_t) + O_t\odot M_t$ | `decompose.decompose_frame` / `compose_frame` |
+| $B_t = \mathcal{W}(B_{t-1}, F_t)$ | `flow.estimate_flow`（光流）+ `flow.warp`（扭曲算子 $\mathcal{W}$） |
+| $O_t = G(z, P_t, S_t)$ | `decompose.sinusoidal_position_encoding`（$P_t$）+ `TargetMotionState`（$S_t$） |
+| $S_t = f(S_{t-1}) + \epsilon_t$ | `TargetMotionState.step`（匀加速状态转移 + 扰动） |
 | 三专家路由，阈值 0.7 | `router.RegimeRouter` + `motion_index.compute_regime_indices` |
 | LoRA 专家 | `experts.LoRALayer` / `MultiExpertLoRA` / `inject_lora_experts` |
 | WR 特征条件注入 | `cogvideox_patch.WRFeatureConditioner` / `fuse_prompt_and_features` |
@@ -20,7 +20,7 @@
 ringmoworld_wg/
 ├── __init__.py          包导出
 ├── flow.py              光流估计（Farneback / SAD 块匹配）+ 扭曲算子 W
-├── decompose.py         Eq.8 分解、Eq.11 运动状态转移、位置编码 P_t
+├── decompose.py         分解、运动状态转移、位置编码 P_t
 ├── motion_index.py      motion index 的显式定义（[0,1]）
 ├── router.py            Regime 枚举 + RegimeRouter（阈值 0.7）+ 分组派发
 ├── experts.py           LoRA(rank=128, alpha=64) + 三专家容器 + 按 regime 分组前向
@@ -47,9 +47,9 @@ router = RegimeRouter(threshold=0.7, ref_px=10.0)
 regime, mi_t, mi_bg, flow = router.route_frames(prev_frame, curr_frame, target_mask)
 # regime ∈ {Regime.SOSB, Regime.DOSB, Regime.DODB}
 
-B_t, O_t = decompose_frame(V_t, M_t)        # Eq.8
+B_t, O_t = decompose_frame(V_t, M_t)        # 帧分解
 sampling_flow = estimate_flow(prev_frame, curr_frame, backend="block")
-B_t = warp(B_prev, sampling_flow)           # Eq.9
+B_t = warp(B_prev, sampling_flow)           # 背景采样
 ```
 
 在 CogVideoX-Fun 上挂载三专家：

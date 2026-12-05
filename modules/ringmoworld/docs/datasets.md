@@ -26,7 +26,7 @@ meta:
   copy_data: false
 ```
 
-文件夹名称用于满足 ImageFolder 的目录格式。JEPA 预训练使用图像构造预测目标；线性评估和下游实验使用各自的数据划分。论文采用的遥感预训练图像集及训练、验证、测试清单属于项目实验数据，分发范围见[模型与代码](../../../docs/release-status.md)。
+文件夹名称用于满足 ImageFolder 的目录格式。JEPA 预训练使用图像构造预测目标；线性评估和下游实验使用各自的数据划分。遥感预训练图像集及训练、验证、测试清单属于项目实验数据，分发范围见[模型与代码](../../../docs/release-status.md)。
 
 ImageNet-1K 可用于运行 I-JEPA 图像训练流程。数据从 [ImageNet 官方页面](https://www.image-net.org/download.php)申请获取，配置示例可参考 [I-JEPA 官方代码](https://github.com/facebookresearch/ijepa)。使用本目录的适配代码时，按上述目录结构整理图像。
 

@@ -2,17 +2,7 @@
 
 [**English README**](README.md)
 
-**RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation**
-
-*IEEE Transactions on Geoscience and Remote Sensing*，已接收（TGRS-2026-03871）。
-
-Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun†
-
-†通讯作者。中国科学院空天信息创新研究院。
-
----
-
-## 摘要
+## 功能概述
 
 RingMo-World 通过遥感表征学习为时序生成提供场景条件。世界表征模型（**WR-Model**）采用 JEPA 预测目标训练；世界生成模型（**WG-Model**）基于 CogVideoX-Fun，根据场景运动状态选择 LoRA 专家，完成时序插帧与未来预测。
 
@@ -256,22 +246,6 @@ bash scripts/run_all.sh --with-prediction                    # 同时执行预�
 
 I-JEPA 条件注入路径、三专家 LoRA 与五个启动脚本见
 [external/cogvideox_fun_training/README.md](external/cogvideox_fun_training/README.md)。
-
----
-
-## 引用
-
-```bibtex
-@article{hou2026ringmoworld,
-  title   = {RingMo-World: A World Modeling Framework for Dynamic Remote Sensing
-             Perception, Understanding, Prediction, and Generation},
-  author  = {Yingyan Hou and Yi Jiang and Wanxuan Lu and Liangyu Xu and
-             Yilong Zhang and Chao Ren and Hongfeng Yu and Yixiao Wang and Xian Sun},
-  journal = {IEEE Transactions on Geoscience and Remote Sensing},
-  year    = {2026},
-  note    = {Accepted; manuscript TGRS-2026-03871}
-}
-```
 
 ---
 

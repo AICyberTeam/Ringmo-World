@@ -1,67 +1,25 @@
 # Citations
 
-Please cite the research used in your experiments.
+## PDA
 
-## RingMo-World
-
-Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu,
+Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,
 Yixiao Wang, and Xian Sun.
-**RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception,
-Understanding, Prediction, and Generation.**
-*IEEE Transactions on Geoscience and Remote Sensing*, 2026. Accepted for publication.
+**[Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html).**
+*Proceedings of the 43rd International Conference on Machine Learning*,
+PMLR 306:44067–44086, 2026.
 
 ```bibtex
-@article{hou2026ringmoworld,
-  title   = {{RingMo-World}: A World Modeling Framework for Dynamic Remote Sensing
-             Perception, Understanding, Prediction, and Generation},
-  author  = {Yingyan Hou and Yi Jiang and Wanxuan Lu and Liangyu Xu and
-             Yilong Zhang and Chao Ren and Hongfeng Yu and Yixiao Wang and Xian Sun},
-  journal = {IEEE Transactions on Geoscience and Remote Sensing},
-  year    = {2026},
-  note    = {Accepted for publication}
-}
-```
-
-## TerraWorld
-
-Yingyan Hou, Xianchi Dong, Fangjie Tan, Boqian Lin, Jinzhao Zhu, Wanxuan Lu,
-Chao Ren, Yixiao Wang, Hongfeng Yu, Peijin Wang, and Xian Sun.
-**TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous
-Earth Observation.**
-*IEEE Geoscience and Remote Sensing Magazine*. Accepted for publication.
-
-```bibtex
-@article{houTerraWorld,
-  title   = {{TerraWorld}: A Conditional Generative Foundation Model for
-             Sparse-to-Continuous Earth Observation},
-  author  = {Yingyan Hou and Xianchi Dong and Fangjie Tan and Boqian Lin and
-             Jinzhao Zhu and Wanxuan Lu and Chao Ren and Yixiao Wang and
-             Hongfeng Yu and Peijin Wang and Xian Sun},
-  journal = {IEEE Geoscience and Remote Sensing Magazine},
-  note    = {Accepted for publication}
-}
-```
-
-## FAIR-SAR-2M
-
-Yingyan Hou, Yuhong Huang, Zhenghao Lu, Chao Ren, Wanxuan Lu, Yixiao Wang,
-Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bing Han, and Xian Sun.
-**FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition.**
-Manuscript submitted to *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 2026.
-
-Official dataset: [SolrenLenira/FAIR_SAR_2M](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
-See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) and the [classification results](results.md#sar-target-classification).
-
-```bibtex
-@misc{hou2026fairsar2m,
-  title        = {{FAIR-SAR-2M}: A Measured-Generated Full-Aspect SAR Dataset
-                  for Automatic Target Recognition},
-  author       = {Yingyan Hou and Yuhong Huang and Zhenghao Lu and Chao Ren and
-                  Wanxuan Lu and Yixiao Wang and Fangjie Tan and Zihan Wei and
-                  Hongfeng Yu and Youming Wu and Bing Han and Xian Sun},
-  year         = {2026},
-  howpublished = {Manuscript},
-  note         = {Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence}
+@inproceedings{pmlr-v306-hou26a,
+  title     = {Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery},
+  author    = {Hou, Yingyan and Dong, Xianchi and Ren, Chao and Lu, Wanxuan and
+               Wei, Zihan and Yu, Hongfeng and Wang, Yixiao and Sun, Xian},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  pages     = {44067--44086},
+  year      = {2026},
+  volume    = {306},
+  series    = {Proceedings of Machine Learning Research},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v306/hou26a.html}
 }
 ```
 
@@ -69,7 +27,7 @@ See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) and the [classification res
 
 Xianchi Dong, Yingyan Hou, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,
 Yixiao Wang, Chubo Deng, and Xian Sun.
-**PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing.**
+**[PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329).**
 arXiv:2609.18329, 2026.
 
 ```bibtex
@@ -85,20 +43,20 @@ arXiv:2609.18329, 2026.
 }
 ```
 
-## PDA
+## CityRecast
 
-Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,
-Yixiao Wang, and Xian Sun.
-**Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery.**
-*Forty-third International Conference on Machine Learning (ICML)*, 2026.
+Shuo Cui, Yingyan Hou, Wanxuan Lu, Hongfeng Yu, Daobing Zhang, and Xian Sun.
+**[CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863).**
+arXiv:2611.32863, 2026.
 
 ```bibtex
-@inproceedings{hou2026plan,
-  title     = {Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery},
-  author    = {Yingyan Hou and Xianchi Dong and Chao Ren and Wanxuan Lu and
-               Zihan Wei and Hongfeng Yu and Yixiao Wang and Xian Sun},
-  booktitle = {Forty-third International Conference on Machine Learning},
-  year      = {2026},
-  url       = {https://openreview.net/forum?id=ojx0CyGXHJ}
+@misc{cui2026cityrecast,
+  title         = {{CityRecast}: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction},
+  author        = {Shuo Cui and Yingyan Hou and Wanxuan Lu and Hongfeng Yu and
+                   Daobing Zhang and Xian Sun},
+  year          = {2026},
+  eprint        = {2611.32863},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.32863}
 }
 ```

@@ -1,8 +1,8 @@
 # FAIR-SAR-2M and SAR Generation
 
-**FAIR-SAR-2M** combines measured SAR target images with generated observations to cover missing viewing angles. **SPhy-DiT** is the SAR generation model introduced in the same manuscript. **FAIR-CSAR** is one of the source datasets used to construct FAIR-SAR-2M.
+**FAIR-SAR-2M** combines measured SAR target images with generated observations to cover missing viewing angles. **SPhy-DiT** generates the additional target observations. **FAIR-CSAR** is one of the source datasets used to construct FAIR-SAR-2M.
 
-The paper, **FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition**, was submitted to *IEEE Transactions on Pattern Analysis and Machine Intelligence*. See the [citation](citations.md#fair-sar-2m) and [official dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
+The data are available through the [official dataset repository](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M).
 
 ## Generation conditions
 
@@ -15,9 +15,7 @@ SPhy-DiT generates SAR target observations from structured captions describing t
 | Polarization | Conditions generation and reference retrieval for the available HH, HV, VH, and VV data in FAIR-SAR-MR and FAIR-SAR-LR. |
 | Imaging subset | Identifies the acquisition subset used for generation. |
 
-The project's [SAR visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) show angle-conditioned SAR-Airplane results from Figure 8. Each pair labels the measured reference and generated image.
-
-**Sources:** dataset and polarization description, PDF p. 10 / main-text p. 5; condition encoding, PDF p. 11 / main-text p. 6; polarization matching, PDF p. 13 / main-text p. 8; angle-conditioned examples, Fig. 8, PDF p. 16 / main-text p. 11. Page references follow the authors' 27-page manuscript.
+The project's [SAR visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) show angle-conditioned SAR-Airplane generation. Each pair labels the measured reference and generated image.
 
 ## Project applications
 

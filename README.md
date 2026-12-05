@@ -231,4 +231,12 @@ Licensing follows the applicable component licenses and third-party notices; see
 
 ---
 
-[Papers and citation](docs/citations.md) &nbsp;&nbsp; [Licenses and attribution](docs/licenses.md)
+## Papers and Citation
+
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). ICML 2026.
+- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329). arXiv:2609.18329.
+- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863.
+
+[BibTeX](docs/citations.md)
+
+[Licenses and attribution](docs/licenses.md)

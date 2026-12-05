@@ -2,7 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2609.18329-b31b1b.svg)](https://arxiv.org/abs/2609.18329)
 [![Paper](https://img.shields.io/badge/Paper-PDF-blue.svg)](https://arxiv.org/pdf/2609.18329v2)
-[![ICML 2026](https://img.shields.io/badge/ICML-2026-4b44ce.svg)](https://openreview.net/forum?id=ojx0CyGXHJ)
+[![ICML 2026](https://img.shields.io/badge/ICML-2026-4b44ce.svg)](https://proceedings.mlr.press/v306/hou26a.html)
 
 This module provides the optical Object Insertion workflow in RingMo-World. Its method is described in:
 
@@ -14,9 +14,9 @@ PDA++ extends the ICML 2026 paper:
 
 > **Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery**  
 > Yingyan Hou, Xianchi Dong, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu, Yixiao Wang, and Xian Sun  
-> **ICML 2026**
+> *Proceedings of the 43rd International Conference on Machine Learning*, PMLR 306:44067–44086, 2026.
 
-**Conference paper:** [OpenReview](https://openreview.net/forum?id=ojx0CyGXHJ)
+**Conference paper:** [PMLR](https://proceedings.mlr.press/v306/hou26a.html)
 
 ---
 
@@ -52,12 +52,17 @@ PDA++:
 PDA:
 
 ```bibtex
-@inproceedings{hou2026plan,
-      title={Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery},
-      author={Yingyan Hou and Xianchi Dong and Chao Ren and Wanxuan Lu and Zihan Wei and Hongfeng Yu and Yixiao Wang and Xian Sun},
-      booktitle={Forty-third International Conference on Machine Learning},
-      year={2026},
-      url={https://openreview.net/forum?id=ojx0CyGXHJ},
+@inproceedings{pmlr-v306-hou26a,
+  title     = {Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery},
+  author    = {Hou, Yingyan and Dong, Xianchi and Ren, Chao and Lu, Wanxuan and
+               Wei, Zihan and Yu, Hongfeng and Wang, Yixiao and Sun, Xian},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  pages     = {44067--44086},
+  year      = {2026},
+  volume    = {306},
+  series    = {Proceedings of Machine Learning Research},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v306/hou26a.html}
 }
 ```
 

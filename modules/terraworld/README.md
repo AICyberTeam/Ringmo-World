@@ -1,6 +1,6 @@
-# TerraWorld
+# Image Generation
 
-This module generates remote sensing images from sparse observations and task conditions within RingMo-World. The method is described in **TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation**, accepted by IEEE Geoscience and Remote Sensing Magazine.
+This module generates remote sensing images from sparse observations and task conditions within RingMo-World.
 
 ## Qualitative results
 

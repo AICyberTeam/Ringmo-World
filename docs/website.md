@@ -143,7 +143,7 @@ These are individual comparisons conditioned on target class and azimuth. Datase
 
 ## Publications
 
-Publication metadata is stored in `static/js/content.js`. RingMo-World and TerraWorld carry their IEEE TGRS and IEEE GRSM acceptance status. PDA links to the ICML proceedings; PDA++ and CityRecast link to arXiv 2609.18329 and 2611.32863. RingMo-Embedding is listed under its manuscript title. FAIR-SAR-2M links to its dataset, with method and citation details in [fair-sar-2m.md](fair-sar-2m.md) and [citations.md](citations.md#fair-sar-2m).
+Publication metadata is stored in `static/js/content.js`. PDA and PDA++ share one entry with separate paper links. PDA links to the ICML proceedings; PDA++ and CityRecast link to their arXiv pages.
 
 ## Publishing and attribution
 
