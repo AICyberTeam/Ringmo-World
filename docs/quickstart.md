@@ -7,8 +7,8 @@ The project page also presents [SAR Angle & Polarization research](fair-sar-2m.m
 | Category | Tasks |
 | --- | --- |
 | [Spatial Completion](#spatial-completion) | Spatial Completion |
-| [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation) · [Future Prediction](#future-prediction) · [Cross-season Generation](#cross-season-generation) |
-| [Multi-condition Generation](#multi-condition-generation) | [Object Insertion](#object-insertion) · [Cross-modal Generation](#cross-modal-generation) · [Super-resolution](#super-resolution) · [SAR Angle & Polarization](#sar-angle--polarization) |
+| [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation), [Future Prediction](#future-prediction), [Cross-season Generation](#cross-season-generation) |
+| [Multi-condition Generation](#multi-condition-generation) | [Object Insertion](#object-insertion), [Cross-modal Generation](#cross-modal-generation), [Super-resolution](#super-resolution), [SAR Angle & Polarization](#sar-angle--polarization) |
 
 ## Get the code
 

@@ -11,6 +11,7 @@ const requestedLanguage = new URLSearchParams(window.location.search).get('lang'
 if (requestedLanguage === 'en' || requestedLanguage === 'zh') lang = requestedLanguage;
 const textFor = value => value && typeof value === 'object' ? (value[lang] ?? value.en ?? '') : (value ?? '');
 const t = key => textFor(key.split('.').reduce((obj, part) => obj?.[part], content));
+const describe = (...parts) => parts.join(lang === 'zh' ? '，' : ', ');
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -30,7 +31,7 @@ function renderPapers() {
         const link = el('a', 'paper-name-link', version.name + ' ↗');
         link.href = version.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
         if (version.id !== paper.id) link.id = version.id;
-        link.setAttribute('aria-label', version.name + ' · ' + t('ui.paperLink'));
+        link.setAttribute('aria-label', describe(version.name, t('ui.paperLink')));
         heading.append(link);
       } else { heading.append(document.createTextNode(version.name)); }
     });
@@ -73,7 +74,7 @@ function renderCrossmodal() {
     const title = el('h4', '', t('crossmodal.' + modality)); title.id = 'crossmodal-title-' + modality;
     group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', title.id);
     const controls = el('div', 'crossmodal-controls'); controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', `${t('crossmodal.' + modality)} · ${labels.browse}`); controls.tabIndex = 0;
+    controls.setAttribute('aria-label', describe(t('crossmodal.' + modality), labels.browse)); controls.tabIndex = 0;
     const previous = el('button', 'crossmodal-arrow', '←'); previous.type = 'button'; previous.setAttribute('aria-label', labels.previous);
     const next = el('button', 'crossmodal-arrow', '→'); next.type = 'button'; next.setAttribute('aria-label', labels.next);
     const progress = el('p', 'crossmodal-progress'); progress.setAttribute('aria-live', 'polite'); progress.setAttribute('aria-atomic', 'true');
@@ -83,7 +84,8 @@ function renderCrossmodal() {
     const renderScene = () => {
       const name = scenes[state.selected], sceneLabel = t('crossmodal.' + name);
       const inputLabel = `${modality.toUpperCase()} ${t('ui.input')}`;
-      progress.textContent = `${sceneLabel} · ${state.selected + 1} / ${scenes.length}`;
+      const count = `${state.selected + 1}/${scenes.length}`;
+      progress.textContent = lang === 'zh' ? `${sceneLabel}（${count}）` : `${sceneLabel} (${count})`;
       previous.disabled = state.selected === 0; next.disabled = state.selected === scenes.length - 1;
       const layout = el('div', 'crossmodal-case-layout');
       const media = [];
@@ -95,13 +97,13 @@ function renderCrossmodal() {
       const makeImage = type => {
         const image = el('img'); image.id = `crossmodal-${modality}-${name}-${type}`;
         image.src = `static/images/cases/crossmodal/crossmodal-${modality}-${name}-${type}.png`;
-        image.alt = `${sceneLabel} · ${type === 'input' ? t('crossmodal.' + modality + 'Input') : labels[type]}`;
+        image.alt = describe(sceneLabel, type === 'input' ? t('crossmodal.' + modality + 'Input') : labels[type]);
         image.loading = 'lazy'; image.decoding = 'async'; image.draggable = false;
         image.addEventListener('load', fitNativeSize, {once: true}); media.push(image); return image;
       };
       const makeZoom = (image, text, className) => {
         const button = el('button', className, text); button.type = 'button'; button.dataset.zoomTarget = image.id;
-        button.setAttribute('aria-label', `${t('ui.enlarge')} · ${image.alt}`); return button;
+        button.setAttribute('aria-label', describe(t('ui.enlarge'), image.alt)); return button;
       };
       const comparisonFigure = el('figure', 'crossmodal-image');
       const reveal = el('div', 'comparison crossmodal-reveal');
@@ -110,10 +112,10 @@ function renderCrossmodal() {
       const handle = el('span', 'comparison-handle'); handle.setAttribute('aria-hidden', 'true'); handle.append(el('span', '', '↔'));
       const range = el('input', 'crossmodal-range'); range.type = 'range'; range.id = `crossmodal-${modality}-range`;
       range.min = '0'; range.max = '100'; range.step = '1'; range.value = String(state.splits[name] ?? 50);
-      range.setAttribute('aria-label', `${labels.divider} · ${t('crossmodal.' + modality)} · ${sceneLabel}`);
+      range.setAttribute('aria-label', describe(labels.divider, t('crossmodal.' + modality), sceneLabel));
       const updateSplit = () => {
         state.splits[name] = Number(range.value); reveal.style.setProperty('--split', range.value + '%');
-        range.setAttribute('aria-valuetext', `${inputLabel} ${range.value}% · ${labels.generated} ${100 - Number(range.value)}%`);
+        range.setAttribute('aria-valuetext', describe(`${inputLabel} ${range.value}%`, `${labels.generated} ${100 - Number(range.value)}%`));
       };
       range.addEventListener('input', updateSplit); updateSplit();
       reveal.append(generated, input, el('span', 'comparison-label label-left', inputLabel),
@@ -248,7 +250,7 @@ function setLanguage(next) {
   all('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
   all('[data-zoom-target]').forEach(button => {
     const source = document.getElementById(button.dataset.zoomTarget);
-    const label = source?.alt ? `${t('ui.enlarge')} · ${source.alt}` : t('ui.enlarge');
+    const label = source?.alt ? describe(t('ui.enlarge'), source.alt) : t('ui.enlarge');
     button.setAttribute('aria-label', label);
     button.title = label;
   });
@@ -259,8 +261,8 @@ function setLanguage(next) {
   window.renderTemporalFigures?.(lang);
   all('#sar-conditions img').forEach(image => {
     const parts = image.id.split('-');
-    image.alt = `DZX · ${Number(parts[2])}° · ${t('ui.' + parts[3])}`;
-    image.closest('button').setAttribute('aria-label', `${t('ui.enlarge')} · ${image.alt}`);
+    image.alt = describe('DZX', `${Number(parts[2])}°`, t('ui.' + parts[3]));
+    image.closest('button').setAttribute('aria-label', describe(t('ui.enlarge'), image.alt));
   });
   document.title = lang === 'zh' ? '时空世界模型RingMo-World' : 'RingMo-World';
 }

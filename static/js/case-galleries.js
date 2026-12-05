@@ -37,6 +37,7 @@
     }
   };
   const t = key => copy[language][key] || key;
+  const describe = (...parts) => parts.join(language === 'zh' ? '，' : ', ');
   const node = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -59,14 +60,14 @@
     result.src = imageData[role];
     result.width = type === 'seasonal' ? 256 : (role === 'input' && type === 'superresolution' ? imageData.inputSize : 512);
     result.height = result.width; result.loading = 'lazy'; result.decoding = 'async'; result.draggable = false;
-    result.alt = `${t(role)} · ${imageDetails(type, role, item, imageData)} · ${item.id}`;
+    result.alt = describe(t(role), imageDetails(type, role, item, imageData), item.id);
     return result;
   }
   function zoomButton(source, label, className = 'zoom-button') {
     const button = node('button', className, label); button.type = 'button';
     button.dataset.zoomTarget = source.id;
-    button.setAttribute('aria-label', `${t('enlarge')} · ${source.alt}`);
-    button.title = `${t('enlarge')} · ${source.alt}`;
+    button.setAttribute('aria-label', describe(t('enlarge'), source.alt));
+    button.title = describe(t('enlarge'), source.alt);
     return button;
   }
   function picture(type, role, item, imageData, index) {
@@ -86,11 +87,11 @@
     const range = node('input', 'case-reveal-range'); range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '1';
     const key = `${type}-${index}`;
     range.value = String(state.splits[key] ?? 50);
-    range.setAttribute('aria-label', `${t('divider')} · ${caseLabel(type, item, index)}`);
+    range.setAttribute('aria-label', describe(t('divider'), caseLabel(type, item, index)));
     const update = () => {
       state.splits[key] = Number(range.value);
       box.style.setProperty('--split', range.value + '%');
-      range.setAttribute('aria-valuetext', `${t('input')} ${range.value}% · ${t('output')} ${100 - Number(range.value)}%`);
+      range.setAttribute('aria-valuetext', describe(`${t('input')} ${range.value}%`, `${t('output')} ${100 - Number(range.value)}%`));
     };
     range.addEventListener('input', update);
     range.addEventListener('pointerdown', event => event.stopPropagation());
@@ -115,7 +116,7 @@
     if (type === 'spatial') {
       const details = node('details', 'case-details');
       const body = node('div', 'case-details-body');
-      body.append(node('p', '', `${t(item.mask)} · ${item.coverage} ${t('maskedArea')}`), node('p', '', t('composite')));
+      body.append(node('p', '', describe(t(item.mask), `${item.coverage} ${t('maskedArea')}`)), node('p', '', t('composite')));
       const link = node('a', '', t('raw') + ' ↗'); link.href = item.raw; link.target = '_blank'; link.rel = 'noopener noreferrer';
       body.append(link); details.append(node('summary', '', t('details')), body); panel.append(details);
     }
@@ -127,9 +128,9 @@
     cleanups.get(type)?.(); state[type] = Math.min(state[type], cases.length - 1);
     const view = state.views[type] || 'compare';
     host.setAttribute('role', 'region'); host.setAttribute('aria-roledescription', t('carousel'));
-    host.setAttribute('aria-label', `${t(type)} · ${t('examples')}`);
+    host.setAttribute('aria-label', describe(t(type), t('examples')));
     const viewport = node('div', 'case-gallery-viewport'); viewport.id = `${type}-case-panel`; viewport.tabIndex = 0;
-    viewport.setAttribute('role', 'group'); viewport.setAttribute('aria-label', `${t(type)} · ${t('navigation')}`);
+    viewport.setAttribute('role', 'group'); viewport.setAttribute('aria-label', describe(t(type), t('navigation')));
     const panels = cases.map((entry, index) => slide(type, entry, index, view)); panels.forEach(panel => viewport.append(panel));
     const controls = node('div', 'case-gallery-controls'); controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', t('navigation'));
     const previous = node('button', 'case-gallery-arrow', '←'); previous.type = 'button'; previous.setAttribute('aria-label', t('previous')); previous.setAttribute('aria-controls', viewport.id);
@@ -157,7 +158,8 @@
       state[type] = index;
       panels.forEach((panel, i) => { panel.inert = i !== index; panel.setAttribute('aria-hidden', String(i !== index)); });
       previous.disabled = index === 0; next.disabled = index === cases.length - 1;
-      progress.textContent = `${caseLabel(type, cases[index], index)} · ${index + 1} / ${cases.length}`;
+      const label = caseLabel(type, cases[index], index), count = `${index + 1}/${cases.length}`;
+      progress.textContent = language === 'zh' ? `${label}（${count}）` : `${label} (${count})`;
     }
     function select(index) {
       index = Math.max(0, Math.min(cases.length - 1, index)); updateActive(index);

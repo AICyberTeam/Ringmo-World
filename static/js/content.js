@@ -128,8 +128,8 @@ window.RINGMO_CONTENT = {
       "zh": "120 万张"
     },
     "scaleBody": {
-      "en": "One server · 8 A100 GPUs · About two weeks",
-      "zh": "单台 8 卡 A100 服务器 · 约两周"
+      "en": "About two weeks on a server with 8 A100 GPUs",
+      "zh": "单台 8 卡 A100 服务器约需两周"
     },
     "beforeLabel": {
       "en": "Before",
@@ -202,8 +202,8 @@ window.RINGMO_CONTENT = {
         "url": null,
         "name": "RingMoWorld",
         "status": {
-          "en": "IEEE TGRS · Accepted",
-          "zh": "IEEE TGRS · 已接收"
+          "en": "Accepted by IEEE TGRS",
+          "zh": "IEEE TGRS（已接收）"
         },
         "publicationPending": true
       },
@@ -213,8 +213,8 @@ window.RINGMO_CONTENT = {
         "url": null,
         "name": "TerraWorld",
         "status": {
-          "en": "IEEE GRSM · Accepted",
-          "zh": "IEEE GRSM · 已接收"
+          "en": "Accepted by IEEE GRSM",
+          "zh": "IEEE GRSM（已接收）"
         },
         "publicationPending": true
       },
@@ -237,8 +237,8 @@ window.RINGMO_CONTENT = {
             "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
             "url": "https://arxiv.org/abs/2609.18329",
             "status": {
-              "en": "arXiv · 2026",
-              "zh": "arXiv · 2026"
+              "en": "arXiv 2026",
+              "zh": "arXiv 2026"
             }
           }
         ]
@@ -248,8 +248,8 @@ window.RINGMO_CONTENT = {
         "name": "CityRecast",
         "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
         "status": {
-          "en": "arXiv · 2026",
-          "zh": "arXiv · 2026"
+          "en": "arXiv 2026",
+          "zh": "arXiv 2026"
         },
         "url": "https://arxiv.org/html/2611.32863v1"
       },
@@ -308,20 +308,20 @@ window.RINGMO_CONTENT = {
       "zh": "实测影像"
     },
     "case0": {
-      "en": "10 m · A",
-      "zh": "十米 · A"
+      "en": "10 m (A)",
+      "zh": "十米（A）"
     },
     "case1": {
-      "en": "10 m · B",
-      "zh": "十米 · B"
+      "en": "10 m (B)",
+      "zh": "十米（B）"
     },
     "case2": {
-      "en": "Sub-meter · A",
-      "zh": "亚米 · A"
+      "en": "Sub-meter (A)",
+      "zh": "亚米（A）"
     },
     "case3": {
-      "en": "Sub-meter · B",
-      "zh": "亚米 · B"
+      "en": "Sub-meter (B)",
+      "zh": "亚米（B）"
     },
     "allMethods": {
       "en": "Compare methods",
@@ -489,12 +489,12 @@ window.RINGMO_CONTENT = {
       "zh": "恢复缺失区域的空间观测。"
     },
     "temporal": {
-      "en": "Temporal Interpolation · Future Prediction · Cross-season Generation",
-      "zh": "时序插帧 · 未来预测 · 跨季节生成"
+      "en": "Temporal Interpolation, Future Prediction and Cross-season Generation",
+      "zh": "时序插帧、未来预测、跨季节生成"
     },
     "synthesis": {
-      "en": "Super-resolution · Cross-modal Generation · Object Insertion",
-      "zh": "超分辨率 · 跨模态生成 · 目标插入"
+      "en": "Object Insertion, Cross-modal Generation, Super-resolution and SAR Angle & Polarization",
+      "zh": "目标插入、跨模态生成、超分辨率、SAR 角度与极化"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -637,24 +637,24 @@ window.RINGMO_CONTENT = {
       "zh": "平均分类准确率提升"
     },
     "classificationScope": {
-      "en": "FAIR-SAR-2M · 72 settings",
-      "zh": "FAIR-SAR-2M · 72 组设置"
+      "en": "72 settings on FAIR-SAR-2M",
+      "zh": "FAIR-SAR-2M 上的 72 组设置"
     },
     "classificationNote": {
-      "en": "Generated-data augmentation · 5 measured training images per class",
-      "zh": "生成数据增强 · 每类 5 张实测训练图"
+      "en": "Generated-data augmentation with 5 measured training images per class.",
+      "zh": "每类使用 5 张实测训练图，并加入生成数据增强。"
     },
     "classificationLink": {
       "en": "Full results",
       "zh": "完整结果"
     },
     "detectionScope": {
-      "en": "MAR20-11-FewShot · 4 detectors",
-      "zh": "MAR20-11-FewShot · 4 类检测器"
+      "en": "4 detectors on MAR20-11-FewShot",
+      "zh": "MAR20-11-FewShot 上的 4 类检测器"
     },
     "reconstructionScope": {
-      "en": "Low-elevation views · Relative to Skyfall-GS",
-      "zh": "低视角渲染 · 相较 Skyfall-GS"
+      "en": "Low-elevation rendering compared with Skyfall-GS",
+      "zh": "相较 Skyfall-GS 的低视角渲染"
     }
   },
   "framework": {

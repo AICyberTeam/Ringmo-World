@@ -97,7 +97,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.35; font-weight: 700; }
 .future-section h2 { font-size: var(--card-size); margin-bottom: 10px; }
 .future-section p { color: var(--muted); }
 .site-footer { text-align: center; background: #f7f9fb; padding: 26px 24px; font-size: var(--label-size); line-height: 1.8; }
-.site-footer p { max-width: 1000px; margin: auto; }
+.site-footer p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; max-width: 1000px; margin: auto; }
 dialog { border: 0; border-radius: 8px; padding: 44px 18px 18px; max-width: min(96vw,1600px); max-height: 94vh; margin: auto; overflow: auto; box-shadow: 0 20px 90px #0005; }
 dialog::backdrop { background: #111d; }
 dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }

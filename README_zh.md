@@ -5,7 +5,7 @@
 中国科学院空天信息创新研究院<br>
 目标认知与应用技术国家级重点实验室
 
-[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) · [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) · [快速开始](docs/quickstart.md) · [English](README.md)
+[项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
 RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以统一时空谱生成能力为核心，拓展时序预测、目标插入与 SAR 条件生成，让地球的稀疏观测走向连续。
 
@@ -14,8 +14,8 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 | 能力分类 | 具体任务 |
 | --- | --- |
 | 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
-| 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation) · [未来预测](docs/quickstart.md#future-prediction) · [跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 多条件生成 | [目标插入（光学、SAR）](#目标插入) · [跨模态生成](docs/quickstart.md#cross-modal-generation) · [超分辨率](docs/quickstart.md#super-resolution) · [SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
+| 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
+| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[跨模态生成](docs/quickstart.md#cross-modal-generation)、[超分辨率](docs/quickstart.md#super-resolution)、[SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
 
 <a id="影像补全"></a>
 
@@ -28,7 +28,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="空间补全：缺失区域输入"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="空间补全：生成结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="空间补全：实测影像"></td></tr>
 </table>
 
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) · [运行空间补全](docs/quickstart.md#spatial-completion)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) &nbsp;&nbsp; [运行空间补全](docs/quickstart.md#spatial-completion)
 
 ## 时序建模
 
@@ -46,7 +46,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
     <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
 </table>
 
-[查看时序插帧](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) · [运行时序插帧](docs/quickstart.md#temporal-interpolation)
+[查看时序插帧](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) &nbsp;&nbsp; [运行时序插帧](docs/quickstart.md#temporal-interpolation)
 
 ### 未来预测
 
@@ -54,7 +54,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 <p align="center"><a href="static/images/prediction-comparison-en.png"><img src="static/images/prediction-comparison-en.png" width="800" alt="未来预测完整对比：输入、实测影像、ConvLSTM、PhyDNet、MIM、SimVP、RingMoWorld；输入为t0至t3，其余列为t4至t7"></a></p>
 
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-prediction) · [运行未来预测](docs/quickstart.md#future-prediction)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-prediction) &nbsp;&nbsp; [运行未来预测](docs/quickstart.md#future-prediction)
 
 ### 跨季节生成
 
@@ -65,7 +65,7 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
 </table>
 
-[查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) · [运行跨季节生成](docs/quickstart.md#cross-season-generation)
+[查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)
 
 ## 多条件生成
 
@@ -75,12 +75,12 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
 
-#### 光学 · 飞机
+#### 光学飞机插入
 
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1 · 插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1 · 插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1，插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1，插入后"></td></tr>
 </table>
 
 <details>
@@ -89,23 +89,23 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2 · 插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2 · 插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2，插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3 · 插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3 · 插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3，插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4 · 插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4 · 插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4，插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4，插入后"></td></tr>
 </table>
 
 </details>
 
 <a id="sar-ship-insertion"></a>
 
-#### SAR · 舰船
+#### SAR 舰船插入
 
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR · 案例 1 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR · 案例 1 · 插入后"></a></td></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR 舰船插入案例 1，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR 舰船插入案例 1，插入后"></a></td></tr>
 </table>
 
 <details>
@@ -114,16 +114,16 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR · 案例 2 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR · 案例 2 · 插入后"></a></td></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR 舰船插入案例 2，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR 舰船插入案例 2，插入后"></a></td></tr>
     <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR · 案例 3 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR · 案例 3 · 插入后"></a></td></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR 舰船插入案例 3，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR 舰船插入案例 3，插入后"></a></td></tr>
     <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR · 案例 4 · 插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR · 案例 4 · 插入后"></a></td></tr>
+    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR 舰船插入案例 4，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR 舰船插入案例 4，插入后"></a></td></tr>
 </table>
 
 </details>
 
-[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) · [运行目标插入](docs/quickstart.md#object-insertion)
+[拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) &nbsp;&nbsp; [运行目标插入](docs/quickstart.md#object-insertion)
 
 ### 跨模态生成
 
@@ -131,10 +131,10 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">SAR → 光学 · 港口码头</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="240" alt="港口码头 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="240" alt="港口码头 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="240" alt="港口码头 · 实测影像"></td></tr>
-    <tr><th colspan="3" align="center">近红外 → 光学 · 城市场景</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="240" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="240" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="240" alt="城市场景 · 实测影像"></td></tr>
+    <tr><th colspan="3" align="center">港口码头：SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="240" alt="港口码头的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="240" alt="港口码头的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="240" alt="港口码头的实测影像"></td></tr>
+    <tr><th colspan="3" align="center">城市场景：近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="240" alt="城市场景的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="240" alt="城市场景的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="240" alt="城市场景的实测影像"></td></tr>
 </table>
 
 <details>
@@ -142,17 +142,17 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">SAR → 光学 · 城市场景</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="240" alt="城市场景 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="240" alt="城市场景 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="240" alt="城市场景 · 实测影像"></td></tr>
-    <tr><th colspan="3" align="center">近红外 → 光学 · 农田</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="240" alt="农田 · 输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="240" alt="农田 · 生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="240" alt="农田 · 实测影像"></td></tr>
+    <tr><th colspan="3" align="center">城市场景：SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="240" alt="城市场景的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="240" alt="城市场景的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="240" alt="城市场景的实测影像"></td></tr>
+    <tr><th colspan="3" align="center">农田：近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="240" alt="农田的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="240" alt="农田的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="240" alt="农田的实测影像"></td></tr>
 </table>
 
-[SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) · [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
+[SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
 
 </details>
 
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) · [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) &nbsp;&nbsp; [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
 ### 超分辨率
 
@@ -160,13 +160,13 @@ RingMoWorld 是面向遥感数据按需生成的时空世界模型框架，以�
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">×2 · 256 × 256 → 512 × 512</td></tr>
+    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-    <tr><td colspan="3" align="center">×4 · 128 × 128 → 512 × 512</td></tr>
+    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
 </table>
 
-[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) · [运行超分辨率](docs/quickstart.md#super-resolution)
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
 
 <a id="sar-conditions"></a>
 
@@ -176,21 +176,21 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 
 <table width="800" align="center">
     <tr><th></th><th align="center">10°<br>插值</th><th align="center">340°<br>插值</th><th align="center">310°<br>外推</th><th align="center">315°<br>外推</th></tr>
-    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX 10° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX 340° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX 310° · 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX 315° · 实测"></td></tr>
-    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX 10° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX 340° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX 310° · 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX 315° · 生成"></td></tr>
+    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX 10° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX 340° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX 310° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX 315° 实测影像"></td></tr>
+    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX 10° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX 340° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX 310° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX 315° 生成影像"></td></tr>
 </table>
 
-[查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) · [方法与数据](docs/fair-sar-2m.md)
+[查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
 
 ## 下游应用
 
 | 应用 | 结果 | 评估范围 |
 | --- | --- | --- |
-| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot · 4 类检测器 |
-| [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M · 72 组设置 |
+| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
+| [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
 
-[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) · [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei) · [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)
+[下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei) &nbsp;&nbsp; [整体框架](https://aicyberteam.github.io/Ringmo-World/?lang=zh#framework)
 
 ## 快速开始
 
@@ -205,4 +205,4 @@ cd Ringmo-World
 
 ---
 
-[论文与引用](docs/citations.md) · [许可范围与第三方声明](docs/licenses.md)
+[论文与引用](docs/citations.md) &nbsp;&nbsp; [许可范围与第三方声明](docs/licenses.md)

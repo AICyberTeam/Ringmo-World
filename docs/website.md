@@ -17,8 +17,8 @@ The overview leads into three data-generation sections:
 | Section | Task views |
 | --- | --- |
 | Spatial Completion | Completion examples |
-| Temporal Modeling | Temporal Interpolation · Future Prediction · Cross-season Generation |
-| Multi-condition Generation | Object Insertion (Optical, SAR) · Cross-modal Generation · Super-resolution · SAR Angle & Polarization |
+| Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
+| Multi-condition Generation | Object Insertion (Optical, SAR), Cross-modal Generation, Super-resolution, SAR Angle & Polarization |
 
 Temporal Modeling uses three tabs and Multi-condition Generation uses four. Each group displays only its active task, defaulting to Temporal Interpolation and Object Insertion. Object Insertion has Optical and SAR sub-tabs; deep links reveal both the task and its modality. Existing task anchors open the corresponding panel on initial load and when following a link. The selected task tab stays in view when the viewport or language changes. The `#capabilities` anchor leads into these generation sections.
 
