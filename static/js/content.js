@@ -4,8 +4,8 @@ window.RINGMO_CONTENT = {
   "default_language": "en",
   "hero": {
     "subtitle": {
-      "en": "Spatiotemporal World Modeling for Remote Sensing",
-      "zh": "面向遥感观测的时空世界模型"
+      "en": "Bridging Real and Virtual Worlds for Remote Sensing Data Generation",
+      "zh": "虚实共生，开启遥感数据生产新模式"
     },
     "institute": {
       "en": "Aerospace Information Research Institute, Chinese Academy of Sciences",
@@ -14,6 +14,10 @@ window.RINGMO_CONTENT = {
     "laboratory": {
       "en": "National Key Laboratory of Target Cognition and Application Technology",
       "zh": "目标认知与应用技术国家级重点实验室"
+    },
+    "title": {
+      "en": "RingMo-World:",
+      "zh": "时空世界模型RingMo-World："
     }
   },
   "overview": {
@@ -22,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "Generating data from sparse Earth observations to support remote-sensing interpretation and 3D reconstruction.",
-      "zh": "从稀疏遥感观测中生成所需数据，支撑遥感解译与三维重建。"
+      "en": "Generating data from sparse Earth observations to transform discrete snapshots into continuous remote-sensing data.",
+      "zh": "从稀疏遥感观测中生成所需数据，支撑遥感数据由离散走向连续。"
     }
   },
   "spatial": {

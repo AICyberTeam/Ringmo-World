@@ -26,7 +26,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.35; font-weight: 700; }
 .language-switch button[aria-pressed=true] { color: var(--ink); font-weight: 700; border-bottom-color: var(--blue); }
 .publication-title { color: var(--blue); font-size: 52px; margin-bottom: 18px; }
 .publication-subtitle { font-size: 36px; font-weight: 600; line-height: 1.35; max-width: 950px; margin: 0 auto 25px; }
-.publication-subtitle:lang(en) { max-width: 1060px; font-size: clamp(26px, 2.65vw, 36px); white-space: nowrap; }
+.publication-subtitle:lang(en) { max-width: 1060px; font-size: clamp(18px, 2.15vw, 28px); white-space: nowrap; }
 .affiliation { font-size: var(--body-size); }
 .publication-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 26px auto; }
 .resource-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 20px; border: 1px solid #363c44; border-radius: 28px; color: white; background: #363c44; font-size: var(--label-size); line-height: 1.5; }
@@ -151,7 +151,7 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .crossmodal-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--label-size); }
 .crossmodal-table th { font-weight: 500; line-height: 1.5; padding: 6px; vertical-align: middle; text-align: center; }
 .crossmodal-table td { padding: 6px; }
-.crossmodal-table .crossmodal-row-label { width: 72px; color: var(--muted); }
+.crossmodal-table .crossmodal-row-label { width: 84px; color: var(--muted); }
 .crossmodal-table img { width: 100%; max-width: 140px; height: auto; margin: auto; border-radius: 3px; }
 .condition-panel { max-width: 930px; margin: 0 auto 28px; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
 .condition-panel h3 { font-size: var(--card-size); text-align: center; margin-bottom: 22px; }

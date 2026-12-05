@@ -203,7 +203,7 @@ function setLanguage(next) {
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
   renderPapers(); renderCrossmodal(); setCase(currentCase); updateVideos();
   window.renderTemporalFigures?.(lang);
-  document.title = lang === 'zh' ? 'RingMoWorld · 时空世界模型' : 'RingMoWorld';
+  document.title = lang === 'zh' ? '时空世界模型RingMo-World' : 'RingMo-World';
 }
 all('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 all('[data-case]').forEach(button => button.addEventListener('click', () => setCase(Number(button.dataset.case))));
