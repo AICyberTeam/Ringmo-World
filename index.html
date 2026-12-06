@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206d"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206-results">
-<script defer src="static/js/content.js?v=20261206-results"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-cases2"></script><script defer src="static/js/case-galleries.js?v=20261206-cases2"></script><script defer src="static/js/site.js?v=20261206-results"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206d"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206-production">
+<script defer src="static/js/content.js?v=20261206-cloud"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-cloud"></script><script defer src="static/js/case-galleries.js?v=20261206-cloud"></script><script defer src="static/js/site.js?v=20261206-results"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -52,6 +52,7 @@
 <span id="capabilities" class="anchor-alias" aria-hidden="true"></span>
 <section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
 <h2 id="spatial-heading" data-i18n="spatial.title">Spatial Completion</h2>
+<p class="section-description" data-i18n="spatial.cloudNote">The cloud illustration and cloud-free reference show the same scene. The completion result comes from the original mask experiment.</p>
 <div class="case-gallery" id="spatial-gallery"></div>
 </div></section>
 <section class="research-section" id="temporal" data-task-group aria-labelledby="temporal-heading"><div class="page-width">
@@ -180,7 +181,21 @@
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-vv-generated"><img id="jac-junling-vv-generated" src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, VV" data-role="generated" alt="JAC Junling, VV, generated"></button>
 </div></div>
 </div>
-<section class="generation-scale" aria-labelledby="generation-scale-heading"><h3 id="generation-scale-heading" data-i18n="ui.generationConditions">Generation conditions</h3><div class="condition-panel"><div class="condition-rows"><figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.scenes">Scenes</figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.times">Acquisition time</figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.resolutions">Resolution</figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure><figure class="condition-row"><figcaption data-i18n="synthesis.modalities">Modality</figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure></div></div></section>
+<section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
+<h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand production of remote sensing data</h3>
+<p class="section-description" data-i18n="synthesis.production.body">Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires.</p>
+<div class="condition-panel">
+<div class="condition-rows">
+<figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
+<figure class="condition-row"><figcaption data-i18n="synthesis.scenes">Scenes</figcaption><img src="static/images/condition-scenes.png" alt="" width="674" height="62" loading="lazy"></figure>
+<figure class="condition-row"><figcaption data-i18n="synthesis.times">Acquisition time</figcaption><img src="static/images/condition-times.png" alt="" width="674" height="62" loading="lazy"></figure>
+<figure class="condition-row"><figcaption data-i18n="synthesis.resolutions">Resolution</figcaption><img src="static/images/condition-resolutions.png" alt="" width="674" height="44" loading="lazy"></figure>
+<figure class="condition-row"><figcaption data-i18n="synthesis.modalities">Modality</figcaption><img src="static/images/condition-modalities.png" alt="" width="674" height="62" loading="lazy"></figure>
+</div>
+<div class="production-estimate">
+<p data-i18n="synthesis.production.label">Estimated production capacity</p>
+<strong data-i18n="synthesis.production.capacity">About 1.2 million images in two weeks on one server with 8 A100 GPUs</strong>
+</div></div></section>
 </div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
 <h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2>

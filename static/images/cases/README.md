@@ -6,7 +6,8 @@ These directories contain the research images used by the RingMo-World project p
 
 | Task | Supplied archive | Cases | Image files | Native dimensions |
 | --- | --- | --- | ---: | --- |
-| Spatial Completion | `fmow_20_large_mask_4_sizes.zip` | Source groups 12, 16, 19, 18 | 16 | 512 × 512 |
+| Spatial Completion (cloud illustrations) | `fmow_20_cloud_mask_guided_4_sizes.zip` | Source groups 12, 16, 19, 18 | 4 | 512 × 512 |
+| Spatial Completion (original experiments) | `fmow_20_large_mask_4_sizes.zip` | Source groups 12, 16, 19, 18 | 16 | 512 × 512 |
 | Cross-season Generation | `selected_for_plot.zip` | Three gallery pairs and one archive pair | 12 | 256 × 256 |
 | Super-resolution | `超分case.rar` | 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
 | SAR Object Insertion | `SAR舰船插入前后原图.zip` | Four before/after pairs | 8 | 512 × 512 |
@@ -17,9 +18,12 @@ SAR insertion paths and SHA-256 hashes appear in [object-insertion-sar/README.md
 
 ## Spatial Completion
 
+The gallery slider pairs each supplied cloud illustration with the cloud-free reference for the same fMoW sample ID. The separate result is the reconstruction from the original mask experiment. The cloud archive contains only illustration images.
+
 | Repository file | Source file | Role |
 | --- | --- | --- |
-| `input.png` | `01_masked_input.png` | Masked conditioning image |
+| `cloud.png` | `01_masked_input.png` (cloud archive) | Cloud illustration |
+| `input.png` | `01_masked_input.png` (original archive) | Original masked conditioning image |
 | `output.png` | `03_restored_composite.png` | Generated pixels inside the mask combined with observed pixels outside it |
 | `truth.png` | `02_original.png` | Complete observed image |
 | `raw.png` | `04_model_output.png` | Raw model output |

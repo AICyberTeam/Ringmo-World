@@ -12,9 +12,13 @@
 .insertion-tabs a[aria-selected=true] { color: #fff; background: #363c44; }
 .insertion-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .insertion-comparison input[type=range] { touch-action: pan-y; }
-.generation-scale { margin: 32px auto 0; max-width: var(--figure-width); }
-.generation-scale > h3 { margin: 0 auto 18px; text-align: center; font-size: var(--card-size); }
+.generation-scale { margin: 44px auto 0; max-width: var(--figure-width); }
+.generation-scale > h3 { margin: 0 auto 8px; text-align: center; font-size: var(--card-size); }
+.generation-scale .section-description { margin-bottom: 20px; font-size: var(--label-size); }
 .generation-scale .condition-panel { margin-bottom: 0; }
+.production-estimate { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
+.production-estimate p { color: var(--muted); font-size: var(--label-size); }
+.production-estimate strong { display: block; margin-top: 3px; color: var(--blue); font-size: clamp(16px, 2.3vw, 24px); text-wrap: balance; }
 .sar-grid-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px 0 14px; }
 .sar-grid { display: grid; grid-template-columns: max-content repeat(4,128px); gap: 24px; width: max-content; margin: 0 auto; align-items: center; }
 .sar-grid-title { margin: 0 auto 12px; text-align: center; font-size: var(--body-size); }

@@ -27,6 +27,10 @@ window.RINGMO_CONTENT = {
     }
   },
   "spatial": {
+    "cloudNote": {
+      "en": "The cloud illustration and cloud-free reference show the same scene. The completion result comes from the original mask experiment.",
+      "zh": "云层示意与无云参考为同一场景，补全结果来自该场景的原始掩膜实验。"
+    },
     "title": {
       "en": "Spatial Completion",
       "zh": "空间补全"
@@ -158,6 +162,24 @@ window.RINGMO_CONTENT = {
     "case4Reveal": {
       "en": "Compare before and after aircraft insertion in case 4",
       "zh": "拖动对比案例 4 中飞机插入前后的场景"
+    },
+    "production": {
+      "title": {
+        "en": "On-demand production of remote sensing data",
+        "zh": "遥感数据按需生产"
+      },
+      "body": {
+        "en": "Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires.",
+        "zh": "从参考影像出发，按任务指定目标、场景和观测条件，批量生成所需的遥感样本。"
+      },
+      "label": {
+        "en": "Estimated production capacity",
+        "zh": "预计产能"
+      },
+      "capacity": {
+        "en": "About 1.2 million images in two weeks on one server with 8 A100 GPUs",
+        "zh": "单台 8 卡 A100，约两周可生成 120 万张影像"
+      }
     }
   },
   "hefei": {
@@ -421,10 +443,6 @@ window.RINGMO_CONTENT = {
     "downloadData": {
       "en": "Dataset",
       "zh": "数据集"
-    },
-    "generationConditions": {
-      "en": "Generation conditions",
-      "zh": "生成条件"
     }
   },
   "media": {

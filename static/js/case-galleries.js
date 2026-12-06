@@ -11,27 +11,29 @@
   const copy = {
     en: {
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
-      enlarge: 'Enlarge image', scale: 'Upscaling factor', masked: 'Masked input', completed: 'Completed composite',
-      maskedArea: 'masked', composite: 'Only the masked region is generated.',
+      enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', clear: 'Cloud-free reference', completed: 'Mask-based completion',
+      maskedArea: 'masked in the original experiment', track: 'Running track', village: 'Village', industrial: 'Industrial buildings', fields: 'Fields',
       raw: 'Model output', inputEnlarged: 'Input (enlarged)',
       spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', snow: 'Winter snow cover', reference: 'Winter reference',
       smooth_cloud: 'Cloud mask', rectangle_polygon: 'Block mask', stripe_scanline: 'Stripe mask', irregular_brush: 'Brush mask',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
       previous: 'Previous case', next: 'Next case', navigation: 'Browse cases', carousel: 'carousel',
       compare: 'Slider', sideBySide: 'Side by side', details: 'Case details',
+      cloudDivider: 'Compare the cloud illustration and the cloud-free reference',
       divider: 'Drag the divider to compare input and generated output',
       showInput: 'Enlarge input', showOutput: 'Enlarge output'
     },
     zh: {
       examples: '案例', case: '案例', input: '输入', output: '生成结果', truth: '实测影像',
-      enlarge: '放大图像', scale: '放大倍率', masked: '遮挡输入', completed: '合成补全',
-      maskedArea: '遮挡', composite: '仅遮挡区为生成内容。',
+      enlarge: '放大图像', scale: '放大倍率', cloud: '云层示意', clear: '无云参考', completed: '掩膜补全结果',
+      maskedArea: '原实验遮挡面积', track: '田径场', village: '村庄', industrial: '厂房', fields: '农田',
       raw: '模型原始输出', inputEnlarged: '输入（放大显示）',
       spring: '春', summer: '夏', autumn: '秋', winter: '冬', snow: '冬季积雪', reference: '冬季参考影像',
       smooth_cloud: '云状遮挡', rectangle_polygon: '块状遮挡', stripe_scanline: '条带遮挡', irregular_brush: '刷状遮挡',
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
       previous: '上一个案例', next: '下一个案例', navigation: '浏览案例', carousel: '轮播',
       compare: '滑动', sideBySide: '并排', details: '案例信息',
+      cloudDivider: '拖动对比云层示意与无云参考影像',
       divider: '拖动分界线，对比输入与生成结果',
       showInput: '放大输入', showOutput: '放大结果'
     }
@@ -47,12 +49,12 @@
   const dimensions = size => `${size} × ${size}`;
   const seasonLabel = item => item.from ? `${t(item.from)} → ${t(item.to)}` : t(item.to);
   const caseLabel = (type, item, index) => type === 'seasonal' ? seasonLabel(item)
-    : type === 'spatial' ? t(item.mask) : `${t('case')} ${index + 1}`;
-  const roleLabel = (type, role) => role === 'output' && type === 'spatial' ? t('completed')
+    : type === 'spatial' ? t(item.scene) : `${t('case')} ${index + 1}`;
+  const roleLabel = (type, role) => type === 'spatial' ? t({input: 'cloud', truth: 'clear', output: 'completed'}[role])
     : role === 'input' && type === 'superresolution' ? t('inputEnlarged') : t(role);
   function imageDetails(type, role, item, imageData) {
     if (type === 'seasonal') return t(role === 'input' ? (item.from || 'input') : item.to);
-    if (type === 'spatial') return role === 'input' ? t('masked') : role === 'output' ? t('completed') : dimensions(512);
+    if (type === 'spatial') return t(item.scene);
     return dimensions(role === 'input' ? imageData.inputSize : 512);
   }
   function image(type, role, item, imageData, index) {
@@ -60,7 +62,7 @@
     result.src = imageData[role];
     result.width = type === 'seasonal' ? (item.size || 256) : (role === 'input' && type === 'superresolution' ? imageData.inputSize : 512);
     result.height = result.width; result.loading = 'lazy'; result.decoding = 'async'; result.draggable = false;
-    result.alt = describe(role === 'truth' && item.to === 'snow' ? t('reference') : t(role), imageDetails(type, role, item, imageData), item.id);
+    result.alt = describe(role === 'truth' && item.to === 'snow' ? t('reference') : roleLabel(type, role), imageDetails(type, role, item, imageData), item.id);
     return result;
   }
   function zoomButton(source, label, className = 'zoom-button') {
@@ -77,30 +79,31 @@
     figure.append(button, node('figcaption', 'case-image-caption', role === 'truth' && item.to === 'snow' ? t('reference') : roleLabel(type, role)));
     return figure;
   }
-  function comparison(type, item, imageData, index) {
+  function comparison(type, item, imageData, index, rightRole) {
     const figure = node('figure', 'case-image case-image-comparison');
     const box = node('div', 'comparison case-reveal');
-    const output = image(type, 'output', item, imageData, index); output.className = 'comparison-output';
+    const right = image(type, rightRole, item, imageData, index); right.className = 'comparison-output';
+    const leftLabel = roleLabel(type, 'input'), rightLabel = roleLabel(type, rightRole);
     const input = image(type, 'input', item, imageData, index); input.className = 'comparison-input';
     const handle = node('span', 'comparison-handle'); handle.setAttribute('aria-hidden', 'true');
     handle.append(node('span', '', '↔'));
     const range = node('input', 'case-reveal-range'); range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '1';
     const key = `${type}-${index}`;
     range.value = String(state.splits[key] ?? 50);
-    range.setAttribute('aria-label', describe(t('divider'), caseLabel(type, item, index)));
+    range.setAttribute('aria-label', describe(t(type === 'spatial' ? 'cloudDivider' : 'divider'), caseLabel(type, item, index)));
     const update = () => {
       state.splits[key] = Number(range.value);
       box.style.setProperty('--split', range.value + '%');
-      range.setAttribute('aria-valuetext', describe(`${t('input')} ${range.value}%`, `${t('output')} ${100 - Number(range.value)}%`));
+      range.setAttribute('aria-valuetext', describe(`${leftLabel} ${range.value}%`, `${rightLabel} ${100 - Number(range.value)}%`));
     };
     range.addEventListener('input', update);
     range.addEventListener('pointerdown', event => event.stopPropagation());
     update();
-    box.append(output, input, node('span', 'comparison-label label-left', roleLabel(type, 'input')),
-      node('span', 'comparison-label label-right', roleLabel(type, 'output')), handle, range);
+    box.append(right, input, node('span', 'comparison-label label-left', leftLabel),
+      node('span', 'comparison-label label-right', rightLabel), handle, range);
     const zooms = node('div', 'case-zoom-links');
-    for (const [source, label] of [[input, 'showInput'], [output, 'showOutput']]) {
-      const button = zoomButton(source, '⤢', 'case-zoom-link'); button.title = t(label); zooms.append(button);
+    for (const source of [input, right]) {
+      const button = zoomButton(source, '⤢', 'case-zoom-link'); zooms.append(button);
     }
     figure.append(box, zooms);
     return figure;
@@ -110,13 +113,17 @@
     const panel = node('div', 'case-gallery-panel'); panel.id = `${type}-case-panel-${index}`;
     panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', caseLabel(type, item, index));
     const grid = node('div', view === 'compare' ? 'case-comparison-grid' : 'case-image-grid');
-    if (view === 'compare') grid.append(comparison(type, item, imageData, index), picture(type, 'truth', item, imageData, index));
+    if (view === 'compare') {
+      const spatial = type === 'spatial';
+      grid.append(comparison(type, item, imageData, index, spatial ? 'truth' : 'output'),
+        picture(type, spatial ? 'output' : 'truth', item, imageData, index));
+    }
     else ['input', 'output', 'truth'].forEach(role => grid.append(picture(type, role, item, imageData, index)));
     panel.append(grid);
     if (type === 'spatial') {
       const details = node('details', 'case-details');
       const body = node('div', 'case-details-body');
-      body.append(node('p', '', describe(t(item.mask), `${item.coverage} ${t('maskedArea')}`)), node('p', '', t('composite')));
+      body.append(node('p', '', describe(t(item.mask), language === 'zh' ? `${t('maskedArea')} ${item.coverage}` : `${item.coverage} ${t('maskedArea')}`)));
       const link = node('a', '', t('raw') + ' ↗'); link.href = item.raw; link.target = '_blank'; link.rel = 'noopener noreferrer';
       body.append(link); details.append(node('summary', '', t('details')), body); panel.append(details);
     }

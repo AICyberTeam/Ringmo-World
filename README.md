@@ -38,11 +38,11 @@ flowchart TD
 
 ## Spatial Completion
 
-Recover missing regions from partial observations.
+The cloud illustration and cloud-free reference show the same scene. The completion result comes from the original mask experiment.
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/input.png" width="240" alt="Spatial Completion: masked input"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Spatial Completion: generated result"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Spatial Completion: ground truth"></td></tr>
+    <tr><th align="center">Cloud illustration</th><th align="center">Mask-based completion</th><th align="center">Cloud-free reference</th></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="Cloud illustration over a running track"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Result of the original mask-based completion"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Cloud-free running track reference"></td></tr>
 </table>
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) &nbsp;&nbsp; [Run Spatial Completion](docs/quickstart.md#spatial-completion)
@@ -97,7 +97,9 @@ The examples show summer vegetation and winter snow cover generated from observa
 
 ## Multi-condition Generation
 
-Generation conditions control image content and acquisition settings. SAR generation also supports viewing-angle and polarization conditions.
+Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires. SAR generation also supports viewing angle and polarization.
+
+One server with 8 A100 GPUs can generate **an estimated 1.2 million images in about two weeks**.
 
 ### Object Insertion
 
