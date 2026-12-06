@@ -18,7 +18,7 @@ SAR insertion paths and SHA-256 hashes appear in [object-insertion-sar/README.md
 
 ## Spatial Completion
 
-The gallery slider pairs each supplied cloud illustration with the cloud-free reference for the same fMoW sample ID. The separate result is the reconstruction from the original mask experiment. The cloud archive contains only illustration images.
+The slider shows a cloud illustration and the completion result from the original mask experiment for the same fMoW sample ID. The separate observed image is the unmodified reference from the original archive. The cloud archive contains only illustration images.
 
 | Repository file | Source file | Role |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The gallery slider pairs each supplied cloud illustration with the cloud-free re
 | `truth.png` | `02_original.png` | Complete observed image |
 | `raw.png` | `04_model_output.png` | Raw model output |
 
-`spatial/samples.csv` and `spatial/source-notes.txt` are direct copies of the supplied CSV and `说明.txt`. The CSV contains the full source inventory, including cases beyond the gallery selection. The website uses its mask type and mask coverage labels.
+`spatial/samples.csv` and `spatial/source-notes.txt` are direct copies of the supplied CSV and `说明.txt`. The CSV contains the full source inventory, including cases beyond the gallery selection.
 
 The source CSV also retains SSIM, PSNR and LPIPS values. Their evaluation scope is limited to the information supplied with the archive: image variant, evaluation region, resolution and metric implementation are unspecified. These values remain in the source record.
 

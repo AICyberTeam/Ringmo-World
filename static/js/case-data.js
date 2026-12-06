@@ -3,46 +3,30 @@ window.RINGMO_CASES = {
     "cases": [
       {
         "id": "0010627_0_rgb",
-        "number": "12",
-        "mask": "smooth_cloud",
-        "coverage": "42.7%",
         "input": "static/images/cases/spatial/12_0010627_0_rgb/cloud.png",
         "output": "static/images/cases/spatial/12_0010627_0_rgb/output.png",
         "truth": "static/images/cases/spatial/12_0010627_0_rgb/truth.png",
-        "raw": "static/images/cases/spatial/12_0010627_0_rgb/raw.png",
         "scene": "track"
       },
       {
         "id": "0004378_0_rgb",
-        "number": "16",
-        "mask": "stripe_scanline",
-        "coverage": "37.7%",
         "input": "static/images/cases/spatial/16_0004378_0_rgb/cloud.png",
         "output": "static/images/cases/spatial/16_0004378_0_rgb/output.png",
         "truth": "static/images/cases/spatial/16_0004378_0_rgb/truth.png",
-        "raw": "static/images/cases/spatial/16_0004378_0_rgb/raw.png",
         "scene": "village"
       },
       {
         "id": "0004435_0_rgb",
-        "number": "19",
-        "mask": "irregular_brush",
-        "coverage": "36.1%",
         "input": "static/images/cases/spatial/19_0004435_0_rgb/cloud.png",
         "output": "static/images/cases/spatial/19_0004435_0_rgb/output.png",
         "truth": "static/images/cases/spatial/19_0004435_0_rgb/truth.png",
-        "raw": "static/images/cases/spatial/19_0004435_0_rgb/raw.png",
         "scene": "industrial"
       },
       {
         "id": "0001158_0_rgb",
-        "number": "18",
-        "mask": "irregular_brush",
-        "coverage": "36.5%",
         "input": "static/images/cases/spatial/18_0001158_0_rgb/cloud.png",
         "output": "static/images/cases/spatial/18_0001158_0_rgb/output.png",
         "truth": "static/images/cases/spatial/18_0001158_0_rgb/truth.png",
-        "raw": "static/images/cases/spatial/18_0001158_0_rgb/raw.png",
         "scene": "fields"
       }
     ]

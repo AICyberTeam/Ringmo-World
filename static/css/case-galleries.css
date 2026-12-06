@@ -29,10 +29,6 @@
 .case-reveal input[type=range] { touch-action: pan-y; }
 .case-zoom-links { display: flex; justify-content: space-between; margin-top: 8px; }
 .case-zoom-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--blue); font-size: 18px; line-height: 1; }
-.case-details { max-width: 700px; margin: 14px auto 0; font-size: 16px; }
-.case-details summary { width: fit-content; margin: auto; color: var(--blue); cursor: pointer; }
-.case-details-body { padding: 16px 18px; margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; }
-.case-details-body p { margin-bottom: 8px; }
 @media (max-width: 640px) {
   .case-gallery-controls { gap: 8px; margin-bottom: 16px; }
   .case-gallery-progress { min-width: 132px; font-size: 15px; }

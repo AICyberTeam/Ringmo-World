@@ -28,8 +28,8 @@ window.RINGMO_CONTENT = {
   },
   "spatial": {
     "cloudNote": {
-      "en": "The cloud illustration and cloud-free reference show the same scene. The completion result comes from the original mask experiment.",
-      "zh": "云层示意与无云参考为同一场景，补全结果来自该场景的原始掩膜实验。"
+      "en": "Clouds are illustrative. Completion results come from the original masked scenes.",
+      "zh": "云层为示意，补全结果来自同一场景的遮挡实验。"
     },
     "title": {
       "en": "Spatial Completion",
@@ -419,10 +419,6 @@ window.RINGMO_CONTENT = {
     "generationExamples": {
       "en": "Generation examples",
       "zh": "生成案例导航"
-    },
-    "caseDetails": {
-      "en": "Case details",
-      "zh": "案例信息"
     },
     "experimentDetails": {
       "en": "Experiment details",
