@@ -38,18 +38,47 @@
 .experiment-table thead th { background: #f2f5f8; vertical-align: bottom; font-weight: 600; }
 .experiment-table th:first-child { text-align: left; }
 .experiment-table tbody th { font-weight: 500; }
+.experiment-intro .experiment-gain { color: #245c9e; font-size: clamp(18px, 2vw, 22px); font-weight: 650; line-height: 1.4; }
+.gain-chart { margin: 0; --baseline-color: #627285; --augmented-color: #245c9e; }
+.gain-chart figcaption { font-size: var(--label-size); font-weight: 600; }
+.gain-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 16px; color: var(--muted); font-size: 14px; }
+.gain-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.baseline-key::before, .augmented-key::before,
+.baseline-value::before, .augmented-value::before {
+  content: ""; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--baseline-color); background: white;
+}
+.augmented-key::before, .augmented-value::before { border-color: var(--augmented-color); background: var(--augmented-color); }
+.gain-row { display: grid; grid-template-columns: minmax(0, 7.8rem) minmax(0, 1fr) 5.2rem; align-items: center; gap: 12px; font-size: 14px; line-height: 1.25; }
+.gain-head { color: var(--muted); padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.gain-axis, .gain-track { position: relative; font-variant-numeric: tabular-nums; }
+.gain-axis { height: 1.3em; }
+.gain-axis span { position: absolute; transform: translateX(-50%); }
+.gain-column-title, .gain-delta { text-align: right; }
+.gain-setting { overflow-wrap: anywhere; }
+.gain-track {
+  height: 48px;
+  background: linear-gradient(to right, #e1e6eb 1px, transparent 1px) left / calc(100% / 3) 100% repeat-x;
+  border-right: 1px solid #e1e6eb;
+}
+.gain-segment { position: absolute; top: 50%; left: min(var(--baseline), var(--augmented)); right: calc(100% - max(var(--baseline), var(--augmented))); height: 2px; transform: translateY(-50%); background: #89a9cc; }
+.baseline-value, .augmented-value { position: absolute; top: 50%; transform: translateX(-50%); font-size: 12px; white-space: nowrap; line-height: 1; }
+.baseline-value { left: var(--baseline); padding-top: 7px; color: var(--baseline-color); }
+.augmented-value { left: var(--augmented); padding-bottom: 7px; transform: translate(-50%,-100%); color: var(--augmented-color); font-weight: 650; }
+.baseline-value::before, .augmented-value::before { position: absolute; left: 50%; top: 0; transform: translate(-50%,-50%); }
+.augmented-value::before { top: 100%; }
+.gain-delta { font-variant-numeric: tabular-nums; color: var(--augmented-color); }
+.result-values { margin-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+.result-values summary { width: fit-content; padding: 8px 0; color: var(--augmented-color, #245c9e); cursor: pointer; }
+.result-values[open] .experiment-table { margin-top: 4px; }
 .framework-example-link { display: inline-block; margin-top: 5px; font-size: var(--label-size); text-underline-offset: 3px; text-decoration: underline; }
 .embedding-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: auto; }
-.embedding-views .zoom-button, .sample-strip .zoom-button { display: block; width: 100%; }
-.embedding-views img, .sample-strip img { width: 100%; height: auto; border-radius: 5px; }
+.embedding-views .zoom-button { display: block; width: 100%; }
+.embedding-views img { width: 100%; height: auto; border-radius: 5px; }
 .embedding-views .comparison img { height: 100%; }
-.embedding-views figcaption, .embedding-metric, .facade-example figcaption, .sample-strip figcaption { margin-top: 6px; text-align: center; font-size: var(--label-size); }
-.embedding-metric, .sample-strip > figcaption, .facade-example figcaption { color: var(--muted); line-height: 1.5; }
+.embedding-views figcaption, .embedding-metric, .facade-example figcaption { margin-top: 6px; text-align: center; font-size: var(--label-size); }
+.embedding-metric, .facade-example figcaption { color: var(--muted); line-height: 1.5; }
 .embedding-metric { margin-top: 16px; }
-.sample-strip { margin-top: 16px; }
-.sample-strip-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.sample-strip-images figcaption { font-size: 0.875rem; }
-.sample-strip > figcaption { text-align: left; }
 .facade-example { width: min(100%, 423px); margin: 0 auto; grid-column: 1 / -1; }
 .facade-example .comparison { aspect-ratio: 423 / 302; }
 .framework-tasks { gap: 8px 28px; }
@@ -61,6 +90,10 @@
   .experiment { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 640px) {
+  .gain-row { grid-template-columns: minmax(0, 5.8rem) minmax(0, 1fr) 3.6rem; gap: 8px; font-size: 13px; }
+  .gain-head { font-size: 11px; }
+  .gain-column-title span { display: block; white-space: nowrap; }
+  .gain-track { height: 46px; }
   .task-tabs { justify-content: flex-start; width: 100%; margin-bottom: 22px; gap: 0; }
   .task-tabs a { font-size: 16px; padding: 10px 13px; }
   .insertion-tabs { width: fit-content; margin: 0 auto 18px; gap: 4px; }

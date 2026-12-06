@@ -130,7 +130,7 @@ The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding man
 
 ## Downstream results
 
-The outlined aircraft, storage tank and baseball field are original iSAID sample panels from Figure 7 of the PDA paper (row 2, column 1; row 1, column 4; row 3, column 5). The outlines identify the inserted objects. The SAR examples come from the FAIR-SAR-2M manuscript's Figure 8. The CityRecast slider compares the same façade from Figure 1 of its paper.
+The detection and SAR classification charts connect the measured-only and augmented scores for each detector or evaluation setting. Values come from the expandable results tables. Differences are shown in percentage points. The CityRecast slider compares the same façade from Figure 1 of its paper.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |

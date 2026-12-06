@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-cases">
-<script defer src="static/js/content.js?v=20261207-cases"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-season-order"></script><script defer src="static/js/case-galleries.js?v=20261206-season-order"></script><script defer src="static/js/site.js?v=20261206-results"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-gains">
+<script defer src="static/js/content.js?v=20261207-gains"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-season-order"></script><script defer src="static/js/case-galleries.js?v=20261206-season-order"></script><script defer src="static/js/site.js?v=20261207-gains"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -233,15 +233,14 @@
 <article class="experiment" aria-labelledby="detection-heading">
 <div class="experiment-intro">
 <h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
-<p data-i18n="applications.detectionBody">Adding PDA samples improved mean mAP50 by 17.07 percentage points across four detectors on MAR20-11-FewShot. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.</p>
+<p class="experiment-gain" data-i18n="applications.detectionGain">+17.07 points in mean mAP50</p>
+<p data-i18n="applications.detectionBody">All four detectors improved when PDA samples were added to the MAR20-11-FewShot training set. S2ANet gained the most, from 55.67% to 77.36%. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.</p>
 <a class="experiment-source" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">PDA · ICML 2026, Tables 3 and 10</a>
-<figure class="sample-strip"><div class="sample-strip-images">
-<figure><button type="button" class="zoom-button" data-zoom-target="pdaAircraft" aria-label="Aircraft"><img id="pdaAircraft" src="static/images/cases/downstream/pda-aircraft.jpeg" data-alt="applications.pdaAircraft" alt="Aircraft" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaAircraft">Aircraft</figcaption></figure>
-<figure><button type="button" class="zoom-button" data-zoom-target="pdaTank" aria-label="Storage tank"><img id="pdaTank" src="static/images/cases/downstream/pda-tank.jpeg" data-alt="applications.pdaTank" alt="Storage tank" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaTank">Storage tank</figcaption></figure>
-<figure><button type="button" class="zoom-button" data-zoom-target="pdaBaseball" aria-label="Baseball field"><img id="pdaBaseball" src="static/images/cases/downstream/pda-baseball.jpeg" data-alt="applications.pdaBaseball" alt="Baseball field" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaBaseball">Baseball field</figcaption></figure>
-</div><figcaption data-i18n="applications.sampleLegend">PDA augmentation examples from iSAID. Red boxes mark the inserted objects.</figcaption></figure>
 </div>
-<div class="experiment-data"><table class="experiment-table">
+<div class="experiment-data" data-performance-result>
+<figure class="gain-chart" hidden></figure>
+<details class="result-values"><summary data-i18n="applications.resultsTable">Full results table</summary>
+<table class="experiment-table">
 <caption data-i18n="applications.detectionCaption">MAR20-11-FewShot detection, mAP50 (%)</caption>
 <thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col">+ PDA</th></tr></thead>
 <tbody>
@@ -249,21 +248,20 @@
 <tr><th scope="row">Oriented R-CNN</th><td>68.51</td><td>78.59</td></tr>
 <tr><th scope="row">S2ANet</th><td>55.67</td><td>77.36</td></tr>
 <tr><th scope="row">YOLO26</th><td>63.51</td><td>80.26</td></tr>
-<tr><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td></tr>
-</tbody></table></div>
+<tr data-aggregate><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td></tr>
+</tbody></table></details></div>
 </article>
 <article class="experiment" aria-labelledby="classification-heading">
 <div class="experiment-intro">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
-<p data-i18n="applications.classificationBody">Each classifier trained on five measured images per class. Adding generated views improved mean accuracy by 23.72 percentage points across 12 classifiers, three subsets and two angle settings. All test images were measured.</p>
+<p class="experiment-gain" data-i18n="applications.classificationGain">+23.72 points in mean accuracy</p>
+<p data-i18n="applications.classificationBody">Each class had five measured training images. Adding generated samples improved accuracy in all 72 settings. Each row shows the mean across 12 classifiers on measured test images.</p>
 <a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#sar-target-classification" target="_blank" rel="noopener noreferrer" data-i18n="applications.classSource">Classification protocol and results</a>
-<figure class="sample-strip"><div class="sample-strip-images">
-<figure><button type="button" class="zoom-button" data-zoom-target="sarView010" aria-label="10°"><img id="sarView010" src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" data-alt="applications.sarView010" alt="10°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView010">10°</figcaption></figure>
-<figure><button type="button" class="zoom-button" data-zoom-target="sarView310" aria-label="310°"><img id="sarView310" src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" data-alt="applications.sarView310" alt="310°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView310">310°</figcaption></figure>
-<figure><button type="button" class="zoom-button" data-zoom-target="sarView340" aria-label="340°"><img id="sarView340" src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" data-alt="applications.sarView340" alt="340°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView340">340°</figcaption></figure>
-</div><figcaption data-i18n="applications.sarLegend">Generated views of the same target class at three azimuths, used to illustrate SAR training augmentation.</figcaption></figure>
 </div>
-<div class="experiment-data"><table class="experiment-table">
+<div class="experiment-data" data-performance-result>
+<figure class="gain-chart" hidden></figure>
+<details class="result-values"><summary data-i18n="applications.resultsTable">Full results table</summary>
+<table class="experiment-table">
 <caption data-i18n="applications.classificationCaption">FAIR-SAR-2M classification, mean accuracy (%)</caption>
 <thead><tr><th scope="col"><span data-i18n="applications.subset">Subset</span></th><th scope="col"><span data-i18n="applications.protocol">Angle setting</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col"><span data-i18n="applications.plusGenerated">Measured + generated</span></th></tr></thead>
 <tbody>
@@ -273,7 +271,7 @@
 <tr><th scope="row">MR</th><td><span data-i18n="applications.extrapolation">Extrapolation</span></td><td>67.92</td><td>92.22</td></tr>
 <tr><th scope="row">HR</th><td><span data-i18n="applications.interpolation">Interpolation</span></td><td>51.25</td><td>75.00</td></tr>
 <tr><th scope="row">HR</th><td><span data-i18n="applications.extrapolation">Extrapolation</span></td><td>56.25</td><td>78.75</td></tr>
-</tbody></table></div>
+</tbody></table></details></div>
 </article>
 <article class="experiment" aria-labelledby="reconstruction-heading">
 <div class="experiment-intro">

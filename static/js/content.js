@@ -637,12 +637,12 @@ window.RINGMO_CONTENT = {
       "zh": "卫星影像三维重建"
     },
     "detectionBody": {
-      "en": "Adding PDA samples improved mean mAP50 by 17.07 percentage points across four detectors on MAR20-11-FewShot. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.",
-      "zh": "在 MAR20-11-FewShot 上，加入 PDA 生成样本后，四种检测器的平均 mAP50 提升 17.07 个百分点。在 SSDD 上，舰船检测的平均 mAP50 从 78.84% 提高到 82.54%。"
+      "en": "All four detectors improved when PDA samples were added to the MAR20-11-FewShot training set. S2ANet gained the most, from 55.67% to 77.36%. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.",
+      "zh": "在 MAR20-11-FewShot 训练集中加入 PDA 样本后，四种检测器均有提升。S2ANet 的增幅最大，mAP50 从 55.67% 升至 77.36%。在 SSDD 上，舰船检测的平均 mAP50 从 78.84% 升至 82.54%。"
     },
     "classificationBody": {
-      "en": "Each classifier trained on five measured images per class. Adding generated views improved mean accuracy by 23.72 percentage points across 12 classifiers, three subsets and two angle settings. All test images were measured.",
-      "zh": "每类使用 5 张实测图训练，测试集全部采用实测图。加入生成视角后，12 种分类器在 3 个子集、2 种角度设置下的平均准确率提高了 23.72 个百分点。"
+      "en": "Each class had five measured training images. Adding generated samples improved accuracy in all 72 settings. Each row shows the mean across 12 classifiers on measured test images.",
+      "zh": "每类用 5 张实测影像训练，加入生成样本后，72 组设置的准确率均有提升。图中每行是 12 种分类器在实测测试集上的平均结果。"
     },
     "reconstructionBody": {
       "en": "CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.",
@@ -724,41 +724,29 @@ window.RINGMO_CONTENT = {
       "en": "CityRecast rendering of the same façade",
       "zh": "CityRecast 在相同视角下的建筑立面渲染结果"
     },
-    "sampleLegend": {
-      "en": "PDA augmentation examples from iSAID. Red boxes mark the inserted objects.",
-      "zh": "PDA 在 iSAID 上生成的样本，红框标出插入的目标。"
-    },
-    "sarLegend": {
-      "en": "Generated views of the same target class at three azimuths, used to illustrate SAR training augmentation.",
-      "zh": "同一类目标在三个方位下的生成样本，用于扩充 SAR 分类训练数据。"
-    },
-    "pdaAircraft": {
-      "en": "Aircraft",
-      "zh": "飞机"
-    },
-    "pdaTank": {
-      "en": "Storage tank",
-      "zh": "储罐"
-    },
-    "pdaBaseball": {
-      "en": "Baseball field",
-      "zh": "棒球场"
-    },
-    "sarView010": {
-      "en": "10°",
-      "zh": "10°"
-    },
-    "sarView310": {
-      "en": "310°",
-      "zh": "310°"
-    },
-    "sarView340": {
-      "en": "340°",
-      "zh": "340°"
-    },
     "cityReveal": {
       "en": "Compare Skyfall-GS and CityRecast renderings of the same building",
       "zh": "拖动对比 Skyfall-GS 与 CityRecast 对同一建筑的重建结果"
+    },
+    "detectionGain": {
+      "en": "+17.07 points in mean mAP50",
+      "zh": "平均 mAP50 提升 17.07 个百分点"
+    },
+    "classificationGain": {
+      "en": "+23.72 points in mean accuracy",
+      "zh": "平均分类准确率提升 23.72 个百分点"
+    },
+    "gainColumn": {
+      "en": "Gain",
+      "zh": "提升"
+    },
+    "gainUnit": {
+      "en": "(pp)",
+      "zh": "（百分点）"
+    },
+    "resultsTable": {
+      "en": "Full results table",
+      "zh": "完整数据表"
     }
   },
   "framework": {
