@@ -1,4 +1,4 @@
-# RingMo-World:
+# RingMo-World
 
 **Bridging Real and Virtual Worlds for Remote Sensing Data Generation**
 
