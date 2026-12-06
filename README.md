@@ -84,13 +84,13 @@ Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground
 The examples show summer vegetation and winter snow cover generated from observations of the same sites.
 
 <table width="800" align="center">
-    <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Ground truth<br>Summer</th></tr>
+    <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Reference image<br>Summer</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
 </table>
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated winter snow cover</th><th align="center">Winter reference</th></tr>
-    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="Input"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="Generated winter snow cover"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="Winter reference"></td></tr>
+    <tr><th align="center">Input<br>Spring</th><th align="center">Generated<br>Winter</th><th align="center">Reference image<br>Winter</th></tr>
+    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="Spring input observation"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="Generated winter snow cover"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="Winter reference"></td></tr>
 </table>
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)

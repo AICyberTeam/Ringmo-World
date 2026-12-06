@@ -84,13 +84,13 @@ flowchart TD
 从同一地点的观测影像生成目标季节的地表外观，以下展示夏季植被与冬季积雪。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像<br>冬季</th><th align="center">生成结果<br>夏季</th><th align="center">实测影像<br>夏季</th></tr>
+    <tr><th align="center">输入影像<br>冬季</th><th align="center">生成结果<br>夏季</th><th align="center">参考影像<br>夏季</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
 </table>
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成的冬季积雪</th><th align="center">冬季参考影像</th></tr>
-    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="输入影像"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="生成的冬季积雪"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="冬季参考影像"></td></tr>
+    <tr><th align="center">输入影像<br>春季</th><th align="center">生成结果<br>冬季</th><th align="center">参考影像<br>冬季</th></tr>
+    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="春季输入影像"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="生成的冬季积雪"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="冬季参考影像"></td></tr>
 </table>
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)

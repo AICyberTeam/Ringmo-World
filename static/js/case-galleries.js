@@ -14,7 +14,7 @@
       enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', observed: 'Observed image', completed: 'Completion result',
       track: 'Running track', village: 'Village', industrial: 'Industrial buildings', fields: 'Fields',
       inputEnlarged: 'Input (enlarged)',
-      spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', snow: 'Winter snow cover', reference: 'Winter reference',
+      spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', reference: 'Reference image',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
       previous: 'Previous case', next: 'Next case', navigation: 'Browse cases', carousel: 'carousel',
       compare: 'Slider', sideBySide: 'Side by side',
@@ -27,7 +27,7 @@
       enlarge: '放大图像', scale: '放大倍率', cloud: '云层示意', observed: '实测影像', completed: '补全结果',
       track: '田径场', village: '村庄', industrial: '厂房', fields: '农田',
       inputEnlarged: '输入（放大显示）',
-      spring: '春', summer: '夏', autumn: '秋', winter: '冬', snow: '冬季积雪', reference: '冬季参考影像',
+      spring: '春', summer: '夏', autumn: '秋', winter: '冬', reference: '参考影像',
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
       previous: '上一个案例', next: '下一个案例', navigation: '浏览案例', carousel: '轮播',
       compare: '滑动', sideBySide: '并排',
@@ -45,13 +45,14 @@
     return element;
   };
   const dimensions = size => `${size} × ${size}`;
-  const seasonLabel = item => item.from ? `${t(item.from)} → ${t(item.to)}` : t(item.to);
+  const seasonLabel = item => `${t(item.from)} → ${t(item.to)}`;
   const caseLabel = (type, item, index) => type === 'seasonal' ? seasonLabel(item)
     : type === 'spatial' ? t(item.scene) : `${t('case')} ${index + 1}`;
   const roleLabel = (type, role) => type === 'spatial' ? t({input: 'cloud', truth: 'observed', output: 'completed'}[role])
+    : type === 'seasonal' && role === 'truth' ? t('reference')
     : role === 'input' && type === 'superresolution' ? t('inputEnlarged') : t(role);
   function imageDetails(type, role, item, imageData) {
-    if (type === 'seasonal') return t(role === 'input' ? (item.from || 'input') : item.to);
+    if (type === 'seasonal') return t(role === 'input' ? item.from : item.to);
     if (type === 'spatial') return t(item.scene);
     return dimensions(role === 'input' ? imageData.inputSize : 512);
   }
@@ -60,7 +61,7 @@
     result.src = imageData[role];
     result.width = type === 'seasonal' ? (item.size || 256) : (role === 'input' && type === 'superresolution' ? imageData.inputSize : 512);
     result.height = result.width; result.loading = 'lazy'; result.decoding = 'async'; result.draggable = false;
-    result.alt = describe(role === 'truth' && item.to === 'snow' ? t('reference') : roleLabel(type, role), imageDetails(type, role, item, imageData), item.id);
+    result.alt = describe(roleLabel(type, role), imageDetails(type, role, item, imageData), item.id);
     return result;
   }
   function zoomButton(source, label, className = 'zoom-button') {
@@ -74,7 +75,7 @@
     const figure = node('figure', 'case-image case-image-' + role);
     const source = image(type, role, item, imageData, index);
     const button = zoomButton(source); button.append(source);
-    figure.append(button, node('figcaption', 'case-image-caption', role === 'truth' && item.to === 'snow' ? t('reference') : roleLabel(type, role)));
+    figure.append(button, node('figcaption', 'case-image-caption', roleLabel(type, role)));
     return figure;
   }
   function comparison(type, item, imageData, index) {
