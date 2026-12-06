@@ -84,18 +84,12 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.35; font-weight: 700; }
 .insertion-comparison .comparison-label { top: 8px; padding: 3px 6px; font-size: 14px; }
 .insertion-comparison .label-left { left: 8px; }
 .insertion-comparison .label-right { right: 8px; }
-.paper-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 28px; }
-.paper-item { min-width: 0; padding: 17px 0; border-top: 1px solid var(--line); }
-.paper-item h3 { font-size: var(--body-size); font-weight: 600; margin-bottom: 6px; }
-.paper-name-link { color: var(--ink); }
-.paper-status { font-size: var(--label-size); color: var(--muted); margin-bottom: 6px; }
-.paper-details { font-size: var(--label-size); }
-.paper-details summary { cursor: pointer; color: var(--blue); width: fit-content; }
-.paper-title { margin-top: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-.paper-pending { color: var(--muted); margin-top: 8px; }
-.future-section { margin-top: 20px; padding: 38px 0 48px; background: #f7f9fb; text-align: center; }
-.future-section h2 { font-size: var(--card-size); margin-bottom: 10px; }
-.future-section p { color: var(--muted); }
+.paper-list { max-width: var(--figure-width); margin: 0 auto; }
+.paper-item { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px 36px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.paper-item h3 { font-size: var(--body-size); font-weight: 600; line-height: 1.5; }
+.paper-name-link { color: var(--ink); text-decoration: underline; text-decoration-color: #b7c9dc; text-underline-offset: 3px; }
+.paper-status, .paper-resource { font-size: var(--label-size); }
+.paper-status { color: var(--muted); }
 .site-footer { text-align: center; background: #f7f9fb; padding: 26px 24px; font-size: var(--label-size); line-height: 1.8; }
 .site-footer p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; max-width: 1000px; margin: auto; }
 dialog { border: 0; border-radius: 8px; padding: 44px 18px 18px; max-width: min(96vw,1600px); max-height: 94vh; margin: auto; overflow: auto; box-shadow: 0 20px 90px #0005; }
@@ -112,8 +106,6 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
   .research-section { padding-top: 38px; padding-bottom: 24px; }
   .capability-card { padding: 20px; gap: 14px; }
   .capability-card svg { flex-basis: 44px; width: 44px; height: 44px; }
-  .paper-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .future-section { padding-bottom: 44px; }
 }
 @media (max-width: 520px) {
   :root { --body-size: 17px; }
@@ -129,8 +121,7 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
   .capability-grid { grid-template-columns: 1fr; gap: 12px; }
   .comparison-layout { grid-template-columns: 1fr; max-width: 370px; gap: 20px; }
   .ground-truth { max-width: 240px; justify-self: center; width: 100%; }
-  .paper-list { grid-template-columns: 1fr; }
-  .paper-item { padding: 15px 0; }
+  .paper-item { grid-template-columns: 1fr; gap: 4px; padding: 15px 0; }
   .play-icon { width: 60px; height: 60px; font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -174,39 +165,18 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
 .condition-row { display: grid; grid-template-columns: 168px minmax(0,674px); align-items: center; gap: 18px; }
 .condition-row figcaption { font-size: var(--label-size); font-weight: 600; }
 .condition-row img { width: 100%; height: auto; border-radius: 3px; }
-.production-scale { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center; gap: 28px; margin-top: 26px; padding: 22px 0 0; border-top: 1px solid var(--line); }
-.scale-label { display: block; font-size: var(--label-size); color: var(--muted); }
-.production-scale strong { display: block; font-size: 30px; font-weight: 600; color: var(--blue); line-height: 1.4; margin-top: 4px; }
-.production-scale p { font-size: var(--label-size); text-wrap: balance; }
-.application-results { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.application-result { padding: 28px; background: #f7f9fc; border-top: 3px solid #7195be; }
-.application-result h3 { font-size: var(--card-size); margin-bottom: 12px; }
-.result-description { font-size: var(--label-size); color: var(--muted); min-height: 53px; }
-.result-number { font-size: 36px; font-weight: 600; color: var(--blue); margin-top: 20px; line-height: 1.4; }
-.result-metric { margin-top: 7px; font-size: var(--label-size); font-weight: 600; }
-.result-note { font-size: var(--label-size); margin: 18px 0 14px; color: var(--muted); }
-.evidence-link { font-size: var(--label-size); border-bottom: 1px solid #bdd3eb; }
-.reconstruction-metrics { display: flex; gap: 36px; margin-top: 20px; }
-.reconstruction-metrics strong { display: block; font-size: 36px; font-weight: 600; color: var(--blue); line-height: 1.4; }
-.reconstruction-metrics span { display: block; font-size: var(--label-size); color: var(--muted); }
+
 @media (max-width: 1024px) {
   .crossmodal-panel { grid-template-columns: 1fr; gap: 28px; }
   .crossmodal-group { width: 100%; max-width: 536px; margin: auto; }
 }
-@media (min-width: 901px) {
-  .production-scale p:lang(zh-CN) { white-space: nowrap; }
-}
-@media (max-width: 900px) {
-  .production-scale { grid-template-columns: 1fr; gap: 12px; }
-}
 @media (max-width: 760px) {
   .generation-grid { grid-template-columns: 1fr; }
   .generation-grid .capability-card { flex-direction: row; align-items: center; gap: 14px; }
-  .application-results { grid-template-columns: 1fr; gap: 20px; }
+
   .condition-panel { padding: 20px; }
   .condition-row { grid-template-columns: 140px minmax(0,1fr); gap: 14px; }
-  .production-scale { grid-template-columns: 1fr; gap: 12px; }
-  .result-description { min-height: 0; }
+
 }
 @media (max-width: 520px) {
   .capability-card { padding: 18px; }
@@ -215,9 +185,7 @@ dialog>img { margin: auto; max-height: 82vh; width: auto; object-fit: contain; }
   .condition-rows { gap: 16px; }
   .crossmodal-case-layout { grid-template-columns: 1fr; gap: 20px; max-width: min(340px, var(--crossmodal-native-size)); }
   .crossmodal-caption { min-height: 0; font-size: 15px; }
-  .application-result { padding: 24px; }
-  .result-number, .reconstruction-metrics strong { font-size: 32px; }
-  .production-scale strong { font-size: 28px; }
+
 }
 
 .video-retry { padding: 0; border: 0; border-bottom: 1px solid #bdd3eb; color: var(--blue); background: transparent; font-size: inherit; }

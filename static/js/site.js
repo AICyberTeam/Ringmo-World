@@ -22,33 +22,29 @@ function renderPapers() {
   const parent = $('#paper-list');
   parent.replaceChildren();
   for (const paper of content.papers.items) {
-    const article = el('article', 'paper-item'); article.id = paper.id;
-    const variants = paper.variants || [paper];
+    const article = el('article', 'paper-item');
+    article.id = paper.id;
     const heading = el('h3');
-    variants.forEach((version, index) => {
-      if (index) heading.append(document.createTextNode(' / '));
-      if (version.url) {
-        const link = el('a', 'paper-name-link', version.name + ' ↗');
-        link.href = version.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        if (version.id !== paper.id) link.id = version.id;
-        link.setAttribute('aria-label', describe(version.name, t('ui.paperLink')));
-        heading.append(link);
-      } else { heading.append(document.createTextNode(version.name)); }
-    });
-    article.append(heading);
-    const statuses = variants.filter(version => version.status).map(version => textFor(version.status));
-    if (statuses.length) article.append(el('p', 'paper-status', statuses.join(' / ')));
-    const details = el('details', 'paper-details');
-    details.append(el('summary', '', t('ui.paperDetails')));
-    for (const version of variants) {
-      details.append(el('p', 'paper-title', version.title));
-      if (version.resourceUrl) {
-        const resource = el('a', 'paper-resource', textFor(version.resourceLabel));
-        resource.href = version.resourceUrl; resource.target = '_blank'; resource.rel = 'noopener noreferrer';
-        details.append(resource);
-      }
+    if (paper.url) {
+      const link = el('a', 'paper-name-link', paper.title);
+      link.href = paper.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      heading.append(link);
+    } else {
+      heading.textContent = paper.title;
     }
-    article.append(details); parent.append(article);
+    const publication = el('div', 'paper-publication');
+    publication.append(el('p', 'paper-status', textFor(paper.status)));
+    if (paper.resourceUrl) {
+      const link = el('a', 'paper-resource', textFor(paper.resourceLabel));
+      link.href = paper.resourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      publication.append(link);
+    }
+    article.append(heading, publication);
+    parent.append(article);
   }
 }
 function renderCrossmodal() {

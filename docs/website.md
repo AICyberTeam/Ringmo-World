@@ -24,7 +24,7 @@ The overview video introduces the project. The framework diagram connects sparse
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-Generation scale follows the task examples. Downstream Applications presents object detection, SAR classification and 3D reconstruction results, with evaluation details in each card. The Hefei video and related papers complete the page. PDA and PDA++ share a publication entry with separate links and anchors.
+The task examples are followed by five illustrated generation conditions. Downstream Applications includes the PDA++ detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 

@@ -2,12 +2,11 @@
 
 **虚实共生，开启遥感数据生产新模式**
 
-中国科学院空天信息创新研究院<br>
-目标认知与应用技术国家级重点实验室
+中国科学院空天信息创新研究院
 
 [项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](#整体框架) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
-RingMo-World 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。
+RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMo-World 总览视频"></a></p>
 
@@ -99,8 +98,6 @@ flowchart TD
 ## 多条件生成
 
 通过生成条件控制影像内容与观测设置。SAR 生成还支持观测角度与极化方式。
-
-生成规模估算：**单台 8 卡 A100 服务器约两周生成 120 万张影像。**
 
 ### 目标插入
 
@@ -228,7 +225,7 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 
 | 应用 | 结果 | 评估范围 |
 | --- | --- | --- |
-| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
+| [小样本目标检测](https://arxiv.org/abs/2609.18329) | PDA++ 平均 mAP50 提升 **17.69 个百分点** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
 
@@ -249,13 +246,13 @@ cd Ringmo-World
 
 ## 论文与引用
 
-- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world)。IEEE TGRS 已接收，引用信息待发表后更新。
-- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld)。IEEE GRSM 已接收，引用信息待发表后更新。
-- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). ICML 2026.
-- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329). arXiv:2609.18329.
-- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863.
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding)。
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。引用信息待 arXiv 公开后更新。
+- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world)。IEEE Transactions on Geoscience and Remote Sensing（已接收），引用信息待发表后更新。
+- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld)。IEEE Geoscience and Remote Sensing Magazine（已接收），引用信息待发表后更新。
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html)。第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页。
+- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329)。arXiv:2609.18329（2026），预印本。
+- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863)。arXiv:2611.32863（2026），预印本。
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding)。研究手稿。
+- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。已投稿至 IEEE Transactions on Pattern Analysis and Machine Intelligence，引用信息待预印本公开后更新。
 
 [BibTeX](docs/citations.md)
 

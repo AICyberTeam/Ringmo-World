@@ -11,10 +11,6 @@ window.RINGMO_CONTENT = {
       "en": "Aerospace Information Research Institute, Chinese Academy of Sciences",
       "zh": "中国科学院空天信息创新研究院"
     },
-    "laboratory": {
-      "en": "National Key Laboratory of Target Cognition and Application Technology",
-      "zh": "目标认知与应用技术国家级重点实验室"
-    },
     "title": {
       "en": "RingMo-World:",
       "zh": "时空世界模型RingMo-World："
@@ -26,8 +22,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.",
-      "zh": "RingMo-World 是面向遥感数据按需生成的时空世界模型框架，让地球的稀疏观测走向连续。"
+      "en": "RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.",
+      "zh": "RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。"
     }
   },
   "spatial": {
@@ -95,41 +91,25 @@ window.RINGMO_CONTENT = {
       "en": "Compare before and after SAR ship insertion in case 4",
       "zh": "拖动对比 SAR 案例 4 中舰船插入前后的场景"
     },
-    "conditionsTitle": {
-      "en": "Condition Combinations",
-      "zh": "条件组合"
-    },
     "objects": {
-      "en": "200 object instances",
-      "zh": "200 个目标实例"
+      "en": "Objects",
+      "zh": "目标"
     },
     "scenes": {
-      "en": "50 scenes",
-      "zh": "50 个场景"
+      "en": "Scenes",
+      "zh": "场景"
     },
     "times": {
-      "en": "10 time points",
-      "zh": "10 个时相"
+      "en": "Acquisition time",
+      "zh": "时相"
     },
     "resolutions": {
-      "en": "3 resolutions",
-      "zh": "3 档分辨率"
+      "en": "Resolution",
+      "zh": "分辨率"
     },
     "modalities": {
-      "en": "4 modalities",
-      "zh": "4 种模态"
-    },
-    "scaleLabel": {
-      "en": "Estimated production scale",
-      "zh": "生成规模估算"
-    },
-    "scaleNumber": {
-      "en": "1.2 million images",
-      "zh": "120 万张"
-    },
-    "scaleBody": {
-      "en": "About two weeks on a server with 8 A100 GPUs",
-      "zh": "单台 8 卡 A100 服务器约需两周"
+      "en": "Modality",
+      "zh": "模态"
     },
     "beforeLabel": {
       "en": "Before",
@@ -202,8 +182,8 @@ window.RINGMO_CONTENT = {
         "url": null,
         "name": "RingMo-World",
         "status": {
-          "en": "Accepted by IEEE TGRS",
-          "zh": "IEEE TGRS（已接收）"
+          "en": "IEEE Transactions on Geoscience and Remote Sensing (accepted)",
+          "zh": "IEEE Transactions on Geoscience and Remote Sensing（已接收）"
         }
       },
       {
@@ -212,42 +192,37 @@ window.RINGMO_CONTENT = {
         "url": null,
         "name": "TerraWorld",
         "status": {
-          "en": "Accepted by IEEE GRSM",
-          "zh": "IEEE GRSM（已接收）"
+          "en": "IEEE Geoscience and Remote Sensing Magazine (accepted)",
+          "zh": "IEEE Geoscience and Remote Sensing Magazine（已接收）"
         }
       },
       {
         "id": "paper-3",
-        "variants": [
-          {
-            "id": "paper-3",
-            "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
-            "url": "https://proceedings.mlr.press/v306/hou26a.html",
-            "name": "PDA",
-            "status": {
-              "en": "ICML 2026",
-              "zh": "ICML 2026"
-            }
-          },
-          {
-            "id": "paper-pda-plus",
-            "name": "PDA++",
-            "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
-            "url": "https://arxiv.org/abs/2609.18329",
-            "status": {
-              "en": "arXiv 2026",
-              "zh": "arXiv 2026"
-            }
-          }
-        ]
+        "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
+        "url": "https://proceedings.mlr.press/v306/hou26a.html",
+        "name": "PDA",
+        "status": {
+          "en": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086",
+          "zh": "第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页"
+        }
+      },
+      {
+        "id": "paper-pda-plus",
+        "name": "PDA++",
+        "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
+        "url": "https://arxiv.org/abs/2609.18329",
+        "status": {
+          "en": "arXiv:2609.18329 (2026), preprint",
+          "zh": "arXiv:2609.18329（2026），预印本"
+        }
       },
       {
         "id": "paper-4",
         "name": "CityRecast",
         "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
         "status": {
-          "en": "arXiv 2026",
-          "zh": "arXiv 2026"
+          "en": "arXiv:2611.32863 (2026), preprint",
+          "zh": "arXiv:2611.32863（2026），预印本"
         },
         "url": "https://arxiv.org/abs/2611.32863"
       },
@@ -255,7 +230,11 @@ window.RINGMO_CONTENT = {
         "id": "paper-embedding",
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
-        "url": null
+        "url": null,
+        "status": {
+          "en": "Research manuscript",
+          "zh": "研究手稿"
+        }
       },
       {
         "id": "paper-fair-sar-2m",
@@ -266,19 +245,13 @@ window.RINGMO_CONTENT = {
         "resourceLabel": {
           "en": "Dataset",
           "zh": "数据集"
+        },
+        "status": {
+          "en": "Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence",
+          "zh": "已投稿至 IEEE Transactions on Pattern Analysis and Machine Intelligence"
         }
       }
     ]
-  },
-  "future_work": {
-    "title": {
-      "en": "Toward a Holographic Digital Earth",
-      "zh": "走向全息数字地球"
-    },
-    "body": {
-      "en": "From generating data on demand to acquiring geographic knowledge on demand.",
-      "zh": "从数据按需生成，走向知识按需获取。"
-    }
   },
   "ui": {
     "skip": {
@@ -433,10 +406,6 @@ window.RINGMO_CONTENT = {
       "en": "Experiment details",
       "zh": "实验详情"
     },
-    "generationScale": {
-      "en": "Generation scale",
-      "zh": "生成规模"
-    },
     "points": {
       "en": "percentage points",
       "zh": "个百分点"
@@ -452,6 +421,10 @@ window.RINGMO_CONTENT = {
     "downloadData": {
       "en": "Dataset",
       "zh": "数据集"
+    },
+    "generationConditions": {
+      "en": "Generation conditions",
+      "zh": "生成条件"
     }
   },
   "media": {
@@ -578,81 +551,105 @@ window.RINGMO_CONTENT = {
       "en": "Downstream Applications",
       "zh": "下游应用"
     },
-    "body": {
-      "en": "Generated observations provide additional training data and supervision for remote-sensing tasks.",
-      "zh": "将生成观测用于模型训练与场景重建，改善下游任务表现。"
-    },
     "detectionTitle": {
-      "en": "Few-shot Object Detection",
+      "en": "Few-shot object detection",
       "zh": "小样本目标检测"
     },
-    "detectionBody": {
-      "en": "Generated samples supplement scarce real training data.",
-      "zh": "生成样本补充稀缺的实测训练数据。"
-    },
-    "detectionGain": {
-      "en": "+17.07",
-      "zh": "+17.07"
-    },
-    "detectionMetric": {
-      "en": "Mean mAP50 gain",
-      "zh": "平均 mAP50 提升"
-    },
-    "detectionNote": {
-      "en": "Generated-data augmentation, compared with measured-only training.",
-      "zh": "加入生成样本，相较仅用实测样本训练。"
-    },
-    "reconstructionTitle": {
-      "en": "3D Reconstruction",
-      "zh": "三维重建"
-    },
-    "reconstructionBody": {
-      "en": "Reduce ghosting and streaks to recover building detail in low-elevation views.",
-      "zh": "抑制低视角下的重影与条纹，恢复建筑细节。"
-    },
-    "reconstructionMetric": {
-      "en": "FID-CLIP reduction",
-      "zh": "FID-CLIP 降低"
-    },
-    "viewEvidence": {
-      "en": "Full results",
-      "zh": "完整结果"
-    },
-    "watchReconstruction": {
-      "en": "Explore the 3D demo",
-      "zh": "查看三维演示"
-    },
     "classificationTitle": {
-      "en": "Few-shot SAR Classification",
+      "en": "Few-shot SAR classification",
       "zh": "小样本 SAR 分类"
     },
-    "classificationGain": {
-      "en": "+23.72",
-      "zh": "+23.72"
+    "reconstructionTitle": {
+      "en": "Satellite 3D reconstruction",
+      "zh": "卫星影像三维重建"
     },
-    "classificationMetric": {
-      "en": "Mean accuracy gain",
-      "zh": "平均分类准确率提升"
+    "detectionBody": {
+      "en": "Adding PDA++ samples raised mean mAP50 from 61.46% to 79.15% across four detectors on MAR20-11-FewShot. On SSDD, mean mAP50 for ship detection rose from 78.84% to 82.94%.",
+      "zh": "在 MAR20-11-FewShot 上，加入 PDA++ 生成样本后，四种检测器的平均 mAP50 从 61.46% 提高到 79.15%。在 SSDD 舰船检测实验中，平均 mAP50 从 78.84% 提高到 82.94%。"
     },
-    "classificationScope": {
-      "en": "72 settings on FAIR-SAR-2M",
-      "zh": "FAIR-SAR-2M 上的 72 组设置"
+    "classificationBody": {
+      "en": "Each classifier trained on five measured images per class. Adding generated views improved mean accuracy by 23.72 percentage points across 12 classifiers, three subsets and two angle settings. All test images were measured.",
+      "zh": "每类使用 5 张实测图训练，测试集全部采用实测图。加入生成视角后，12 种分类器在 3 个子集、2 种角度设置下的平均准确率提高了 23.72 个百分点。"
     },
-    "classificationNote": {
-      "en": "Generated-data augmentation with 5 measured training images per class.",
-      "zh": "每类使用 5 张实测训练图，并加入生成数据增强。"
+    "reconstructionBody": {
+      "en": "CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.",
+      "zh": "CityRecast 减少了低视角下建筑边缘的重影与条纹。与 Skyfall-GS 相比，DFC2019 和 IARPA 上的 FID-CLIP 分别降低了 25.3% 和 51.8%。"
     },
-    "classificationLink": {
-      "en": "Full results",
-      "zh": "完整结果"
+    "detectionCaption": {
+      "en": "MAR20-11-FewShot detection, mAP50 (%)",
+      "zh": "MAR20-11-FewShot 检测结果（mAP50，%）"
     },
-    "detectionScope": {
-      "en": "4 detectors on MAR20-11-FewShot",
-      "zh": "MAR20-11-FewShot 上的 4 类检测器"
+    "classificationCaption": {
+      "en": "FAIR-SAR-2M classification, mean accuracy (%)",
+      "zh": "FAIR-SAR-2M 分类结果（平均准确率，%）"
     },
-    "reconstructionScope": {
-      "en": "Low-elevation rendering compared with Skyfall-GS",
-      "zh": "相较 Skyfall-GS 的低视角渲染"
+    "reconstructionCaption": {
+      "en": "Low-elevation rendering on four DFC2019 scenes and two IARPA scenes",
+      "zh": "低视角渲染结果（DFC2019 共 4 个场景，IARPA 共 2 个场景）"
+    },
+    "detector": {
+      "en": "Detector",
+      "zh": "检测器"
+    },
+    "measuredOnly": {
+      "en": "Measured only",
+      "zh": "仅实测"
+    },
+    "plusGenerated": {
+      "en": "Measured + generated",
+      "zh": "实测＋生成"
+    },
+    "average": {
+      "en": "Mean",
+      "zh": "平均"
+    },
+    "subset": {
+      "en": "Subset",
+      "zh": "子集"
+    },
+    "protocol": {
+      "en": "Angle setting",
+      "zh": "角度设置"
+    },
+    "interpolation": {
+      "en": "Interpolation",
+      "zh": "内插"
+    },
+    "extrapolation": {
+      "en": "Extrapolation",
+      "zh": "外推"
+    },
+    "dataset": {
+      "en": "Dataset",
+      "zh": "数据集"
+    },
+    "method": {
+      "en": "Method",
+      "zh": "方法"
+    },
+    "detectionSource": {
+      "en": "PDA++ paper, Tables III and VI",
+      "zh": "PDA++ 论文表 III、表 VI"
+    },
+    "classSource": {
+      "en": "Classification protocol and results",
+      "zh": "分类实验设置与结果"
+    },
+    "citySource": {
+      "en": "CityRecast paper, Figure 1 and Table 1",
+      "zh": "CityRecast 论文图 1、表 1"
+    },
+    "cityFigure": {
+      "en": "The same building rendered from the same viewpoint. The CityRecast façade shows clearer window rows and a sharper roofline.",
+      "zh": "同一建筑、同一视角。CityRecast 的渲染结果中，外墙窗列和屋顶边缘更清晰。"
+    },
+    "skyAlt": {
+      "en": "Skyfall-GS rendering of the building façade",
+      "zh": "Skyfall-GS 的建筑立面渲染结果"
+    },
+    "cityAlt": {
+      "en": "CityRecast rendering of the same façade",
+      "zh": "CityRecast 在相同视角下的建筑立面渲染结果"
     }
   },
   "framework": {
@@ -677,8 +674,8 @@ window.RINGMO_CONTENT = {
       "zh": "时相、分辨率、模态、目标、场景"
     },
     "sarRequirements": {
-      "en": "SAR: viewing angle and polarization",
-      "zh": "SAR：观测角度、极化方式"
+      "en": "Viewing angle and polarization",
+      "zh": "观测角度、极化方式"
     },
     "modelLabel": {
       "en": "Built on unified generation across space, time and spectrum",

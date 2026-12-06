@@ -2,12 +2,11 @@
 
 **Bridging Real and Virtual Worlds for Remote Sensing Data Generation**
 
-Aerospace Information Research Institute, Chinese Academy of Sciences<br>
-National Key Laboratory of Target Cognition and Application Technology
+Aerospace Information Research Institute, Chinese Academy of Sciences
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMo-World is a spatiotemporal world modeling framework that turns sparse Earth observations into continuous remote sensing data.
+RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
 
@@ -99,8 +98,6 @@ The examples show summer vegetation and winter snow cover generated from observa
 ## Multi-condition Generation
 
 Generation conditions control image content and acquisition settings. SAR generation also supports viewing-angle and polarization conditions.
-
-Estimated production scale: **1.2 million images in about two weeks on one server with 8 A100 GPUs.**
 
 ### Object Insertion
 
@@ -228,7 +225,7 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 
 | Application | Result | Evaluation |
 | --- | --- | --- |
-| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
+| [Few-shot object detection](https://arxiv.org/abs/2609.18329) | PDA++ mean mAP50 gain of **17.69 percentage points** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP reduction of **25.3% (DFC2019) / 51.8% (IARPA)** | Relative to Skyfall-GS |
 
@@ -249,13 +246,13 @@ Licensing follows the applicable component licenses and third-party notices; see
 
 ## Papers and Citation
 
-- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE TGRS, accepted. Citation information will be updated after publication.
-- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE GRSM, accepted. Citation information will be updated after publication.
-- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). ICML 2026.
-- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329). arXiv:2609.18329.
-- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863.
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding).
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m). Citation information will be updated when the arXiv preprint is available.
+- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
+- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086.
+- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329). arXiv:2609.18329 (2026), preprint.
+- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
+- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m). Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence. Citation information will be updated when the arXiv preprint is available.
 
 [BibTeX](docs/citations.md)
 
