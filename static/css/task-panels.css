@@ -17,6 +17,8 @@
 .generation-scale .condition-panel { margin-bottom: 0; }
 .sar-grid-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px 0 14px; }
 .sar-grid { display: grid; grid-template-columns: max-content repeat(4,128px); gap: 24px; width: max-content; margin: 0 auto; align-items: center; }
+.sar-grid-title { margin: 0 auto 12px; text-align: center; font-size: var(--body-size); }
+.sar-grid-scroll + .sar-grid-title { margin-top: 24px; }
 .sar-angle { text-align: center; font-size: 18px; font-variant-numeric: tabular-nums; }
 .sar-row-label { font-size: 16px; font-weight: 600; line-height: 1.4; text-align: right; white-space: nowrap; }
 .sar-grid .zoom-button { width: 128px; height: 128px; border-radius: 4px; overflow: hidden; }
@@ -51,7 +53,9 @@
   .task-tabs a { font-size: 16px; padding: 10px 13px; }
   .insertion-tabs { width: fit-content; margin: 0 auto 18px; gap: 4px; }
   .insertion-tabs a { padding: 5px 20px; }
-  .sar-grid { margin-left: 0; }
+  .sar-grid { width: 100%; grid-template-columns: max-content repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .sar-grid .zoom-button, .sar-grid img { width: 100%; height: auto; aspect-ratio: 1; }
+  .sar-angle, .sar-row-label { font-size: 13px; }
   .application-result { padding: 24px; }
   .framework-tasks { display: flex; flex-direction: column; gap: 6px; }
 }

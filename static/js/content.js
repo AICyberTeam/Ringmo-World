@@ -552,15 +552,19 @@ window.RINGMO_CONTENT = {
       "en": "Observed optical",
       "zh": "实测光学影像"
     },
-    "harbor": {
-      "en": "Harbor",
-      "zh": "港口码头"
+    "marina": {
+      "en": "Marina",
+      "zh": "游艇码头"
     },
-    "urban": {
-      "en": "Urban area",
-      "zh": "城市场景"
+    "village": {
+      "en": "Village roads",
+      "zh": "村镇道路"
     },
-    "fields": {
+    "river": {
+      "en": "River valley",
+      "zh": "河谷"
+    },
+    "farmland": {
       "en": "Farmland",
       "zh": "农田"
     },
@@ -754,9 +758,17 @@ window.RINGMO_CONTENT = {
       "en": "SAR Angle & Polarization",
       "zh": "SAR 角度与极化"
     },
-    "examples": {
-      "en": "SAR generation at different angles",
-      "zh": "SAR 多角度生成案例"
+    "azimuth": {
+      "en": "Azimuth",
+      "zh": "方位角"
+    },
+    "polarization": {
+      "en": "Full polarization",
+      "zh": "全极化"
+    },
+    "polarizationNote": {
+      "en": "JAC Junling. HV and VH coincide under reciprocity.",
+      "zh": "江淮骏铃。互易条件下，HV 与 VH 相同。"
     }
   }
 };

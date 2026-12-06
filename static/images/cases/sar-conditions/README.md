@@ -1,4 +1,10 @@
-# SAR angle-conditioned images
+# SAR angle and polarization images
+
+The current angle examples pair measured and generated 128 × 128 images for T504N at 150° and 155° and DZX at 300° and 305°.
+
+The full-polarization example uses JAC Junling acquisition 345080. The supplied 1200 × 1200 PNGs show the HH, HV, VH and VV equivalent intensities derived from T3 on a common decibel scale. HV and VH coincide under reciprocity.
+
+## Manuscript figures
 
 Four DZX cases from Figure 8 of the author-supplied manuscript *FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition* (`TPAMI-2026-09-3756_Proof_hi.pdf`, PDF page 16, manuscript page 11).
 

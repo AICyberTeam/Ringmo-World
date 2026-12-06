@@ -82,11 +82,16 @@ Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground
 
 ### Cross-season Generation
 
-Generate the summer appearance of the same area from a winter observation.
+The examples show summer vegetation and winter snow cover generated from observations of the same sites.
 
 <table width="800" align="center">
     <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Ground truth<br>Summer</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
+</table>
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated winter snow cover</th><th align="center">Winter reference</th></tr>
+    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="Input"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="Generated winter snow cover"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="Winter reference"></td></tr>
 </table>
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
@@ -157,10 +162,10 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><th colspan="3" align="center">Harbor: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="240" alt="Harbor: input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="240" alt="Harbor: generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="240" alt="Harbor: ground truth"></td></tr>
-    <tr><th colspan="3" align="center">Urban area: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="240" alt="Urban area: input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="240" alt="Urban area: generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="240" alt="Urban area: ground truth"></td></tr>
+    <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="Marina, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="Marina, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="Marina, ground truth"></td></tr>
+    <tr><th colspan="3" align="center">River valley: NIR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="River valley, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="River valley, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="River valley, ground truth"></td></tr>
 </table>
 
 <details>
@@ -168,10 +173,10 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><th colspan="3" align="center">Urban area: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="240" alt="Urban area: input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="240" alt="Urban area: generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="240" alt="Urban area: ground truth"></td></tr>
+    <tr><th colspan="3" align="center">Village roads: SAR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="Village roads, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="Village roads, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="Village roads, ground truth"></td></tr>
     <tr><th colspan="3" align="center">Farmland: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="240" alt="Farmland: input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="240" alt="Farmland: generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="240" alt="Farmland: ground truth"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="Farmland, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="Farmland, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="Farmland, ground truth"></td></tr>
 </table>
 
 [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png)
@@ -198,13 +203,25 @@ Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales,
 
 ### SAR Angle & Polarization
 
-SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category and angle conditions, with polarization conditions provided in FAIR-SAR-MR/LR. The four DZX cases below show angle interpolation and extrapolation.
+SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category and angle conditions, with polarization conditions provided in FAIR-SAR-MR/LR.
+
+**Azimuth**
 
 <table width="800" align="center">
-    <tr><th></th><th align="center">10°<br>Interpolation</th><th align="center">340°<br>Interpolation</th><th align="center">310°<br>Extrapolation</th><th align="center">315°<br>Extrapolation</th></tr>
-    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX at 10°, measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX at 340°, measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX at 310°, measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX at 315°, measured"></td></tr>
-    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX at 10°, generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX at 340°, generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX at 310°, generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX at 315°, generated"></td></tr>
+    <tr><th></th><th align="center">T504N<br>150°</th><th align="center">T504N<br>155°</th><th align="center">DZX<br>300°</th><th align="center">DZX<br>305°</th></tr>
+    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-measured.png" width="128" height="128" alt="T504N, 150°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-measured.png" width="128" height="128" alt="T504N, 155°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-measured.png" width="128" height="128" alt="DZX, 300°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-measured.png" width="128" height="128" alt="DZX, 305°, Measured"></td></tr>
+    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, Generated"></td></tr>
 </table>
+
+**Full polarization of the JAC Junling**
+
+<table width="800" align="center">
+    <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
+    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, Measured"></td></tr>
+    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
+</table>
+
+HV and VH coincide under reciprocity.
 
 [View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) &nbsp;&nbsp; [Method and dataset](docs/fair-sar-2m.md)
 

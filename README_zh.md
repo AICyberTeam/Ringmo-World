@@ -82,11 +82,16 @@ flowchart TD
 
 ### 跨季节生成
 
-以冬季观测为条件，生成同一区域的夏季场景外观。
+从同一地点的观测影像生成目标季节的地表外观，以下展示夏季植被与冬季积雪。
 
 <table width="800" align="center">
     <tr><th align="center">输入影像<br>冬季</th><th align="center">生成结果<br>夏季</th><th align="center">实测影像<br>夏季</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
+</table>
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成的冬季积雪</th><th align="center">冬季参考影像</th></tr>
+    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="输入影像"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="生成的冬季积雪"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="冬季参考影像"></td></tr>
 </table>
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)
@@ -157,10 +162,10 @@ flowchart TD
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">港口码头：SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-input.png" width="240" alt="港口码头的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-generated.png" width="240" alt="港口码头的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-harbor-truth.png" width="240" alt="港口码头的实测影像"></td></tr>
-    <tr><th colspan="3" align="center">城市场景：近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-input.png" width="240" alt="城市场景的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-generated.png" width="240" alt="城市场景的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-urban-truth.png" width="240" alt="城市场景的实测影像"></td></tr>
+    <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="游艇码头，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="游艇码头，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="游艇码头，实测影像"></td></tr>
+    <tr><th colspan="3" align="center">河谷，近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="河谷，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="河谷，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="河谷，实测影像"></td></tr>
 </table>
 
 <details>
@@ -168,10 +173,10 @@ flowchart TD
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">城市场景：SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-input.png" width="240" alt="城市场景的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-generated.png" width="240" alt="城市场景的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-urban-truth.png" width="240" alt="城市场景的实测影像"></td></tr>
-    <tr><th colspan="3" align="center">农田：近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-input.png" width="240" alt="农田的输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-generated.png" width="240" alt="农田的生成结果"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-fields-truth.png" width="240" alt="农田的实测影像"></td></tr>
+    <tr><th colspan="3" align="center">村镇道路，SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="村镇道路，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="村镇道路，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="村镇道路，实测影像"></td></tr>
+    <tr><th colspan="3" align="center">农田，近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="农田，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="农田，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="农田，实测影像"></td></tr>
 </table>
 
 [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
@@ -198,13 +203,25 @@ flowchart TD
 
 ### SAR 角度与极化
 
-SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)；FAIR-SAR-MR/LR 还提供极化条件。以下为四个 DZX 角度插值与外推案例。
+SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)；FAIR-SAR-MR/LR 还提供极化条件。
+
+**方位角**
 
 <table width="800" align="center">
-    <tr><th></th><th align="center">10°<br>插值</th><th align="center">340°<br>插值</th><th align="center">310°<br>外推</th><th align="center">315°<br>外推</th></tr>
-    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-measured.png" width="128" height="128" alt="DZX 10° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-measured.png" width="128" height="128" alt="DZX 340° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-measured.png" width="128" height="128" alt="DZX 310° 实测影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-measured.png" width="128" height="128" alt="DZX 315° 实测影像"></td></tr>
-    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" width="128" height="128" alt="DZX 10° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" width="128" height="128" alt="DZX 340° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" width="128" height="128" alt="DZX 310° 生成影像"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-angle-315-generated.png" width="128" height="128" alt="DZX 315° 生成影像"></td></tr>
+    <tr><th></th><th align="center">T504N<br>150°</th><th align="center">T504N<br>155°</th><th align="center">DZX<br>300°</th><th align="center">DZX<br>305°</th></tr>
+    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-measured.png" width="128" height="128" alt="T504N, 150°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-measured.png" width="128" height="128" alt="T504N, 155°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-measured.png" width="128" height="128" alt="DZX, 300°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-measured.png" width="128" height="128" alt="DZX, 305°, 实测"></td></tr>
+    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, 生成"></td></tr>
 </table>
+
+**江淮骏铃全极化**
+
+<table width="800" align="center">
+    <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
+    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, 实测"></td></tr>
+    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
+</table>
+
+互易条件下，HV 与 VH 相同。
 
 [查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
 

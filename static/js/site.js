@@ -68,7 +68,7 @@ function renderCrossmodal() {
   const groups = [];
   for (const modality of ['sar', 'nir']) {
     const state = memory[modality];
-    const scenes = modality === 'sar' ? ['harbor', 'urban'] : ['urban', 'fields'];
+    const scenes = modality === 'sar' ? ['marina', 'village'] : ['river', 'farmland'];
     const group = el('div', 'crossmodal-group'); group.id = `crossmodal-group-${modality}`;
     const title = el('h4', '', t('crossmodal.' + modality)); title.id = 'crossmodal-title-' + modality;
     group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', title.id);
@@ -259,9 +259,10 @@ function setLanguage(next) {
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
   all('#sar-conditions img').forEach(image => {
-    const parts = image.id.split('-');
-    image.alt = describe('DZX', `${Number(parts[2])}°`, t('ui.' + parts[3]));
-    image.closest('button').setAttribute('aria-label', describe(t('ui.enlarge'), image.alt));
+    image.alt = describe(image.dataset.condition, t('ui.' + image.dataset.role));
+    const button = image.closest('button');
+    button.title = describe(t('ui.enlarge'), image.alt);
+    button.setAttribute('aria-label', button.title);
   });
   document.title = lang === 'zh' ? '时空世界模型RingMo-World' : 'RingMo-World';
 }
