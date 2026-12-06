@@ -221,7 +221,6 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
     <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
 </table>
 
-HV and VH coincide under reciprocity.
 
 [View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) &nbsp;&nbsp; [Method and dataset](docs/fair-sar-2m.md)
 

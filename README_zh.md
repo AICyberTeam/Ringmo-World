@@ -221,7 +221,6 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
     <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
 </table>
 
-互易条件下，HV 与 VH 相同。
 
 [查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
 

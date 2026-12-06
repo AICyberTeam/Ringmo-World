@@ -765,10 +765,6 @@ window.RINGMO_CONTENT = {
     "polarization": {
       "en": "Full polarization",
       "zh": "全极化"
-    },
-    "polarizationNote": {
-      "en": "JAC Junling. HV and VH coincide under reciprocity.",
-      "zh": "江淮骏铃。互易条件下，HV 与 VH 相同。"
     }
   }
 };

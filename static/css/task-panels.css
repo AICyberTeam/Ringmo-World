@@ -23,7 +23,6 @@
 .sar-row-label { font-size: 16px; font-weight: 600; line-height: 1.4; text-align: right; white-space: nowrap; }
 .sar-grid .zoom-button { width: 128px; height: 128px; border-radius: 4px; overflow: hidden; }
 .sar-grid img { width: 128px; height: 128px; }
-.sar-case-label { margin: 10px auto 0; color: var(--muted); text-align: center; font-size: 16px; }
 .application-results { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; align-items: stretch; }
 .application-result { display: flex; flex-direction: column; padding: 24px 22px; }
 .application-result h3 { font-size: 21px; min-height: 2.7em; margin-bottom: 0; }
