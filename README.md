@@ -14,6 +14,8 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 RingMo-World builds on unified generation across space, time and spectrum. Reference images and observed sequences guide generation for the requested time, resolution, modality, objects and scenes. SAR generation also uses viewing-angle and polarization conditions.
 
+Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately. [10 m and sub-meter image reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m)
+
 ```mermaid
 flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
@@ -105,12 +107,12 @@ One server with 8 A100 GPUs can generate **an estimated 1.2 million images in ab
 
 Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
 
-#### Aircraft insertion in optical imagery
+#### Optical object insertion
 
 <table width="800" align="center">
     <tr><th align="center">Before</th><th align="center">After</th></tr>
     <tr><th colspan="2" align="center">Case 1</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="Case 1, before insertion"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="Case 1, after insertion"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="Case 1, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="Case 1, after insertion"></td></tr>
 </table>
 
 <details>
@@ -119,11 +121,11 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 <table width="800" align="center">
     <tr><th align="center">Before</th><th align="center">After</th></tr>
     <tr><th colspan="2" align="center">Case 2</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="Case 2, before insertion"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="Case 2, after insertion"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="Case 2, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="Case 2, after insertion"></td></tr>
     <tr><th colspan="2" align="center">Case 3</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="Case 3, before insertion"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="Case 3, after insertion"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="Case 3, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="Case 3, after insertion"></td></tr>
     <tr><th colspan="2" align="center">Case 4</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="Case 4, before insertion"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="Case 4, after insertion"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="Case 4, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="Case 4, after insertion"></td></tr>
 </table>
 
 </details>
@@ -227,7 +229,7 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 
 | Application | Result | Evaluation |
 | --- | --- | --- |
-| [Few-shot object detection](https://arxiv.org/abs/2609.18329) | PDA++ mean mAP50 gain of **17.69 percentage points** | MAR20-11-FewShot (4 detectors) |
+| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | PDA mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP reduction of **25.3% (DFC2019) / 51.8% (IARPA)** | Relative to Skyfall-GS |
 
@@ -250,8 +252,7 @@ Licensing follows the applicable component licenses and third-party notices; see
 
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
-- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086.
-- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329). arXiv:2609.18329 (2026), preprint.
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [Code and extended version](modules/pda_plus/README.md)
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
 - [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
 - [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m). Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence. Citation information will be updated when the arXiv preprint is available.

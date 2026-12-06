@@ -38,6 +38,62 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Recover missing regions from partial observations.",
       "zh": "从局部观测中恢复缺失区域的影像。"
+    },
+    "tabGroup": {
+      "en": "Spatial completion examples",
+      "zh": "空间补全案例"
+    },
+    "cloudTab": {
+      "en": "Cloud cover",
+      "zh": "云层遮挡"
+    },
+    "pastisTab": {
+      "en": "10 m reconstruction",
+      "zh": "10 米重建"
+    },
+    "jilinTab": {
+      "en": "0.75 m reconstruction",
+      "zh": "0.75 米重建"
+    },
+    "pastisBody": {
+      "en": "A shared 10 m representation helps recover field boundaries in the missing parts of a PASTIS-R image.",
+      "zh": "利用统一地表表征，结合影像的可见区域，补全 PASTIS-R 十米影像中缺失的田块边界。"
+    },
+    "jilinBody": {
+      "en": "A 10 m representation built from Sentinel and Landsat observations guides completion of a 0.75 m Jilin-1 image alongside its visible pixels.",
+      "zh": "利用 Sentinel 和 Landsat 观测形成的 10 米表征，结合吉林一号影像的可见区域，补全 0.75 米影像中的缺失区域。"
+    },
+    "masked": {
+      "en": "Masked input",
+      "zh": "遮挡输入"
+    },
+    "baseline": {
+      "en": "RGB only",
+      "zh": "仅用 RGB"
+    },
+    "assisted": {
+      "en": "With embedding",
+      "zh": "加入表征"
+    },
+    "observed": {
+      "en": "Observed image",
+      "zh": "实测参考"
+    },
+    "reveal": {
+      "en": "Compare reconstruction with and without the shared representation",
+      "zh": "拖动对比加入表征前后的重建结果"
+    },
+    "pastisScore": {
+      "en": "PASTIS-R · Test-set PSNR in masked regions: 20.43 dB with RGB alone, 27.90 dB with the embedding.",
+      "zh": "PASTIS-R 测试集遮挡区域 PSNR 从 20.43 dB 提升至 27.90 dB。"
+    },
+    "jilinScore": {
+      "en": "Jilin-1 · Test-set PSNR in masked regions: 15.86 dB with RGB alone, 22.37 dB with the embedding.",
+      "zh": "吉林一号测试集遮挡区域 PSNR 从 15.86 dB 提升至 22.37 dB。"
+    },
+    "reconstruction": {
+      "en": "Reconstruction",
+      "zh": "重建结果"
     }
   },
   "temporal": {
@@ -136,8 +192,8 @@ window.RINGMO_CONTENT = {
       "zh": "案例 1"
     },
     "case1Reveal": {
-      "en": "Compare before and after aircraft insertion in case 1",
-      "zh": "拖动对比案例 1 中飞机插入前后的场景"
+      "en": "Compare baseball field insertion in case 1",
+      "zh": "拖动对比案例 1 中棒球场插入前后的场景"
     },
     "case2": {
       "en": "Case 2",
@@ -160,8 +216,8 @@ window.RINGMO_CONTENT = {
       "zh": "案例 4"
     },
     "case4Reveal": {
-      "en": "Compare before and after aircraft insertion in case 4",
-      "zh": "拖动对比案例 4 中飞机插入前后的场景"
+      "en": "Compare baseball field insertion in case 4",
+      "zh": "拖动对比案例 4 中棒球场插入前后的场景"
     },
     "production": {
       "title": {
@@ -180,6 +236,14 @@ window.RINGMO_CONTENT = {
         "en": "About 1.2 million images in two weeks on one server with 8 A100 GPUs",
         "zh": "单台 8 卡 A100，约两周可生成 120 万张影像"
       }
+    },
+    "fieldBefore": {
+      "en": "Park before baseball field insertion",
+      "zh": "棒球场插入前的公园"
+    },
+    "fieldAfter": {
+      "en": "Park after baseball field insertion",
+      "zh": "棒球场插入后的公园"
     }
   },
   "hefei": {
@@ -226,16 +290,11 @@ window.RINGMO_CONTENT = {
         "status": {
           "en": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086",
           "zh": "第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页"
-        }
-      },
-      {
-        "id": "paper-pda-plus",
-        "name": "PDA++",
-        "title": "PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing",
-        "url": "https://arxiv.org/abs/2609.18329",
-        "status": {
-          "en": "arXiv:2609.18329 (2026), preprint",
-          "zh": "arXiv:2609.18329（2026），预印本"
+        },
+        "resourceUrl": "https://github.com/AICyberTeam/Ringmo-World/tree/main/modules/pda_plus",
+        "resourceLabel": {
+          "en": "Code and extended version",
+          "zh": "代码与扩展版本"
         }
       },
       {
@@ -578,8 +637,8 @@ window.RINGMO_CONTENT = {
       "zh": "卫星影像三维重建"
     },
     "detectionBody": {
-      "en": "Adding PDA++ samples raised mean mAP50 from 61.46% to 79.15% across four detectors on MAR20-11-FewShot. On SSDD, mean mAP50 for ship detection rose from 78.84% to 82.94%.",
-      "zh": "在 MAR20-11-FewShot 上，加入 PDA++ 生成样本后，四种检测器的平均 mAP50 从 61.46% 提高到 79.15%。在 SSDD 舰船检测实验中，平均 mAP50 从 78.84% 提高到 82.94%。"
+      "en": "Adding PDA samples improved mean mAP50 by 17.07 percentage points across four detectors on MAR20-11-FewShot. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.",
+      "zh": "在 MAR20-11-FewShot 上，加入 PDA 生成样本后，四种检测器的平均 mAP50 提升 17.07 个百分点。在 SSDD 上，舰船检测的平均 mAP50 从 78.84% 提高到 82.54%。"
     },
     "classificationBody": {
       "en": "Each classifier trained on five measured images per class. Adding generated views improved mean accuracy by 23.72 percentage points across 12 classifiers, three subsets and two angle settings. All test images were measured.",
@@ -642,8 +701,8 @@ window.RINGMO_CONTENT = {
       "zh": "方法"
     },
     "detectionSource": {
-      "en": "PDA++ paper, Tables III and VI",
-      "zh": "PDA++ 论文表 III、表 VI"
+      "en": "PDA · ICML 2026, Tables 3 and 10",
+      "zh": "PDA 论文（ICML 2026），表 3、表 10"
     },
     "classSource": {
       "en": "Classification protocol and results",
@@ -664,6 +723,42 @@ window.RINGMO_CONTENT = {
     "cityAlt": {
       "en": "CityRecast rendering of the same façade",
       "zh": "CityRecast 在相同视角下的建筑立面渲染结果"
+    },
+    "sampleLegend": {
+      "en": "PDA augmentation examples from iSAID. Red boxes mark the inserted objects.",
+      "zh": "PDA 在 iSAID 上生成的样本，红框标出插入的目标。"
+    },
+    "sarLegend": {
+      "en": "Generated views of the same target class at three azimuths, used to illustrate SAR training augmentation.",
+      "zh": "同一类目标在三个方位下的生成样本，用于扩充 SAR 分类训练数据。"
+    },
+    "pdaAircraft": {
+      "en": "Aircraft",
+      "zh": "飞机"
+    },
+    "pdaTank": {
+      "en": "Storage tank",
+      "zh": "储罐"
+    },
+    "pdaBaseball": {
+      "en": "Baseball field",
+      "zh": "棒球场"
+    },
+    "sarView010": {
+      "en": "10°",
+      "zh": "10°"
+    },
+    "sarView310": {
+      "en": "310°",
+      "zh": "310°"
+    },
+    "sarView340": {
+      "en": "340°",
+      "zh": "340°"
+    },
+    "cityReveal": {
+      "en": "Compare Skyfall-GS and CityRecast renderings of the same building",
+      "zh": "拖动对比 Skyfall-GS 与 CityRecast 对同一建筑的重建结果"
     }
   },
   "framework": {
@@ -676,8 +771,8 @@ window.RINGMO_CONTENT = {
       "zh": "稀疏遥感观测"
     },
     "observationsBody": {
-      "en": "Reference images and image sequences",
-      "zh": "参考影像与观测序列"
+      "en": "Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately.",
+      "zh": "将多颗卫星对同一地区的观测编码为统一的地表时空表征。分类、分割可直接使用这份表征，无需分别处理各传感器的原始影像。"
     },
     "requirements": {
       "en": "Generation requirements",
@@ -742,6 +837,10 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
+    },
+    "embeddingLink": {
+      "en": "How the representation guides image completion",
+      "zh": "查看表征如何辅助影像补全"
     }
   },
   "seasonal": {

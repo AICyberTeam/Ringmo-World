@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261206-production">
-<script defer src="static/js/content.js?v=20261206-observed"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-season-order"></script><script defer src="static/js/case-galleries.js?v=20261206-season-order"></script><script defer src="static/js/site.js?v=20261206-results"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-cases">
+<script defer src="static/js/content.js?v=20261207-cases"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-season-order"></script><script defer src="static/js/case-galleries.js?v=20261206-season-order"></script><script defer src="static/js/site.js?v=20261206-results"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -34,7 +34,7 @@
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
-<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Reference images and image sequences</p></div>
+<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately.</p><a class="framework-example-link" href="#completion-10m" data-i18n="framework.embeddingLink">How the representation guides image completion</a></div>
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 </div>
@@ -50,10 +50,41 @@
 </figcaption></figure>
 </div></section>
 <span id="capabilities" class="anchor-alias" aria-hidden="true"></span>
-<section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
+<section class="research-section" id="spatial" data-task-group aria-labelledby="spatial-heading"><div class="page-width">
 <h2 id="spatial-heading" data-i18n="spatial.title">Spatial Completion</h2>
+<nav class="task-tabs" role="tablist" data-label="spatial.tabGroup" aria-label="Spatial completion examples">
+<a id="tab-completion-cloud" role="tab" href="#completion-cloud" aria-controls="completion-cloud" aria-selected="true" data-i18n="spatial.cloudTab">Cloud cover</a>
+<a id="tab-completion-10m" role="tab" href="#completion-10m" aria-controls="completion-10m" aria-selected="false" data-i18n="spatial.pastisTab">10 m reconstruction</a>
+<a id="tab-completion-submeter" role="tab" href="#completion-submeter" aria-controls="completion-submeter" aria-selected="false" data-i18n="spatial.jilinTab">0.75 m reconstruction</a>
+</nav>
+<div class="task-panel" id="completion-cloud" role="tabpanel" aria-labelledby="tab-completion-cloud">
 <p class="section-description" data-i18n="spatial.cloudNote">Clouds are illustrative. Completion results come from the original masked scenes.</p>
 <div class="case-gallery" id="spatial-gallery"></div>
+</div>
+<div class="task-panel" id="completion-10m" role="tabpanel" aria-labelledby="tab-completion-10m" hidden>
+<p class="section-description" data-i18n="spatial.pastisBody">A shared 10 m representation helps recover field boundaries in the missing parts of a PASTIS-R image.</p>
+<div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="pastis-masked" aria-label="Masked input"><img id="pastis-masked" src="static/images/cases/embedding/pastis-masked.webp" data-alt="spatial.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="spatial.masked">Masked input</figcaption></figure>
+<figure class="embedding-result"><div class="comparison" id="pastis-reveal">
+<img id="pastis-embedding" src="static/images/cases/embedding/pastis-embedding.webp" class="comparison-output" data-alt="spatial.assisted" alt="With embedding" width="694" height="694" loading="lazy" decoding="async">
+<img id="pastis-rgb" src="static/images/cases/embedding/pastis-rgb.webp" class="comparison-input" data-alt="spatial.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
+<span class="comparison-label label-left"><span data-i18n="spatial.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="spatial.assisted">With embedding</span></span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="spatial.reveal" aria-label="Compare reconstruction with and without the shared representation">
+</div><figcaption data-i18n="spatial.reconstruction">Reconstruction</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="pastis-observed" aria-label="Observed image"><img id="pastis-observed" src="static/images/cases/embedding/pastis-observed.webp" data-alt="spatial.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="spatial.observed">Observed image</figcaption></figure></div>
+<p class="embedding-metric" data-i18n="spatial.pastisScore">PASTIS-R · Test-set PSNR in masked regions: 20.43 dB with RGB alone, 27.90 dB with the embedding.</p>
+</div>
+<div class="task-panel" id="completion-submeter" role="tabpanel" aria-labelledby="tab-completion-submeter" hidden>
+<p class="section-description" data-i18n="spatial.jilinBody">A 10 m representation built from Sentinel and Landsat observations guides completion of a 0.75 m Jilin-1 image alongside its visible pixels.</p>
+<div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="jilin-masked" aria-label="Masked input"><img id="jilin-masked" src="static/images/cases/embedding/jilin-masked.webp" data-alt="spatial.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="spatial.masked">Masked input</figcaption></figure>
+<figure class="embedding-result"><div class="comparison" id="jilin-reveal">
+<img id="jilin-embedding" src="static/images/cases/embedding/jilin-embedding.webp" class="comparison-output" data-alt="spatial.assisted" alt="With embedding" width="694" height="694" loading="lazy" decoding="async">
+<img id="jilin-rgb" src="static/images/cases/embedding/jilin-rgb.webp" class="comparison-input" data-alt="spatial.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
+<span class="comparison-label label-left"><span data-i18n="spatial.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="spatial.assisted">With embedding</span></span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="spatial.reveal" aria-label="Compare reconstruction with and without the shared representation">
+</div><figcaption data-i18n="spatial.reconstruction">Reconstruction</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="jilin-observed" aria-label="Observed image"><img id="jilin-observed" src="static/images/cases/embedding/jilin-observed.webp" data-alt="spatial.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="spatial.observed">Observed image</figcaption></figure></div>
+<p class="embedding-metric" data-i18n="spatial.jilinScore">Jilin-1 · Test-set PSNR in masked regions: 15.86 dB with RGB alone, 22.37 dB with the embedding.</p>
+</div>
 </div></section>
 <section class="research-section" id="temporal" data-task-group aria-labelledby="temporal-heading"><div class="page-width">
 <h2 id="temporal-heading" data-i18n="temporal.title">Temporal Modeling</h2>
@@ -75,32 +106,32 @@
 <nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion modalities" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a></nav>
 <div class="task-panel insertion-modality-panel" id="insertion-optical" role="tabpanel" aria-labelledby="tab-insertion-optical"><div class="insertion-grid">
 <figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 12%">
-<img id="insertion-optical-1-after" class="comparison-output" src="static/images/insertion-960-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img id="insertion-optical-1-before" class="comparison-input" src="static/images/insertion-960-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 8%">
+<img id="insertion-optical-1-after" class="comparison-output" src="static/images/cases/object-insertion-optical/park-diamond-after.webp" alt="Park after baseball field insertion" data-alt="synthesis.fieldAfter" width="512" height="512" loading="lazy">
+<img id="insertion-optical-1-before" class="comparison-input" src="static/images/cases/object-insertion-optical/park-diamond-before.webp" alt="Park before baseball field insertion" data-alt="synthesis.fieldBefore" width="512" height="512" loading="lazy">
 <span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-1" min="0" max="100" value="12" aria-label="Compare aircraft insertion case 1" data-label="synthesis.case1Reveal">
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-1" min="0" max="100" value="8" aria-label="Compare baseball field insertion in case 1" data-label="synthesis.case1Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-1-before" aria-label="Enlarge case 1 before insertion">⤢</button><span data-i18n="synthesis.case1">Case 1</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-1-after" aria-label="Enlarge case 1 after insertion">⤢</button></figcaption></figure>
 <figure class="insertion-example">
 <div class="comparison insertion-comparison" id="insertion-comparison-2" style="--split: 32%">
-<img id="insertion-optical-2-after" class="comparison-output" src="static/images/insertion-2596-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img id="insertion-optical-2-before" class="comparison-input" src="static/images/insertion-2596-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-2-after" class="comparison-output" src="static/images/cases/object-insertion-optical/terminal-after.webp" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-2-before" class="comparison-input" src="static/images/cases/object-insertion-optical/terminal-before.webp" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
 <span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
 <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-2" min="0" max="100" value="32" aria-label="Compare aircraft insertion case 2" data-label="synthesis.case2Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-2-before" aria-label="Enlarge case 2 before insertion">⤢</button><span data-i18n="synthesis.case2">Case 2</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-2-after" aria-label="Enlarge case 2 after insertion">⤢</button></figcaption></figure>
 <figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-3" style="--split: 50%">
-<img id="insertion-optical-3-after" class="comparison-output" src="static/images/insertion-2069-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img id="insertion-optical-3-before" class="comparison-input" src="static/images/insertion-2069-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<div class="comparison insertion-comparison" id="insertion-comparison-3" style="--split: 28%">
+<img id="insertion-optical-3-after" class="comparison-output" src="static/images/cases/object-insertion-optical/apron-after.webp" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
+<img id="insertion-optical-3-before" class="comparison-input" src="static/images/cases/object-insertion-optical/apron-before.webp" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
 <span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-3" min="0" max="100" value="50" aria-label="Compare aircraft insertion case 3" data-label="synthesis.case3Reveal">
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-3" min="0" max="100" value="28" aria-label="Compare aircraft insertion case 3" data-label="synthesis.case3Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-3-before" aria-label="Enlarge case 3 before insertion">⤢</button><span data-i18n="synthesis.case3">Case 3</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-3-after" aria-label="Enlarge case 3 after insertion">⤢</button></figcaption></figure>
 <figure class="insertion-example">
-<div class="comparison insertion-comparison" id="insertion-comparison-4" style="--split: 30%">
-<img id="insertion-optical-4-after" class="comparison-output" src="static/images/insertion-1992-after.png" alt="Scene after aircraft insertion" data-alt="synthesis.afterAlt" width="512" height="512" loading="lazy">
-<img id="insertion-optical-4-before" class="comparison-input" src="static/images/insertion-1992-before.png" alt="Scene before aircraft insertion" data-alt="synthesis.beforeAlt" width="512" height="512" loading="lazy">
+<div class="comparison insertion-comparison" id="insertion-comparison-4" style="--split: 44%">
+<img id="insertion-optical-4-after" class="comparison-output" src="static/images/cases/object-insertion-optical/second-diamond-after.webp" alt="Park after baseball field insertion" data-alt="synthesis.fieldAfter" width="512" height="512" loading="lazy">
+<img id="insertion-optical-4-before" class="comparison-input" src="static/images/cases/object-insertion-optical/second-diamond-before.webp" alt="Park before baseball field insertion" data-alt="synthesis.fieldBefore" width="512" height="512" loading="lazy">
 <span class="comparison-label label-left" data-i18n="synthesis.beforeLabel">Before</span><span class="comparison-label label-right" data-i18n="synthesis.afterLabel">After</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-4" min="0" max="100" value="30" aria-label="Compare aircraft insertion case 4" data-label="synthesis.case4Reveal">
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-reveal-4" min="0" max="100" value="44" aria-label="Compare baseball field insertion in case 4" data-label="synthesis.case4Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-4-before" aria-label="Enlarge case 4 before insertion">⤢</button><span data-i18n="synthesis.case4">Case 4</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-optical-4-after" aria-label="Enlarge case 4 after insertion">⤢</button></figcaption></figure>
 </div></div>
 <div class="task-panel insertion-modality-panel" id="insertion-sar" role="tabpanel" aria-labelledby="tab-insertion-sar" hidden><div class="insertion-grid">
@@ -202,18 +233,23 @@
 <article class="experiment" aria-labelledby="detection-heading">
 <div class="experiment-intro">
 <h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
-<p data-i18n="applications.detectionBody">Adding PDA++ samples raised mean mAP50 from 61.46% to 79.15% across four detectors on MAR20-11-FewShot. On SSDD, mean mAP50 for ship detection rose from 78.84% to 82.94%.</p>
-<a class="experiment-source" href="https://arxiv.org/pdf/2609.18329v2#page=12" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">PDA++ paper, Tables III and VI</a>
+<p data-i18n="applications.detectionBody">Adding PDA samples improved mean mAP50 by 17.07 percentage points across four detectors on MAR20-11-FewShot. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.</p>
+<a class="experiment-source" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">PDA · ICML 2026, Tables 3 and 10</a>
+<figure class="sample-strip"><div class="sample-strip-images">
+<figure><button type="button" class="zoom-button" data-zoom-target="pdaAircraft" aria-label="Aircraft"><img id="pdaAircraft" src="static/images/cases/downstream/pda-aircraft.jpeg" data-alt="applications.pdaAircraft" alt="Aircraft" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaAircraft">Aircraft</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="pdaTank" aria-label="Storage tank"><img id="pdaTank" src="static/images/cases/downstream/pda-tank.jpeg" data-alt="applications.pdaTank" alt="Storage tank" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaTank">Storage tank</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="pdaBaseball" aria-label="Baseball field"><img id="pdaBaseball" src="static/images/cases/downstream/pda-baseball.jpeg" data-alt="applications.pdaBaseball" alt="Baseball field" width="512" height="512" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.pdaBaseball">Baseball field</figcaption></figure>
+</div><figcaption data-i18n="applications.sampleLegend">PDA augmentation examples from iSAID. Red boxes mark the inserted objects.</figcaption></figure>
 </div>
 <div class="experiment-data"><table class="experiment-table">
 <caption data-i18n="applications.detectionCaption">MAR20-11-FewShot detection, mAP50 (%)</caption>
-<thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col">+ PDA</th><th scope="col">+ PDA++</th></tr></thead>
+<thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col">+ PDA</th></tr></thead>
 <tbody>
-<tr><th scope="row">Rotated R-CNN</th><td>58.13</td><td>77.88</td><td>78.24</td></tr>
-<tr><th scope="row">Oriented R-CNN</th><td>68.51</td><td>78.59</td><td>78.71</td></tr>
-<tr><th scope="row">S2ANet</th><td>55.67</td><td>77.36</td><td>78.13</td></tr>
-<tr><th scope="row">YOLO26</th><td>63.51</td><td>80.26</td><td>81.52</td></tr>
-<tr><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td><td>79.15</td></tr>
+<tr><th scope="row">Rotated R-CNN</th><td>58.13</td><td>77.88</td></tr>
+<tr><th scope="row">Oriented R-CNN</th><td>68.51</td><td>78.59</td></tr>
+<tr><th scope="row">S2ANet</th><td>55.67</td><td>77.36</td></tr>
+<tr><th scope="row">YOLO26</th><td>63.51</td><td>80.26</td></tr>
+<tr><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td></tr>
 </tbody></table></div>
 </article>
 <article class="experiment" aria-labelledby="classification-heading">
@@ -221,6 +257,11 @@
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
 <p data-i18n="applications.classificationBody">Each classifier trained on five measured images per class. Adding generated views improved mean accuracy by 23.72 percentage points across 12 classifiers, three subsets and two angle settings. All test images were measured.</p>
 <a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#sar-target-classification" target="_blank" rel="noopener noreferrer" data-i18n="applications.classSource">Classification protocol and results</a>
+<figure class="sample-strip"><div class="sample-strip-images">
+<figure><button type="button" class="zoom-button" data-zoom-target="sarView010" aria-label="10°"><img id="sarView010" src="static/images/cases/sar-conditions/dzx-angle-010-generated.png" data-alt="applications.sarView010" alt="10°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView010">10°</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="sarView310" aria-label="310°"><img id="sarView310" src="static/images/cases/sar-conditions/dzx-angle-310-generated.png" data-alt="applications.sarView310" alt="310°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView310">310°</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="sarView340" aria-label="340°"><img id="sarView340" src="static/images/cases/sar-conditions/dzx-angle-340-generated.png" data-alt="applications.sarView340" alt="340°" width="128" height="128" loading="lazy" decoding="async"></button><figcaption data-i18n="applications.sarView340">340°</figcaption></figure>
+</div><figcaption data-i18n="applications.sarLegend">Generated views of the same target class at three azimuths, used to illustrate SAR training augmentation.</figcaption></figure>
 </div>
 <div class="experiment-data"><table class="experiment-table">
 <caption data-i18n="applications.classificationCaption">FAIR-SAR-2M classification, mean accuracy (%)</caption>
@@ -249,7 +290,12 @@
 <tr><th scope="row">IARPA</th><td>Skyfall-GS</td><td>57.90</td><td>43.95</td></tr>
 <tr><th scope="row">IARPA</th><td>CityRecast</td><td>27.91</td><td>68.90</td></tr>
 </tbody></table></div>
-<div class="render-comparison"><figure><figcaption>Skyfall-GS</figcaption><img src="static/images/skyfall-gs-facade.webp" width="423" height="302" loading="lazy" decoding="async" data-alt="applications.skyAlt" alt="Skyfall-GS rendering of the building façade"></figure><figure><figcaption>CityRecast</figcaption><img src="static/images/cityrecast-facade.webp" width="423" height="302" loading="lazy" decoding="async" data-alt="applications.cityAlt" alt="CityRecast rendering of the same façade"></figure><p data-i18n="applications.cityFigure">The same building rendered from the same viewpoint. The CityRecast façade shows clearer window rows and a sharper roofline.</p></div>
+<figure class="facade-example"><div class="comparison" id="facade-reveal">
+<img id="facade-after" src="static/images/cityrecast-facade.webp" class="comparison-output" data-alt="applications.cityAlt" alt="CityRecast rendering of the same façade" width="423" height="302" loading="lazy" decoding="async">
+<img id="facade-before" src="static/images/skyfall-gs-facade.webp" class="comparison-input" data-alt="applications.skyAlt" alt="Skyfall-GS rendering of the building façade" width="423" height="302" loading="lazy" decoding="async">
+<span class="comparison-label label-left">Skyfall-GS</span><span class="comparison-label label-right">CityRecast</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.cityReveal" aria-label="Compare Skyfall-GS and CityRecast renderings of the same building">
+</div><figcaption data-i18n="applications.cityFigure">The same building rendered from the same viewpoint. The CityRecast façade shows clearer window rows and a sharper roofline.</figcaption></figure>
 </article>
 </div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">

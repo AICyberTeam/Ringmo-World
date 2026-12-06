@@ -24,7 +24,7 @@ The overview video introduces the project. The framework diagram connects sparse
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA++ detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 
@@ -94,14 +94,7 @@ These counts give 1,200,000 condition combinations. The production estimate in t
 
 ### Object Insertion
 
-The optical examples use four author-supplied before/after pairs. Each PNG is 512 × 512 pixels.
-
-| Case | Source folder | Before image under `static/images/` | After image under `static/images/` |
-| --- | --- | --- | --- |
-| 1 | `01_960_A11` | `insertion-960-before.png` | `insertion-960-after.png` |
-| 2 | `02_2596_A8` | `insertion-2596-before.png` | `insertion-2596-after.png` |
-| 3 | `03_2069_A11` | `insertion-2069-before.png` | `insertion-2069-after.png` |
-| 4 | `04_1992_A14` | `insertion-1992-before.png` | `insertion-1992-after.png` |
+The four optical pairs in `static/images/cases/object-insertion-optical/` are the original 512 × 512 WebP uploads. In order, they show a new baseball diamond beside a tennis court, an aircraft at a terminal, an aircraft on an apron, and a second baseball diamond in a park.
 
 The four SAR ship-insertion pairs come from `SAR舰船插入前后原图.zip`. Each PNG is 512 × 512 pixels. Their archive paths and checksums are listed in the [SAR insertion source record](../static/images/cases/object-insertion-sar/README.md).
 
@@ -133,7 +126,11 @@ The four DZX examples come from Figure 8 of the supplied FAIR-SAR-2M manuscript,
 
 These are individual comparisons conditioned on target class and azimuth. Dataset-level polarization conditions are described in [FAIR-SAR-2M](fair-sar-2m.md). Figure 4 documents DZX angle coverage. Prompts, PDF object identifiers and hashes are recorded in the [SAR angle source record](../static/images/cases/sar-conditions/README.md).
 
+The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding manuscript, panels (a), row 2, and (b), row 1. Each shows the masked input, RGB-only reconstruction, embedding-guided reconstruction, and observed reference. The displayed PSNR values are masked-region test-set results from Tables III and IV.
+
 ## Downstream results
+
+The outlined aircraft, storage tank and baseball field are original iSAID sample panels from Figure 7 of the PDA paper (row 2, column 1; row 1, column 4; row 3, column 5). The outlines identify the inserted objects. The SAR examples come from the FAIR-SAR-2M manuscript's Figure 8. The CityRecast slider compares the same façade from Figure 1 of its paper.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |
@@ -143,7 +140,7 @@ These are individual comparisons conditioned on target class and azimuth. Datase
 
 ## Publications
 
-Publication metadata is stored in `static/js/content.js`. The list presents RingMo-World, TerraWorld, PDA / PDA++, CityRecast, RingMo-Embedding and FAIR-SAR-2M. RingMo-World and TerraWorld carry their IEEE TGRS and IEEE GRSM acceptance status. PDA and PDA++ share one entry with separate links to the ICML proceedings and arXiv; CityRecast links to its arXiv page. FAIR-SAR-2M includes its dataset link.
+PDA links to the ICML proceedings. Its “Code and extended version” link opens the implementation README explaining the relationship with PDA++.
 
 ## Publishing and attribution
 

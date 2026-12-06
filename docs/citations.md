@@ -43,25 +43,7 @@ PMLR 306:44067–44086, 2026.
 }
 ```
 
-## PDA++
-
-Xianchi Dong, Yingyan Hou, Chao Ren, Wanxuan Lu, Zihan Wei, Hongfeng Yu,
-Yixiao Wang, Chubo Deng, and Xian Sun.
-**[PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329).**
-arXiv:2609.18329, 2026.
-
-```bibtex
-@misc{dong2026pdafieldalignedplanningsceneadaptive,
-  title         = {{PDA++}: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing},
-  author        = {Xianchi Dong and Yingyan Hou and Chao Ren and Wanxuan Lu and
-                   Zihan Wei and Hongfeng Yu and Yixiao Wang and Chubo Deng and Xian Sun},
-  year          = {2026},
-  eprint        = {2609.18329},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2609.18329}
-}
-```
+[Code and extended version](../modules/pda_plus/README.md)
 
 ## CityRecast
 

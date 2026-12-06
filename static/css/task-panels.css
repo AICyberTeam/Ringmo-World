@@ -38,10 +38,20 @@
 .experiment-table thead th { background: #f2f5f8; vertical-align: bottom; font-weight: 600; }
 .experiment-table th:first-child { text-align: left; }
 .experiment-table tbody th { font-weight: 500; }
-.render-comparison { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; width: min(100%, 858px); margin: 0 auto; }
-.render-comparison figcaption { margin-bottom: 6px; font-weight: 600; text-align: center; }
-.render-comparison img { width: 100%; height: auto; }
-.render-comparison p { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: var(--label-size); }
+.framework-example-link { display: inline-block; margin-top: 5px; font-size: var(--label-size); text-underline-offset: 3px; text-decoration: underline; }
+.embedding-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: auto; }
+.embedding-views .zoom-button, .sample-strip .zoom-button { display: block; width: 100%; }
+.embedding-views img, .sample-strip img { width: 100%; height: auto; border-radius: 5px; }
+.embedding-views .comparison img { height: 100%; }
+.embedding-views figcaption, .embedding-metric, .facade-example figcaption, .sample-strip figcaption { margin-top: 6px; text-align: center; font-size: var(--label-size); }
+.embedding-metric, .sample-strip > figcaption, .facade-example figcaption { color: var(--muted); line-height: 1.5; }
+.embedding-metric { margin-top: 16px; }
+.sample-strip { margin-top: 16px; }
+.sample-strip-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sample-strip-images figcaption { font-size: 0.875rem; }
+.sample-strip > figcaption { text-align: left; }
+.facade-example { width: min(100%, 423px); margin: 0 auto; grid-column: 1 / -1; }
+.facade-example .comparison { aspect-ratio: 423 / 302; }
 .framework-tasks { gap: 8px 28px; }
 .framework-tasks li { font-size: 18px; }
 .crossmodal-caption { font-size: 16px; min-height: 30px; margin: 8px 0 0; }
@@ -60,6 +70,7 @@
   .sar-angle, .sar-row-label { font-size: 13px; }
   .experiment-table { font-size: 14px; }
   .experiment-table :is(td, th) { padding: 7px 4px; }
-  .render-comparison { column-gap: 6px; }
+  .embedding-views { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .embedding-result { width: min(100%, 340px); grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   .framework-tasks { display: flex; flex-direction: column; gap: 6px; }
 }

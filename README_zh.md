@@ -14,6 +14,8 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 RingMo-World 以统一时空谱生成为核心，结合参考影像与观测序列，按指定的时相、分辨率、模态、目标、场景生成数据。SAR 生成还支持观测角度与极化方式。
 
+将多颗卫星对同一地区的观测编码为统一的地表时空表征。分类、分割可直接使用这份表征，无需分别处理各传感器的原始影像。 [十米与亚米影像重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)
+
 ```mermaid
 flowchart TD
     observations["稀疏遥感观测"] --> model["RingMo-World"]
@@ -105,12 +107,12 @@ flowchart TD
 
 指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
 
-#### 光学飞机插入
+#### 光学目标插入
 
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-960-before.png" width="360" alt="案例 1，插入前"></td><td align="center"><img src="static/images/insertion-960-after.png" width="360" alt="案例 1，插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="案例 1，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="案例 1，插入后"></td></tr>
 </table>
 
 <details>
@@ -119,11 +121,11 @@ flowchart TD
 <table width="800" align="center">
     <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2596-before.png" width="360" alt="案例 2，插入前"></td><td align="center"><img src="static/images/insertion-2596-after.png" width="360" alt="案例 2，插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="案例 2，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="案例 2，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-2069-before.png" width="360" alt="案例 3，插入前"></td><td align="center"><img src="static/images/insertion-2069-after.png" width="360" alt="案例 3，插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="案例 3，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="案例 3，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><img src="static/images/insertion-1992-before.png" width="360" alt="案例 4，插入前"></td><td align="center"><img src="static/images/insertion-1992-after.png" width="360" alt="案例 4，插入后"></td></tr>
+    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="案例 4，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="案例 4，插入后"></td></tr>
 </table>
 
 </details>
@@ -227,7 +229,7 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 
 | 应用 | 结果 | 评估范围 |
 | --- | --- | --- |
-| [小样本目标检测](https://arxiv.org/abs/2609.18329) | PDA++ 平均 mAP50 提升 **17.69 个百分点** | MAR20-11-FewShot（4 类检测器） |
+| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | PDA 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
 
@@ -250,8 +252,7 @@ cd Ringmo-World
 
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world)。IEEE Transactions on Geoscience and Remote Sensing（已接收），引用信息待发表后更新。
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld)。IEEE Geoscience and Remote Sensing Magazine（已接收），引用信息待发表后更新。
-- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html)。第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页。
-- [PDA++: Field-Aligned Planning and Scene-Adaptive Insertion in Remote Sensing](https://arxiv.org/abs/2609.18329)。arXiv:2609.18329（2026），预印本。
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html)。第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页。 [代码与扩展版本](modules/pda_plus/README.md)
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863)。arXiv:2611.32863（2026），预印本。
 - [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding)。研究手稿。
 - [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。已投稿至 IEEE Transactions on Pattern Analysis and Machine Intelligence，引用信息待预印本公开后更新。
