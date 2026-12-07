@@ -20,7 +20,7 @@ The overview video introduces the project. The framework shows how sparse Earth 
 | --- | --- |
 | Spatial Completion | Cloud cover, 10 m PASTIS-R reconstruction, 0.75 m Jilin-1 reconstruction |
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
-| Sensor-Agnostic Image Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
+| Sensor-Agnostic Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
 | Multi-condition Generation | Object Insertion, Layout-guided Generation, SAR Viewing Angle, SAR Polarization |
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.

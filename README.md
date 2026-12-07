@@ -21,7 +21,7 @@ flowchart TD
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
-    model --> sensor["Sensor-Agnostic Image Generation"]
+    model --> sensor["Sensor-Agnostic Generation"]
     model --> conditional["Multi-condition Generation"]
     spatial --> data["Remote sensing data on demand"]
     temporal --> data
@@ -35,7 +35,7 @@ flowchart TD
 | --- | --- |
 | Spatial Completion | [Cloud cover](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Sensor-Agnostic Image Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
+| Sensor-Agnostic Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
 | Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 <a id="image-completion"></a>
@@ -111,8 +111,9 @@ The examples show summer vegetation and winter snow cover generated from observa
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
 
 <a id="cross-sensor-image-generation"></a>
+<a id="sensor-agnostic-image-generation"></a>
 
-## Sensor-Agnostic Image Generation
+## Sensor-Agnostic Generation
 
 ### Super-resolution
 

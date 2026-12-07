@@ -891,8 +891,8 @@ window.RINGMO_CONTENT = {
   },
   "sensorAgnostic": {
     "title": {
-      "en": "Sensor-Agnostic Image Generation",
-      "zh": "传感器无关影像生成"
+      "en": "Sensor-Agnostic Generation",
+      "zh": "传感器无关生成"
     }
   }
 };
