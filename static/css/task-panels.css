@@ -67,8 +67,8 @@
 .embedding-metric, .reconstruction-view figcaption { color: var(--muted); line-height: 1.5; }
 .embedding-metric { margin-top: 16px; }
 .reconstruction-views { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.74fr); align-items: start; gap: 18px; width: 100%; }
-#facade-reveal { aspect-ratio: 423 / 302; }
-#district-reveal { aspect-ratio: 1024 / 588; }
+.reconstruction-view img { display: block; width: 100%; height: auto; }
+.affiliation p:empty { display: none; }
 .reconstruction-view { min-width: 0; margin: 0; }
 .framework-tasks { gap: 8px 28px; }
 .framework-tasks li { font-size: 18px; }

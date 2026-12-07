@@ -14,6 +14,10 @@ window.RINGMO_CONTENT = {
     "title": {
       "en": "RingMo-World:",
       "zh": "时空世界模型RingMo-World："
+    },
+    "laboratory": {
+      "en": "",
+      "zh": "目标认知与应用技术国家级重点实验室"
     }
   },
   "overview": {
@@ -641,8 +645,8 @@ window.RINGMO_CONTENT = {
       "zh": "卫星影像三维重建"
     },
     "reconstructionBody": {
-      "en": "CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.",
-      "zh": "CityRecast 减少了低视角下建筑边缘的重影与条纹。与 Skyfall-GS 相比，DFC2019 和 IARPA 上的 FID-CLIP 分别降低了 25.3% 和 51.8%。"
+      "en": "CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.",
+      "zh": "CityRecast 结合卫星观测与生成的多视角影像，重建建筑立面和住宅街区。"
     },
     "detectionCaption": {
       "en": "MAR20-11-FewShot detection, mAP50 (%)",
@@ -653,8 +657,8 @@ window.RINGMO_CONTENT = {
       "zh": "FAIR-SAR-2M 分类结果（平均准确率，%）"
     },
     "reconstructionCaption": {
-      "en": "Low-elevation rendering on four DFC2019 scenes and two IARPA scenes",
-      "zh": "低视角渲染结果（DFC2019 共 4 个场景，IARPA 共 2 个场景）"
+      "en": "CityRecast low-elevation rendering scores",
+      "zh": "CityRecast 低视角渲染指标"
     },
     "detector": {
       "en": "Detector",
@@ -705,24 +709,16 @@ window.RINGMO_CONTENT = {
       "zh": "分类实验设置与结果"
     },
     "citySource": {
-      "en": "CityRecast, Figures 1 and 4 and Table 1",
-      "zh": "CityRecast 论文图 1、图 4 和表 1"
+      "en": "View the matched-view comparisons in Figure 4",
+      "zh": "查看论文图 4 的同视角对比"
     },
     "cityFigure": {
       "en": "Building façade",
       "zh": "建筑立面"
     },
-    "skyAlt": {
-      "en": "Skyfall-GS rendering of the building façade",
-      "zh": "Skyfall-GS 的建筑立面渲染结果"
-    },
     "cityAlt": {
-      "en": "CityRecast rendering of the same façade",
-      "zh": "CityRecast 在相同视角下的建筑立面渲染结果"
-    },
-    "cityReveal": {
-      "en": "Compare Skyfall-GS and CityRecast renderings of the same building",
-      "zh": "拖动对比 Skyfall-GS 与 CityRecast 对同一建筑的重建结果"
+      "en": "CityRecast rendering of the building façade",
+      "zh": "CityRecast 重建的建筑立面"
     },
     "detectionGain": {
       "en": "Adding PDA samples raised mean mAP50 by 17.07 percentage points.",
@@ -764,17 +760,9 @@ window.RINGMO_CONTENT = {
       "en": "IARPA 002 residential district",
       "zh": "IARPA 002 住宅街区"
     },
-    "districtReveal": {
-      "en": "Compare Skyfall-GS and CityRecast renderings of the IARPA 002 residential district",
-      "zh": "拖动对比 Skyfall-GS 与 CityRecast 对 IARPA 002 住宅街区的重建结果"
-    },
     "cityDistrictAlt": {
       "en": "CityRecast rendering of the IARPA 002 residential district",
       "zh": "CityRecast 对 IARPA 002 住宅街区的重建结果"
-    },
-    "skyDistrictAlt": {
-      "en": "Skyfall-GS rendering of the IARPA 002 residential district",
-      "zh": "Skyfall-GS 对 IARPA 002 住宅街区的重建结果"
     }
   },
   "framework": {
@@ -787,8 +775,8 @@ window.RINGMO_CONTENT = {
       "zh": "稀疏遥感观测"
     },
     "observationsBody": {
-      "en": "Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately.",
-      "zh": "将多颗卫星对同一地区的观测编码为统一的地表时空表征。分类、分割可直接使用这份表征，无需分别处理各传感器的原始影像。"
+      "en": "Multi-satellite observations share one spatiotemporal representation of the land surface for classification and segmentation.",
+      "zh": "将多星观测编码为统一的地表时空表征，供分类、分割直接使用。"
     },
     "requirements": {
       "en": "Generation requirements",
@@ -855,8 +843,8 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
     },
     "embeddingLink": {
-      "en": "How the representation guides image completion",
-      "zh": "查看表征如何辅助影像补全"
+      "en": "View image completion examples",
+      "zh": "查看影像补全示例"
     }
   },
   "seasonal": {

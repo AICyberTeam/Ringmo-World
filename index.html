@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-layout-city">
-<script defer src="static/js/content.js?v=20261207-layout-city"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-city-views">
+<script defer src="static/js/content.js?v=20261207-city-views"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -15,7 +15,7 @@
 <div class="hero-content">
 <h1 class="publication-title" data-i18n="hero.title">RingMo-World:</h1>
 <p class="publication-subtitle" data-i18n="hero.subtitle">Bridging Real and Virtual Worlds for Remote Sensing Data Generation</p>
-<div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p></div>
+<div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p><p data-i18n="hero.laboratory"></p></div>
 <div class="publication-links">
 <a class="resource-link" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg><span data-i18n="ui.video">Video</span></a>
 <a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
@@ -34,7 +34,7 @@
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
-<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately.</p><a class="framework-example-link" href="#completion-10m" data-i18n="framework.embeddingLink">How the representation guides image completion</a></div>
+<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Multi-satellite observations share one spatiotemporal representation of the land surface for classification and segmentation.</p><a class="framework-example-link" href="#completion-10m" data-i18n="framework.embeddingLink">View image completion examples</a></div>
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 </div>
@@ -281,31 +281,23 @@
 <article class="experiment" aria-labelledby="reconstruction-heading">
 <div class="experiment-intro">
 <h3 id="reconstruction-heading" data-i18n="applications.reconstructionTitle">Satellite 3D reconstruction</h3>
-<p data-i18n="applications.reconstructionBody">CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.</p>
-<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">CityRecast, Figures 1 and 4 and Table 1</a>
+<p data-i18n="applications.reconstructionBody">CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.</p>
+<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1#page=6" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">View the matched-view comparisons in Figure 4</a>
 </div>
 <div class="experiment-data"><table class="experiment-table">
-<caption data-i18n="applications.reconstructionCaption">Low-elevation rendering on four DFC2019 scenes and two IARPA scenes</caption>
-<thead><tr><th scope="col"><span data-i18n="applications.dataset">Dataset</span></th><th scope="col"><span data-i18n="applications.method">Method</span></th><th scope="col">FID-CLIP ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
+<caption data-i18n="applications.reconstructionCaption">CityRecast low-elevation rendering scores</caption>
+<thead><tr><th scope="col"><span data-i18n="applications.dataset">Dataset</span></th><th scope="col">FID-CLIP ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
 <tbody>
-<tr><th scope="row">DFC2019</th><td>Skyfall-GS</td><td>31.22</td><td>52.32</td></tr>
-<tr><th scope="row">DFC2019</th><td>CityRecast</td><td>23.33</td><td>66.86</td></tr>
-<tr><th scope="row">IARPA</th><td>Skyfall-GS</td><td>57.90</td><td>43.95</td></tr>
-<tr><th scope="row">IARPA</th><td>CityRecast</td><td>27.91</td><td>68.90</td></tr>
+<tr><th scope="row">DFC2019</th><td>23.33</td><td>66.86</td></tr>
+<tr><th scope="row">IARPA</th><td>27.91</td><td>68.90</td></tr>
 </tbody></table></div>
 <div class="reconstruction-views">
-<figure class="reconstruction-view"><div class="comparison" id="facade-reveal">
-<img id="facade-after" src="static/images/cityrecast-facade.webp" class="comparison-output" data-alt="applications.cityAlt" alt="CityRecast rendering of the same façade" width="423" height="302" loading="lazy" decoding="async">
-<img id="facade-before" src="static/images/skyfall-gs-facade.webp" class="comparison-input" data-alt="applications.skyAlt" alt="Skyfall-GS rendering of the building façade" width="423" height="302" loading="lazy" decoding="async">
-<span class="comparison-label label-left">Skyfall-GS</span><span class="comparison-label label-right">CityRecast</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.cityReveal" aria-label="Compare Skyfall-GS and CityRecast renderings of the same building">
-</div><figcaption data-i18n="applications.cityFigure">Building façade</figcaption></figure>
-<figure class="reconstruction-view"><div class="comparison" id="district-reveal">
-<img id="district-after" src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" class="comparison-output" data-alt="applications.cityDistrictAlt" alt="CityRecast rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async">
-<img id="district-before" src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" class="comparison-input" data-alt="applications.skyDistrictAlt" alt="Skyfall-GS rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async">
-<span class="comparison-label label-left">Skyfall-GS</span><span class="comparison-label label-right">CityRecast</span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.districtReveal" aria-label="Compare Skyfall-GS and CityRecast renderings of the IARPA 002 residential district">
-</div><figcaption data-i18n="applications.districtFigure">IARPA 002 residential district</figcaption></figure>
+<figure class="reconstruction-view" id="facade-reveal">
+<button type="button" class="zoom-button" data-zoom-target="facade-after" aria-label="Enlarge CityRecast rendering of the building façade"><img id="facade-after" src="static/images/cityrecast-facade.webp" data-alt="applications.cityAlt" alt="CityRecast rendering of the building façade" width="423" height="302" loading="lazy" decoding="async"></button>
+<figcaption data-i18n="applications.cityFigure">Building façade</figcaption></figure>
+<figure class="reconstruction-view" id="district-reveal">
+<button type="button" class="zoom-button" data-zoom-target="district-after" aria-label="Enlarge CityRecast rendering of the IARPA 002 residential district"><img id="district-after" src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" data-alt="applications.cityDistrictAlt" alt="CityRecast rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async"></button>
+<figcaption data-i18n="applications.districtFigure">IARPA 002 residential district</figcaption></figure>
 </div>
 </article>
 </div></section>
