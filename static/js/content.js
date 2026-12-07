@@ -712,8 +712,8 @@ window.RINGMO_CONTENT = {
         "zh": "作物类型分割"
       },
       "body": {
-        "en": "Using the land-surface representation for crop type segmentation improves mIoU on m-SA-Crop-Type by 8.3% relative to the strongest reported baseline.",
-        "zh": "利用地表时空表征分割作物类型，在 m-SA-Crop-Type 上的 mIoU 较最优对比方法相对提升 8.3%。"
+        "en": "mIoU is 8.3% higher than the best baseline.",
+        "zh": "mIoU 比最优基线高 8.3%。"
       },
       "source": {
         "en": "Evaluation details",
