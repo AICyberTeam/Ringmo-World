@@ -130,8 +130,6 @@ flowchart TD
 
 ### 跨模态生成
 
-以 SAR 或近红外观测为条件，生成同一区域的可见光影像。
-
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
     <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>

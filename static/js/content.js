@@ -504,10 +504,6 @@ window.RINGMO_CONTENT = {
       "en": "Cross-modal Generation",
       "zh": "跨模态生成"
     },
-    "body": {
-      "en": "Generate optical imagery of the same area from SAR or near-infrared observations.",
-      "zh": "以 SAR 或近红外观测为条件，生成同一区域的可见光影像。"
-    },
     "sar": {
       "en": "SAR → Optical",
       "zh": "SAR → 光学"

@@ -129,8 +129,6 @@ The examples show summer vegetation and winter snow cover generated from observa
 
 ### Cross-modal Generation
 
-Generate optical imagery of the same area from SAR or near-infrared observations.
-
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
