@@ -1,33 +1,33 @@
 # RingMo-World
 
-**Bridging Real and Virtual Worlds for Remote Sensing Data Generation**
+**From Satellite Observations to Imagery on Demand**
 
 Aerospace Information Research Institute, Chinese Academy of Sciences
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.
+RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
 
 ## Framework
 
-RingMo-World takes sparse Earth observations, generation requirements, and a shared spatiotemporal land embedding as parallel inputs.
+RingMo-World combines three inputs: sparse satellite observations, the requested imaging conditions, and a shared spatiotemporal land embedding.
 
 ```mermaid
 flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
-    requirements["Generation requirements"] --> model
+    requirements["Requested conditions"] --> model
     representation["Spatiotemporal land embedding"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
     model --> sensor["Sensor-Decoupled Generation"]
     model --> conditional["Multi-condition Generation"]
-    spatial --> data["Remote sensing data on demand"]
+    spatial --> data["Satellite imagery on demand"]
     temporal --> data
     sensor --> data
     conditional --> data
-    data --> analysis["Remote sensing analysis"]
+    data --> analysis["Satellite image analysis"]
     data --> reconstruction["3D reconstruction"]
 ```
 
@@ -43,7 +43,7 @@ flowchart TD
 ## Spatial Completion
 
 <table width="800" align="center">
-    <tr><th align="center">Cloud illustration</th><th align="center">Completion result</th><th align="center">Observed image</th></tr>
+    <tr><th align="center">Cloud illustration</th><th align="center">Reconstructed image</th><th align="center">Observed image</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="Cloud illustration over a running track"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Result of the original mask-based completion"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Cloud-free running track reference"></td></tr>
 </table>
 
@@ -53,20 +53,20 @@ flowchart TD
 
 ### Image Reconstruction
 
-Historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations are encoded into a shared 10 m land-surface representation. Together with visible RGB pixels, this representation guides reconstruction of missing regions at 0.75 m and 10 m.
+RingMo-World encodes historical optical imagery from Sentinel-2 and Landsat together with SAR observations from Sentinel-1 into a shared 10 m land embedding. It uses this embedding and the visible pixels in the target image to reconstruct missing regions in both 10 m and 0.75 m imagery.
 
-| Masked-region PSNR on the test set | RGB only | RGB + historical features |
+| Masked-region PSNR on the test set | RGB only | RGB + embedding |
 | --- | ---: | ---: |
 | [Jilin-1 (0.75 m)](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) | 15.86 dB | 22.37 dB |
 | [PASTIS-R (10 m)](https://aicyberteam.github.io/Ringmo-World/#completion-10m) | 20.43 dB | 27.90 dB |
 
 ## Temporal Modeling
 
-Temporal Modeling generates image sequences from sparse observations.
+The model fills gaps between satellite acquisitions and predicts what comes next in an image sequence.
 
 ### Temporal Interpolation
 
-Observations at t₁ and t₅ guide the generation of the three intermediate frames.
+Given the first and last frames (t₁ and t₅), RingMo-World generates the three frames in between.
 
 <table width="800" align="center">
     <tr><th align="center">t₁<br>Observed</th><th align="center">t₂<br>Generated</th><th align="center">t₃<br>Generated</th><th align="center">t₄<br>Generated</th><th align="center">t₅<br>Observed</th></tr>
@@ -80,7 +80,7 @@ Observations at t₁ and t₅ guide the generation of the three intermediate fra
 
 ### Future Prediction
 
-Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground truth and model outputs are ordered top to bottom.
+The models use four observed frames (t₀–t₃) to predict the next four (t₄–t₇). Each row compares the predictions with the observation at the same time.
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Ground truth</th><th align="center">ConvLSTM</th><th align="center">PhyDNet</th><th align="center">MIM</th><th align="center">SimVP</th><th align="center">RingMo-World</th></tr>
@@ -94,7 +94,7 @@ Four input frames at t₀–t₃ condition the prediction of t₄–t₇; ground
 
 ### Cross-season Generation
 
-The examples show summer vegetation and winter snow cover generated from observations of the same sites.
+These examples show how the same location might look in another season, with changes such as summer greening or winter snow cover.
 
 <table width="800" align="center">
     <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Reference image<br>Summer</th></tr>
@@ -156,13 +156,13 @@ The examples show summer vegetation and winter snow cover generated from observa
 
 ## Multi-condition Generation
 
-Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires. SAR generation also supports viewing angle and polarization.
+Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions. For SAR imagery, users can specify the viewing angle and polarization.
 
-One server with 8 A100 GPUs can generate **an estimated 1.2 million images in about two weeks**.
+Estimated capacity on a single server with eight A100 GPUs: **about 1.2 million images in two weeks**.
 
 ### Object Insertion
 
-Control the placement and pose of a reference object. Its appearance adapts to the surrounding scene while preserving the object's structure.
+Place a reference object at a chosen location and orientation. The model adapts its appearance to the scene while preserving its shape.
 
 #### Optical object insertion
 
@@ -198,7 +198,7 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 </table>
 
 <details>
-<summary>More SAR Object Insertion cases (2–4)</summary>
+<summary>More SAR ship insertion examples (2–4)</summary>
 
 <table width="800" align="center">
     <tr><th align="center">Before</th><th align="center">After</th></tr>
@@ -220,7 +220,7 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 
 ### SAR Viewing Angle
 
-SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category and angle conditions.
+SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) at a specified viewing angle for each object class.
 
 **Azimuth**
 
@@ -232,7 +232,7 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 
 ### SAR Polarization
 
-FAIR-SAR-MR/LR provides polarization conditions.
+The FAIR-SAR-MR and FAIR-SAR-LR subsets include observations in different polarization channels.
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
@@ -247,9 +247,9 @@ FAIR-SAR-MR/LR provides polarization conditions.
 
 | Application | Result | Evaluation |
 | --- | --- | --- |
-| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Mean mAP50 increased by **27.8%** | MAR20-11-FewShot (4 detectors) |
-| [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean accuracy increased by **38.4%** | FAIR-SAR-2M (72 settings) |
-| [Cashew plantation segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | **14.9% relative mIoU gain** over the strongest reported baseline | m-CashewPlant |
+| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Adding generated training images improved mean mAP50 by **27.8%** | MAR20-11-FewShot (4 detectors) |
+| [Few-shot SAR classification](docs/results.md#sar-target-classification) | Adding generated training images improved mean accuracy by **38.4%** | FAIR-SAR-2M (72 settings) |
+| [Cashew plantation segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
@@ -277,13 +277,15 @@ git clone https://github.com/AICyberTeam/Ringmo-World.git
 cd Ringmo-World
 ```
 
-The [Quick Start guide](docs/quickstart.md) covers environment setup and inference commands. [Models and data](docs/models.md) lists input formats and local checkpoint paths. Project-trained checkpoints are not distributed with this repository. See [Code and model access](docs/release-status.md) for the available resources.
+Follow the [Quick Start guide](docs/quickstart.md) to set up the environment and run inference. [Models and data](docs/models.md) describes the input formats and where to place local checkpoints. The repository does not include trained model weights. See [Code and model access](docs/release-status.md) for available resources.
 
-Licensing follows the applicable component licenses and third-party notices; see [LICENSE](LICENSE).
+See [LICENSE](LICENSE) for component licenses and third-party notices.
 
 ---
 
-## Papers and Citation
+<a id="papers-and-citation"></a>
+
+## Papers and Citations
 
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.

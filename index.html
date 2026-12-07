@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
+<meta name="description" content="RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-reconstruction-trim">
-<script defer src="static/js/content.js?v=20261207-en-heading"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-sr-segmentation"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261207-en-copy"></script><script defer src="static/js/temporal-figures.js?v=20261207-en-copy"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -14,7 +14,7 @@
 <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div>
 <div class="hero-content">
 <h1 class="publication-title" data-i18n="hero.title">RingMo-World</h1>
-<p class="publication-subtitle" data-i18n="hero.subtitle">Bridging Real and Virtual Worlds for Remote Sensing Data Generation</p>
+<p class="publication-subtitle" data-i18n="hero.subtitle">From Satellite Observations to Imagery on Demand</p>
 <div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p><p data-i18n="hero.laboratory"></p></div>
 <div class="publication-links">
 <a class="resource-link" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg><span data-i18n="ui.video">Video</span></a>
@@ -25,7 +25,7 @@
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMo-World overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
@@ -36,19 +36,19 @@
 <div class="framework-inputs">
 <div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input framework-requirements"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
+<div class="framework-input framework-requirements"><h3 data-i18n="framework.requirements">Requested conditions</h3><p data-i18n="framework.requirementsBody">Acquisition time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input"><h3 data-i18n="framework.representation">Spatiotemporal land embedding</h3></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
-<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Joint generation across space, time and spectrum</p></div>
+<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Image generation across time, space and spectral bands</p></div>
 <ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a href="#sensor-decoupled" data-i18n="sensorDecoupled.title">Sensor-Decoupled Generation</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <figcaption class="framework-output">
-<strong data-i18n="framework.output">Remote-sensing data on demand</strong>
-<div class="framework-applications"><a data-i18n="framework.analysis" href="#applications">Remote-sensing analysis</a><a data-i18n="framework.reconstruction" href="#hefei">3D reconstruction</a></div>
+<strong data-i18n="framework.output">Satellite imagery on demand</strong>
+<div class="framework-applications"><a data-i18n="framework.analysis" href="#applications">Satellite image analysis</a><a data-i18n="framework.reconstruction" href="#hefei">3D reconstruction</a></div>
 </figcaption></figure>
 </div></section>
 <span id="capabilities" class="anchor-alias" aria-hidden="true"></span>
@@ -63,28 +63,28 @@
 <div class="case-gallery" id="spatial-gallery"></div>
 </div>
 <div class="task-panel" id="completion-10m" role="tabpanel" aria-labelledby="tab-completion-10m" hidden>
-<p class="observation-flow"><span data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land-surface representation</strong></p>
+<p class="observation-flow"><span data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land embedding</strong></p>
 <div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="pastis-masked" aria-label="Masked input"><img id="pastis-masked" src="static/images/cases/embedding/pastis-masked.webp" data-alt="imageReconstruction.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.masked">Masked input</figcaption></figure>
 <figure class="embedding-result"><div class="comparison" id="pastis-reveal">
-<img id="pastis-embedding" src="static/images/cases/embedding/pastis-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + history" width="694" height="694" loading="lazy" decoding="async">
+<img id="pastis-embedding" src="static/images/cases/embedding/pastis-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + embedding" width="694" height="694" loading="lazy" decoding="async">
 <img id="pastis-rgb" src="static/images/cases/embedding/pastis-rgb.webp" class="comparison-input" data-alt="imageReconstruction.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
-<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + history</span></span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstruction with and without the shared representation">
+<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + embedding</span></span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstructions with and without the land embedding">
 </div><figcaption data-i18n="imageReconstruction.reconstruction">Reconstruction</figcaption></figure>
 <figure><button type="button" class="zoom-button" data-zoom-target="pastis-observed" aria-label="Observed image"><img id="pastis-observed" src="static/images/cases/embedding/pastis-observed.webp" data-alt="imageReconstruction.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.observed">Observed image</figcaption></figure></div>
-<p class="embedding-metric" data-i18n="imageReconstruction.pastisScore">PASTIS-R test set, masked regions: PSNR rises from 20.43 to 27.90 dB with historical features.</p>
+<p class="embedding-metric" data-i18n="imageReconstruction.pastisScore">On PASTIS-R, the land embedding improves PSNR in masked regions from 20.43 to 27.90 dB.</p>
 </div>
 <div class="task-panel" id="completion-submeter" role="tabpanel" aria-labelledby="tab-completion-submeter" hidden>
-<p class="observation-flow" id="image-reconstruction"><span id="image-reconstruction-heading" data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land-surface representation</strong></p>
+<p class="observation-flow" id="image-reconstruction"><span id="image-reconstruction-heading" data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land embedding</strong></p>
 <div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="jilin-masked" aria-label="Masked input"><img id="jilin-masked" src="static/images/cases/embedding/jilin-masked.webp" data-alt="imageReconstruction.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.masked">Masked input</figcaption></figure>
 <figure class="embedding-result"><div class="comparison" id="jilin-reveal">
-<img id="jilin-embedding" src="static/images/cases/embedding/jilin-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + history" width="694" height="694" loading="lazy" decoding="async">
+<img id="jilin-embedding" src="static/images/cases/embedding/jilin-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + embedding" width="694" height="694" loading="lazy" decoding="async">
 <img id="jilin-rgb" src="static/images/cases/embedding/jilin-rgb.webp" class="comparison-input" data-alt="imageReconstruction.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
-<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + history</span></span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstruction with and without the shared representation">
+<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + embedding</span></span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstructions with and without the land embedding">
 </div><figcaption data-i18n="imageReconstruction.reconstruction">Reconstruction</figcaption></figure>
 <figure><button type="button" class="zoom-button" data-zoom-target="jilin-observed" aria-label="Observed image"><img id="jilin-observed" src="static/images/cases/embedding/jilin-observed.webp" data-alt="imageReconstruction.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.observed">Observed image</figcaption></figure></div>
-<p class="embedding-metric" data-i18n="imageReconstruction.jilinScore">Jilin-1 test set, masked regions: PSNR rises from 15.86 to 22.37 dB with historical features.</p>
+<p class="embedding-metric" data-i18n="imageReconstruction.jilinScore">On Jilin-1, the land embedding improves PSNR in masked regions from 15.86 to 22.37 dB.</p>
 </div>
 </div></section>
 <section class="research-section" id="temporal" data-task-group aria-labelledby="temporal-heading"><div class="page-width">
@@ -214,7 +214,7 @@
 </div></div>
 </div>
 <div class="generation-example task-panel sar-examples" id="sar-polarization" role="tabpanel" aria-labelledby="tab-sar-polarization" hidden>
-<h3 class="sar-grid-title" id="sar-polarization-heading" data-i18n="sar.polarization">Full polarization</h3>
+<h3 class="sar-grid-title" id="sar-polarization-heading" data-i18n="sar.polarization">Polarization channels</h3>
 <div class="sar-grid-scroll" role="region" aria-labelledby="sar-polarization-heading" tabindex="0"><div class="sar-grid"><span></span>
 <span class="sar-angle">HH</span>
 <span class="sar-angle">HV</span>
@@ -233,8 +233,8 @@
 </div></div>
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
-<h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand production of remote sensing data</h3>
-<p class="section-description" data-i18n="synthesis.production.body">Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires.</p>
+<h3 id="generation-scale-heading" data-i18n="synthesis.production.title">Generating imagery at scale</h3>
+<p class="section-description" data-i18n="synthesis.production.body">Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
@@ -245,7 +245,7 @@
 </div>
 <div class="production-estimate">
 <p data-i18n="synthesis.production.label">Estimated production capacity</p>
-<strong data-i18n="synthesis.production.capacity">About 1.2 million images in two weeks on one server with 8 A100 GPUs</strong>
+<strong data-i18n="synthesis.production.capacity">About 1.2 million images in two weeks on a single server with eight A100 GPUs</strong>
 </div></div></section>
 </div></section>
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
@@ -253,15 +253,15 @@
 <div class="paper-results">
 <article class="paper-result" aria-labelledby="detection-heading">
 <h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
-<p class="paper-result-summary" data-i18n="applications.detectionGain">Generated samples raised mean mAP50 by 27.8%.</p>
+<p class="paper-result-summary" data-i18n="applications.detectionGain">Adding generated training images improved mean mAP50 by 27.8%.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/pda-fig5.webp" target="_blank" rel="noopener noreferrer" data-label="applications.detectionOpen" aria-label="Enlarge the original detection figure">
 <img src="static/images/cases/downstream/pda-fig5.webp" width="1404" height="828" loading="lazy" decoding="async" data-alt="applications.detectionPlot" alt="Four detectors on MAR20-11-FewShot: mAP50 for measured-only training and five measured-to-generated sample ratios."></a>
 <figcaption><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionFig">MAR20-11-FewShot, Fig. 5</a></figcaption>
 </figure>
-<details class="result-values"><summary data-i18n="applications.resultsTable">Experiment data</summary>
+<details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
 <table class="experiment-table">
-<caption data-i18n="applications.detectionCaption">MAR20-11-FewShot detection, mAP50 (%)</caption>
+<caption data-i18n="applications.detectionCaption">Detection on MAR20-11-FewShot (mAP50, %)</caption>
 <thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col"><span data-i18n="applications.plusGenerated">Measured + generated</span></th></tr></thead>
 <tbody>
 <tr><th scope="row">Rotated R-CNN</th><td>58.13</td><td>77.88</td></tr>
@@ -274,16 +274,16 @@
 </details></article>
 <article class="paper-result" aria-labelledby="classification-heading">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
-<p class="paper-result-summary" data-i18n="applications.classificationGain">Generated samples raised mean accuracy by 38.4% across 72 settings.</p>
+<p class="paper-result-summary" data-i18n="applications.classificationGain">Adding generated training images improved mean accuracy by 38.4% across 72 settings.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-label="applications.classificationOpen" aria-label="Open full Figure 10 with all three subsets">
 <img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>
 <figcaption><a href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-i18n="applications.classificationFig">FAIR-SAR-2M, Fig. 10 (MR subset)</a></figcaption>
 </figure>
-<details class="result-values"><summary data-i18n="applications.resultsTable">Experiment data</summary>
+<details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
 <table class="experiment-table">
-<caption data-i18n="applications.classificationCaption">FAIR-SAR-2M classification, mean accuracy (%)</caption>
-<thead><tr><th scope="col"><span data-i18n="applications.subset">Subset</span></th><th scope="col"><span data-i18n="applications.protocol">Angle setting</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col"><span data-i18n="applications.plusGenerated">Measured + generated</span></th></tr></thead>
+<caption data-i18n="applications.classificationCaption">Classification on FAIR-SAR-2M (mean accuracy, %)</caption>
+<thead><tr><th scope="col"><span data-i18n="applications.subset">Subset</span></th><th scope="col"><span data-i18n="applications.protocol">Viewing-angle protocol</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col"><span data-i18n="applications.plusGenerated">Measured + generated</span></th></tr></thead>
 <tbody>
 <tr><th scope="row">LR</th><td><span data-i18n="applications.interpolation">Interpolation</span></td><td>58.54</td><td>89.38</td></tr>
 <tr><th scope="row">LR</th><td><span data-i18n="applications.extrapolation">Extrapolation</span></td><td>69.58</td><td>83.13</td></tr>
@@ -309,12 +309,12 @@
 </article>
 <article class="experiment" aria-labelledby="reconstruction-heading">
 <div class="experiment-intro">
-<h3 id="reconstruction-heading" data-i18n="applications.reconstructionTitle">Satellite 3D reconstruction</h3>
+<h3 id="reconstruction-heading" data-i18n="applications.reconstructionTitle">3D reconstruction from satellite imagery</h3>
 <p data-i18n="applications.reconstructionBody">CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.</p>
-<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1#page=6" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">View the matched-view comparisons in Figure 4</a>
+<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1#page=6" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">Compare views from the same camera position (Fig. 4)</a>
 </div>
 <div class="experiment-data"><table class="experiment-table">
-<caption data-i18n="applications.reconstructionCaption">CityRecast low-elevation rendering scores</caption>
+<caption data-i18n="applications.reconstructionCaption">CityRecast scores for low-elevation views</caption>
 <thead><tr><th scope="col"><span data-i18n="applications.dataset">Dataset</span></th><th scope="col">FID-CLIP ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
 <tbody>
 <tr><th scope="row">DFC2019</th><td>23.33</td><td>66.86</td></tr>

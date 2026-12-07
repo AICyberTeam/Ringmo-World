@@ -4,7 +4,7 @@ window.RINGMO_CONTENT = {
   "default_language": "en",
   "hero": {
     "subtitle": {
-      "en": "Bridging Real and Virtual Worlds for Remote Sensing Data Generation",
+      "en": "From Satellite Observations to Imagery on Demand",
       "zh": "虚实共生，开启遥感数据生产新模式"
     },
     "institute": {
@@ -26,7 +26,7 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.",
+      "en": "RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.",
       "zh": "RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。"
     }
   },
@@ -36,7 +36,7 @@ window.RINGMO_CONTENT = {
       "zh": "空间补全"
     },
     "body": {
-      "en": "Recover missing regions from partial observations.",
+      "en": "Reconstruct missing parts of a satellite image from the available observations.",
       "zh": "从局部观测中恢复缺失区域的影像。"
     },
     "cloudTab": {
@@ -56,7 +56,7 @@ window.RINGMO_CONTENT = {
       "zh": "多条件生成"
     },
     "body": {
-      "en": "Generate imagery for specified objects, layouts, SAR viewing angles or polarizations.",
+      "en": "Generate imagery with a specified object, scene layout, SAR viewing angle or polarization.",
       "zh": "按指定目标、布局、SAR 观测角度或极化方式生成影像。"
     },
     "caption": {
@@ -169,11 +169,11 @@ window.RINGMO_CONTENT = {
     },
     "production": {
       "title": {
-        "en": "On-demand production of remote sensing data",
+        "en": "Generating imagery at scale",
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "Starting from reference imagery, RingMo-World generates batches of samples for the objects, scenes and observation conditions a task requires.",
+        "en": "Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions.",
         "zh": "从参考影像出发，按任务指定目标、场景和观测条件，批量生成所需的遥感样本。"
       },
       "label": {
@@ -181,7 +181,7 @@ window.RINGMO_CONTENT = {
         "zh": "预计产能"
       },
       "capacity": {
-        "en": "About 1.2 million images in two weeks on one server with 8 A100 GPUs",
+        "en": "About 1.2 million images in two weeks on a single server with eight A100 GPUs",
         "zh": "单台 8 卡 A100，约两周可生成 120 万张影像"
       }
     },
@@ -204,7 +204,7 @@ window.RINGMO_CONTENT = {
       "zh": "合肥三维重建"
     },
     "body": {
-      "en": "Explore urban structure and building detail from satellite imagery.",
+      "en": "Explore a 3D reconstruction of Hefei, from individual buildings to entire neighborhoods.",
       "zh": "从卫星影像重建城市空间，呈现建筑细节。"
     }
   },
@@ -338,7 +338,7 @@ window.RINGMO_CONTENT = {
       "zh": "放大图片"
     },
     "reveal": {
-      "en": "Input and generated image comparison",
+      "en": "Compare the input and generated images",
       "zh": "拖动对比输入与生成影像"
     },
     "videoFallback": {
@@ -455,7 +455,7 @@ window.RINGMO_CONTENT = {
       "zh": "按需生成的遥感数据支撑下游应用。"
     },
     "spatial": {
-      "en": "Recover missing spatial observations.",
+      "en": "Fill gaps in satellite imagery.",
       "zh": "恢复缺失区域的空间观测。"
     },
     "temporal": {
@@ -471,7 +471,7 @@ window.RINGMO_CONTENT = {
       "zh": "三维重建"
     },
     "reconstruction": {
-      "en": "Reduce artifacts and recover clearer building detail.",
+      "en": "Reduce rendering artifacts and recover finer building details.",
       "zh": "减少重影与伪影，恢复更清晰的建筑细节。"
     },
     "generationTitle": {
@@ -479,11 +479,11 @@ window.RINGMO_CONTENT = {
       "zh": "数据生成"
     },
     "applicationTitle": {
-      "en": "Application Gains",
+      "en": "Downstream performance",
       "zh": "应用提升"
     },
     "crossmodal": {
-      "en": "Generate optical imagery from SAR and near-infrared observations.",
+      "en": "Generate optical images from SAR or near-infrared observations.",
       "zh": "由 SAR、近红外观测生成可见光影像。"
     },
     "detectionTitle": {
@@ -517,11 +517,11 @@ window.RINGMO_CONTENT = {
       "zh": "近红外输入"
     },
     "generated": {
-      "en": "Generated optical",
+      "en": "Generated optical image",
       "zh": "生成光学影像"
     },
     "truth": {
-      "en": "Observed optical",
+      "en": "Observed optical image",
       "zh": "实测光学影像"
     },
     "marina": {
@@ -559,7 +559,7 @@ window.RINGMO_CONTENT = {
       "zh": "小样本 SAR 分类"
     },
     "reconstructionTitle": {
-      "en": "Satellite 3D reconstruction",
+      "en": "3D reconstruction from satellite imagery",
       "zh": "卫星影像三维重建"
     },
     "reconstructionBody": {
@@ -567,15 +567,15 @@ window.RINGMO_CONTENT = {
       "zh": "CityRecast 结合卫星观测与生成的多视角影像，重建建筑立面和住宅街区。"
     },
     "detectionCaption": {
-      "en": "MAR20-11-FewShot detection, mAP50 (%)",
+      "en": "Detection on MAR20-11-FewShot (mAP50, %)",
       "zh": "MAR20-11-FewShot 检测结果（mAP50，%）"
     },
     "classificationCaption": {
-      "en": "FAIR-SAR-2M classification, mean accuracy (%)",
+      "en": "Classification on FAIR-SAR-2M (mean accuracy, %)",
       "zh": "FAIR-SAR-2M 分类结果（平均准确率，%）"
     },
     "reconstructionCaption": {
-      "en": "CityRecast low-elevation rendering scores",
+      "en": "CityRecast scores for low-elevation views",
       "zh": "CityRecast 低视角渲染指标"
     },
     "detector": {
@@ -599,7 +599,7 @@ window.RINGMO_CONTENT = {
       "zh": "子集"
     },
     "protocol": {
-      "en": "Angle setting",
+      "en": "Viewing-angle protocol",
       "zh": "角度设置"
     },
     "interpolation": {
@@ -627,7 +627,7 @@ window.RINGMO_CONTENT = {
       "zh": "分类实验设置与结果"
     },
     "citySource": {
-      "en": "View the matched-view comparisons in Figure 4",
+      "en": "Compare views from the same camera position (Fig. 4)",
       "zh": "查看论文图 4 的同视角对比"
     },
     "cityFigure": {
@@ -639,15 +639,15 @@ window.RINGMO_CONTENT = {
       "zh": "CityRecast 重建的建筑立面"
     },
     "detectionGain": {
-      "en": "Generated samples raised mean mAP50 by 27.8%.",
+      "en": "Adding generated training images improved mean mAP50 by 27.8%.",
       "zh": "加入生成样本后，平均 mAP50 提升 27.8%。"
     },
     "classificationGain": {
-      "en": "Generated samples raised mean accuracy by 38.4% across 72 settings.",
+      "en": "Adding generated training images improved mean accuracy by 38.4% across 72 settings.",
       "zh": "加入生成样本后，72 组设置的平均准确率提升 38.4%。"
     },
     "resultsTable": {
-      "en": "Experiment data",
+      "en": "View results table",
       "zh": "实验数据"
     },
     "detectionFig": {
@@ -751,11 +751,11 @@ window.RINGMO_CONTENT = {
       "zh": "稀疏遥感观测"
     },
     "requirements": {
-      "en": "Generation requirements",
+      "en": "Requested conditions",
       "zh": "生成需求"
     },
     "requirementsBody": {
-      "en": "Time, resolution, modality, objects and scenes",
+      "en": "Acquisition time, resolution, modality, objects and scenes",
       "zh": "时相、分辨率、模态、目标、场景"
     },
     "sarRequirements": {
@@ -763,7 +763,7 @@ window.RINGMO_CONTENT = {
       "zh": "观测角度、极化方式"
     },
     "modelLabel": {
-      "en": "Joint generation across space, time and spectrum",
+      "en": "Image generation across time, space and spectral bands",
       "zh": "时空谱联合生成"
     },
     "completion": {
@@ -795,11 +795,11 @@ window.RINGMO_CONTENT = {
       "zh": "目标插入"
     },
     "output": {
-      "en": "Remote-sensing data on demand",
+      "en": "Satellite imagery on demand",
       "zh": "按需遥感数据"
     },
     "analysis": {
-      "en": "Remote-sensing analysis",
+      "en": "Satellite image analysis",
       "zh": "遥感解译"
     },
     "reconstruction": {
@@ -811,7 +811,7 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 框架"
     },
     "body": {
-      "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
+      "en": "RingMo-World generates satellite imagery for a specified time and set of imaging conditions.",
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
     },
     "representation": {
@@ -825,7 +825,7 @@ window.RINGMO_CONTENT = {
       "zh": "跨季节生成"
     },
     "body": {
-      "en": "Generate the appearance of a target season from a reference observation.",
+      "en": "Generate an image of the same location in a different season.",
       "zh": "以参考观测为条件，生成指定季节的场景外观。"
     }
   },
@@ -841,7 +841,7 @@ window.RINGMO_CONTENT = {
       "zh": "方位角"
     },
     "polarization": {
-      "en": "Full polarization",
+      "en": "Polarization channels",
       "zh": "全极化"
     },
     "angleTab": {
@@ -859,7 +859,7 @@ window.RINGMO_CONTENT = {
       "zh": "历史光学与 SAR 观测"
     },
     "representation": {
-      "en": "10 m land-surface representation",
+      "en": "10 m land embedding",
       "zh": "10 米地表时空表征"
     },
     "pastisTab": {
@@ -879,7 +879,7 @@ window.RINGMO_CONTENT = {
       "zh": "仅用 RGB"
     },
     "assisted": {
-      "en": "RGB + history",
+      "en": "RGB + embedding",
       "zh": "RGB + 历史表征"
     },
     "observed": {
@@ -887,15 +887,15 @@ window.RINGMO_CONTENT = {
       "zh": "实测参考"
     },
     "reveal": {
-      "en": "Compare reconstruction with and without the shared representation",
+      "en": "Compare reconstructions with and without the land embedding",
       "zh": "拖动对比加入表征前后的重建结果"
     },
     "pastisScore": {
-      "en": "PASTIS-R test set, masked regions: PSNR rises from 20.43 to 27.90 dB with historical features.",
+      "en": "On PASTIS-R, the land embedding improves PSNR in masked regions from 20.43 to 27.90 dB.",
       "zh": "PASTIS-R 测试集遮挡区域 PSNR 由 20.43 dB 提升至 27.90 dB。"
     },
     "jilinScore": {
-      "en": "Jilin-1 test set, masked regions: PSNR rises from 15.86 to 22.37 dB with historical features.",
+      "en": "On Jilin-1, the land embedding improves PSNR in masked regions from 15.86 to 22.37 dB.",
       "zh": "吉林一号测试集遮挡区域 PSNR 由 15.86 dB 提升至 22.37 dB。"
     },
     "reconstruction": {

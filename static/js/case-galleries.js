@@ -11,16 +11,16 @@
   const copy = {
     en: {
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
-      enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', observed: 'Observed image', completed: 'Completion result',
+      enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', observed: 'Observed image', completed: 'Reconstructed image',
       track: 'Running track', village: 'Village', industrial: 'Industrial buildings', fields: 'Fields',
-      layout: 'Layout-guided generation', objectLayout: 'Object layout', observedReference: 'Observed reference',
+      layout: 'Layout-guided generation', objectLayout: 'Object layout', observedReference: 'Reference image',
       largeTanks: 'Large storage tanks', tankFarm: 'Tank farm', highway: 'Highway vehicles', parkingLot: 'Parking lot',
       inputEnlarged: 'Input (enlarged)',
       spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', reference: 'Reference image',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
       previous: 'Previous case', next: 'Next case', navigation: 'Browse cases', carousel: 'carousel',
       compare: 'Slider', sideBySide: 'Side by side',
-      cloudDivider: 'Compare the cloud illustration and the original completion result',
+      cloudDivider: 'Compare the illustrated cloud cover with the reconstructed image',
       divider: 'Drag the divider to compare input and generated output',
       showInput: 'Enlarge input', showOutput: 'Enlarge output'
     },
