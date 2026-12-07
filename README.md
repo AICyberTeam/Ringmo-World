@@ -12,13 +12,13 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 ## Framework
 
-RingMo-World takes sparse Earth observations, generation requirements, and a shared spatiotemporal representation of the land surface as parallel inputs.
+RingMo-World takes sparse Earth observations, generation requirements, and a shared spatiotemporal land embedding as parallel inputs.
 
 ```mermaid
 flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
     requirements["Generation requirements"] --> model
-    representation["Shared spatiotemporal representation of the land surface"] --> model
+    representation["Spatiotemporal land embedding"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
     model --> sensor["Sensor-Decoupled Generation"]

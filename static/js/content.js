@@ -12,7 +12,7 @@ window.RINGMO_CONTENT = {
       "zh": "中国科学院空天信息创新研究院"
     },
     "title": {
-      "en": "RingMo-World:",
+      "en": "RingMo-World",
       "zh": "时空世界模型RingMo-World"
     },
     "laboratory": {
@@ -815,7 +815,7 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
     },
     "representation": {
-      "en": "Shared spatiotemporal representation of the land surface",
+      "en": "Spatiotemporal land embedding",
       "zh": "统一地表时空表征"
     }
   },
