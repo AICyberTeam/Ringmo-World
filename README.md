@@ -115,6 +115,18 @@ The examples show summer vegetation and winter snow cover generated from observa
 
 ## Sensor-Decoupled Generation
 
+### Super-resolution
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+</table>
+
+[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
+
 ### Cross-modal Generation
 
 Generate optical imagery of the same area from SAR or near-infrared observations.
@@ -239,7 +251,7 @@ FAIR-SAR-MR/LR provides polarization conditions.
 | --- | --- | --- |
 | [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | PDA mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
-| [Crop type segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | RingMo-Embedding, **33.91% mIoU** | m-SA-Crop-Type |
+| [Crop type segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | **8.3% relative mIoU gain** over the strongest reported baseline | m-SA-Crop-Type |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">

@@ -132,7 +132,7 @@
     const host = document.getElementById(type + '-gallery'), cases = data[type]?.cases;
     if (!host || !cases?.length) return;
     cleanups.get(type)?.(); state[type] = Math.min(state[type], cases.length - 1);
-    const view = state.views[type] || (type === 'layout' ? 'side' : 'compare');
+    const view = state.views[type] || (type === 'layout' || type === 'superresolution' ? 'side' : 'compare');
     host.setAttribute('role', 'region'); host.setAttribute('aria-roledescription', t('carousel'));
     host.setAttribute('aria-label', describe(t(type), t('examples')));
     const viewport = node('div', 'case-gallery-viewport'); viewport.id = `${type}-case-panel`; viewport.tabIndex = 0;

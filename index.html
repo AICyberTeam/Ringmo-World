@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-framework-spacing"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-parallel-inputs">
-<script defer src="static/js/content.js?v=20261207-framework-spacing"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261207-sr-segmentation"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-sr-segmentation"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -100,14 +100,23 @@
 <div class="case-gallery" id="seasonal-gallery"></div>
 </div>
 </div></section>
-<section class="research-section" id="sensor-decoupled" aria-labelledby="sensor-decoupled-heading"><div class="page-width" id="sensor-agnostic">
+<section class="research-section" id="sensor-decoupled" data-task-group aria-labelledby="sensor-decoupled-heading"><div class="page-width" id="sensor-agnostic">
 <span id="cross-sensor" class="anchor-alias" aria-hidden="true"></span>
 <span id="cross-sensor-heading" class="anchor-alias" aria-hidden="true"></span>
 <span id="sensor-agnostic-heading" class="anchor-alias" aria-hidden="true"></span>
-<span id="superresolution" class="anchor-alias" aria-hidden="true"></span>
 <h2 id="sensor-decoupled-heading" data-i18n="sensorDecoupled.title">Sensor-Decoupled Generation</h2>
-<div class="generation-example crossmodal-examples" id="crossmodal">
-<h3 id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
+<nav class="task-tabs" role="tablist" aria-label="Sensor-Decoupled Generation" data-label="sensorDecoupled.title">
+<a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="true" data-i18n="superresolution.title">Super-resolution</a>
+<a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a>
+</nav>
+<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution">
+<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
+
+<div class="case-gallery" id="superresolution-gallery"></div>
+</div>
+<div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
+<h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
+
 <p class="section-description" data-i18n="crossmodal.body">Generate optical imagery of the same area from SAR or near-infrared observations.</p>
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
 </div>
@@ -292,12 +301,12 @@
 <article class="experiment" id="segmentation" aria-labelledby="segmentation-heading">
 <div class="experiment-intro">
 <h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Crop type segmentation</h3>
-<p data-i18n="applications.segmentation.body">A segmentation head reads the land-surface representation to map crop types. RingMo-Embedding achieves 33.91% mIoU on m-SA-Crop-Type.</p>
-<a class="experiment-source" href="#paper-embedding" data-i18n="applications.segmentation.source">RingMo-Embedding, Fig. 7 and Table II</a>
+<p data-i18n="applications.segmentation.body">Using the land-surface representation for crop type segmentation improves mIoU on m-SA-Crop-Type by 8.3% relative to the strongest reported baseline.</p>
+<a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#crop-type-segmentation" target="_blank" rel="noopener noreferrer" data-i18n="applications.segmentation.source">Evaluation details</a>
 </div>
 <div class="segmentation-views">
 <figure><button class="zoom-button" type="button" data-zoom-target="crop-type-input"><img id="crop-type-input" src="static/images/cases/downstream/crop-type-input.webp" width="736" height="736" loading="lazy" decoding="async" data-alt="applications.segmentation.inputAlt" alt="Satellite image of agricultural fields with the evaluation area outlined in red."></button><figcaption data-i18n="applications.segmentation.input">Input (evaluation area in red)</figcaption></figure>
-<figure><button class="zoom-button" type="button" data-zoom-target="crop-type-prediction"><img id="crop-type-prediction" src="static/images/cases/downstream/crop-type-prediction.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.predictionAlt" alt="Crop types predicted by RingMo-Embedding in the outlined area."></button><figcaption data-i18n="applications.segmentation.prediction">Prediction</figcaption></figure>
+<figure><button class="zoom-button" type="button" data-zoom-target="crop-type-prediction"><img id="crop-type-prediction" src="static/images/cases/downstream/crop-type-prediction.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.predictionAlt" alt="Predicted crop types within the evaluation area."></button><figcaption data-i18n="applications.segmentation.prediction">Prediction</figcaption></figure>
 <figure><button class="zoom-button" type="button" data-zoom-target="crop-type-reference"><img id="crop-type-reference" src="static/images/cases/downstream/crop-type-reference.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.referenceAlt" alt="Reference crop type labels for the same area."></button><figcaption data-i18n="applications.segmentation.reference">Ground truth</figcaption></figure>
 </div>
 </article>

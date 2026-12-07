@@ -716,12 +716,12 @@ window.RINGMO_CONTENT = {
         "zh": "作物类型分割"
       },
       "body": {
-        "en": "A segmentation head reads the land-surface representation to map crop types. RingMo-Embedding achieves 33.91% mIoU on m-SA-Crop-Type.",
-        "zh": "利用地表时空表征识别每个像素的作物类型。RingMo-Embedding 在 m-SA-Crop-Type 上的 mIoU 为 33.91%。"
+        "en": "Using the land-surface representation for crop type segmentation improves mIoU on m-SA-Crop-Type by 8.3% relative to the strongest reported baseline.",
+        "zh": "利用地表时空表征分割作物类型，在 m-SA-Crop-Type 上的 mIoU 较最优对比方法相对提升 8.3%。"
       },
       "source": {
-        "en": "RingMo-Embedding, Fig. 7 and Table II",
-        "zh": "RingMo-Embedding 图 7、表 II"
+        "en": "Evaluation details",
+        "zh": "实验结果"
       },
       "input": {
         "en": "Input (evaluation area in red)",
@@ -740,8 +740,8 @@ window.RINGMO_CONTENT = {
         "zh": "农田卫星影像，红框标出分割评估区域。"
       },
       "predictionAlt": {
-        "en": "Crop types predicted by RingMo-Embedding in the outlined area.",
-        "zh": "RingMo-Embedding 对红框区域内作物类型的预测。"
+        "en": "Predicted crop types within the evaluation area.",
+        "zh": "红框区域内的作物类型预测。"
       },
       "referenceAlt": {
         "en": "Reference crop type labels for the same area.",

@@ -116,6 +116,18 @@ flowchart TD
 
 ## 传感器解耦生成
 
+### 超分辨率
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+</table>
+
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
+
 ### 跨模态生成
 
 以 SAR 或近红外观测为条件，生成同一区域的可见光影像。
@@ -240,7 +252,7 @@ FAIR-SAR-MR/LR 提供极化条件。
 | --- | --- | --- |
 | [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | PDA 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
-| [作物类型分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | RingMo-Embedding 的 mIoU 为 **33.91%** | m-SA-Crop-Type |
+| [作物类型分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 较最优对比方法**相对提升 8.3%** | m-SA-Crop-Type |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">

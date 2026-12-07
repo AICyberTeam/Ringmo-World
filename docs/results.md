@@ -76,4 +76,4 @@ See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) for the method and dataset.
 
 ## Crop type segmentation
 
-RingMo-Embedding uses a 1 × 1 convolutional readout on the land-surface representation. On m-SA-Crop-Type it obtains **33.91% mIoU** (Table II of the RingMo-Embedding manuscript). [Figure 7 on the project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the input context, the prediction and the ground-truth mask for the same evaluation area.
+A 1 × 1 convolutional readout maps the land-surface representation to crop types. On m-SA-Crop-Type the **relative mIoU gain is 8.3%** over the highest-scoring comparison method in [Table II](citations.md#ringmo-embedding). The gain is the difference in mIoU divided by the baseline mIoU. [Figure 7 on the project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the input context, the prediction and the ground-truth mask for the same evaluation area.
