@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-reconstruction">
-<script defer src="static/js/content.js?v=20261207-reconstruction"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-en-citations"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261207-cross-sensor"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -21,7 +21,7 @@
 <a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
 <a class="resource-link" href="https://github.com/AICyberTeam/Ringmo-World" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><span data-i18n="ui.code">Code</span></a>
 </div>
-<nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#spatial" data-i18n="spatial.title">Spatial Completion</a><a href="#image-reconstruction" data-i18n="imageReconstruction.title">Image Reconstruction and Super-resolution</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a></nav>
+<nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#spatial" data-i18n="spatial.title">Spatial Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#cross-sensor" data-i18n="crossSensor.title">Cross-Sensor Image Generation</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a></nav>
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
@@ -41,7 +41,7 @@
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
 <div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Cross-sensor land-surface representations and joint spatiotemporal–spectral generation</p></div>
-<ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a href="#image-reconstruction" data-i18n="imageReconstruction.title">Image Reconstruction and Super-resolution</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
+<ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a href="#cross-sensor" data-i18n="crossSensor.title">Cross-Sensor Image Generation</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <figcaption class="framework-output">
@@ -50,32 +50,16 @@
 </figcaption></figure>
 </div></section>
 <span id="capabilities" class="anchor-alias" aria-hidden="true"></span>
-<section class="research-section" id="spatial" aria-labelledby="spatial-heading"><div class="page-width">
+<section class="research-section" id="spatial" data-task-group aria-labelledby="spatial-heading"><div class="page-width">
 <h2 id="spatial-heading" data-i18n="spatial.title">Spatial Completion</h2>
-<div id="completion-cloud">
-<p id="tab-completion-cloud" class="section-description" data-i18n="spatial.cloudNote">Clouds are illustrative. Completion results come from the original masked scenes.</p>
-<div class="case-gallery" id="spatial-gallery"></div>
-</div>
-</div></section>
-<section class="research-section" id="image-reconstruction" data-task-group aria-labelledby="image-reconstruction-heading"><div class="page-width">
-<h2 id="image-reconstruction-heading" data-i18n="imageReconstruction.title">Image Reconstruction and Super-resolution</h2>
-<nav class="task-tabs" role="tablist" data-label="imageReconstruction.examples" aria-label="Reconstruction experiments">
-<a id="tab-completion-submeter" role="tab" href="#completion-submeter" aria-controls="completion-submeter" aria-selected="true" data-i18n="imageReconstruction.jilinTab">0.75 m reconstruction</a>
+<nav class="task-tabs" role="tablist" aria-label="Spatial completion examples" data-label="ui.spatialExamples">
+<a id="tab-completion-cloud" role="tab" href="#completion-cloud" aria-controls="completion-cloud" aria-selected="true" data-i18n="spatial.cloudTab">Cloud cover</a>
 <a id="tab-completion-10m" role="tab" href="#completion-10m" aria-controls="completion-10m" aria-selected="false" tabindex="-1" data-i18n="imageReconstruction.pastisTab">10 m reconstruction</a>
-<a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="false" tabindex="-1" data-i18n="imageReconstruction.scaleTab">Single-image ×2 / ×4</a>
+<a id="tab-completion-submeter" role="tab" href="#completion-submeter" aria-controls="completion-submeter" aria-selected="false" tabindex="-1" data-i18n="imageReconstruction.jilinTab">0.75 m reconstruction</a>
 </nav>
-<div class="task-panel" id="completion-submeter" role="tabpanel" aria-labelledby="tab-completion-submeter">
-<p class="observation-flow"><span data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land-surface representation</strong></p>
-<p class="section-description" data-i18n="imageReconstruction.jilinBody">The shared representation and visible pixels in a 0.75 m Jilin-1 image guide reconstruction of the missing waterfront.</p>
-<div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="jilin-masked" aria-label="Masked input"><img id="jilin-masked" src="static/images/cases/embedding/jilin-masked.webp" data-alt="imageReconstruction.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.masked">Masked input</figcaption></figure>
-<figure class="embedding-result"><div class="comparison" id="jilin-reveal">
-<img id="jilin-embedding" src="static/images/cases/embedding/jilin-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + history" width="694" height="694" loading="lazy" decoding="async">
-<img id="jilin-rgb" src="static/images/cases/embedding/jilin-rgb.webp" class="comparison-input" data-alt="imageReconstruction.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
-<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + history</span></span>
-<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstruction with and without the shared representation">
-</div><figcaption data-i18n="imageReconstruction.reconstruction">Reconstruction</figcaption></figure>
-<figure><button type="button" class="zoom-button" data-zoom-target="jilin-observed" aria-label="Observed image"><img id="jilin-observed" src="static/images/cases/embedding/jilin-observed.webp" data-alt="imageReconstruction.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.observed">Observed image</figcaption></figure></div>
-<p class="embedding-metric" data-i18n="imageReconstruction.jilinScore">Jilin-1 test set, masked regions: PSNR rises from 15.86 to 22.37 dB with historical features.</p>
+<div class="task-panel" id="completion-cloud" role="tabpanel" aria-labelledby="tab-completion-cloud">
+<p class="section-description" data-i18n="spatial.cloudNote">Clouds are illustrative. Completion results come from the original masked scenes.</p>
+<div class="case-gallery" id="spatial-gallery"></div>
 </div>
 <div class="task-panel" id="completion-10m" role="tabpanel" aria-labelledby="tab-completion-10m" hidden>
 <p class="observation-flow"><span data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land-surface representation</strong></p>
@@ -90,11 +74,18 @@
 <figure><button type="button" class="zoom-button" data-zoom-target="pastis-observed" aria-label="Observed image"><img id="pastis-observed" src="static/images/cases/embedding/pastis-observed.webp" data-alt="imageReconstruction.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.observed">Observed image</figcaption></figure></div>
 <p class="embedding-metric" data-i18n="imageReconstruction.pastisScore">PASTIS-R test set, masked regions: PSNR rises from 20.43 to 27.90 dB with historical features.</p>
 </div>
-<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution" hidden>
-<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
-
-<p class="section-description" data-i18n="superresolution.body">A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.</p>
-<div class="case-gallery" id="superresolution-gallery"></div>
+<div class="task-panel" id="completion-submeter" role="tabpanel" aria-labelledby="tab-completion-submeter" hidden>
+<p class="observation-flow" id="image-reconstruction"><span id="image-reconstruction-heading" data-i18n="imageReconstruction.history">Historical optical and SAR observations</span><span aria-hidden="true">→</span><strong data-i18n="imageReconstruction.representation">10 m land-surface representation</strong></p>
+<p class="section-description" data-i18n="imageReconstruction.jilinBody">The shared representation and visible pixels in a 0.75 m Jilin-1 image guide reconstruction of the missing waterfront.</p>
+<div class="embedding-views"><figure><button type="button" class="zoom-button" data-zoom-target="jilin-masked" aria-label="Masked input"><img id="jilin-masked" src="static/images/cases/embedding/jilin-masked.webp" data-alt="imageReconstruction.masked" alt="Masked input" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.masked">Masked input</figcaption></figure>
+<figure class="embedding-result"><div class="comparison" id="jilin-reveal">
+<img id="jilin-embedding" src="static/images/cases/embedding/jilin-embedding.webp" class="comparison-output" data-alt="imageReconstruction.assisted" alt="RGB + history" width="694" height="694" loading="lazy" decoding="async">
+<img id="jilin-rgb" src="static/images/cases/embedding/jilin-rgb.webp" class="comparison-input" data-alt="imageReconstruction.baseline" alt="RGB only" width="694" height="694" loading="lazy" decoding="async">
+<span class="comparison-label label-left"><span data-i18n="imageReconstruction.baseline">RGB only</span></span><span class="comparison-label label-right"><span data-i18n="imageReconstruction.assisted">RGB + history</span></span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="imageReconstruction.reveal" aria-label="Compare reconstruction with and without the shared representation">
+</div><figcaption data-i18n="imageReconstruction.reconstruction">Reconstruction</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="jilin-observed" aria-label="Observed image"><img id="jilin-observed" src="static/images/cases/embedding/jilin-observed.webp" data-alt="imageReconstruction.observed" alt="Observed image" width="694" height="694" loading="lazy" decoding="async"></button><figcaption data-i18n="imageReconstruction.observed">Observed image</figcaption></figure></div>
+<p class="embedding-metric" data-i18n="imageReconstruction.jilinScore">Jilin-1 test set, masked regions: PSNR rises from 15.86 to 22.37 dB with historical features.</p>
 </div>
 </div></section>
 <section class="research-section" id="temporal" data-task-group aria-labelledby="temporal-heading"><div class="page-width">
@@ -108,13 +99,36 @@
 <div class="case-gallery" id="seasonal-gallery"></div>
 </div>
 </div></section>
+<section class="research-section" id="cross-sensor" data-task-group aria-labelledby="cross-sensor-heading"><div class="page-width">
+<h2 id="cross-sensor-heading" data-i18n="crossSensor.title">Cross-Sensor Image Generation</h2>
+<nav class="task-tabs" role="tablist" aria-label="Cross-Sensor Image Generation" data-label="crossSensor.title">
+<a id="tab-superresolution" role="tab" href="#superresolution" aria-controls="superresolution" aria-selected="true" data-i18n="superresolution.title">Super-resolution</a>
+<a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a>
+</nav>
+<div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution">
+<h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
+
+<p class="section-description" data-i18n="superresolution.body">A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.</p>
+<div class="case-gallery" id="superresolution-gallery"></div>
+</div>
+<div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
+<h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
+
+<div id="crossmodal-panel" class="crossmodal-panel"></div>
+</div>
+</div></section>
 <section class="research-section" id="synthesis" data-task-group aria-labelledby="synthesis-heading"><div class="page-width">
 <h2 id="synthesis-heading" data-i18n="synthesis.title">Multi-condition Generation</h2>
-<nav class="task-tabs" role="tablist" aria-label="Generation examples" data-label="ui.generationExamples"><a id="tab-insertion" role="tab" href="#insertion" aria-controls="insertion" aria-selected="true" data-i18n="synthesis.caption">Object Insertion</a><a id="tab-crossmodal" role="tab" href="#crossmodal" aria-controls="crossmodal" aria-selected="false" tabindex="-1" data-i18n="crossmodal.title">Cross-modal Generation</a><a id="tab-sar" role="tab" href="#sar-conditions" aria-controls="sar-conditions" aria-selected="false" tabindex="-1" data-i18n="sar.title">SAR Angle &amp; Polarization</a></nav>
+<nav class="task-tabs" role="tablist" aria-label="Generation examples" data-label="ui.generationExamples">
+<a id="tab-insertion" role="tab" href="#insertion" aria-controls="insertion" aria-selected="true" data-i18n="synthesis.caption">Object Insertion</a>
+<a id="tab-insertion-layout" role="tab" href="#insertion-layout" aria-controls="insertion-layout" aria-selected="false" tabindex="-1" data-i18n="synthesis.layoutInsertion">Layout-guided Generation</a>
+<a id="tab-sar" role="tab" href="#sar-conditions" aria-controls="sar-conditions" aria-selected="false" tabindex="-1" data-i18n="sar.angleTab">SAR Viewing Angle</a>
+<a id="tab-sar-polarization" role="tab" href="#sar-polarization" aria-controls="sar-polarization" aria-selected="false" tabindex="-1" data-i18n="sar.polarizationTab">SAR Polarization</a>
+</nav>
 <div class="generation-example insertion-examples task-panel" id="insertion" role="tabpanel" aria-labelledby="tab-insertion">
 <h3 class="visually-hidden" id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
 <div class="insertion-modalities" data-task-group>
-<nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion examples" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a><a id="tab-insertion-layout" role="tab" href="#insertion-layout" aria-controls="insertion-layout" aria-selected="false" tabindex="-1" data-i18n="synthesis.layoutInsertion">Layout-guided</a></nav>
+<nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion examples" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a></nav>
 <div class="task-panel insertion-modality-panel" id="insertion-optical" role="tabpanel" aria-labelledby="tab-insertion-optical"><div class="insertion-grid">
 <figure class="insertion-example">
 <div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 8%">
@@ -175,18 +189,12 @@
 <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-4" min="0" max="100" value="30" aria-label="Compare SAR ship insertion case 4" data-label="synthesis.sarCase4Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-before" aria-label="Enlarge case 4 before insertion">⤢</button><span data-i18n="synthesis.case4">Case 4</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-after" aria-label="Enlarge case 4 after insertion">⤢</button></figcaption></figure>
 </div></div>
-<div class="task-panel insertion-modality-panel" id="insertion-layout" role="tabpanel" aria-labelledby="tab-insertion-layout" hidden>
+</div></div>
+<div class="generation-example task-panel" id="insertion-layout" role="tabpanel" aria-labelledby="tab-insertion-layout" hidden>
 <div class="case-gallery" id="layout-gallery"></div>
 </div>
-</div></div>
-<div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
-<h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
-
-<div id="crossmodal-panel" class="crossmodal-panel"></div>
-</div>
 <div class="generation-example task-panel sar-examples" id="sar-conditions" role="tabpanel" aria-labelledby="tab-sar" hidden>
-<h3 class="visually-hidden" data-i18n="sar.title">SAR Angle &amp; Polarization</h3>
-<h4 class="sar-grid-title" id="sar-azimuth" data-i18n="sar.azimuth">Azimuth</h4>
+<h3 class="sar-grid-title" id="sar-azimuth" data-i18n="sar.azimuth">Azimuth</h3>
 <div class="sar-grid-scroll" role="region" aria-labelledby="sar-azimuth" tabindex="0"><div class="sar-grid"><span></span>
 <span class="sar-angle">T504N<br>150°</span>
 <span class="sar-angle">T504N<br>155°</span>
@@ -203,8 +211,10 @@
 <button class="zoom-button" type="button" data-zoom-target="dzx-300-generated"><img id="dzx-300-generated" src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" loading="lazy" data-condition="DZX, 300°" data-role="generated" alt="DZX, 300°, generated"></button>
 <button class="zoom-button" type="button" data-zoom-target="dzx-305-generated"><img id="dzx-305-generated" src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" loading="lazy" data-condition="DZX, 305°" data-role="generated" alt="DZX, 305°, generated"></button>
 </div></div>
-<h4 class="sar-grid-title" id="sar-polarization" data-i18n="sar.polarization">Full polarization</h4>
-<div class="sar-grid-scroll" role="region" aria-labelledby="sar-polarization" tabindex="0"><div class="sar-grid"><span></span>
+</div>
+<div class="generation-example task-panel sar-examples" id="sar-polarization" role="tabpanel" aria-labelledby="tab-sar-polarization" hidden>
+<h3 class="sar-grid-title" id="sar-polarization-heading" data-i18n="sar.polarization">Full polarization</h3>
+<div class="sar-grid-scroll" role="region" aria-labelledby="sar-polarization-heading" tabindex="0"><div class="sar-grid"><span></span>
 <span class="sar-angle">HH</span>
 <span class="sar-angle">HV</span>
 <span class="sar-angle">VH</span>

@@ -19,12 +19,12 @@ flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
-    model --> imaging["Image Reconstruction and Super-resolution"]
     model --> temporal["Temporal Modeling"]
+    model --> sensor["Cross-Sensor Image Generation"]
     model --> conditional["Multi-condition Generation"]
     spatial --> data["Remote sensing data on demand"]
-    imaging --> data
     temporal --> data
+    sensor --> data
     conditional --> data
     data --> analysis["Remote sensing analysis"]
     data --> reconstruction["3D reconstruction"]
@@ -32,10 +32,10 @@ flowchart TD
 
 | Capability | Tasks |
 | --- | --- |
-| Spatial Completion | [Spatial Completion](docs/quickstart.md#spatial-completion) |
-| Image Reconstruction and Super-resolution | [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [Super-resolution](docs/quickstart.md#super-resolution) |
+| Spatial Completion | [Cloud cover](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation), [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) |
+| Cross-Sensor Image Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
+| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 <a id="image-completion"></a>
 
@@ -50,7 +50,9 @@ Clouds are illustrative. Completion results come from the original masked scenes
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) &nbsp;&nbsp; [Run Spatial Completion](docs/quickstart.md#spatial-completion)
 
-## Image Reconstruction and Super-resolution
+<a id="image-reconstruction-and-super-resolution"></a>
+
+### Image Reconstruction
 
 Historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations are encoded into a shared 10 m land-surface representation. Together with visible RGB pixels, this representation guides reconstruction of missing regions at 0.75 m and 10 m.
 
@@ -58,20 +60,6 @@ Historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observation
 | --- | ---: | ---: |
 | [Jilin-1 (0.75 m)](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) | 15.86 dB | 22.37 dB |
 | [PASTIS-R (10 m)](https://aicyberteam.github.io/Ringmo-World/#completion-10m) | 20.43 dB | 27.90 dB |
-
-### Super-resolution
-
-A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.
-
-<table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-</table>
-
-[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
 
 ## Temporal Modeling
 
@@ -120,6 +108,51 @@ The examples show summer vegetation and winter snow cover generated from observa
 </table>
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
+
+## Cross-Sensor Image Generation
+
+### Super-resolution
+
+A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+</table>
+
+[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
+
+### Cross-modal Generation
+
+Generate optical imagery of the same area from SAR or near-infrared observations.
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="Marina, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="Marina, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="Marina, ground truth"></td></tr>
+    <tr><th colspan="3" align="center">River valley: NIR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="River valley, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="River valley, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="River valley, ground truth"></td></tr>
+</table>
+
+<details>
+<summary>More examples and full comparison figures</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><th colspan="3" align="center">Village roads: SAR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="Village roads, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="Village roads, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="Village roads, ground truth"></td></tr>
+    <tr><th colspan="3" align="center">Farmland: NIR → Optical</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="Farmland, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="Farmland, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="Farmland, ground truth"></td></tr>
+</table>
+
+[Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png)
+
+</details>
+
+[View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) &nbsp;&nbsp; [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
 
 ## Multi-condition Generation
 
@@ -181,40 +214,13 @@ Control the placement and pose of a reference object. Its appearance adapts to t
 
 [Compare before and after](https://aicyberteam.github.io/Ringmo-World/#insertion) &nbsp;&nbsp; [Run optical Object Insertion](docs/quickstart.md#object-insertion)
 
-### Cross-modal Generation
-
-Generate optical imagery of the same area from SAR or near-infrared observations.
-
-<table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="Marina, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="Marina, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="Marina, ground truth"></td></tr>
-    <tr><th colspan="3" align="center">River valley: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="River valley, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="River valley, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="River valley, ground truth"></td></tr>
-</table>
-
-<details>
-<summary>More examples and full comparison figures</summary>
-
-<table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><th colspan="3" align="center">Village roads: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="Village roads, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="Village roads, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="Village roads, ground truth"></td></tr>
-    <tr><th colspan="3" align="center">Farmland: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="Farmland, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="Farmland, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="Farmland, ground truth"></td></tr>
-</table>
-
-[Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png)
-
-</details>
-
-[View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) &nbsp;&nbsp; [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
-
 <a id="sar-conditions"></a>
 
-### SAR Angle & Polarization
+<a id="sar-angle--polarization"></a>
 
-SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category and angle conditions, with polarization conditions provided in FAIR-SAR-MR/LR.
+### SAR Viewing Angle
+
+SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) using category and angle conditions.
 
 **Azimuth**
 
@@ -224,7 +230,9 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
     <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, Generated"></td></tr>
 </table>
 
-**Full polarization of the JAC Junling**
+### SAR Polarization
+
+FAIR-SAR-MR/LR provides polarization conditions.
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
@@ -233,7 +241,7 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 </table>
 
 
-[View SAR examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) &nbsp;&nbsp; [Method and dataset](docs/fair-sar-2m.md)
+[SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth) &nbsp;&nbsp; [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) &nbsp;&nbsp; [Method and dataset](docs/fair-sar-2m.md)
 
 ## Downstream Applications
 

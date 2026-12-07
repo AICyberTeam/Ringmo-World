@@ -14,9 +14,9 @@ Keep each checkpoint with its training configuration and base-model revision. [C
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Complete FLUX pipeline; matching seasonal adapters, run configuration, optional GLoR weights, and a geolocated reference image |
+| Cross-Sensor Image Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
+| Cross-Sensor Image Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
 | Multi-condition Generation | [Object Insertion](#object-insertion) | Optical insertion LoRA adapter and trained condition-type embedding |
-| Multi-condition Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
-| Multi-condition Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
 | Multi-condition Generation | [SAR Angle & Polarization](#sar-angle--polarization) | Method description, dataset link, and visual examples |
 
 <a id="terraworld"></a>
@@ -131,6 +131,35 @@ The [seasonal training implementation](../modules/terraworld/translation/omini/t
 
 Image and metadata filenames follow the index's path patterns. Training recipes with metadata conditioning also require source and target acquisition dates and coordinates, plus an inference implementation for those trained branches.
 
+## Cross-Sensor Image Generation
+
+### Super-resolution
+
+| Resource | Local configuration |
+| --- | --- |
+| Shared base pipeline | `FLUX_MODEL_DIR` |
+| Super-resolution Transformer | `SR_TRANSFORMER_DIR` |
+| Trained task checkpoint | `CKPT` containing `default.safetensors` and `glor_control.pt` |
+| Paired AID data | `AID_DATA_ROOT` |
+| Upsampling scale | `SCALE` matched to the checkpoint and configuration |
+
+The [AID data preparation guide](../modules/terraworld/super_resolution/docs/FluxSR-FTD_AID_README.md) specifies the paired image layout and metadata.
+
+[Run Super-resolution](quickstart.md#super-resolution).
+
+### Cross-modal Generation
+
+| Direction | Transformer | Paired input data |
+| --- | --- | --- |
+| SAR → Optical | `SAR_TRANSFORMER_DIR` | `SAR_DATA_ROOT` |
+| NIR → Optical | Transformer in `FLUX_MODEL_DIR` | `NIR_DATA_ROOT` |
+
+For each direction, set `CKPT` to its trained directory containing `text.safetensors`, `main.safetensors`, `condition.safetensors`, and `glor_control.pt`. Match the task Transformer and dataset to the corresponding training configuration.
+
+Source references: [SAR configuration](../modules/terraworld/translation/train/config/sar_to_optical_glor_control.yaml), [NIR configuration](../modules/terraworld/translation/train/config/nir_to_optical_glor_control.yaml).
+
+[Run Cross-modal Generation](quickstart.md#cross-modal-generation).
+
 ## Multi-condition Generation
 
 <a id="pda"></a>
@@ -179,33 +208,6 @@ Match the crop, background, and mask filenames to `output_name` in the CSV. Prep
 
 Source references: [PDA++ implementation](../modules/pda_plus/README.md), [planning inputs](../modules/pda_plus/Plan/README.md), [generation and training](../modules/pda_plus/generation/README.md), [model loader](../modules/pda_plus/generation/src/flux2/util.py), [input loader](../modules/pda_plus/generation/scripts/gen_infer/inference_insertion_mata_latent.py).
 
-### Cross-modal Generation
-
-| Direction | Transformer | Paired input data |
-| --- | --- | --- |
-| SAR → Optical | `SAR_TRANSFORMER_DIR` | `SAR_DATA_ROOT` |
-| NIR → Optical | Transformer in `FLUX_MODEL_DIR` | `NIR_DATA_ROOT` |
-
-For each direction, set `CKPT` to its trained directory containing `text.safetensors`, `main.safetensors`, `condition.safetensors`, and `glor_control.pt`. Match the task Transformer and dataset to the corresponding training configuration.
-
-Source references: [SAR configuration](../modules/terraworld/translation/train/config/sar_to_optical_glor_control.yaml), [NIR configuration](../modules/terraworld/translation/train/config/nir_to_optical_glor_control.yaml).
-
-[Run Cross-modal Generation](quickstart.md#cross-modal-generation).
-
-### Super-resolution
-
-| Resource | Local configuration |
-| --- | --- |
-| Shared base pipeline | `FLUX_MODEL_DIR` |
-| Super-resolution Transformer | `SR_TRANSFORMER_DIR` |
-| Trained task checkpoint | `CKPT` containing `default.safetensors` and `glor_control.pt` |
-| Paired AID data | `AID_DATA_ROOT` |
-| Upsampling scale | `SCALE` matched to the checkpoint and configuration |
-
-The [AID data preparation guide](../modules/terraworld/super_resolution/docs/FluxSR-FTD_AID_README.md) specifies the paired image layout and metadata.
-
-[Run Super-resolution](quickstart.md#super-resolution).
-
 ### SAR Angle & Polarization
 
-See [FAIR-SAR-2M](fair-sar-2m.md) for the SPhy-DiT method, generation conditions, and dataset. This entry provides research documentation and [visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions). SPhy-DiT source code and trained weights are not distributed in this repository.
+See [FAIR-SAR-2M](fair-sar-2m.md) for the SPhy-DiT method, generation conditions, and dataset. This entry provides research documentation and examples for [viewing angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth) and [polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization). SPhy-DiT source code and trained weights are not distributed in this repository.

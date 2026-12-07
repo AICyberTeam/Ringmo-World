@@ -257,7 +257,7 @@ function setLanguage(next) {
   renderPapers(); renderCrossmodal(); updateVideos();
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
-  all('#sar-conditions img').forEach(image => {
+  all('.sar-examples img').forEach(image => {
     image.alt = describe(image.dataset.condition, t('ui.' + image.dataset.role));
     const button = image.closest('button');
     button.title = describe(t('ui.enlarge'), image.alt);

@@ -18,12 +18,12 @@ The overview video introduces the project. The framework diagram connects sparse
 
 | Section | Task views |
 | --- | --- |
-| Spatial Completion | Cloud-cover examples |
-| Image Reconstruction and Super-resolution | 0.75 m Jilin-1 reconstruction, 10 m PASTIS-R reconstruction, single-image ×2 and ×4 super-resolution |
+| Spatial Completion | Cloud cover, 10 m PASTIS-R reconstruction, 0.75 m Jilin-1 reconstruction |
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
-| Multi-condition Generation | Object Insertion (Optical, SAR), Cross-modal Generation, SAR Angle & Polarization |
+| Cross-Sensor Image Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
+| Multi-condition Generation | Object Insertion, Layout-guided Generation, SAR Viewing Angle, SAR Polarization |
 
-Each task group opens at its first tab. Object Insertion has Optical, SAR and Layout-guided sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
+Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
 The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
@@ -97,11 +97,13 @@ These counts give 1,200,000 condition combinations. The production estimate in t
 
 The four optical pairs in `static/images/cases/object-insertion-optical/` are the original 512 × 512 WebP uploads. In order, they show a new baseball diamond beside a tennis court, an aircraft at a terminal, an aircraft on an apron, and a second baseball diamond in a park.
 
-The DIOR layout-guided gallery displays the supplied target layouts, corresponding generated images and observed references for scenes 06352, 10195, 06505 and 08983. The first two images in each triplet are 512 × 512 pixels and the reference is 800 × 800.
-
 The four SAR ship-insertion pairs come from `SAR舰船插入前后原图.zip`. Each PNG is 512 × 512 pixels. Their archive paths and checksums are listed in the [SAR insertion source record](../static/images/cases/object-insertion-sar/README.md).
 
 The asset archive also contains three cropped optical pairs, single-example PNGs and a scene-generation GIF. The GIF illustrates appearance harmonization of an inserted aircraft.
+
+### Layout-guided Generation
+
+The DIOR layout-guided gallery displays the supplied target layouts, corresponding generated images and observed references for scenes 06352, 10195, 06505 and 08983. The first two images in each triplet are 512 × 512 pixels and the reference is 800 × 800.
 
 ### Cross-modal Generation
 
@@ -125,11 +127,11 @@ Repository copies are in `modules/terraworld/docs/figures/`. The archived crop c
 
 The current gallery uses supplied measured/generated pairs for two targets at four azimuths and one four-channel polarization example. The [SAR image inventory](../static/images/cases/sar-conditions/README.md) distinguishes these images from the archived manuscript examples.
 
-### Image Reconstruction and Super-resolution
+### Image reconstruction in Spatial Completion
 
-The first two tabs reproduce matched panels from Figure 8 of the RingMo-Embedding manuscript: Jilin-1 at 0.75 m (b, row 1) and PASTIS-R at 10 m (a, row 2). The 10 m representation encodes historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations. Both reconstruction settings use visible RGB pixels from the target image. The sliders compare RGB-only and representation-guided results. The masked-region PSNR values are test-set results from Tables IV and III.
+The 0.75 m and 10 m reconstruction tabs reproduce matched panels from Figure 8 of the RingMo-Embedding manuscript: Jilin-1 at 0.75 m (b, row 1) and PASTIS-R at 10 m (a, row 2). The 10 m representation encodes historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations. Both reconstruction settings use visible RGB pixels from the target image. The sliders compare RGB-only and representation-guided results. The masked-region PSNR values are test-set results from Tables IV and III.
 
-The single-image tab uses the AID ×2 and ×4 examples. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
+The Super-resolution tab under Cross-Sensor Image Generation uses the AID ×2 and ×4 examples. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
 
 ## Downstream results
 

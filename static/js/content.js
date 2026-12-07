@@ -42,6 +42,10 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Recover missing regions from partial observations.",
       "zh": "从局部观测中恢复缺失区域的影像。"
+    },
+    "cloudTab": {
+      "en": "Cloud cover",
+      "zh": "云层遮挡"
     }
   },
   "temporal": {
@@ -56,8 +60,8 @@ window.RINGMO_CONTENT = {
       "zh": "多条件生成"
     },
     "body": {
-      "en": "Generate observations for a specified resolution, modality, or object placement.",
-      "zh": "按分辨率、模态或目标插入需求生成影像。"
+      "en": "Generate imagery for specified objects, layouts, SAR viewing angles or polarizations.",
+      "zh": "按指定目标、布局、SAR 观测角度或极化方式生成影像。"
     },
     "caption": {
       "en": "Object Insertion",
@@ -194,7 +198,7 @@ window.RINGMO_CONTENT = {
       "zh": "棒球场插入后的公园"
     },
     "layoutInsertion": {
-      "en": "Layout-guided",
+      "en": "Layout-guided Generation",
       "zh": "按布局生成"
     }
   },
@@ -467,8 +471,8 @@ window.RINGMO_CONTENT = {
       "zh": "时序插帧、未来预测、跨季节生成"
     },
     "synthesis": {
-      "en": "Object insertion, cross-modal generation, and SAR angle and polarization",
-      "zh": "目标插入、跨模态生成及 SAR 角度与极化"
+      "en": "Object insertion, layout-guided generation, SAR viewing angle and SAR polarization",
+      "zh": "目标插入、按布局生成、SAR 角度与 SAR 极化"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -810,10 +814,6 @@ window.RINGMO_CONTENT = {
     }
   },
   "sar": {
-    "title": {
-      "en": "SAR Angle & Polarization",
-      "zh": "SAR 角度与极化"
-    },
     "azimuth": {
       "en": "Azimuth",
       "zh": "方位角"
@@ -821,17 +821,17 @@ window.RINGMO_CONTENT = {
     "polarization": {
       "en": "Full polarization",
       "zh": "全极化"
+    },
+    "angleTab": {
+      "en": "SAR Viewing Angle",
+      "zh": "SAR 角度"
+    },
+    "polarizationTab": {
+      "en": "SAR Polarization",
+      "zh": "SAR 极化"
     }
   },
   "imageReconstruction": {
-    "title": {
-      "en": "Image Reconstruction and Super-resolution",
-      "zh": "影像重建与超分辨率"
-    },
-    "examples": {
-      "en": "Reconstruction experiments",
-      "zh": "重建实验"
-    },
     "history": {
       "en": "Historical optical and SAR observations",
       "zh": "历史光学与 SAR 观测"
@@ -887,10 +887,12 @@ window.RINGMO_CONTENT = {
     "pastisBody": {
       "en": "The same representation guides reconstruction of missing field boundaries using the visible pixels in a 10 m PASTIS-R image.",
       "zh": "结合这份表征与 PASTIS-R 十米影像中的可见像素，重建缺失的田块边界。"
-    },
-    "scaleTab": {
-      "en": "Single-image ×2 / ×4",
-      "zh": "单幅超分 ×2 / ×4"
+    }
+  },
+  "crossSensor": {
+    "title": {
+      "en": "Cross-Sensor Image Generation",
+      "zh": "跨传感器影像生成"
     }
   }
 };

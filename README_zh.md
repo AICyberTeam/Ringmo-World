@@ -20,12 +20,12 @@ flowchart TD
     observations["稀疏遥感观测"] --> model["RingMo-World"]
     requirements["生成需求"] --> model
     model --> spatial["空间补全"]
-    model --> imaging["影像重建与超分辨率"]
     model --> temporal["时序建模"]
+    model --> sensor["跨传感器影像生成"]
     model --> conditional["多条件生成"]
     spatial --> data["遥感数据按需生成"]
-    imaging --> data
     temporal --> data
+    sensor --> data
     conditional --> data
     data --> analysis["遥感解译"]
     data --> reconstruction["三维重建"]
@@ -33,10 +33,10 @@ flowchart TD
 
 | 能力分类 | 具体任务 |
 | --- | --- |
-| 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
-| 影像重建与超分辨率 | [0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[超分辨率](docs/quickstart.md#super-resolution) |
+| 空间补全 | [云层遮挡](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-cloud)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[跨模态生成](docs/quickstart.md#cross-modal-generation)、[SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
+| 跨传感器影像生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
+| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth)、[SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) |
 
 <a id="影像补全"></a>
 
@@ -51,7 +51,9 @@ flowchart TD
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) &nbsp;&nbsp; [运行空间补全](docs/quickstart.md#spatial-completion)
 
-## 影像重建与超分辨率
+<a id="影像重建与超分辨率"></a>
+
+### 影像重建
 
 模型将 Sentinel-2、Landsat 的历史光学影像和 Sentinel-1 的历史 SAR 观测编码为统一的 10 米地表时空表征。结合目标影像的可见像素，这份表征可用于重建 0.75 米和 10 米影像的缺失区域。
 
@@ -59,20 +61,6 @@ flowchart TD
 | --- | ---: | ---: |
 | [吉林一号（0.75 米）](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) | 15.86 dB | 22.37 dB |
 | [PASTIS-R（10 米）](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m) | 20.43 dB | 27.90 dB |
-
-### 超分辨率
-
-将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。
-
-<table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-</table>
-
-[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
 
 ## 时序建模
 
@@ -121,6 +109,51 @@ flowchart TD
 </table>
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)
+
+## 跨传感器影像生成
+
+### 超分辨率
+
+将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+</table>
+
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
+
+### 跨模态生成
+
+以 SAR 或近红外观测为条件，生成同一区域的可见光影像。
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="游艇码头，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="游艇码头，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="游艇码头，实测影像"></td></tr>
+    <tr><th colspan="3" align="center">河谷，近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="河谷，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="河谷，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="河谷，实测影像"></td></tr>
+</table>
+
+<details>
+<summary>更多案例与完整对比图</summary>
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th colspan="3" align="center">村镇道路，SAR → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="村镇道路，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="村镇道路，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="村镇道路，实测影像"></td></tr>
+    <tr><th colspan="3" align="center">农田，近红外 → 光学</th></tr>
+    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="农田，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="农田，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="农田，实测影像"></td></tr>
+</table>
+
+[SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
+
+</details>
+
+[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) &nbsp;&nbsp; [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
 ## 多条件生成
 
@@ -182,40 +215,13 @@ flowchart TD
 
 [拖动查看插入前后](https://aicyberteam.github.io/Ringmo-World/?lang=zh#insertion) &nbsp;&nbsp; [运行光学目标插入](docs/quickstart.md#object-insertion)
 
-### 跨模态生成
-
-以 SAR 或近红外观测为条件，生成同一区域的可见光影像。
-
-<table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="游艇码头，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="游艇码头，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="游艇码头，实测影像"></td></tr>
-    <tr><th colspan="3" align="center">河谷，近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="河谷，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="河谷，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="河谷，实测影像"></td></tr>
-</table>
-
-<details>
-<summary>更多案例与完整对比图</summary>
-
-<table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><th colspan="3" align="center">村镇道路，SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="村镇道路，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="村镇道路，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="村镇道路，实测影像"></td></tr>
-    <tr><th colspan="3" align="center">农田，近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="农田，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="农田，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="农田，实测影像"></td></tr>
-</table>
-
-[SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
-
-</details>
-
-[查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) &nbsp;&nbsp; [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
-
 <a id="sar-conditions"></a>
 
-### SAR 角度与极化
+<a id="sar-角度与极化"></a>
 
-SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)；FAIR-SAR-MR/LR 还提供极化条件。
+### SAR 角度
+
+SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)。
 
 **方位角**
 
@@ -225,7 +231,9 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
     <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, 生成"></td></tr>
 </table>
 
-**江淮骏铃全极化**
+### SAR 极化
+
+FAIR-SAR-MR/LR 提供极化条件。
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
@@ -234,7 +242,7 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 </table>
 
 
-[查看 SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
+[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth) &nbsp;&nbsp; [SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
 
 ## 下游应用
 
