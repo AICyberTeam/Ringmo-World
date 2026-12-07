@@ -31,10 +31,6 @@ window.RINGMO_CONTENT = {
     }
   },
   "spatial": {
-    "cloudNote": {
-      "en": "Clouds are illustrative. Completion results come from the original masked scenes.",
-      "zh": "云层为示意，补全结果来自同一场景的遮挡实验。"
-    },
     "title": {
       "en": "Spatial Completion",
       "zh": "空间补全"

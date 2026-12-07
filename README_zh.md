@@ -43,8 +43,6 @@ flowchart TD
 
 ## 空间补全
 
-云层为示意，补全结果来自同一场景的遮挡实验。
-
 <table width="800" align="center">
     <tr><th align="center">云层示意</th><th align="center">补全结果</th><th align="center">实测影像</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="田径场的云层遮挡示意"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="原掩膜实验的补全结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="田径场的实测影像"></td></tr>

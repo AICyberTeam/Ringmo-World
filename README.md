@@ -42,8 +42,6 @@ flowchart TD
 
 ## Spatial Completion
 
-Clouds are illustrative. Completion results come from the original masked scenes.
-
 <table width="800" align="center">
     <tr><th align="center">Cloud illustration</th><th align="center">Completion result</th><th align="center">Observed image</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="Cloud illustration over a running track"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Result of the original mask-based completion"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Cloud-free running track reference"></td></tr>
