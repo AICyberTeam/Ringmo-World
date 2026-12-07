@@ -25,6 +25,7 @@ function renderPapers() {
     const article = el('article', 'paper-item');
     article.id = paper.id;
     const heading = el('h3');
+    heading.lang = 'en';
     if (paper.url) {
       const link = el('a', 'paper-name-link', paper.title);
       link.href = paper.url;
@@ -35,7 +36,9 @@ function renderPapers() {
       heading.textContent = paper.title;
     }
     const publication = el('div', 'paper-publication');
-    publication.append(el('p', 'paper-status', textFor(paper.status)));
+    const status = el('p', 'paper-status', textFor(paper.status));
+    status.lang = 'en';
+    publication.append(status);
     if (paper.resourceUrl) {
       const link = el('a', 'paper-resource', textFor(paper.resourceLabel));
       link.href = paper.resourceUrl;

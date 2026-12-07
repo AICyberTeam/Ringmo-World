@@ -250,12 +250,12 @@ cd Ringmo-World
 
 ## 论文与引用
 
-- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world)。IEEE Transactions on Geoscience and Remote Sensing（已接收），引用信息待发表后更新。
-- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld)。IEEE Geoscience and Remote Sensing Magazine（已接收），引用信息待发表后更新。
-- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html)。第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页。 [代码与扩展版本](modules/pda_plus/README.md)
-- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863)。arXiv:2611.32863（2026），预印本。
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding)。研究手稿。
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。arXiv。
+- [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
+- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
+- [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [代码与扩展版本](modules/pda_plus/README.md)
+- [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
+- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m). arXiv.
 
 [BibTeX](docs/citations.md)
 

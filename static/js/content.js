@@ -275,30 +275,21 @@ window.RINGMO_CONTENT = {
         "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
         "url": null,
         "name": "RingMo-World",
-        "status": {
-          "en": "IEEE Transactions on Geoscience and Remote Sensing (accepted)",
-          "zh": "IEEE Transactions on Geoscience and Remote Sensing（已接收）"
-        }
+        "status": "IEEE Transactions on Geoscience and Remote Sensing (accepted)"
       },
       {
         "id": "paper-1",
         "title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
         "url": null,
         "name": "TerraWorld",
-        "status": {
-          "en": "IEEE Geoscience and Remote Sensing Magazine (accepted)",
-          "zh": "IEEE Geoscience and Remote Sensing Magazine（已接收）"
-        }
+        "status": "IEEE Geoscience and Remote Sensing Magazine (accepted)"
       },
       {
         "id": "paper-3",
         "title": "Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery",
         "url": "https://proceedings.mlr.press/v306/hou26a.html",
         "name": "PDA",
-        "status": {
-          "en": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086",
-          "zh": "第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页"
-        },
+        "status": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086",
         "resourceUrl": "https://github.com/AICyberTeam/Ringmo-World/tree/main/modules/pda_plus",
         "resourceLabel": {
           "en": "Code and extended version",
@@ -309,10 +300,7 @@ window.RINGMO_CONTENT = {
         "id": "paper-4",
         "name": "CityRecast",
         "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
-        "status": {
-          "en": "arXiv:2611.32863 (2026), preprint",
-          "zh": "arXiv:2611.32863（2026），预印本"
-        },
+        "status": "arXiv:2611.32863 (2026), preprint",
         "url": "https://arxiv.org/abs/2611.32863"
       },
       {
@@ -320,10 +308,7 @@ window.RINGMO_CONTENT = {
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
         "url": null,
-        "status": {
-          "en": "Research manuscript",
-          "zh": "研究手稿"
-        }
+        "status": "Research manuscript"
       },
       {
         "id": "paper-fair-sar-2m",
@@ -335,10 +320,7 @@ window.RINGMO_CONTENT = {
           "en": "Dataset",
           "zh": "数据集"
         },
-        "status": {
-          "en": "arXiv",
-          "zh": "arXiv"
-        }
+        "status": "arXiv"
       }
     ]
   },
