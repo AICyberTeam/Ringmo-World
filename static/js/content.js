@@ -13,7 +13,7 @@ window.RINGMO_CONTENT = {
     },
     "title": {
       "en": "RingMo-World:",
-      "zh": "时空世界模型RingMo-World："
+      "zh": "时空世界模型RingMo-World"
     },
     "laboratory": {
       "en": "",
@@ -709,7 +709,7 @@ window.RINGMO_CONTENT = {
       },
       "body": {
         "en": "mIoU is 14.9% higher than the best baseline.",
-        "zh": "mIoU 比最优基线高 14.9%。"
+        "zh": "mIoU 相较最优基线提升 14.9%。"
       },
       "source": {
         "en": "Evaluation details",

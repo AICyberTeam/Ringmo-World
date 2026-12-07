@@ -1,4 +1,4 @@
-# 时空世界模型RingMo-World：
+# 时空世界模型RingMo-World
 
 **虚实共生，开启遥感数据生产新模式**
 
@@ -13,13 +13,13 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 ## 整体框架
 
-RingMo-World 以稀疏遥感观测、统一地表时空表征和生成需求为三项并行输入，按需生成影像。
+RingMo-World 以稀疏遥感观测、生成需求和统一地表时空表征为三项并行输入，按需生成影像。
 
 ```mermaid
 flowchart TD
     observations["稀疏遥感观测"] --> model["RingMo-World"]
-    representation["统一地表时空表征"] --> model
     requirements["生成需求"] --> model
+    representation["统一地表时空表征"] --> model
     model --> spatial["空间补全"]
     model --> temporal["时序建模"]
     model --> sensor["传感器解耦生成"]
@@ -250,7 +250,7 @@ FAIR-SAR-MR/LR 提供极化条件。
 | --- | --- | --- |
 | [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均准确率提升 **38.4%** | FAIR-SAR-2M（72 组设置） |
-| [腰果种植园分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 比最优基线高 **14.9%** | m-CashewPlant |
+| [腰果种植园分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">

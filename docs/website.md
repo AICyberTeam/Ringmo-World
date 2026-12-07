@@ -14,7 +14,7 @@ Open `http://localhost:8000`. The website serves static HTML, CSS and JavaScript
 
 ## Page structure
 
-The overview video introduces the project. The framework diagram shows three parallel inputs to RingMo-World: sparse Earth observations, a shared spatiotemporal land-surface representation, and generation requirements. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
+The overview video introduces the project. The framework diagram shows three parallel inputs to RingMo-World: sparse Earth observations, generation requirements, and a shared spatiotemporal land-surface representation. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
 
 | Section | Task views |
 | --- | --- |
