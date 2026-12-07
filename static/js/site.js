@@ -18,52 +18,6 @@ const el = (tag, className, text) => {
   if (text !== undefined) node.textContent = text;
   return node;
 };
-// Each segment joins two training conditions for the same evaluation setting.
-function renderPerformanceCharts() {
-  const scaleMin = 40, scaleMax = 100;
-  const position = score => ((score - scaleMin) * 100 / (scaleMax - scaleMin)) + '%';
-  for (const result of all('[data-performance-result]')) {
-    const table = result.querySelector('table');
-    const chart = result.querySelector('.gain-chart');
-    const caption = el('figcaption', '', table.caption.textContent);
-    const legend = el('div', 'gain-legend');
-    legend.append(el('span', 'baseline-key', t('applications.measuredOnly')),
-      el('span', 'augmented-key', t('applications.plusGenerated')));
-    const plot = el('div', 'gain-plot');
-    const header = el('div', 'gain-row gain-head');
-    const labels = Array.from(table.tHead.rows[0].cells).slice(0, -2);
-    header.append(el('span', '', labels.map(cell => cell.textContent).join(' / ')));
-    const axis = el('div', 'gain-axis');
-    for (const tick of [40, 60, 80, 100]) {
-      const mark = el('span', '', String(tick));
-      mark.style.left = position(tick);
-      axis.append(mark);
-    }
-    const gainHeading = el('span', 'gain-column-title', t('applications.gainColumn'));
-    gainHeading.append(' ', el('span', '', t('applications.gainUnit')));
-    header.append(axis, gainHeading);
-    plot.append(header);
-    for (const tr of table.tBodies[0].rows) {
-      if (tr.hasAttribute('data-aggregate')) continue;
-      const cells = Array.from(tr.cells, cell => cell.textContent.trim());
-      const [baseline, augmented] = cells.slice(-2);
-      const delta = Number(augmented) - Number(baseline);
-      const row = el('div', 'gain-row');
-      row.append(el('span', 'gain-setting', cells.slice(0, -2).join(' · ')));
-      const track = el('div', 'gain-track');
-      track.style.setProperty('--baseline', position(Number(baseline)));
-      track.style.setProperty('--augmented', position(Number(augmented)));
-      track.append(el('span', 'gain-segment'), el('span', 'baseline-value', baseline),
-        el('span', 'augmented-value', augmented));
-      row.append(track, el('strong', 'gain-delta', (delta > 0 ? '+' : '') + delta.toFixed(2)));
-      plot.append(row);
-    }
-    // Screen readers can read the same values with associated headers in the table.
-    plot.setAttribute('aria-hidden', 'true');
-    chart.replaceChildren(caption, legend, plot);
-    chart.hidden = false;
-  }
-}
 function renderPapers() {
   const parent = $('#paper-list');
   parent.replaceChildren();
@@ -297,7 +251,7 @@ function setLanguage(next) {
   });
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
-  renderPerformanceCharts(); renderPapers(); renderCrossmodal(); updateVideos();
+  renderPapers(); renderCrossmodal(); updateVideos();
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
   all('#sar-conditions img').forEach(image => {

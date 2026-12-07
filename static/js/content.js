@@ -636,14 +636,6 @@ window.RINGMO_CONTENT = {
       "en": "Satellite 3D reconstruction",
       "zh": "卫星影像三维重建"
     },
-    "detectionBody": {
-      "en": "All four detectors improved when PDA samples were added to the MAR20-11-FewShot training set. S2ANet gained the most, from 55.67% to 77.36%. On SSDD, mean ship detection mAP50 rose from 78.84% to 82.54%.",
-      "zh": "在 MAR20-11-FewShot 训练集中加入 PDA 样本后，四种检测器均有提升。S2ANet 的增幅最大，mAP50 从 55.67% 升至 77.36%。在 SSDD 上，舰船检测的平均 mAP50 从 78.84% 升至 82.54%。"
-    },
-    "classificationBody": {
-      "en": "Each class had five measured training images. Adding generated samples improved accuracy in all 72 settings. Each row shows the mean across 12 classifiers on measured test images.",
-      "zh": "每类用 5 张实测影像训练，加入生成样本后，72 组设置的准确率均有提升。图中每行是 12 种分类器在实测测试集上的平均结果。"
-    },
     "reconstructionBody": {
       "en": "CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.",
       "zh": "CityRecast 减少了低视角下建筑边缘的重影与条纹。与 Skyfall-GS 相比，DFC2019 和 IARPA 上的 FID-CLIP 分别降低了 25.3% 和 51.8%。"
@@ -729,24 +721,40 @@ window.RINGMO_CONTENT = {
       "zh": "拖动对比 Skyfall-GS 与 CityRecast 对同一建筑的重建结果"
     },
     "detectionGain": {
-      "en": "+17.07 points in mean mAP50",
-      "zh": "平均 mAP50 提升 17.07 个百分点"
+      "en": "Adding PDA samples raised mean mAP50 by 17.07 percentage points.",
+      "zh": "加入 PDA 生成样本后，平均 mAP50 提升 17.07 个百分点。"
     },
     "classificationGain": {
-      "en": "+23.72 points in mean accuracy",
-      "zh": "平均分类准确率提升 23.72 个百分点"
-    },
-    "gainColumn": {
-      "en": "Gain",
-      "zh": "提升"
-    },
-    "gainUnit": {
-      "en": "(pp)",
-      "zh": "（百分点）"
+      "en": "Adding generated samples raised mean accuracy by 23.72 percentage points across 72 settings.",
+      "zh": "加入生成样本后，72 组设置的平均准确率提升 23.72 个百分点。"
     },
     "resultsTable": {
-      "en": "Full results table",
-      "zh": "完整数据表"
+      "en": "Experiment data",
+      "zh": "实验数据"
+    },
+    "detectionFig": {
+      "en": "PDA, Fig. 5",
+      "zh": "PDA 图 5"
+    },
+    "classificationFig": {
+      "en": "FAIR-SAR-2M, Fig. 10 (MR subset)",
+      "zh": "FAIR-SAR-2M 图 10（MR 子集）"
+    },
+    "detectionPlot": {
+      "en": "Four detectors on MAR20-11-FewShot: mAP50 for measured-only training and five measured-to-generated sample ratios.",
+      "zh": "四种检测器在 MAR20-11-FewShot 上的 mAP50，从仅用实测影像到五种实测与生成样本配比。"
+    },
+    "classificationPlot": {
+      "en": "Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation.",
+      "zh": "FAIR-SAR-MR 子集上，12 种分类器在加入生成样本前后的准确率和 Kappa，左图为角度内插，右图为外推。"
+    },
+    "classificationOpen": {
+      "en": "Open full Figure 10 with all three subsets",
+      "zh": "查看图 10 原图，含三个子集"
+    },
+    "detectionOpen": {
+      "en": "Enlarge the original detection figure",
+      "zh": "放大检测实验原图"
     }
   },
   "framework": {

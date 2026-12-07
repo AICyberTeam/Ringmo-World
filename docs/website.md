@@ -130,7 +130,7 @@ The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding man
 
 ## Downstream results
 
-The detection and SAR classification charts connect the measured-only and augmented scores for each detector or evaluation setting. Values come from the expandable results tables. Differences are shown in percentage points. The CityRecast slider compares the same façade from Figure 1 of its paper.
+The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast slider compares the same façade from Figure 1 of its paper.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |
