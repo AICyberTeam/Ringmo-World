@@ -909,14 +909,6 @@ window.RINGMO_CONTENT = {
     "reconstruction": {
       "en": "Reconstruction",
       "zh": "重建结果"
-    },
-    "jilinBody": {
-      "en": "The shared representation and visible pixels in a 0.75 m Jilin-1 image guide reconstruction of the missing waterfront.",
-      "zh": "结合这份表征与吉林一号 0.75 米影像中的可见像素，重建缺失的港口岸线。"
-    },
-    "pastisBody": {
-      "en": "The same representation guides reconstruction of missing field boundaries using the visible pixels in a 10 m PASTIS-R image.",
-      "zh": "结合这份表征与 PASTIS-R 十米影像中的可见像素，重建缺失的田块边界。"
     }
   },
   "sensorDecoupled": {

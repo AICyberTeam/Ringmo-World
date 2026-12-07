@@ -61,9 +61,8 @@
   .paper-result figure { margin-top: 12px; }
   .paper-plot { aspect-ratio: auto; }
 }
-.observation-flow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; text-align: center; font-size: var(--body-size); }
+.observation-flow { margin: 0 auto 16px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; text-align: center; font-size: var(--body-size); }
 .observation-flow strong { font-weight: 600; }
-.observation-flow + .section-description { margin: 4px auto 18px; font-size: var(--label-size); }
 .embedding-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: auto; }
 .embedding-views .zoom-button { display: block; width: 100%; }
 .embedding-views img { width: 100%; height: auto; border-radius: 5px; }
