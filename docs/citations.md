@@ -43,7 +43,7 @@ PMLR 306:44067–44086, 2026.
 }
 ```
 
-[Code and extended version](../modules/pda_plus/README.md)
+[Extended version](https://arxiv.org/abs/2609.18329)
 
 ## CityRecast
 

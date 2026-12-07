@@ -142,7 +142,7 @@ The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), show
 
 ## Publications
 
-PDA links to the ICML proceedings. Its “Code and extended version” link opens the implementation README explaining the relationship with PDA++.
+PDA links to the ICML proceedings. Its “Extended version” link opens the PDA++ preprint on arXiv.
 
 ## Publishing and attribution
 

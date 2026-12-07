@@ -290,10 +290,10 @@ window.RINGMO_CONTENT = {
         "url": "https://proceedings.mlr.press/v306/hou26a.html",
         "name": "PDA",
         "status": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086",
-        "resourceUrl": "https://github.com/AICyberTeam/Ringmo-World/tree/main/modules/pda_plus",
+        "resourceUrl": "https://arxiv.org/abs/2609.18329",
         "resourceLabel": {
-          "en": "Code and extended version",
-          "zh": "代码与扩展版本"
+          "en": "Extended version",
+          "zh": "扩展版本"
         }
       },
       {
