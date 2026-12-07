@@ -132,7 +132,7 @@ The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding man
 
 ## Downstream results
 
-The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel shows its building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
+The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel compares matched views of the building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Both sliders open at a 50/50 split, labeled “Baseline” and “CityRecast”. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |

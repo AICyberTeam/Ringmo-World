@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-city-views">
-<script defer src="static/js/content.js?v=20261207-city-views"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-matched-views">
+<script defer src="static/js/content.js?v=20261207-matched-views"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -34,13 +34,13 @@
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
-<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Multi-satellite observations share one spatiotemporal representation of the land surface for classification and segmentation.</p><a class="framework-example-link" href="#completion-10m" data-i18n="framework.embeddingLink">View image completion examples</a></div>
+<div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Optical and SAR imagery from multiple satellites</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
-<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Built on unified generation across space, time and spectrum</p></div>
+<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Cross-sensor land-surface representations and joint spatiotemporal–spectral generation</p></div>
 <ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
@@ -292,12 +292,24 @@
 <tr><th scope="row">IARPA</th><td>27.91</td><td>68.90</td></tr>
 </tbody></table></div>
 <div class="reconstruction-views">
-<figure class="reconstruction-view" id="facade-reveal">
-<button type="button" class="zoom-button" data-zoom-target="facade-after" aria-label="Enlarge CityRecast rendering of the building façade"><img id="facade-after" src="static/images/cityrecast-facade.webp" data-alt="applications.cityAlt" alt="CityRecast rendering of the building façade" width="423" height="302" loading="lazy" decoding="async"></button>
-<figcaption data-i18n="applications.cityFigure">Building façade</figcaption></figure>
-<figure class="reconstruction-view" id="district-reveal">
-<button type="button" class="zoom-button" data-zoom-target="district-after" aria-label="Enlarge CityRecast rendering of the IARPA 002 residential district"><img id="district-after" src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" data-alt="applications.cityDistrictAlt" alt="CityRecast rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async"></button>
-<figcaption data-i18n="applications.districtFigure">IARPA 002 residential district</figcaption></figure>
+<figure class="reconstruction-view">
+<div class="comparison" id="facade-reveal">
+<img id="facade-after" src="static/images/cityrecast-facade.webp" class="comparison-output" width="423" height="302" loading="lazy" decoding="async" data-alt="applications.cityAlt" alt="CityRecast rendering of the building façade">
+<img id="facade-before" src="static/images/skyfall-gs-facade.webp" class="comparison-input" width="423" height="302" loading="lazy" decoding="async" data-alt="applications.baselineFacadeAlt" alt="Baseline rendering of the building façade">
+<span class="comparison-label label-left" data-i18n="applications.baselineLabel">Baseline</span><span class="comparison-label label-right">CityRecast</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.compareFacade" aria-label="Compare the building façade from the same viewpoint">
+</div>
+<figcaption><button type="button" class="case-zoom-link" data-zoom-target="facade-before" aria-label="Enlarge baseline rendering">⤢</button><span data-i18n="applications.cityFigure">Building façade</span><button type="button" class="case-zoom-link" data-zoom-target="facade-after" aria-label="Enlarge CityRecast rendering">⤢</button></figcaption>
+</figure>
+<figure class="reconstruction-view">
+<div class="comparison" id="district-reveal">
+<img id="district-after" src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" class="comparison-output" width="1024" height="588" loading="lazy" decoding="async" data-alt="applications.cityDistrictAlt" alt="CityRecast rendering of the IARPA 002 residential district">
+<img id="district-before" src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" class="comparison-input" width="1024" height="588" loading="lazy" decoding="async" data-alt="applications.baselineDistrictAlt" alt="Baseline rendering of the IARPA 002 residential district">
+<span class="comparison-label label-left" data-i18n="applications.baselineLabel">Baseline</span><span class="comparison-label label-right">CityRecast</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.compareDistrict" aria-label="Compare the IARPA 002 residential district from the same viewpoint">
+</div>
+<figcaption><button type="button" class="case-zoom-link" data-zoom-target="district-before" aria-label="Enlarge baseline rendering">⤢</button><span data-i18n="applications.districtFigure">IARPA 002 residential district</span><button type="button" class="case-zoom-link" data-zoom-target="district-after" aria-label="Enlarge CityRecast rendering">⤢</button></figcaption>
+</figure>
 </div>
 </article>
 </div></section>

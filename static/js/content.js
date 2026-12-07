@@ -763,6 +763,26 @@ window.RINGMO_CONTENT = {
     "cityDistrictAlt": {
       "en": "CityRecast rendering of the IARPA 002 residential district",
       "zh": "CityRecast 对 IARPA 002 住宅街区的重建结果"
+    },
+    "baselineLabel": {
+      "en": "Baseline",
+      "zh": "对比方法"
+    },
+    "baselineFacadeAlt": {
+      "en": "Baseline rendering of the building façade",
+      "zh": "对比方法重建的建筑立面"
+    },
+    "baselineDistrictAlt": {
+      "en": "Baseline rendering of the IARPA 002 residential district",
+      "zh": "对比方法重建的 IARPA 002 住宅街区"
+    },
+    "compareFacade": {
+      "en": "Compare the building façade from the same viewpoint",
+      "zh": "滑动对比同一视角下的建筑立面"
+    },
+    "compareDistrict": {
+      "en": "Compare the IARPA 002 residential district from the same viewpoint",
+      "zh": "滑动对比同一视角下的 IARPA 002 住宅街区"
     }
   },
   "framework": {
@@ -775,8 +795,8 @@ window.RINGMO_CONTENT = {
       "zh": "稀疏遥感观测"
     },
     "observationsBody": {
-      "en": "Multi-satellite observations share one spatiotemporal representation of the land surface for classification and segmentation.",
-      "zh": "将多星观测编码为统一的地表时空表征，供分类、分割直接使用。"
+      "en": "Optical and SAR imagery from multiple satellites",
+      "zh": "多星光学与 SAR 影像"
     },
     "requirements": {
       "en": "Generation requirements",
@@ -791,8 +811,8 @@ window.RINGMO_CONTENT = {
       "zh": "观测角度、极化方式"
     },
     "modelLabel": {
-      "en": "Built on unified generation across space, time and spectrum",
-      "zh": "以统一时空谱生成为核心"
+      "en": "Cross-sensor land-surface representations and joint spatiotemporal–spectral generation",
+      "zh": "跨传感器地表时空表征与时空谱联合生成"
     },
     "completion": {
       "en": "Spatial Completion",
@@ -841,10 +861,6 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
-    },
-    "embeddingLink": {
-      "en": "View image completion examples",
-      "zh": "查看影像补全示例"
     }
   },
   "seasonal": {

@@ -10,7 +10,7 @@
 .insertion-tabs { margin: 0 auto 18px; border: 0; padding: 3px; gap: 4px; background: #f1f3f6; border-radius: 7px; }
 .insertion-tabs a { padding: 5px 20px; border: 0; border-radius: 4px; font-size: 16px; }
 .insertion-tabs a[aria-selected=true] { color: #fff; background: #363c44; }
-.insertion-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.insertion-caption, .reconstruction-view figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .insertion-comparison input[type=range] { touch-action: pan-y; }
 .generation-scale { margin: 44px auto 0; max-width: var(--figure-width); }
 .generation-scale > h3 { margin: 0 auto 8px; text-align: center; font-size: var(--card-size); }
@@ -58,7 +58,6 @@
   .paper-result figure { margin-top: 12px; }
   .paper-plot { aspect-ratio: auto; }
 }
-.framework-example-link { display: inline-block; margin-top: 5px; font-size: var(--label-size); text-underline-offset: 3px; text-decoration: underline; }
 .embedding-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: auto; }
 .embedding-views .zoom-button { display: block; width: 100%; }
 .embedding-views img { width: 100%; height: auto; border-radius: 5px; }
@@ -67,7 +66,9 @@
 .embedding-metric, .reconstruction-view figcaption { color: var(--muted); line-height: 1.5; }
 .embedding-metric { margin-top: 16px; }
 .reconstruction-views { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.74fr); align-items: start; gap: 18px; width: 100%; }
-.reconstruction-view img { display: block; width: 100%; height: auto; }
+#facade-reveal { aspect-ratio: 423 / 302; }
+#district-reveal { aspect-ratio: 1024 / 588; }
+.reconstruction-view input[type=range] { touch-action: pan-y; }
 .affiliation p:empty { display: none; }
 .reconstruction-view { min-width: 0; margin: 0; }
 .framework-tasks { gap: 8px 28px; }
