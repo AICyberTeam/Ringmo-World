@@ -58,8 +58,6 @@
   .paper-result figure { margin-top: 12px; }
   .paper-plot { aspect-ratio: auto; }
 }
-.reconstruction-context { max-width: 760px; margin: 0 auto 12px; color: var(--muted); text-align: center; font-size: var(--label-size); }
-.reconstruction-context a { text-decoration: underline; text-underline-offset: 3px; }
 .observation-flow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; text-align: center; font-size: var(--body-size); }
 .observation-flow strong { font-weight: 600; }
 .observation-flow + .section-description { margin: 4px auto 18px; font-size: var(--label-size); }

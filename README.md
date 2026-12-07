@@ -12,7 +12,7 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 ## Framework
 
-RingMo-World encodes optical and SAR observations from multiple satellites into a shared spatiotemporal representation of the land surface. RingMo-World combines this representation with the requested time, resolution, modality, objects and scene to generate imagery on demand.
+RingMo-World encodes sparse Earth observations into a shared spatiotemporal representation of the land surface. The model combines this representation with the requested time, resolution, modality, objects and scene to generate imagery on demand.
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
-    model --> sensor["Cross-Sensor Image Generation"]
+    model --> sensor["Sensor-Agnostic Image Generation"]
     model --> conditional["Multi-condition Generation"]
     spatial --> data["Remote sensing data on demand"]
     temporal --> data
@@ -35,7 +35,7 @@ flowchart TD
 | --- | --- |
 | Spatial Completion | [Cloud cover](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Cross-Sensor Image Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
+| Sensor-Agnostic Image Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
 | Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 <a id="image-completion"></a>
@@ -110,13 +110,11 @@ The examples show summer vegetation and winter snow cover generated from observa
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
 
-## Cross-Sensor Image Generation
+<a id="cross-sensor-image-generation"></a>
+
+## Sensor-Agnostic Image Generation
 
 ### Super-resolution
-
-[Reconstruction at 0.75 m](#image-reconstruction) combines a 10 m representation of historical optical and SAR observations with visible pixels in the target image to fill gaps.
-
-A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.
 
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>

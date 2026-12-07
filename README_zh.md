@@ -13,7 +13,7 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 ## 整体框架
 
-RingMo-World 将多星光学与 SAR 观测编码为统一的地表时空表征，结合指定的时相、分辨率、模态、目标与场景，按需生成影像。
+RingMo-World 将稀疏遥感观测编码为统一的地表时空表征，结合指定的时相、分辨率、模态、目标与场景，按需生成影像。
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
     requirements["生成需求"] --> model
     model --> spatial["空间补全"]
     model --> temporal["时序建模"]
-    model --> sensor["跨传感器影像生成"]
+    model --> sensor["传感器无关影像生成"]
     model --> conditional["多条件生成"]
     spatial --> data["遥感数据按需生成"]
     temporal --> data
@@ -36,7 +36,7 @@ flowchart TD
 | --- | --- |
 | 空间补全 | [云层遮挡](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-cloud)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 跨传感器影像生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
+| 传感器无关影像生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
 | 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth)、[SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) |
 
 <a id="影像补全"></a>
@@ -111,13 +111,11 @@ flowchart TD
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)
 
-## 跨传感器影像生成
+<a id="跨传感器影像生成"></a>
+
+## 传感器无关影像生成
 
 ### 超分辨率
-
-[0.75 米影像重建](#影像重建)结合历史光学与 SAR 观测的 10 米表征和目标影像的可见像素，补全遮挡区域。
-
-将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。
 
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>

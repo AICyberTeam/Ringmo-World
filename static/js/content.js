@@ -724,10 +724,6 @@ window.RINGMO_CONTENT = {
       "en": "Sparse Earth observations",
       "zh": "稀疏遥感观测"
     },
-    "observationsBody": {
-      "en": "Optical and SAR imagery from multiple satellites",
-      "zh": "多星光学与 SAR 影像"
-    },
     "requirements": {
       "en": "Generation requirements",
       "zh": "生成需求"
@@ -815,10 +811,6 @@ window.RINGMO_CONTENT = {
     "title": {
       "en": "Super-resolution",
       "zh": "超分辨率"
-    },
-    "body": {
-      "en": "The examples below show ×2 and ×4 super-resolution from a single optical image.",
-      "zh": "下图展示单幅光学影像的 ×2 和 ×4 超分辨率结果。"
     }
   },
   "sar": {
@@ -897,18 +889,10 @@ window.RINGMO_CONTENT = {
       "zh": "结合这份表征与 PASTIS-R 十米影像中的可见像素，重建缺失的田块边界。"
     }
   },
-  "crossSensor": {
+  "sensorAgnostic": {
     "title": {
-      "en": "Cross-Sensor Image Generation",
-      "zh": "跨传感器影像生成"
-    },
-    "historyLink": {
-      "en": "Reconstruction at 0.75 m",
-      "zh": "0.75 米影像重建"
-    },
-    "historyBody": {
-      "en": "combines a 10 m representation of historical optical and SAR observations with visible pixels in the target image to fill gaps.",
-      "zh": "结合历史光学与 SAR 观测的 10 米表征和目标影像的可见像素，补全遮挡区域。"
+      "en": "Sensor-Agnostic Image Generation",
+      "zh": "传感器无关影像生成"
     }
   }
 };

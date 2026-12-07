@@ -6,7 +6,7 @@ Run RingMo-World tasks with the environments and commands below. Each inference 
 | --- | --- |
 | [Spatial Completion](#spatial-completion) | Spatial Completion |
 | [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation), [Future Prediction](#future-prediction), [Cross-season Generation](#cross-season-generation) |
-| [Cross-Sensor Image Generation](#cross-sensor-image-generation) | [Super-resolution](#super-resolution), [Cross-modal Generation](#cross-modal-generation) |
+| [Sensor-Agnostic Image Generation](#sensor-agnostic-image-generation) | [Super-resolution](#super-resolution), [Cross-modal Generation](#cross-modal-generation) |
 | [Multi-condition Generation](#multi-condition-generation) | [Object Insertion](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 ## Get the code
@@ -230,7 +230,9 @@ Season names are `spring`, `summer`, `autumn`, and `winter`. The saved configura
 
 See [Models and data](models.md#cross-season-generation) for checkpoint contents. The [training code](../modules/terraworld/translation/omini/train_flux/train_ssl4eo_season.py) and [paired-season data loader](../modules/terraworld/translation/omini/train_flux/ssl4eo_season_data.py) train on registered source and target observations.
 
-## Cross-Sensor Image Generation
+<a id="cross-sensor-image-generation"></a>
+
+## Sensor-Agnostic Image Generation
 
 ### Super-resolution
 

@@ -14,13 +14,13 @@ Open `http://localhost:8000`. The website serves static HTML, CSS and JavaScript
 
 ## Page structure
 
-The overview video introduces the project. The framework shows how sparse optical and SAR observations from multiple satellites are encoded into a shared land-surface representation. The diagram then connects the representation and generation requirements to the four capability sections below. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
+The overview video introduces the project. The framework shows how sparse Earth observations are encoded into a shared land-surface representation. The diagram then connects the representation and generation requirements to the four capability sections below. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
 
 | Section | Task views |
 | --- | --- |
 | Spatial Completion | Cloud cover, 10 m PASTIS-R reconstruction, 0.75 m Jilin-1 reconstruction |
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
-| Cross-Sensor Image Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
+| Sensor-Agnostic Image Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
 | Multi-condition Generation | Object Insertion, Layout-guided Generation, SAR Viewing Angle, SAR Polarization |
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
@@ -131,7 +131,7 @@ The current gallery uses supplied measured/generated pairs for two targets at fo
 
 The 0.75 m and 10 m reconstruction tabs reproduce matched panels from Figure 8 of the RingMo-Embedding manuscript: Jilin-1 at 0.75 m (b, row 1) and PASTIS-R at 10 m (a, row 2). The 10 m representation encodes historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations. Both reconstruction settings use visible RGB pixels from the target image. The sliders compare RGB-only and representation-guided results. The masked-region PSNR values are test-set results from Tables IV and III.
 
-Under Cross-Sensor Image Generation, the Super-resolution tab links to the history-guided 0.75 m reconstruction in Spatial Completion. Its own gallery shows single-image AID ×2 and ×4 super-resolution. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
+The Super-resolution tab shows the AID ×2 and ×4 single-image super-resolution examples. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
 
 ## Downstream results
 
