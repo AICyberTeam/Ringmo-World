@@ -116,8 +116,8 @@ window.RINGMO_CONTENT = {
       "zh": "目标插入"
     },
     "insertionModalities": {
-      "en": "Object insertion modalities",
-      "zh": "目标插入模态"
+      "en": "Object insertion examples",
+      "zh": "目标插入案例"
     },
     "opticalInsertion": {
       "en": "Optical",
@@ -244,6 +244,10 @@ window.RINGMO_CONTENT = {
     "fieldAfter": {
       "en": "Park after baseball field insertion",
       "zh": "棒球场插入后的公园"
+    },
+    "layoutInsertion": {
+      "en": "Layout-guided",
+      "zh": "按布局生成"
     }
   },
   "hefei": {
@@ -701,12 +705,12 @@ window.RINGMO_CONTENT = {
       "zh": "分类实验设置与结果"
     },
     "citySource": {
-      "en": "CityRecast paper, Figure 1 and Table 1",
-      "zh": "CityRecast 论文图 1、表 1"
+      "en": "CityRecast, Figures 1 and 4 and Table 1",
+      "zh": "CityRecast 论文图 1、图 4 和表 1"
     },
     "cityFigure": {
-      "en": "The same building rendered from the same viewpoint. The CityRecast façade shows clearer window rows and a sharper roofline.",
-      "zh": "同一建筑、同一视角。CityRecast 的渲染结果中，外墙窗列和屋顶边缘更清晰。"
+      "en": "Building façade",
+      "zh": "建筑立面"
     },
     "skyAlt": {
       "en": "Skyfall-GS rendering of the building façade",
@@ -755,6 +759,22 @@ window.RINGMO_CONTENT = {
     "detectionOpen": {
       "en": "Enlarge the original detection figure",
       "zh": "放大检测实验原图"
+    },
+    "districtFigure": {
+      "en": "IARPA 002 residential district",
+      "zh": "IARPA 002 住宅街区"
+    },
+    "districtReveal": {
+      "en": "Compare Skyfall-GS and CityRecast renderings of the IARPA 002 residential district",
+      "zh": "拖动对比 Skyfall-GS 与 CityRecast 对 IARPA 002 住宅街区的重建结果"
+    },
+    "cityDistrictAlt": {
+      "en": "CityRecast rendering of the IARPA 002 residential district",
+      "zh": "CityRecast 对 IARPA 002 住宅街区的重建结果"
+    },
+    "skyDistrictAlt": {
+      "en": "Skyfall-GS rendering of the IARPA 002 residential district",
+      "zh": "Skyfall-GS 对 IARPA 002 住宅街区的重建结果"
     }
   },
   "framework": {

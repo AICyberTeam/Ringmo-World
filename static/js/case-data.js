@@ -140,5 +140,42 @@ window.RINGMO_CASES = {
         }
       }
     ]
+  },
+  "layout": {
+    "sizes": {
+      "input": 512,
+      "output": 512,
+      "truth": 800
+    },
+    "cases": [
+      {
+        "id": "06352",
+        "scene": "largeTanks",
+        "input": "static/images/cases/insertion-layout/06352-layout.webp",
+        "output": "static/images/cases/insertion-layout/06352-generated.webp",
+        "truth": "static/images/cases/insertion-layout/06352-reference.webp"
+      },
+      {
+        "id": "10195",
+        "scene": "tankFarm",
+        "input": "static/images/cases/insertion-layout/10195-layout.webp",
+        "output": "static/images/cases/insertion-layout/10195-generated.webp",
+        "truth": "static/images/cases/insertion-layout/10195-reference.webp"
+      },
+      {
+        "id": "06505",
+        "scene": "highway",
+        "input": "static/images/cases/insertion-layout/06505-layout.webp",
+        "output": "static/images/cases/insertion-layout/06505-generated.webp",
+        "truth": "static/images/cases/insertion-layout/06505-reference.webp"
+      },
+      {
+        "id": "08983",
+        "scene": "parkingLot",
+        "input": "static/images/cases/insertion-layout/08983-layout.webp",
+        "output": "static/images/cases/insertion-layout/08983-generated.webp",
+        "truth": "static/images/cases/insertion-layout/08983-reference.webp"
+      }
+    ]
   }
 };

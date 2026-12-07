@@ -22,7 +22,7 @@ The overview video introduces the project. The framework diagram connects sparse
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
 | Multi-condition Generation | Object Insertion (Optical, SAR), Cross-modal Generation, Super-resolution, SAR Angle & Polarization |
 
-Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
+Each task group opens at its first tab. Object Insertion has Optical, SAR and Layout-guided sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
 The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
@@ -96,6 +96,8 @@ These counts give 1,200,000 condition combinations. The production estimate in t
 
 The four optical pairs in `static/images/cases/object-insertion-optical/` are the original 512 × 512 WebP uploads. In order, they show a new baseball diamond beside a tennis court, an aircraft at a terminal, an aircraft on an apron, and a second baseball diamond in a park.
 
+The DIOR layout-guided gallery displays the supplied target layouts, corresponding generated images and observed references for scenes 06352, 10195, 06505 and 08983. The first two images in each triplet are 512 × 512 pixels and the reference is 800 × 800.
+
 The four SAR ship-insertion pairs come from `SAR舰船插入前后原图.zip`. Each PNG is 512 × 512 pixels. Their archive paths and checksums are listed in the [SAR insertion source record](../static/images/cases/object-insertion-sar/README.md).
 
 The asset archive also contains three cropped optical pairs, single-example PNGs and a scene-generation GIF. The GIF illustrates appearance harmonization of an inserted aircraft.
@@ -130,7 +132,7 @@ The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding man
 
 ## Downstream results
 
-The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast slider compares the same façade from Figure 1 of its paper.
+The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The two CityRecast sliders compare matched Skyfall-GS and CityRecast views from Figure 1 (building façade) and Figure 4 (IARPA 002 residential district, bottom row).
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |

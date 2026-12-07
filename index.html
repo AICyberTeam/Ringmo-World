@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-paper-figures">
-<script defer src="static/js/content.js?v=20261207-paper-figures"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261206-season-order"></script><script defer src="static/js/case-galleries.js?v=20261206-season-order"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-layout-city">
+<script defer src="static/js/content.js?v=20261207-layout-city"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-paper-figures"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -103,7 +103,7 @@
 <div class="generation-example insertion-examples task-panel" id="insertion" role="tabpanel" aria-labelledby="tab-insertion">
 <h3 class="visually-hidden" id="insertion-heading" data-i18n="synthesis.caption">Object Insertion</h3>
 <div class="insertion-modalities" data-task-group>
-<nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion modalities" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a></nav>
+<nav class="task-tabs insertion-tabs" role="tablist" aria-label="Object insertion examples" data-label="synthesis.insertionModalities"><a id="tab-insertion-optical" role="tab" href="#insertion-optical" aria-controls="insertion-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a><a id="tab-insertion-sar" role="tab" href="#insertion-sar" aria-controls="insertion-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a><a id="tab-insertion-layout" role="tab" href="#insertion-layout" aria-controls="insertion-layout" aria-selected="false" tabindex="-1" data-i18n="synthesis.layoutInsertion">Layout-guided</a></nav>
 <div class="task-panel insertion-modality-panel" id="insertion-optical" role="tabpanel" aria-labelledby="tab-insertion-optical"><div class="insertion-grid">
 <figure class="insertion-example">
 <div class="comparison insertion-comparison" id="insertion-comparison-1" style="--split: 8%">
@@ -164,6 +164,9 @@
 <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" id="insertion-sar-reveal-4" min="0" max="100" value="30" aria-label="Compare SAR ship insertion case 4" data-label="synthesis.sarCase4Reveal">
 </div><figcaption class="insertion-caption"><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-before" aria-label="Enlarge case 4 before insertion">⤢</button><span data-i18n="synthesis.case4">Case 4</span><button type="button" class="case-zoom-link" data-zoom-target="insertion-sar-4-after" aria-label="Enlarge case 4 after insertion">⤢</button></figcaption></figure>
 </div></div>
+<div class="task-panel insertion-modality-panel" id="insertion-layout" role="tabpanel" aria-labelledby="tab-insertion-layout" hidden>
+<div class="case-gallery" id="layout-gallery"></div>
+</div>
 </div></div>
 <div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
 <h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
@@ -279,7 +282,7 @@
 <div class="experiment-intro">
 <h3 id="reconstruction-heading" data-i18n="applications.reconstructionTitle">Satellite 3D reconstruction</h3>
 <p data-i18n="applications.reconstructionBody">CityRecast reduces ghosting and streaks around buildings in low-elevation views. Compared with Skyfall-GS, FID-CLIP fell by 25.3% on DFC2019 and 51.8% on IARPA.</p>
-<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">CityRecast paper, Figure 1 and Table 1</a>
+<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">CityRecast, Figures 1 and 4 and Table 1</a>
 </div>
 <div class="experiment-data"><table class="experiment-table">
 <caption data-i18n="applications.reconstructionCaption">Low-elevation rendering on four DFC2019 scenes and two IARPA scenes</caption>
@@ -290,12 +293,20 @@
 <tr><th scope="row">IARPA</th><td>Skyfall-GS</td><td>57.90</td><td>43.95</td></tr>
 <tr><th scope="row">IARPA</th><td>CityRecast</td><td>27.91</td><td>68.90</td></tr>
 </tbody></table></div>
-<figure class="facade-example"><div class="comparison" id="facade-reveal">
+<div class="reconstruction-views">
+<figure class="reconstruction-view"><div class="comparison" id="facade-reveal">
 <img id="facade-after" src="static/images/cityrecast-facade.webp" class="comparison-output" data-alt="applications.cityAlt" alt="CityRecast rendering of the same façade" width="423" height="302" loading="lazy" decoding="async">
 <img id="facade-before" src="static/images/skyfall-gs-facade.webp" class="comparison-input" data-alt="applications.skyAlt" alt="Skyfall-GS rendering of the building façade" width="423" height="302" loading="lazy" decoding="async">
 <span class="comparison-label label-left">Skyfall-GS</span><span class="comparison-label label-right">CityRecast</span>
 <span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.cityReveal" aria-label="Compare Skyfall-GS and CityRecast renderings of the same building">
-</div><figcaption data-i18n="applications.cityFigure">The same building rendered from the same viewpoint. The CityRecast façade shows clearer window rows and a sharper roofline.</figcaption></figure>
+</div><figcaption data-i18n="applications.cityFigure">Building façade</figcaption></figure>
+<figure class="reconstruction-view"><div class="comparison" id="district-reveal">
+<img id="district-after" src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" class="comparison-output" data-alt="applications.cityDistrictAlt" alt="CityRecast rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async">
+<img id="district-before" src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" class="comparison-input" data-alt="applications.skyDistrictAlt" alt="Skyfall-GS rendering of the IARPA 002 residential district" width="1024" height="588" loading="lazy" decoding="async">
+<span class="comparison-label label-left">Skyfall-GS</span><span class="comparison-label label-right">CityRecast</span>
+<span class="comparison-handle" aria-hidden="true"><span>↔</span></span><input type="range" min="0" max="100" value="50" data-label="applications.districtReveal" aria-label="Compare Skyfall-GS and CityRecast renderings of the IARPA 002 residential district">
+</div><figcaption data-i18n="applications.districtFigure">IARPA 002 residential district</figcaption></figure>
+</div>
 </article>
 </div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">

@@ -4,8 +4,8 @@
   const data = window.RINGMO_CASES;
   if (!data) return;
   let language = 'en';
-  const types = ['spatial', 'seasonal', 'superresolution'];
-  const state = {spatial: 0, seasonal: 0, superresolution: 0, scale: '4', views: {}, splits: {}};
+  const types = ['spatial', 'seasonal', 'superresolution', 'layout'];
+  const state = {spatial: 0, seasonal: 0, layout: 0, superresolution: 0, scale: '4', views: {}, splits: {}};
   const cleanups = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const copy = {
@@ -13,6 +13,8 @@
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
       enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', observed: 'Observed image', completed: 'Completion result',
       track: 'Running track', village: 'Village', industrial: 'Industrial buildings', fields: 'Fields',
+      layout: 'Layout-guided generation', objectLayout: 'Object layout', observedReference: 'Observed reference',
+      largeTanks: 'Large storage tanks', tankFarm: 'Tank farm', highway: 'Highway vehicles', parkingLot: 'Parking lot',
       inputEnlarged: 'Input (enlarged)',
       spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', reference: 'Reference image',
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
@@ -26,6 +28,8 @@
       examples: '案例', case: '案例', input: '输入', output: '生成结果', truth: '实测影像',
       enlarge: '放大图像', scale: '放大倍率', cloud: '云层示意', observed: '实测影像', completed: '补全结果',
       track: '田径场', village: '村庄', industrial: '厂房', fields: '农田',
+      layout: '按布局生成', objectLayout: '目标布局', observedReference: '实测参考',
+      largeTanks: '大型储罐', tankFarm: '储罐区', highway: '公路车辆', parkingLot: '停车场',
       inputEnlarged: '输入（放大显示）',
       spring: '春', summer: '夏', autumn: '秋', winter: '冬', reference: '参考影像',
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
@@ -47,19 +51,23 @@
   const dimensions = size => `${size} × ${size}`;
   const seasonLabel = item => `${t(item.from)} → ${t(item.to)}`;
   const caseLabel = (type, item, index) => type === 'seasonal' ? seasonLabel(item)
-    : type === 'spatial' ? t(item.scene) : `${t('case')} ${index + 1}`;
-  const roleLabel = (type, role) => type === 'spatial' ? t({input: 'cloud', truth: 'observed', output: 'completed'}[role])
-    : type === 'seasonal' && role === 'truth' ? t('reference')
-    : role === 'input' && type === 'superresolution' ? t('inputEnlarged') : t(role);
+    : item.scene ? t(item.scene) : `${t('case')} ${index + 1}`;
+  function roleLabel(type, role) {
+    if (type === 'layout') return t({input: 'objectLayout', output: 'output', truth: 'observedReference'}[role]);
+    if (type === 'spatial') return t({input: 'cloud', truth: 'observed', output: 'completed'}[role]);
+    if (type === 'seasonal' && role === 'truth') return t('reference');
+    return role === 'input' && type === 'superresolution' ? t('inputEnlarged') : t(role);
+  }
   function imageDetails(type, role, item, imageData) {
     if (type === 'seasonal') return t(role === 'input' ? item.from : item.to);
-    if (type === 'spatial') return t(item.scene);
+    if (item.scene) return t(item.scene);
     return dimensions(role === 'input' ? imageData.inputSize : 512);
   }
   function image(type, role, item, imageData, index) {
     const result = node('img'); result.id = `case-${type}-${index}-${role}`;
     result.src = imageData[role];
-    result.width = type === 'seasonal' ? (item.size || 256) : (role === 'input' && type === 'superresolution' ? imageData.inputSize : 512);
+    result.width = data[type].sizes?.[role] ?? (type === 'seasonal' ? (item.size || 256) :
+      role === 'input' && type === 'superresolution' ? imageData.inputSize : 512);
     result.height = result.width; result.loading = 'lazy'; result.decoding = 'async'; result.draggable = false;
     result.alt = describe(roleLabel(type, role), imageDetails(type, role, item, imageData), item.id);
     return result;
@@ -124,7 +132,7 @@
     const host = document.getElementById(type + '-gallery'), cases = data[type]?.cases;
     if (!host || !cases?.length) return;
     cleanups.get(type)?.(); state[type] = Math.min(state[type], cases.length - 1);
-    const view = state.views[type] || 'compare';
+    const view = state.views[type] || (type === 'layout' ? 'side' : 'compare');
     host.setAttribute('role', 'region'); host.setAttribute('aria-roledescription', t('carousel'));
     host.setAttribute('aria-label', describe(t(type), t('examples')));
     const viewport = node('div', 'case-gallery-viewport'); viewport.id = `${type}-case-panel`; viewport.tabIndex = 0;
