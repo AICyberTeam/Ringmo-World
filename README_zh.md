@@ -248,19 +248,19 @@ FAIR-SAR-MR/LR 提供极化条件。
 
 | 应用 | 结果 | 评估范围 |
 | --- | --- | --- |
-| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | PDA 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
-| [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
-| [作物类型分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 较最优对比方法**相对提升 8.3%** | m-SA-Crop-Type |
+| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 类检测器） |
+| [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均准确率提升 **38.4%** | FAIR-SAR-2M（72 组设置） |
+| [腰果种植园分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 比最优基线高 **14.9%** | m-CashewPlant |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
 <tr><th>小样本目标检测</th><th>小样本 SAR 分类</th></tr>
-<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="不同实测与生成样本配比下的检测 mAP50（PDA 图 5）"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="加入生成训练样本前后的 FAIR-SAR-MR 分类结果（图 10）"></a></td></tr>
+<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="不同实测与生成样本配比下的检测 mAP50（图 5）"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="加入生成训练样本前后的 FAIR-SAR-MR 分类结果（图 10）"></a></td></tr>
 </table>
 
 <table align="center">
-<tr><th>输入影像（红框为评估区域）</th><th>分割结果</th><th>真实标注</th></tr>
-<tr><td><img src="static/images/cases/downstream/crop-type-input.webp" width="220" alt="输入影像（红框为评估区域）"></td><td><img src="static/images/cases/downstream/crop-type-prediction.webp" width="220" alt="分割结果"></td><td><img src="static/images/cases/downstream/crop-type-reference.webp" width="220" alt="真实标注"></td></tr>
+<tr><th>输入影像</th><th>分割结果</th><th>真实标注</th></tr>
+<tr><td><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="输入影像"></td><td><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="分割结果"></td><td><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="真实标注"></td></tr>
 </table>
 
 <table align="center">

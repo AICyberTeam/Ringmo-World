@@ -23,7 +23,7 @@ The project page compares measured and generated SAR images at [four viewing ang
 
 SAR Viewing Angle and SAR Polarization appear under **Multi-condition Generation**. Viewing angle and polarization describe SAR acquisition conditions.
 
-Generated observations also augment training data for **few-shot SAR classification**. Mean accuracy improves by **23.72 percentage points** across 72 classifier–subset–angle configurations. The [classification results](results.md#sar-target-classification) provide the measured-only baseline, sample budgets, training settings, and source tables.
+Generated observations also augment training data for **few-shot SAR classification**. Mean accuracy improves by **38.4% relative to measured-only training** across 72 classifier–subset–angle configurations. The [classification results](results.md#sar-target-classification) provide the measured-only baseline, sample budgets, training settings, and source tables.
 
 ## Available resources
 

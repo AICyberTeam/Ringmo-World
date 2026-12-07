@@ -417,10 +417,6 @@ window.RINGMO_CONTENT = {
       "en": "Experiment details",
       "zh": "实验详情"
     },
-    "points": {
-      "en": "percentage points",
-      "zh": "个百分点"
-    },
     "measured": {
       "en": "Measured",
       "zh": "实测"
@@ -623,8 +619,8 @@ window.RINGMO_CONTENT = {
       "zh": "方法"
     },
     "detectionSource": {
-      "en": "PDA · ICML 2026, Tables 3 and 10",
-      "zh": "PDA 论文（ICML 2026），表 3、表 10"
+      "en": "ICML 2026, Tables 3 and 10",
+      "zh": "ICML 2026，表 3、表 10"
     },
     "classSource": {
       "en": "Classification protocol and results",
@@ -643,20 +639,20 @@ window.RINGMO_CONTENT = {
       "zh": "CityRecast 重建的建筑立面"
     },
     "detectionGain": {
-      "en": "Adding PDA samples raised mean mAP50 by 17.07 percentage points.",
-      "zh": "加入 PDA 生成样本后，平均 mAP50 提升 17.07 个百分点。"
+      "en": "Generated samples raised mean mAP50 by 27.8%.",
+      "zh": "加入生成样本后，平均 mAP50 提升 27.8%。"
     },
     "classificationGain": {
-      "en": "Adding generated samples raised mean accuracy by 23.72 percentage points across 72 settings.",
-      "zh": "加入生成样本后，72 组设置的平均准确率提升 23.72 个百分点。"
+      "en": "Generated samples raised mean accuracy by 38.4% across 72 settings.",
+      "zh": "加入生成样本后，72 组设置的平均准确率提升 38.4%。"
     },
     "resultsTable": {
       "en": "Experiment data",
       "zh": "实验数据"
     },
     "detectionFig": {
-      "en": "PDA, Fig. 5",
-      "zh": "PDA 图 5"
+      "en": "MAR20-11-FewShot, Fig. 5",
+      "zh": "MAR20-11-FewShot 图 5"
     },
     "classificationFig": {
       "en": "FAIR-SAR-2M, Fig. 10 (MR subset)",
@@ -708,20 +704,20 @@ window.RINGMO_CONTENT = {
     },
     "segmentation": {
       "title": {
-        "en": "Crop type segmentation",
-        "zh": "作物类型分割"
+        "en": "Cashew plantation segmentation",
+        "zh": "腰果种植园分割"
       },
       "body": {
-        "en": "mIoU is 8.3% higher than the best baseline.",
-        "zh": "mIoU 比最优基线高 8.3%。"
+        "en": "mIoU is 14.9% higher than the best baseline.",
+        "zh": "mIoU 比最优基线高 14.9%。"
       },
       "source": {
         "en": "Evaluation details",
         "zh": "实验结果"
       },
       "input": {
-        "en": "Input (evaluation area in red)",
-        "zh": "输入影像（红框为评估区域）"
+        "en": "Input",
+        "zh": "输入影像"
       },
       "prediction": {
         "en": "Prediction",
@@ -732,16 +728,16 @@ window.RINGMO_CONTENT = {
         "zh": "真实标注"
       },
       "inputAlt": {
-        "en": "Satellite image of agricultural fields with the evaluation area outlined in red.",
-        "zh": "农田卫星影像，红框标出分割评估区域。"
+        "en": "Satellite image of the cashew plantation evaluation area.",
+        "zh": "腰果种植园评估区域的卫星影像。"
       },
       "predictionAlt": {
-        "en": "Predicted crop types within the evaluation area.",
-        "zh": "红框区域内的作物类型预测。"
+        "en": "Predicted land cover in the plantation scene.",
+        "zh": "种植园区域的地表覆盖预测。"
       },
       "referenceAlt": {
-        "en": "Reference crop type labels for the same area.",
-        "zh": "同一区域的作物类型标注。"
+        "en": "Ground-truth land cover in the same plantation scene.",
+        "zh": "同一种植园区域的地表覆盖标注。"
       }
     }
   },

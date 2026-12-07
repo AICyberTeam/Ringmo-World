@@ -38,7 +38,7 @@ PSNR is reported in decibels. SSIM is an index.
 
 The FAIR-SAR-2M classification evaluation compares measured-only training with generated-data augmentation under the settings below.
 
-Adding generated training images improves mean classification accuracy by **23.72 percentage points** across **72 configurations: 12 classifiers × 3 subsets × 2 angular protocols**. The mean absolute ACC gain is **0.2372**, and the mean absolute Kappa gain is **0.4313**. Both metrics improve in all 72 configurations. The reported gain is the mean absolute ACC difference across configurations.
+Adding generated training images raises mean accuracy from **61.82% to 85.53%**, a **38.4% relative gain** over measured-only training. The mean gives equal weight to all 72 settings (12 classifiers × 3 subsets × 2 angular protocols). Relative gain is the change in mean accuracy divided by the measured-only mean. Accuracy and Kappa improve in all 72 settings. The mean absolute Kappa gain is 0.4313.
 
 ### Mean accuracy by subset and angular protocol
 
@@ -76,4 +76,8 @@ See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) for the method and dataset.
 
 ## Crop type segmentation
 
-A 1 × 1 convolutional readout maps the land-surface representation to crop types. On m-SA-Crop-Type the **relative mIoU gain is 8.3%** over the highest-scoring comparison method in [Table II](citations.md#ringmo-embedding). The gain is the difference in mIoU divided by the baseline mIoU. [Figure 7 on the project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the input context, the prediction and the ground-truth mask for the same evaluation area.
+A 1 × 1 convolutional readout maps the land-surface representation to crop types. On m-SA-Crop-Type the **relative mIoU gain is 8.3%** over the highest-scoring comparison method in [Table II](citations.md#ringmo-embedding). The gain is the difference in mIoU divided by the baseline mIoU. The project page illustrates the cashew plantation evaluation below.
+
+## Cashew plantation segmentation
+
+On m-CashewPlant, mIoU reaches 53.78% against 46.80% for the strongest reported baseline (Prithvi v2), a **14.9% relative gain** across the benchmark. The scores come from [Table II](citations.md#ringmo-embedding). The [project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the first row of Figure 7. The input is cropped to the marked evaluation area. The prediction and ground truth are the original masks from that row.

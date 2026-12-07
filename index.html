@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-framework-spacing"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-reconstruction-trim">
-<script defer src="static/js/content.js?v=20261207-segmentation-copy"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-sr-segmentation"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261207-downstream-results"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-sr-segmentation"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -253,16 +253,16 @@
 <div class="paper-results">
 <article class="paper-result" aria-labelledby="detection-heading">
 <h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
-<p class="paper-result-summary" data-i18n="applications.detectionGain">Adding PDA samples raised mean mAP50 by 17.07 percentage points.</p>
+<p class="paper-result-summary" data-i18n="applications.detectionGain">Generated samples raised mean mAP50 by 27.8%.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/pda-fig5.webp" target="_blank" rel="noopener noreferrer" data-label="applications.detectionOpen" aria-label="Enlarge the original detection figure">
 <img src="static/images/cases/downstream/pda-fig5.webp" width="1404" height="828" loading="lazy" decoding="async" data-alt="applications.detectionPlot" alt="Four detectors on MAR20-11-FewShot: mAP50 for measured-only training and five measured-to-generated sample ratios."></a>
-<figcaption><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionFig">PDA, Fig. 5</a></figcaption>
+<figcaption><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionFig">MAR20-11-FewShot, Fig. 5</a></figcaption>
 </figure>
 <details class="result-values"><summary data-i18n="applications.resultsTable">Experiment data</summary>
 <table class="experiment-table">
 <caption data-i18n="applications.detectionCaption">MAR20-11-FewShot detection, mAP50 (%)</caption>
-<thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col">+ PDA</th></tr></thead>
+<thead><tr><th scope="col"><span data-i18n="applications.detector">Detector</span></th><th scope="col"><span data-i18n="applications.measuredOnly">Measured only</span></th><th scope="col"><span data-i18n="applications.plusGenerated">Measured + generated</span></th></tr></thead>
 <tbody>
 <tr><th scope="row">Rotated R-CNN</th><td>58.13</td><td>77.88</td></tr>
 <tr><th scope="row">Oriented R-CNN</th><td>68.51</td><td>78.59</td></tr>
@@ -270,11 +270,11 @@
 <tr><th scope="row">YOLO26</th><td>63.51</td><td>80.26</td></tr>
 <tr><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td></tr>
 </tbody></table>
-<a class="experiment-source" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">PDA · ICML 2026, Tables 3 and 10</a>
+<a class="experiment-source" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">ICML 2026, Tables 3 and 10</a>
 </details></article>
 <article class="paper-result" aria-labelledby="classification-heading">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
-<p class="paper-result-summary" data-i18n="applications.classificationGain">Adding generated samples raised mean accuracy by 23.72 percentage points across 72 settings.</p>
+<p class="paper-result-summary" data-i18n="applications.classificationGain">Generated samples raised mean accuracy by 38.4% across 72 settings.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-label="applications.classificationOpen" aria-label="Open full Figure 10 with all three subsets">
 <img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>
@@ -297,14 +297,14 @@
 </div>
 <article class="experiment" id="segmentation" aria-labelledby="segmentation-heading">
 <div class="experiment-intro">
-<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Crop type segmentation</h3>
-<p data-i18n="applications.segmentation.body">mIoU is 8.3% higher than the best baseline.</p>
-<a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#crop-type-segmentation" target="_blank" rel="noopener noreferrer" data-i18n="applications.segmentation.source">Evaluation details</a>
+<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Cashew plantation segmentation</h3>
+<p data-i18n="applications.segmentation.body">mIoU is 14.9% higher than the best baseline.</p>
+<a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#cashew-plantation-segmentation" target="_blank" rel="noopener noreferrer" data-i18n="applications.segmentation.source">Evaluation details</a>
 </div>
 <div class="segmentation-views">
-<figure><button class="zoom-button" type="button" data-zoom-target="crop-type-input"><img id="crop-type-input" src="static/images/cases/downstream/crop-type-input.webp" width="736" height="736" loading="lazy" decoding="async" data-alt="applications.segmentation.inputAlt" alt="Satellite image of agricultural fields with the evaluation area outlined in red."></button><figcaption data-i18n="applications.segmentation.input">Input (evaluation area in red)</figcaption></figure>
-<figure><button class="zoom-button" type="button" data-zoom-target="crop-type-prediction"><img id="crop-type-prediction" src="static/images/cases/downstream/crop-type-prediction.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.predictionAlt" alt="Predicted crop types within the evaluation area."></button><figcaption data-i18n="applications.segmentation.prediction">Prediction</figcaption></figure>
-<figure><button class="zoom-button" type="button" data-zoom-target="crop-type-reference"><img id="crop-type-reference" src="static/images/cases/downstream/crop-type-reference.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.referenceAlt" alt="Reference crop type labels for the same area."></button><figcaption data-i18n="applications.segmentation.reference">Ground truth</figcaption></figure>
+<figure><button class="zoom-button" type="button" data-zoom-target="cashew-input"><img id="cashew-input" src="static/images/cases/downstream/cashew-input.webp" width="551" height="551" loading="lazy" decoding="async" data-alt="applications.segmentation.inputAlt" alt="Satellite image of the cashew plantation evaluation area."></button><figcaption data-i18n="applications.segmentation.input">Input</figcaption></figure>
+<figure><button class="zoom-button" type="button" data-zoom-target="cashew-prediction"><img id="cashew-prediction" src="static/images/cases/downstream/cashew-prediction.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.predictionAlt" alt="Predicted land cover in the plantation scene."></button><figcaption data-i18n="applications.segmentation.prediction">Prediction</figcaption></figure>
+<figure><button class="zoom-button" type="button" data-zoom-target="cashew-reference"><img id="cashew-reference" src="static/images/cases/downstream/cashew-reference.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.referenceAlt" alt="Ground-truth land cover in the same plantation scene."></button><figcaption data-i18n="applications.segmentation.reference">Ground truth</figcaption></figure>
 </div>
 </article>
 <article class="experiment" aria-labelledby="reconstruction-heading">

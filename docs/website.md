@@ -25,7 +25,7 @@ The overview video introduces the project. The framework diagram shows three par
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results, crop type segmentation and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes few-shot detection results, FAIR-SAR-2M classification results, cashew plantation segmentation and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 
@@ -135,18 +135,18 @@ The Super-resolution tab displays three individual AID scenes at ×2 and ×4. Ea
 
 ## Downstream results
 
-The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 23.72-point mean covers all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel compares matched views of the building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Both sliders open at a 50/50 split, labeled “Baseline” and “CityRecast”. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
+The detection panel reproduces Figure 5 of the ICML object insertion paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 38.4% relative gain compares mean accuracy across all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel compares matched views of the building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Both sliders open at a 50/50 split, labeled “Baseline” and “CityRecast”. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |
-| Few-shot object detection | Mean mAP50 gain of 17.07 percentage points over training with measured data alone; four detectors on MAR20-11-FewShot | [PDA, Table 3 and abstract](https://proceedings.mlr.press/v306/hou26a.html) |
-| Few-shot SAR classification | Mean accuracy gain of 23.72 percentage points across 72 settings: 12 classifiers × 3 subsets × 2 angle protocols | [Classification results and protocol](results.md#sar-target-classification) |
-| Crop type segmentation | 8.3% relative mIoU gain over the strongest reported baseline on m-SA-Crop-Type | [Segmentation evaluation](results.md#crop-type-segmentation) |
+| Few-shot object detection | 27.8% relative gain in mean mAP50 across four detectors on MAR20-11-FewShot, compared with measured-only training | [ICML 2026, Table 3](https://proceedings.mlr.press/v306/hou26a.html) |
+| Few-shot SAR classification | 38.4% relative gain in mean accuracy across 72 settings (12 classifiers × 3 subsets × 2 angle protocols) | [Classification results and protocol](results.md#sar-target-classification) |
+| Cashew plantation segmentation | 14.9% relative mIoU gain over the strongest reported baseline on m-CashewPlant | [Segmentation evaluation](results.md#cashew-plantation-segmentation) |
 | 3D reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
 
 ## Publications
 
-PDA links to the ICML proceedings. Its “Extended version” link opens the PDA++ preprint on arXiv.
+The object insertion paper links to the ICML proceedings and its extended version on arXiv.
 
 ## Publishing and attribution
 

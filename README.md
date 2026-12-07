@@ -247,19 +247,19 @@ FAIR-SAR-MR/LR provides polarization conditions.
 
 | Application | Result | Evaluation |
 | --- | --- | --- |
-| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | PDA mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
-| [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
-| [Crop type segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | **8.3% relative mIoU gain** over the strongest reported baseline | m-SA-Crop-Type |
+| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Mean mAP50 increased by **27.8%** | MAR20-11-FewShot (4 detectors) |
+| [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean accuracy increased by **38.4%** | FAIR-SAR-2M (72 settings) |
+| [Cashew plantation segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | **14.9% relative mIoU gain** over the strongest reported baseline | m-CashewPlant |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
 <tr><th>Few-shot detection</th><th>Few-shot SAR classification</th></tr>
-<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by real-to-generated sample ratio (PDA Figure 5)"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="FAIR-SAR-MR classification with and without generated training samples (Figure 10)"></a></td></tr>
+<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by real-to-generated sample ratio (Figure 5)"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="FAIR-SAR-MR classification with and without generated training samples (Figure 10)"></a></td></tr>
 </table>
 
 <table align="center">
-<tr><th>Input (evaluation area in red)</th><th>Prediction</th><th>Ground truth</th></tr>
-<tr><td><img src="static/images/cases/downstream/crop-type-input.webp" width="220" alt="Input (evaluation area in red)"></td><td><img src="static/images/cases/downstream/crop-type-prediction.webp" width="220" alt="Prediction"></td><td><img src="static/images/cases/downstream/crop-type-reference.webp" width="220" alt="Ground truth"></td></tr>
+<tr><th>Input</th><th>Prediction</th><th>Ground truth</th></tr>
+<tr><td><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="Input"></td><td><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="Prediction"></td><td><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="Ground truth"></td></tr>
 </table>
 
 <table align="center">
