@@ -255,7 +255,7 @@ cd Ringmo-World
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html)。第 43 届国际机器学习大会（ICML 2026），PMLR 第 306 卷，44067–44086 页。 [代码与扩展版本](modules/pda_plus/README.md)
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863)。arXiv:2611.32863（2026），预印本。
 - [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding)。研究手稿。
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。已投稿至 IEEE Transactions on Pattern Analysis and Machine Intelligence，引用信息待预印本公开后更新。
+- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](docs/citations.md#fair-sar-2m)。arXiv。
 
 [BibTeX](docs/citations.md)
 

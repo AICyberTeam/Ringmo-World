@@ -336,8 +336,8 @@ window.RINGMO_CONTENT = {
           "zh": "数据集"
         },
         "status": {
-          "en": "Submitted to IEEE Transactions on Pattern Analysis and Machine Intelligence",
-          "zh": "已投稿至 IEEE Transactions on Pattern Analysis and Machine Intelligence"
+          "en": "arXiv",
+          "zh": "arXiv"
         }
       }
     ]
