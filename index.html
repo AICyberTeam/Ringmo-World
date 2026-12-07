@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model that generates high-quality multimodal remote sensing samples on demand, filling gaps in sparse Earth observations to provide more continuous coverage.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261206d"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-reconstruction">
-<script defer src="static/js/content.js?v=20261207-cross-sensor"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-representation"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-representation">
+<script defer src="static/js/content.js?v=20261207-representation"></script><script defer src="static/js/temporal-figures.js?v=20261206e"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-layout-city"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -35,12 +35,14 @@
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
 <div class="framework-input"><h3 data-i18n="framework.observations">Sparse Earth observations</h3><p data-i18n="framework.observationsBody">Optical and SAR imagery from multiple satellites</p></div>
+<div class="framework-encoding"><span data-i18n="framework.encode">Encode</span><span class="framework-direction" aria-hidden="true">→</span></div>
+<div class="framework-input framework-representation"><h3 data-i18n="framework.representation">Shared spatiotemporal representation of the land surface</h3></div>
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input"><h3 data-i18n="framework.requirements">Generation requirements</h3><p data-i18n="framework.requirementsBody">Time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
-<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Cross-sensor land-surface representations and joint spatiotemporal–spectral generation</p></div>
+<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Joint generation across space, time and spectrum</p></div>
 <ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a href="#cross-sensor" data-i18n="crossSensor.title">Cross-Sensor Image Generation</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
@@ -108,12 +110,14 @@
 <div class="generation-example task-panel" id="superresolution" role="tabpanel" aria-labelledby="tab-superresolution">
 <h3 class="visually-hidden" id="superresolution-heading" data-i18n="superresolution.title">Super-resolution</h3>
 
-<p class="section-description" data-i18n="superresolution.body">A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.</p>
+<p class="reconstruction-context"><a href="#completion-submeter" data-i18n="crossSensor.historyLink">Reconstruction at 0.75 m</a> <span data-i18n="crossSensor.historyBody">combines a 10 m representation of historical optical and SAR observations with visible pixels in the target image to fill gaps.</span></p>
+<p class="section-description" data-i18n="superresolution.body">The examples below show ×2 and ×4 super-resolution from a single optical image.</p>
 <div class="case-gallery" id="superresolution-gallery"></div>
 </div>
 <div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
 <h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
 
+<p class="section-description" data-i18n="crossmodal.body">Generate optical imagery of the same area from SAR or near-infrared observations.</p>
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
 </div>
 </div></section>

@@ -13,11 +13,12 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 ## 整体框架
 
-RingMo-World 以跨传感器地表时空表征和时空谱联合生成为核心，按指定的时相、分辨率、模态、目标与场景生成影像。
+RingMo-World 将多星光学与 SAR 观测编码为统一的地表时空表征，结合指定的时相、分辨率、模态、目标与场景，按需生成影像。
 
 ```mermaid
 flowchart TD
-    observations["稀疏遥感观测"] --> model["RingMo-World"]
+    observations["稀疏遥感观测"] -->|编码| representation["统一地表时空表征"]
+    representation --> model["RingMo-World"]
     requirements["生成需求"] --> model
     model --> spatial["空间补全"]
     model --> temporal["时序建模"]
@@ -113,6 +114,8 @@ flowchart TD
 ## 跨传感器影像生成
 
 ### 超分辨率
+
+[0.75 米影像重建](#影像重建)结合历史光学与 SAR 观测的 10 米表征和目标影像的可见像素，补全遮挡区域。
 
 将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。
 

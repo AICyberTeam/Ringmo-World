@@ -741,8 +741,8 @@ window.RINGMO_CONTENT = {
       "zh": "观测角度、极化方式"
     },
     "modelLabel": {
-      "en": "Cross-sensor land-surface representations and joint spatiotemporal–spectral generation",
-      "zh": "跨传感器地表时空表征与时空谱联合生成"
+      "en": "Joint generation across space, time and spectrum",
+      "zh": "时空谱联合生成"
     },
     "completion": {
       "en": "Spatial Completion",
@@ -791,6 +791,14 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
+    },
+    "encode": {
+      "en": "Encode",
+      "zh": "编码"
+    },
+    "representation": {
+      "en": "Shared spatiotemporal representation of the land surface",
+      "zh": "统一地表时空表征"
     }
   },
   "seasonal": {
@@ -809,8 +817,8 @@ window.RINGMO_CONTENT = {
       "zh": "超分辨率"
     },
     "body": {
-      "en": "A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.",
-      "zh": "将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。"
+      "en": "The examples below show ×2 and ×4 super-resolution from a single optical image.",
+      "zh": "下图展示单幅光学影像的 ×2 和 ×4 超分辨率结果。"
     }
   },
   "sar": {
@@ -893,6 +901,14 @@ window.RINGMO_CONTENT = {
     "title": {
       "en": "Cross-Sensor Image Generation",
       "zh": "跨传感器影像生成"
+    },
+    "historyLink": {
+      "en": "Reconstruction at 0.75 m",
+      "zh": "0.75 米影像重建"
+    },
+    "historyBody": {
+      "en": "combines a 10 m representation of historical optical and SAR observations with visible pixels in the target image to fill gaps.",
+      "zh": "结合历史光学与 SAR 观测的 10 米表征和目标影像的可见像素，补全遮挡区域。"
     }
   }
 };

@@ -12,11 +12,12 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 ## Framework
 
-RingMo-World uses a shared land-surface representation across sensors and joint generation across space, time and spectrum. It generates imagery for specified times, resolutions, modalities, objects and scenes.
+RingMo-World encodes optical and SAR observations from multiple satellites into a shared spatiotemporal representation of the land surface. RingMo-World combines this representation with the requested time, resolution, modality, objects and scene to generate imagery on demand.
 
 ```mermaid
 flowchart TD
-    observations["Sparse Earth observations"] --> model["RingMo-World"]
+    observations["Sparse Earth observations"] -->|Encode| representation["Shared spatiotemporal representation of the land surface"]
+    representation --> model["RingMo-World"]
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
@@ -112,6 +113,8 @@ The examples show summer vegetation and winter snow cover generated from observa
 ## Cross-Sensor Image Generation
 
 ### Super-resolution
+
+[Reconstruction at 0.75 m](#image-reconstruction) combines a 10 m representation of historical optical and SAR observations with visible pixels in the target image to fill gaps.
 
 A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.
 

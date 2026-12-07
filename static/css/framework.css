@@ -1,9 +1,13 @@
 /* One project-level framework, with implementation details on demand. */
 .framework-figure { max-width: var(--figure-width, 960px); margin: 0 auto; border: 1px solid #cdd9e6; border-radius: 6px; padding: 22px 24px; }
-.framework-inputs { display: grid; grid-template-columns: minmax(0,1fr) 24px minmax(0,1fr); align-items: center; gap: 18px; }
+.framework-inputs { display: grid; grid-template-columns: minmax(0,0.95fr) max-content minmax(0,1.2fr) 24px minmax(0,1.12fr); align-items: center; gap: clamp(8px, 1.5vw, 18px); }
 .framework-input { min-width: 0; text-align: center; }
 .framework-input h3 { font-size: var(--body-size); font-weight: 600; margin-bottom: 4px; }
-.framework-input p { color: var(--muted); font-size: var(--label-size); line-height: 1.55; }
+.framework-input p { text-wrap: balance; color: var(--muted); font-size: var(--label-size); line-height: 1.55; }
+.framework-encoding { display: grid; justify-items: center; align-content: center; color: var(--muted); font-size: 14px; }
+.framework-direction { color: #7895b5; font-size: 24px; line-height: 1; }
+.framework-representation { padding: 10px 12px; background: #f5f8fc; border-radius: 6px; }
+.framework-representation h3 { margin: 0; text-wrap: balance; }
 .framework-plus { color: #8b9eb3; font-size: 24px; font-weight: 400; text-align: center; }
 .framework-connector { display: flex; justify-content: center; height: 36px; padding: 4px 0; }
 .framework-arrow { display: block; width: 20px; height: 28px; fill: none; stroke: #7895b5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -23,9 +27,14 @@
 .framework-details summary { width: fit-content; margin: auto; cursor: pointer; color: var(--blue); list-style-position: inside; }
 .framework-details-body { margin-top: 16px; padding: 18px 20px; border-top: 1px solid var(--line); color: var(--muted); }
 .framework-details-body p + p { margin-top: 10px; }
+@media (max-width: 720px) {
+  .framework-inputs { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .framework-encoding { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .framework-direction { transform: rotate(90deg); }
+  .framework-representation { justify-self: center; width: min(100%, 360px); }
+}
 @media (max-width: 600px) {
   .framework-figure { padding: 20px 14px; }
-  .framework-inputs { grid-template-columns: 1fr; gap: 4px; }
   .framework-plus { font-size: 20px; line-height: 1.2; }
   .framework-model { padding: 18px 12px; }
   .framework-model-heading strong { font-size: 24px; }
