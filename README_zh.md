@@ -2,7 +2,8 @@
 
 **虚实共生，开启遥感数据生产新模式**
 
-中国科学院空天信息创新研究院
+中国科学院空天信息创新研究院<br>
+目标认知与应用技术国家级重点实验室
 
 [项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](#整体框架) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
@@ -12,18 +13,18 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 ## 整体框架
 
-RingMo-World 以统一时空谱生成为核心，结合参考影像与观测序列，按指定的时相、分辨率、模态、目标、场景生成数据。SAR 生成还支持观测角度与极化方式。
-
-将多颗卫星对同一地区的观测编码为统一的地表时空表征。分类、分割可直接使用这份表征，无需分别处理各传感器的原始影像。 [十米与亚米影像重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)
+RingMo-World 以跨传感器地表时空表征和时空谱联合生成为核心，按指定的时相、分辨率、模态、目标与场景生成影像。
 
 ```mermaid
 flowchart TD
     observations["稀疏遥感观测"] --> model["RingMo-World"]
     requirements["生成需求"] --> model
     model --> spatial["空间补全"]
+    model --> imaging["影像重建与超分辨率"]
     model --> temporal["时序建模"]
     model --> conditional["多条件生成"]
     spatial --> data["遥感数据按需生成"]
+    imaging --> data
     temporal --> data
     conditional --> data
     data --> analysis["遥感解译"]
@@ -33,8 +34,9 @@ flowchart TD
 | 能力分类 | 具体任务 |
 | --- | --- |
 | 空间补全 | [空间补全](docs/quickstart.md#spatial-completion) |
+| 影像重建与超分辨率 | [0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[超分辨率](docs/quickstart.md#super-resolution) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[跨模态生成](docs/quickstart.md#cross-modal-generation)、[超分辨率](docs/quickstart.md#super-resolution)、[SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
+| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[跨模态生成](docs/quickstart.md#cross-modal-generation)、[SAR 角度与极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-conditions) |
 
 <a id="影像补全"></a>
 
@@ -48,6 +50,29 @@ flowchart TD
 </table>
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#spatial) &nbsp;&nbsp; [运行空间补全](docs/quickstart.md#spatial-completion)
+
+## 影像重建与超分辨率
+
+模型将 Sentinel-2、Landsat 的历史光学影像和 Sentinel-1 的历史 SAR 观测编码为统一的 10 米地表时空表征。结合目标影像的可见像素，这份表征可用于重建 0.75 米和 10 米影像的缺失区域。
+
+| 测试集遮挡区域 PSNR | 仅用 RGB | RGB + 历史表征 |
+| --- | ---: | ---: |
+| [吉林一号（0.75 米）](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) | 15.86 dB | 22.37 dB |
+| [PASTIS-R（10 米）](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m) | 20.43 dB | 27.90 dB |
+
+### 超分辨率
+
+将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。
+
+<table width="800" align="center">
+    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
+</table>
+
+[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
 
 ## 时序建模
 
@@ -186,20 +211,6 @@ flowchart TD
 
 [查看方法对比](https://aicyberteam.github.io/Ringmo-World/?lang=zh#crossmodal) &nbsp;&nbsp; [运行跨模态生成](docs/quickstart.md#cross-modal-generation)
 
-### 超分辨率
-
-以低分辨率影像为输入，分别进行 ×2 与 ×4 超分辨率生成，并与同一区域的高分辨率实测影像对比。
-
-<table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-</table>
-
-[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
-
 <a id="sar-conditions"></a>
 
 ### SAR 角度与极化
@@ -231,7 +242,18 @@ SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2
 | --- | --- | --- |
 | [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | PDA 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
-| [三维重建](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP 降低 **25.3%（DFC2019）/ 51.8%（IARPA）** | 相较 Skyfall-GS |
+| [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
+
+<table align="center">
+<tr><th>小样本目标检测</th><th>小样本 SAR 分类</th></tr>
+<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="不同实测与生成样本配比下的检测 mAP50（PDA 图 5）"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="加入生成训练样本前后的 FAIR-SAR-MR 分类结果（图 10）"></a></td></tr>
+</table>
+
+<table align="center">
+<tr><th>同视角重建</th><th>对比方法</th><th>CityRecast</th></tr>
+<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#facade-reveal">建筑立面</a></th><td><img src="static/images/skyfall-gs-facade.webp" width="320" alt="建筑立面（对比方法）"></td><td><img src="static/images/cityrecast-facade.webp" width="320" alt="建筑立面（CityRecast）"></td></tr>
+<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#district-reveal">IARPA 002 住宅街区</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 住宅街区（对比方法）"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 住宅街区（CityRecast）"></td></tr>
+</table>
 
 [下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)
 

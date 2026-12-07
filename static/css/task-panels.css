@@ -58,10 +58,16 @@
   .paper-result figure { margin-top: 12px; }
   .paper-plot { aspect-ratio: auto; }
 }
+.observation-flow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; text-align: center; font-size: var(--body-size); }
+.observation-flow strong { font-weight: 600; }
+.observation-flow + .section-description { margin: 4px auto 18px; font-size: var(--label-size); }
 .embedding-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: auto; }
 .embedding-views .zoom-button { display: block; width: 100%; }
 .embedding-views img { width: 100%; height: auto; border-radius: 5px; }
 .embedding-views .comparison img { height: 100%; }
+.embedding-result .comparison-label { top: 8px; padding: 3px 6px; font-size: 14px; }
+.embedding-result .label-left { left: 8px; }
+.embedding-result .label-right { right: 8px; }
 .embedding-views figcaption, .embedding-metric, .reconstruction-view figcaption { margin-top: 6px; text-align: center; font-size: var(--label-size); }
 .embedding-metric, .reconstruction-view figcaption { color: var(--muted); line-height: 1.5; }
 .embedding-metric { margin-top: 16px; }
@@ -79,6 +85,10 @@
 @media (max-width: 800px) {
   .experiment { grid-template-columns: 1fr; gap: 16px; }
 }
+@media (max-width: 760px) {
+  .embedding-views { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .embedding-result { width: min(100%, 340px); grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+}
 @media (max-width: 640px) {
   .reconstruction-views { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   #layout-gallery .case-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "output output" "input truth"; }
@@ -92,7 +102,5 @@
   .sar-angle, .sar-row-label { font-size: 13px; }
   .experiment-table { font-size: 14px; }
   .experiment-table :is(td, th) { padding: 7px 4px; }
-  .embedding-views { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-  .embedding-result { width: min(100%, 340px); grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   .framework-tasks { display: flex; flex-direction: column; gap: 6px; }
 }

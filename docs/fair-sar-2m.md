@@ -17,7 +17,7 @@ SPhy-DiT generates SAR target observations from structured captions describing t
 | Polarization | Conditions generation and reference retrieval for the available HH, HV, VH, and VV data in FAIR-SAR-MR and FAIR-SAR-LR. |
 | Imaging subset | Identifies the acquisition subset used for generation. |
 
-The project's [SAR visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) show angle-conditioned SAR-Airplane generation. Each pair labels the measured reference and generated image.
+The project's [SAR visual examples](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) show paired measured and generated SAR images at four azimuths, followed by a four-channel polarization example.
 
 ## Project applications
 

@@ -12,18 +12,18 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 ## Framework
 
-RingMo-World builds on unified generation across space, time and spectrum. Reference images and observed sequences guide generation for the requested time, resolution, modality, objects and scenes. SAR generation also uses viewing-angle and polarization conditions.
-
-Observations from multiple satellites are encoded into a shared representation of the land surface. Classification and segmentation use it directly, without processing each sensor’s imagery separately. [10 m and sub-meter image reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m)
+RingMo-World uses a shared land-surface representation across sensors and joint generation across space, time and spectrum. It generates imagery for specified times, resolutions, modalities, objects and scenes.
 
 ```mermaid
 flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
+    model --> imaging["Image Reconstruction and Super-resolution"]
     model --> temporal["Temporal Modeling"]
     model --> conditional["Multi-condition Generation"]
     spatial --> data["Remote sensing data on demand"]
+    imaging --> data
     temporal --> data
     conditional --> data
     data --> analysis["Remote sensing analysis"]
@@ -33,8 +33,9 @@ flowchart TD
 | Capability | Tasks |
 | --- | --- |
 | Spatial Completion | [Spatial Completion](docs/quickstart.md#spatial-completion) |
+| Image Reconstruction and Super-resolution | [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [Super-resolution](docs/quickstart.md#super-resolution) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation), [Super-resolution](docs/quickstart.md#super-resolution), [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) |
+| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation), [SAR Angle & Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-conditions) |
 
 <a id="image-completion"></a>
 
@@ -48,6 +49,29 @@ Clouds are illustrative. Completion results come from the original masked scenes
 </table>
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#spatial) &nbsp;&nbsp; [Run Spatial Completion](docs/quickstart.md#spatial-completion)
+
+## Image Reconstruction and Super-resolution
+
+Historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations are encoded into a shared 10 m land-surface representation. Together with visible RGB pixels, this representation guides reconstruction of missing regions at 0.75 m and 10 m.
+
+| Masked-region PSNR on the test set | RGB only | RGB + historical features |
+| --- | ---: | ---: |
+| [Jilin-1 (0.75 m)](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) | 15.86 dB | 22.37 dB |
+| [PASTIS-R (10 m)](https://aicyberteam.github.io/Ringmo-World/#completion-10m) | 20.43 dB | 27.90 dB |
+
+### Super-resolution
+
+A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.
+
+<table width="800" align="center">
+    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
+    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
+</table>
+
+[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
 
 ## Temporal Modeling
 
@@ -186,20 +210,6 @@ Generate optical imagery of the same area from SAR or near-infrared observations
 
 [View comparisons](https://aicyberteam.github.io/Ringmo-World/#crossmodal) &nbsp;&nbsp; [Run Cross-modal Generation](docs/quickstart.md#cross-modal-generation)
 
-### Super-resolution
-
-Generate finer spatial detail from low-resolution imagery at ×2 and ×4 scales, with high-resolution observations of the same area for comparison.
-
-<table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-</table>
-
-[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
-
 <a id="sar-conditions"></a>
 
 ### SAR Angle & Polarization
@@ -231,7 +241,18 @@ SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) usin
 | --- | --- | --- |
 | [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | PDA mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
-| [3D reconstruction](https://arxiv.org/html/2611.32863v1#S4.T1) | FID-CLIP reduction of **25.3% (DFC2019) / 51.8% (IARPA)** | Relative to Skyfall-GS |
+| [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
+
+<table align="center">
+<tr><th>Few-shot detection</th><th>Few-shot SAR classification</th></tr>
+<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by real-to-generated sample ratio (PDA Figure 5)"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="FAIR-SAR-MR classification with and without generated training samples (Figure 10)"></a></td></tr>
+</table>
+
+<table align="center">
+<tr><th>Matched view</th><th>Baseline</th><th>CityRecast</th></tr>
+<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#facade-reveal">Building façade</a></th><td><img src="static/images/skyfall-gs-facade.webp" width="320" alt="Building façade (baseline)"></td><td><img src="static/images/cityrecast-facade.webp" width="320" alt="Building façade (CityRecast)"></td></tr>
+<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#district-reveal">IARPA 002 residential district</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 residential district (baseline)"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 residential district (CityRecast)"></td></tr>
+</table>
 
 [Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei)
 

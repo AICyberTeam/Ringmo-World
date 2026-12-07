@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "source": {
-    "filename": "TPAMI-2026-09-3756_Proof_hi.pdf",
     "sha256": "172043eecefd8deae2862cb3a1925667af83a2e7e1c2cef1a4bdbb8953e4507c",
     "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
     "source_type": "author-supplied manuscript PDF",

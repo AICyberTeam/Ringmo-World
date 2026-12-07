@@ -9,6 +9,7 @@ These directories contain the research images used by the RingMo-World project p
 | Spatial Completion (cloud illustrations) | `fmow_20_cloud_mask_guided_4_sizes.zip` | Source groups 12, 16, 19, 18 | 4 | 512 × 512 |
 | Spatial Completion (original experiments) | `fmow_20_large_mask_4_sizes.zip` | Source groups 12, 16, 19, 18 | 16 | 512 × 512 |
 | Cross-season Generation | `selected_for_plot.zip` | Three gallery pairs and one archive pair | 12 | 256 × 256 |
+| Cross-season Generation (snow) | Supplied snow-cover example | SEQ26144_t0 | 3 | 512 × 512 |
 | Super-resolution | `超分case.rar` | 008031, 008036, 008034 at ×2 and ×4 | 21 | Inputs: 256 × 256 at ×2 and 128 × 128 at ×4; outputs and ground truth: 512 × 512 |
 | SAR Object Insertion | `SAR舰船插入前后原图.zip` | Four before/after pairs | 8 | 512 × 512 |
 
@@ -34,13 +35,14 @@ The source CSV also retains SSIM, PSNR and LPIPS values. Their evaluation scope 
 
 ## Cross-season Generation
 
-`input.png`, `output.png` and `truth.png` copy the matching files under the source folders `input`, `output` and `GT`. Season labels and sequence IDs follow the source filenames.
+`input.png`, `output.png` and `truth.png` copy the matching files under the source folders `input`, `output` and `GT`. The first three displayed pairs use the season labels in the original filenames. The separately supplied snow case is labeled spring to winter.
 
 | Sequence | Display |
 | --- | --- |
 | `SEQ4120059202` | Gallery |
 | `SEQ4120001564` | Gallery |
 | `SEQ4120041756` | Gallery |
+| `SEQ26144_t0` | Gallery (spring to winter with snow) |
 | `SEQ4120023512` | Archive; winter to autumn |
 
 ## Super-resolution

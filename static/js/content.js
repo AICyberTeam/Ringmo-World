@@ -42,62 +42,6 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "Recover missing regions from partial observations.",
       "zh": "从局部观测中恢复缺失区域的影像。"
-    },
-    "tabGroup": {
-      "en": "Spatial completion examples",
-      "zh": "空间补全案例"
-    },
-    "cloudTab": {
-      "en": "Cloud cover",
-      "zh": "云层遮挡"
-    },
-    "pastisTab": {
-      "en": "10 m reconstruction",
-      "zh": "10 米重建"
-    },
-    "jilinTab": {
-      "en": "0.75 m reconstruction",
-      "zh": "0.75 米重建"
-    },
-    "pastisBody": {
-      "en": "A shared 10 m representation helps recover field boundaries in the missing parts of a PASTIS-R image.",
-      "zh": "利用统一地表表征，结合影像的可见区域，补全 PASTIS-R 十米影像中缺失的田块边界。"
-    },
-    "jilinBody": {
-      "en": "A 10 m representation built from Sentinel and Landsat observations guides completion of a 0.75 m Jilin-1 image alongside its visible pixels.",
-      "zh": "利用 Sentinel 和 Landsat 观测形成的 10 米表征，结合吉林一号影像的可见区域，补全 0.75 米影像中的缺失区域。"
-    },
-    "masked": {
-      "en": "Masked input",
-      "zh": "遮挡输入"
-    },
-    "baseline": {
-      "en": "RGB only",
-      "zh": "仅用 RGB"
-    },
-    "assisted": {
-      "en": "With embedding",
-      "zh": "加入表征"
-    },
-    "observed": {
-      "en": "Observed image",
-      "zh": "实测参考"
-    },
-    "reveal": {
-      "en": "Compare reconstruction with and without the shared representation",
-      "zh": "拖动对比加入表征前后的重建结果"
-    },
-    "pastisScore": {
-      "en": "PASTIS-R · Test-set PSNR in masked regions: 20.43 dB with RGB alone, 27.90 dB with the embedding.",
-      "zh": "PASTIS-R 测试集遮挡区域 PSNR 从 20.43 dB 提升至 27.90 dB。"
-    },
-    "jilinScore": {
-      "en": "Jilin-1 · Test-set PSNR in masked regions: 15.86 dB with RGB alone, 22.37 dB with the embedding.",
-      "zh": "吉林一号测试集遮挡区域 PSNR 从 15.86 dB 提升至 22.37 dB。"
-    },
-    "reconstruction": {
-      "en": "Reconstruction",
-      "zh": "重建结果"
     }
   },
   "temporal": {
@@ -523,8 +467,8 @@ window.RINGMO_CONTENT = {
       "zh": "时序插帧、未来预测、跨季节生成"
     },
     "synthesis": {
-      "en": "Object Insertion, Cross-modal Generation, Super-resolution and SAR Angle & Polarization",
-      "zh": "目标插入、跨模态生成、超分辨率、SAR 角度与极化"
+      "en": "Object insertion, cross-modal generation, and SAR angle and polarization",
+      "zh": "目标插入、跨模态生成及 SAR 角度与极化"
     },
     "reconstructionTitle": {
       "en": "3D Reconstruction",
@@ -861,8 +805,8 @@ window.RINGMO_CONTENT = {
       "zh": "超分辨率"
     },
     "body": {
-      "en": "Recover finer spatial detail at ×2 and ×4 resolution.",
-      "zh": "通过 ×2 与 ×4 超分辨率生成，恢复更精细的空间细节。"
+      "en": "A single low-resolution optical image is enlarged by a factor of two or four and compared with its high-resolution reference.",
+      "zh": "将单幅低分辨率光学影像放大 2 倍或 4 倍，与同一场景的高分辨率参考影像对照。"
     }
   },
   "sar": {
@@ -877,6 +821,76 @@ window.RINGMO_CONTENT = {
     "polarization": {
       "en": "Full polarization",
       "zh": "全极化"
+    }
+  },
+  "imageReconstruction": {
+    "title": {
+      "en": "Image Reconstruction and Super-resolution",
+      "zh": "影像重建与超分辨率"
+    },
+    "examples": {
+      "en": "Reconstruction experiments",
+      "zh": "重建实验"
+    },
+    "history": {
+      "en": "Historical optical and SAR observations",
+      "zh": "历史光学与 SAR 观测"
+    },
+    "representation": {
+      "en": "10 m land-surface representation",
+      "zh": "10 米地表时空表征"
+    },
+    "pastisTab": {
+      "en": "10 m reconstruction",
+      "zh": "10 米重建"
+    },
+    "jilinTab": {
+      "en": "0.75 m reconstruction",
+      "zh": "0.75 米重建"
+    },
+    "masked": {
+      "en": "Masked input",
+      "zh": "遮挡输入"
+    },
+    "baseline": {
+      "en": "RGB only",
+      "zh": "仅用 RGB"
+    },
+    "assisted": {
+      "en": "RGB + history",
+      "zh": "RGB + 历史表征"
+    },
+    "observed": {
+      "en": "Observed image",
+      "zh": "实测参考"
+    },
+    "reveal": {
+      "en": "Compare reconstruction with and without the shared representation",
+      "zh": "拖动对比加入表征前后的重建结果"
+    },
+    "pastisScore": {
+      "en": "PASTIS-R test set, masked regions: PSNR rises from 20.43 to 27.90 dB with historical features.",
+      "zh": "PASTIS-R 测试集遮挡区域 PSNR 由 20.43 dB 提升至 27.90 dB。"
+    },
+    "jilinScore": {
+      "en": "Jilin-1 test set, masked regions: PSNR rises from 15.86 to 22.37 dB with historical features.",
+      "zh": "吉林一号测试集遮挡区域 PSNR 由 15.86 dB 提升至 22.37 dB。"
+    },
+    "reconstruction": {
+      "en": "Reconstruction",
+      "zh": "重建结果"
+    },
+    "jilinBody": {
+      "en": "The shared representation and visible pixels in a 0.75 m Jilin-1 image guide reconstruction of the missing waterfront.",
+      "zh": "结合这份表征与吉林一号 0.75 米影像中的可见像素，重建缺失的港口岸线。"
+    },
+    "pastisBody": {
+      "en": "The same representation guides reconstruction of missing field boundaries using the visible pixels in a 10 m PASTIS-R image.",
+      "zh": "结合这份表征与 PASTIS-R 十米影像中的可见像素，重建缺失的田块边界。"
+    },
+    "scaleTab": {
+      "en": "Single-image ×2 / ×4",
+      "zh": "单幅超分 ×2 / ×4"
     }
   }
 };

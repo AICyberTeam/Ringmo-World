@@ -14,13 +14,14 @@ Open `http://localhost:8000`. The website serves static HTML, CSS and JavaScript
 
 ## Page structure
 
-The overview video introduces the project. The framework diagram connects sparse observations and generation requirements to the three task groups below. Its core is unified generation across space, time and spectrum. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
+The overview video introduces the project. The framework diagram connects sparse observations and generation requirements to the four capability sections below. The model combines cross-sensor land-surface representations with joint generation across space, time and spectrum. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
 
 | Section | Task views |
 | --- | --- |
-| Spatial Completion | Completion examples |
+| Spatial Completion | Cloud-cover examples |
+| Image Reconstruction and Super-resolution | 0.75 m Jilin-1 reconstruction, 10 m PASTIS-R reconstruction, single-image ×2 and ×4 super-resolution |
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
-| Multi-condition Generation | Object Insertion (Optical, SAR), Cross-modal Generation, Super-resolution, SAR Angle & Polarization |
+| Multi-condition Generation | Object Insertion (Optical, SAR), Cross-modal Generation, SAR Angle & Polarization |
 
 Each task group opens at its first tab. Object Insertion has Optical, SAR and Layout-guided sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
@@ -68,9 +69,9 @@ The displayed images come from author-supplied research materials and repositori
 
 ### Spatial Completion, Cross-season Generation and Super-resolution
 
-The active galleries contain four completion cases, three seasonal pairs and three super-resolution scenes at ×2 and ×4. Their PNG files are copied directly from the supplied archives. See the [case inventory](../static/images/cases/README.md) and [provenance records](../static/images/cases/provenance.json).
+The active galleries contain four cloud-cover cases, four seasonal pairs and three super-resolution scenes at ×2 and ×4. Their PNG files are copied directly from the supplied archives. See the [case inventory](../static/images/cases/README.md) and [provenance records](../static/images/cases/provenance.json).
 
-Completion results use the source composite: generated pixels inside the mask and observed pixels outside it. Each case also includes the raw model output. Seasonal pairs retain the source filenames' season labels. Super-resolution comparison images and their per-case PSNR-Y / SSIM-Y values are retained in the asset records. Test-set results and evaluation settings are documented in [results.md](results.md).
+Completion results use the source composite: generated pixels inside the mask and observed pixels outside it. Each case also includes the raw model output. The final seasonal example shows the spring-to-winter transition with snow cover. Super-resolution comparison images and their per-case PSNR-Y / SSIM-Y values are retained in the asset records. Test-set results and evaluation settings are documented in [results.md](results.md).
 
 ### Future Prediction
 
@@ -104,14 +105,12 @@ The asset archive also contains three cropped optical pairs, single-example PNGs
 
 ### Cross-modal Generation
 
-The examples are image objects extracted from the author-supplied TerraWorld manuscript. SAR scenes use Figure 10, PDF page 19, rows (a) and (c), at 256 × 256 pixels. NIR scenes use Figure 11, PDF page 20, rows (a) and (d), at 512 × 512 pixels. The NIR rows are reversed vertically to match the PDF display matrix, preserving the pixel values. These are the dimensions of the embedded manuscript images.
-
-Each case contains its conditioning image, generated optical image and observed optical target. Display dimensions are capped at the extracted image dimensions. File mappings, source manuscript hash and extraction hashes appear in the [cross-modal source record](../static/images/cases/crossmodal/README.md).
+The current gallery uses four supplied PNG triplets. The marina and village-road examples use SAR inputs. The river-valley and farmland examples use near-infrared inputs. Each has a generated optical image and an observed optical reference. The [cross-modal source record](../static/images/cases/crossmodal/README.md) lists the exported samples and separately identifies the earlier manuscript figures.
 
 The asset archive contains 137 × 137 SAR and 140 × 140 NIR crops from these complete comparison figures:
 
-- [SAR-to-optical source figure](https://github.com/lisheyu972/terraworld/blob/main/docs/figures/sar-to-optical.png)
-- [NIR-to-optical source figure](https://github.com/lisheyu972/terraworld/blob/main/docs/figures/nir-to-optical.png)
+- [SAR-to-optical source figure](../modules/terraworld/docs/figures/sar-to-optical.png)
+- [NIR-to-optical source figure](../modules/terraworld/docs/figures/nir-to-optical.png)
 
 Repository copies are in `modules/terraworld/docs/figures/`. The archived crop coordinates use `(left, top, right, bottom)`:
 
@@ -124,11 +123,13 @@ Repository copies are in `modules/terraworld/docs/figures/`. The archived crop c
 
 ### SAR Angle & Polarization
 
-The four DZX examples come from Figure 8 of the supplied FAIR-SAR-2M manuscript, PDF page 16 / manuscript page 11. Each case pairs the figure's True image with SPhy-DiT (Ours) from the same row. The 10° and 340° cases use interpolation; the 310° and 315° cases use extrapolation. Each source JPEG object is decoded to a 128 × 128 PNG in its original orientation.
+The current gallery uses supplied measured/generated pairs for two targets at four azimuths and one four-channel polarization example. The [SAR image inventory](../static/images/cases/sar-conditions/README.md) distinguishes these images from the archived manuscript examples.
 
-These are individual comparisons conditioned on target class and azimuth. Dataset-level polarization conditions are described in [FAIR-SAR-2M](fair-sar-2m.md). Figure 4 documents DZX angle coverage. Prompts, PDF object identifiers and hashes are recorded in the [SAR angle source record](../static/images/cases/sar-conditions/README.md).
+### Image Reconstruction and Super-resolution
 
-The 10 m and 0.75 m reconstruction tabs use Figure 8 of the RingMo-Embedding manuscript, panels (a), row 2, and (b), row 1. Each shows the masked input, RGB-only reconstruction, embedding-guided reconstruction, and observed reference. The displayed PSNR values are masked-region test-set results from Tables III and IV.
+The first two tabs reproduce matched panels from Figure 8 of the RingMo-Embedding manuscript: Jilin-1 at 0.75 m (b, row 1) and PASTIS-R at 10 m (a, row 2). The 10 m representation encodes historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations. Both reconstruction settings use visible RGB pixels from the target image. The sliders compare RGB-only and representation-guided results. The masked-region PSNR values are test-set results from Tables IV and III.
+
+The single-image tab uses the AID ×2 and ×4 examples. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
 
 ## Downstream results
 
@@ -138,7 +139,7 @@ The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), show
 | --- | --- | --- |
 | Few-shot object detection | Mean mAP50 gain of 17.07 percentage points over training with measured data alone; four detectors on MAR20-11-FewShot | [PDA, Table 3 and abstract](https://proceedings.mlr.press/v306/hou26a.html) |
 | Few-shot SAR classification | Mean accuracy gain of 23.72 percentage points across 72 settings: 12 classifiers × 3 subsets × 2 angle protocols | [Classification results and protocol](results.md#sar-target-classification) |
-| 3D reconstruction | Relative FID-CLIP reductions of 25.3% on DFC2019 and 51.8% on IARPA against Skyfall-GS, evaluating low-elevation rendering quality | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S4.T1) |
+| 3D reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
 
 ## Publications
 
