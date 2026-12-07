@@ -14,8 +14,8 @@ Keep each checkpoint with its training configuration and base-model revision. [C
 | Temporal Modeling | [Temporal Interpolation](#temporal-interpolation) | WR representation checkpoint and interpolation LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Future Prediction](#future-prediction) | WR representation checkpoint and prediction LoRA; or a matching fMOW image checkpoint |
 | Temporal Modeling | [Cross-season Generation](#cross-season-generation) | Complete FLUX pipeline; matching seasonal adapters, run configuration, optional GLoR weights, and a geolocated reference image |
-| Sensor-Agnostic Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
-| Sensor-Agnostic Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
+| Sensor-Decoupled Generation | [Super-resolution](#super-resolution) | Task Transformer; LoRA and control weights matched to the scale |
+| Sensor-Decoupled Generation | [Cross-modal Generation](#cross-modal-generation) | SAR task Transformer or the base NIR pipeline; trained adapters and control weights |
 | Multi-condition Generation | [Object Insertion](#object-insertion) | Optical insertion LoRA adapter and trained condition-type embedding |
 | Multi-condition Generation | [SAR Angle & Polarization](#sar-angle--polarization) | Method description, dataset link, and visual examples |
 
@@ -134,7 +134,9 @@ Image and metadata filenames follow the index's path patterns. Training recipes 
 <a id="cross-sensor-image-generation"></a>
 <a id="sensor-agnostic-image-generation"></a>
 
-## Sensor-Agnostic Generation
+<a id="sensor-agnostic-generation"></a>
+
+## Sensor-Decoupled Generation
 
 ### Super-resolution
 

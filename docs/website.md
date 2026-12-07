@@ -14,18 +14,18 @@ Open `http://localhost:8000`. The website serves static HTML, CSS and JavaScript
 
 ## Page structure
 
-The overview video introduces the project. The framework shows how sparse Earth observations are encoded into a shared land-surface representation. The diagram then connects the representation and generation requirements to the four capability sections below. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
+The overview video introduces the project. The framework diagram shows three parallel inputs to RingMo-World: sparse Earth observations, a shared spatiotemporal land-surface representation, and generation requirements. General conditions cover time, resolution, modality, objects and scenes; SAR viewing angle and polarization appear on a separate line.
 
 | Section | Task views |
 | --- | --- |
-| Spatial Completion | Cloud cover, 10 m PASTIS-R reconstruction, 0.75 m Jilin-1 reconstruction |
+| Spatial Completion | Cloud Removal, 10 m PASTIS-R reconstruction, 0.75 m Jilin-1 reconstruction |
 | Temporal Modeling | Temporal Interpolation, Future Prediction, Cross-season Generation |
-| Sensor-Agnostic Generation | Super-resolution (×2 and ×4), Cross-modal Generation |
+| Sensor-Decoupled Generation | Cross-modal Generation |
 | Multi-condition Generation | Object Insertion, Layout-guided Generation, SAR Viewing Angle, SAR Polarization |
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes the PDA detection results, FAIR-SAR-2M classification results, RingMo-Embedding crop type segmentation and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 
@@ -44,7 +44,7 @@ The framework uses semantic HTML with SVG connectors. Image labels use HTML so t
 
 ### Comparison controls
 
-Completion, seasonal and super-resolution galleries provide case selection, a draggable input/result divider and a side-by-side view. Ground truth appears alongside the comparison and below it on narrow screens. Case selection, divider position and the super-resolution factor persist through language and view changes. Keyboard and swipe controls navigate the cases; source images open at their native dimensions.
+Completion and seasonal galleries provide case selection, a draggable input/result divider and a side-by-side view. Ground truth appears alongside the comparison and below it on narrow screens. Case selection and divider position persist through language and view changes. Keyboard and swipe controls navigate the cases; source images open at their native dimensions.
 
 Temporal Interpolation starts automatically after its images load and loops while its panel is visible. A loop lasts 2.9 seconds, including 0.8 seconds for the completed sequence. Animation pauses when the panel or browser tab is hidden and resumes on return.
 
@@ -69,7 +69,7 @@ The displayed images come from author-supplied research materials and repositori
 
 ### Spatial Completion, Cross-season Generation and Super-resolution
 
-The active galleries contain four cloud-cover cases, four seasonal pairs and three super-resolution scenes at ×2 and ×4. Their PNG files are copied directly from the supplied archives. See the [case inventory](../static/images/cases/README.md) and [provenance records](../static/images/cases/provenance.json).
+The active galleries contain four cloud-removal cases and four seasonal pairs. Their PNG files are copied directly from the supplied archives. See the [case inventory](../static/images/cases/README.md) and [provenance records](../static/images/cases/provenance.json).
 
 Completion results use the source composite: generated pixels inside the mask and observed pixels outside it. Each case also includes the raw model output. The final seasonal example shows the spring-to-winter transition with snow cover. Super-resolution comparison images and their per-case PSNR-Y / SSIM-Y values are retained in the asset records. Test-set results and evaluation settings are documented in [results.md](results.md).
 
@@ -131,7 +131,7 @@ The current gallery uses supplied measured/generated pairs for two targets at fo
 
 The 0.75 m and 10 m reconstruction tabs reproduce matched panels from Figure 8 of the RingMo-Embedding manuscript: Jilin-1 at 0.75 m (b, row 1) and PASTIS-R at 10 m (a, row 2). The 10 m representation encodes historical Sentinel-2 and Landsat optical imagery and Sentinel-1 SAR observations. Both reconstruction settings use visible RGB pixels from the target image. The sliders compare RGB-only and representation-guided results. The masked-region PSNR values are test-set results from Tables IV and III.
 
-The Super-resolution tab shows the AID ×2 and ×4 single-image super-resolution examples. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
+The archived AID ×2 and ×4 super-resolution examples are individual scenes. The showcase omits them because the inputs and generated outputs do not form matched monthly sequences. The lower-resolution optical inputs are bicubically downsampled from the reference images. Its test-set metrics are listed in [results.md](results.md#super-resolution).
 
 ## Downstream results
 
@@ -141,6 +141,7 @@ The detection panel reproduces Figure 5 of the ICML PDA paper (PDF page 8), show
 | --- | --- | --- |
 | Few-shot object detection | Mean mAP50 gain of 17.07 percentage points over training with measured data alone; four detectors on MAR20-11-FewShot | [PDA, Table 3 and abstract](https://proceedings.mlr.press/v306/hou26a.html) |
 | Few-shot SAR classification | Mean accuracy gain of 23.72 percentage points across 72 settings: 12 classifiers × 3 subsets × 2 angle protocols | [Classification results and protocol](results.md#sar-target-classification) |
+| Crop type segmentation | 33.91% mIoU on m-SA-Crop-Type | [RingMo-Embedding, Figure 7 and Table II](results.md#crop-type-segmentation) |
 | 3D reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
 
 ## Publications

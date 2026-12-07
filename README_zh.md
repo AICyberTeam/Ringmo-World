@@ -13,16 +13,16 @@ RingMo-World时空世界模型，面向多模态遥感数据按需生成高质�
 
 ## 整体框架
 
-RingMo-World 将稀疏遥感观测编码为统一的地表时空表征，结合指定的时相、分辨率、模态、目标与场景，按需生成影像。
+RingMo-World 以稀疏遥感观测、统一地表时空表征和生成需求为三项并行输入，按需生成影像。
 
 ```mermaid
 flowchart TD
-    observations["稀疏遥感观测"] -->|编码| representation["统一地表时空表征"]
-    representation --> model["RingMo-World"]
+    observations["稀疏遥感观测"] --> model["RingMo-World"]
+    representation["统一地表时空表征"] --> model
     requirements["生成需求"] --> model
     model --> spatial["空间补全"]
     model --> temporal["时序建模"]
-    model --> sensor["传感器无关生成"]
+    model --> sensor["传感器解耦生成"]
     model --> conditional["多条件生成"]
     spatial --> data["遥感数据按需生成"]
     temporal --> data
@@ -34,9 +34,9 @@ flowchart TD
 
 | 能力分类 | 具体任务 |
 | --- | --- |
-| 空间补全 | [云层遮挡](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-cloud)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) |
+| 空间补全 | [去云](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-cloud)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
-| 传感器无关生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
+| 传感器解耦生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
 | 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth)、[SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) |
 
 <a id="影像补全"></a>
@@ -114,19 +114,9 @@ flowchart TD
 <a id="跨传感器影像生成"></a>
 <a id="传感器无关影像生成"></a>
 
-## 传感器无关生成
+<a id="传感器无关生成"></a>
 
-### 超分辨率
-
-<table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
-    <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-    <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
-</table>
-
-[查看超分辨率案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#superresolution) &nbsp;&nbsp; [运行超分辨率](docs/quickstart.md#super-resolution)
+## 传感器解耦生成
 
 ### 跨模态生成
 
@@ -252,11 +242,17 @@ FAIR-SAR-MR/LR 提供极化条件。
 | --- | --- | --- |
 | [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | PDA 平均 mAP50 提升 **17.07 个百分点** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均 ACC 提升 **23.72 个百分点** | FAIR-SAR-2M（72 组设置） |
+| [作物类型分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | RingMo-Embedding 的 mIoU 为 **33.91%** | m-SA-Crop-Type |
 | [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
 <tr><th>小样本目标检测</th><th>小样本 SAR 分类</th></tr>
 <tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="不同实测与生成样本配比下的检测 mAP50（PDA 图 5）"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="加入生成训练样本前后的 FAIR-SAR-MR 分类结果（图 10）"></a></td></tr>
+</table>
+
+<table align="center">
+<tr><th>输入影像（红框为评估区域）</th><th>分割结果</th><th>真实标注</th></tr>
+<tr><td><img src="static/images/cases/downstream/crop-type-input.webp" width="220" alt="输入影像（红框为评估区域）"></td><td><img src="static/images/cases/downstream/crop-type-prediction.webp" width="220" alt="分割结果"></td><td><img src="static/images/cases/downstream/crop-type-reference.webp" width="220" alt="真实标注"></td></tr>
 </table>
 
 <table align="center">

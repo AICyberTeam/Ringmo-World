@@ -12,16 +12,16 @@ RingMo-World is a spatiotemporal world model that generates high-quality multimo
 
 ## Framework
 
-RingMo-World encodes sparse Earth observations into a shared spatiotemporal representation of the land surface. The model combines this representation with the requested time, resolution, modality, objects and scene to generate imagery on demand.
+RingMo-World takes sparse Earth observations, a shared spatiotemporal representation of the land surface, and generation requirements as parallel inputs.
 
 ```mermaid
 flowchart TD
-    observations["Sparse Earth observations"] -->|Encode| representation["Shared spatiotemporal representation of the land surface"]
-    representation --> model["RingMo-World"]
+    observations["Sparse Earth observations"] --> model["RingMo-World"]
+    representation["Shared spatiotemporal representation of the land surface"] --> model
     requirements["Generation requirements"] --> model
     model --> spatial["Spatial Completion"]
     model --> temporal["Temporal Modeling"]
-    model --> sensor["Sensor-Agnostic Generation"]
+    model --> sensor["Sensor-Decoupled Generation"]
     model --> conditional["Multi-condition Generation"]
     spatial --> data["Remote sensing data on demand"]
     temporal --> data
@@ -33,9 +33,9 @@ flowchart TD
 
 | Capability | Tasks |
 | --- | --- |
-| Spatial Completion | [Cloud cover](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
+| Spatial Completion | [Cloud Removal](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
-| Sensor-Agnostic Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
+| Sensor-Decoupled Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
 | Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 <a id="image-completion"></a>
@@ -113,19 +113,9 @@ The examples show summer vegetation and winter snow cover generated from observa
 <a id="cross-sensor-image-generation"></a>
 <a id="sensor-agnostic-image-generation"></a>
 
-## Sensor-Agnostic Generation
+<a id="sensor-agnostic-generation"></a>
 
-### Super-resolution
-
-<table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
-    <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-    <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
-    <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x4.png" width="128" alt="×4 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x4.png" width="240" alt="×4 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
-</table>
-
-[View super-resolution examples](https://aicyberteam.github.io/Ringmo-World/#superresolution) &nbsp;&nbsp; [Run Super-resolution](docs/quickstart.md#super-resolution)
+## Sensor-Decoupled Generation
 
 ### Cross-modal Generation
 
@@ -251,11 +241,17 @@ FAIR-SAR-MR/LR provides polarization conditions.
 | --- | --- | --- |
 | [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | PDA mean mAP50 gain of **17.07 percentage points** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Mean ACC gain of **23.72 percentage points** | FAIR-SAR-2M (72 settings) |
+| [Crop type segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | RingMo-Embedding, **33.91% mIoU** | m-SA-Crop-Type |
 | [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
 <tr><th>Few-shot detection</th><th>Few-shot SAR classification</th></tr>
 <tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by real-to-generated sample ratio (PDA Figure 5)"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="FAIR-SAR-MR classification with and without generated training samples (Figure 10)"></a></td></tr>
+</table>
+
+<table align="center">
+<tr><th>Input (evaluation area in red)</th><th>Prediction</th><th>Ground truth</th></tr>
+<tr><td><img src="static/images/cases/downstream/crop-type-input.webp" width="220" alt="Input (evaluation area in red)"></td><td><img src="static/images/cases/downstream/crop-type-prediction.webp" width="220" alt="Prediction"></td><td><img src="static/images/cases/downstream/crop-type-reference.webp" width="220" alt="Ground truth"></td></tr>
 </table>
 
 <table align="center">

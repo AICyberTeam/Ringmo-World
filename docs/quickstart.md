@@ -6,7 +6,7 @@ Run RingMo-World tasks with the environments and commands below. Each inference 
 | --- | --- |
 | [Spatial Completion](#spatial-completion) | Spatial Completion |
 | [Temporal Modeling](#temporal-modeling) | [Temporal Interpolation](#temporal-interpolation), [Future Prediction](#future-prediction), [Cross-season Generation](#cross-season-generation) |
-| [Sensor-Agnostic Generation](#sensor-agnostic-generation) | [Super-resolution](#super-resolution), [Cross-modal Generation](#cross-modal-generation) |
+| [Sensor-Decoupled Generation](#sensor-decoupled-generation) | [Super-resolution](#super-resolution), [Cross-modal Generation](#cross-modal-generation) |
 | [Multi-condition Generation](#multi-condition-generation) | [Object Insertion](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 ## Get the code
@@ -233,7 +233,9 @@ See [Models and data](models.md#cross-season-generation) for checkpoint contents
 <a id="cross-sensor-image-generation"></a>
 <a id="sensor-agnostic-image-generation"></a>
 
-## Sensor-Agnostic Generation
+<a id="sensor-agnostic-generation"></a>
+
+## Sensor-Decoupled Generation
 
 ### Super-resolution
 

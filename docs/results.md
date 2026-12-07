@@ -24,7 +24,7 @@ Super-resolution is evaluated on AID at ×2 and ×4 scales.
 | AID | ×2 | 35.2288 | 0.9268 |
 | AID | ×4 | 29.4586 | 0.7944 |
 
-The AID split contains 8,000 training images and 2,000 test images. Low-resolution observations are constructed from their high-resolution targets by bicubic downsampling at the indicated scale. The values above cover the two scales displayed on the project page.
+The AID split contains 8,000 training images and 2,000 test images. Low-resolution observations are constructed from their high-resolution targets by bicubic downsampling at the indicated scale. The values above cover the two evaluated scales.
 
 ### Metric conventions
 
@@ -72,3 +72,8 @@ The five-image budget applies to the downstream classifier's measured supervisio
 Sample counts are reported per class for each downstream classification setting.
 
 See [FAIR-SAR-2M and SAR Generation](fair-sar-2m.md) for the method and dataset.
+
+
+## Crop type segmentation
+
+RingMo-Embedding uses a 1 × 1 convolutional readout on the land-surface representation. On m-SA-Crop-Type it obtains **33.91% mIoU** (Table II of the RingMo-Embedding manuscript). [Figure 7 on the project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the input context, the prediction and the ground-truth mask for the same evaluation area.

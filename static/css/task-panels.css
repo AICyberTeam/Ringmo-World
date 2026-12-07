@@ -28,6 +28,9 @@
 .sar-grid .zoom-button { width: 128px; height: 128px; border-radius: 4px; overflow: hidden; }
 .sar-grid img { width: 128px; height: 128px; }
 .experiment { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr); gap: 20px 36px; max-width: var(--figure-width); margin: 0 auto; padding: 28px 0; border-top: 1px solid var(--line); align-items: start; }
+.segmentation-views { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(6px, 1vw, 14px); }
+.segmentation-views img { width: 100%; height: auto; }
+.segmentation-views figcaption { margin-top: 6px; color: var(--muted); font-size: var(--label-size); line-height: 1.4; text-align: center; text-wrap: balance; }
 .experiment h3 { margin: 0 0 12px; font-size: var(--card-size); }
 .experiment-intro p { margin-bottom: 12px; font-size: var(--label-size); }
 .experiment-source { font-size: var(--label-size); text-decoration: underline; text-underline-offset: 3px; }

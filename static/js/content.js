@@ -44,8 +44,8 @@ window.RINGMO_CONTENT = {
       "zh": "从局部观测中恢复缺失区域的影像。"
     },
     "cloudTab": {
-      "en": "Cloud cover",
-      "zh": "云层遮挡"
+      "en": "Cloud Removal",
+      "zh": "去云"
     }
   },
   "temporal": {
@@ -713,6 +713,44 @@ window.RINGMO_CONTENT = {
     "compareDistrict": {
       "en": "Compare the IARPA 002 residential district from the same viewpoint",
       "zh": "滑动对比同一视角下的 IARPA 002 住宅街区"
+    },
+    "segmentation": {
+      "title": {
+        "en": "Crop type segmentation",
+        "zh": "作物类型分割"
+      },
+      "body": {
+        "en": "A segmentation head reads the land-surface representation to map crop types. RingMo-Embedding achieves 33.91% mIoU on m-SA-Crop-Type.",
+        "zh": "利用地表时空表征识别每个像素的作物类型。RingMo-Embedding 在 m-SA-Crop-Type 上的 mIoU 为 33.91%。"
+      },
+      "source": {
+        "en": "RingMo-Embedding, Fig. 7 and Table II",
+        "zh": "RingMo-Embedding 图 7、表 II"
+      },
+      "input": {
+        "en": "Input (evaluation area in red)",
+        "zh": "输入影像（红框为评估区域）"
+      },
+      "prediction": {
+        "en": "Prediction",
+        "zh": "分割结果"
+      },
+      "reference": {
+        "en": "Ground truth",
+        "zh": "真实标注"
+      },
+      "inputAlt": {
+        "en": "Satellite image of agricultural fields with the evaluation area outlined in red.",
+        "zh": "农田卫星影像，红框标出分割评估区域。"
+      },
+      "predictionAlt": {
+        "en": "Crop types predicted by RingMo-Embedding in the outlined area.",
+        "zh": "RingMo-Embedding 对红框区域内作物类型的预测。"
+      },
+      "referenceAlt": {
+        "en": "Reference crop type labels for the same area.",
+        "zh": "同一区域的作物类型标注。"
+      }
     }
   },
   "framework": {
@@ -787,10 +825,6 @@ window.RINGMO_CONTENT = {
     "body": {
       "en": "RingMo-World uses unified generation across space, time and spectrum to produce remote-sensing data on demand.",
       "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
-    },
-    "encode": {
-      "en": "Encode",
-      "zh": "编码"
     },
     "representation": {
       "en": "Shared spatiotemporal representation of the land surface",
@@ -889,10 +923,10 @@ window.RINGMO_CONTENT = {
       "zh": "结合这份表征与 PASTIS-R 十米影像中的可见像素，重建缺失的田块边界。"
     }
   },
-  "sensorAgnostic": {
+  "sensorDecoupled": {
     "title": {
-      "en": "Sensor-Agnostic Generation",
-      "zh": "传感器无关生成"
+      "en": "Sensor-Decoupled Generation",
+      "zh": "传感器解耦生成"
     }
   }
 };
