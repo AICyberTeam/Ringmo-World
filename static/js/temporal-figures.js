@@ -68,7 +68,8 @@
 
   function renderPrediction(root, text) {
     const xs = [36, 256, 477, 697, 918, 1138, 1359];
-    const ys = [26, 246, 467, 687];
+    // The source montage runs from latest to earliest down each column.
+    const ys = [687, 467, 246, 26];
     const times = ['t₀', 't₁', 't₂', 't₃', 't₄', 't₅', 't₆', 't₇'];
     const labels = [text.input, text.truth, 'ConvLSTM', 'PhyDNet', 'MIM', 'SimVP', 'RingMo-World'];
     const frame = (column, row) => {

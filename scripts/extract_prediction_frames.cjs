@@ -18,7 +18,8 @@ const columns = [
   ['simvp', 1138, 4],
   ['ringmo-world', 1359, 4],
 ];
-const rows = [26, 246, 467, 687];
+// The source montage runs from latest to earliest down each column.
+const rows = [687, 467, 246, 26];
 
 async function main() {
   const { width, height } = await sharp(source).metadata();

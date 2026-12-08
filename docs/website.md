@@ -77,7 +77,7 @@ Completion results use the source composite: generated pixels inside the mask an
 
 The temporal example follows a four-input/four-output protocol. The Input column contains observations at t₀–t₃; the Ground truth and model columns contain t₄–t₇. Time runs from top to bottom within each column. The comparison includes Ground truth, ConvLSTM, PhyDNet, MIM, SimVP and RingMo-World, and scrolls horizontally on narrow screens.
 
-Source: `static/images/prediction-comparison-en.png`.
+Source: `static/images/prediction-comparison-en.png`. Read each column of the source image from bottom to top to display its frames in chronological order.
 
 ### Generation scale
 

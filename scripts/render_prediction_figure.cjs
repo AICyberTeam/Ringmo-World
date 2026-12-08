@@ -11,7 +11,8 @@ const sharp = require('sharp');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'static/images/prediction-comparison-en.png'));
 const sourceURI = 'data:image/png;base64,' + source.toString('base64');
-const ys = [26, 246, 467, 687];
+// The source montage runs from latest to earliest down each column.
+const ys = [687, 467, 246, 26];
 const xs = [36, 1359, 256];
 const timeLabels = ['t₀', 't₁', 't₂', 't₃', 't₄', 't₅', 't₆', 't₇'];
 const copy = {
