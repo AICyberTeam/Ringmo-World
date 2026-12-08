@@ -72,9 +72,22 @@ Citation information will be updated after publication.
 ## FAIR-SAR-2M
 
 Yingyan Hou, Yuhong Huang, Zhenghao Lu, Chao Ren, Wanxuan Lu, Yixiao Wang,
-Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bing Han, and Xian Sun.
-**FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition.**
+Fangjie Tan, Zihan Wei, Hongfeng Yu, Youming Wu, Bin Han, and Xian Sun.
+**[FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](https://arxiv.org/abs/2612.09873).**
+arXiv:2612.09873, 2026.
 
-Citation information will be updated when the arXiv preprint is available.
+```bibtex
+@misc{hou2026fairsar2mmeasuredgeneratedfullaspectsar,
+  title         = {{FAIR-SAR-2M}: A Measured-Generated Full-Aspect {SAR} Dataset for Automatic Target Recognition},
+  author        = {Yingyan Hou and Yuhong Huang and Zhenghao Lu and Chao Ren and
+                   Wanxuan Lu and Yixiao Wang and Fangjie Tan and Zihan Wei and
+                   Hongfeng Yu and Youming Wu and Bin Han and Xian Sun},
+  year          = {2026},
+  eprint        = {2612.09873},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.09873}
+}
+```
 
 [Dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M)

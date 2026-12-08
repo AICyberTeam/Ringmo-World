@@ -258,13 +258,13 @@ window.RINGMO_CONTENT = {
         "id": "paper-fair-sar-2m",
         "name": "FAIR-SAR-2M",
         "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
-        "url": null,
+        "url": "https://arxiv.org/abs/2612.09873",
         "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
         "resourceLabel": {
           "en": "Dataset",
           "zh": "数据集"
         },
-        "status": "arXiv"
+        "status": "arXiv:2612.09873 (2026), preprint"
       }
     ]
   },
