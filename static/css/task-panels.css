@@ -135,3 +135,17 @@
   .sar-reconstruction-panels { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .sar-targets button { padding: 4px 8px; }
 }
+
+.multiview-group { max-width: var(--figure-width); margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--line); }
+.multiview-group > h3 { margin: 0; font-size: var(--card-size); }
+.multiview-tabs { margin: 10px 0 0; }
+.multiview-group > .experiment { padding-top: 16px; border-top: 0; scroll-margin-top: 100px; }
+.sar-related-case { width: fit-content; max-width: 100%; margin: 20px auto 0; display: flex; align-items: center; gap: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sar-related-case p { margin: 0 0 4px; font-size: var(--label-size); }
+.sar-related-views { display: flex; gap: 5px; flex: none; }
+.sar-related-views img { display: block; width: 66px; height: 66px; border-radius: 4px; }
+.sar-related-views figcaption { color: var(--muted); font-size: 13px; text-align: center; }
+@media (max-width: 520px) {
+  .sar-related-case { gap: 12px; }
+  .sar-related-views img { width: 48px; height: 48px; }
+}

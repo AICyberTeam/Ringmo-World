@@ -287,9 +287,8 @@ function renderSarReconstruction() {
   sarRotationLink.href = directory + 'rotation.mp4';
 }
 
-sarTargetButtons.forEach(button => button.addEventListener('click', () => {
-  if (sarTarget === button.dataset.sarTarget) return;
-  sarTarget = button.dataset.sarTarget;
+function selectSarTarget(target) {
+  sarTarget = target;
   sarAngleIndex = 0;
   sarVideo.pause();
   sarVideo.hidden = true;
@@ -299,7 +298,14 @@ sarTargetButtons.forEach(button => button.addEventListener('click', () => {
   }
   sarRotationLink.hidden = true;
   renderSarReconstruction();
+}
+sarTargetButtons.forEach(button => button.addEventListener('click', () => {
+  if (sarTarget !== button.dataset.sarTarget) selectSarTarget(button.dataset.sarTarget);
 }));
+$('#kodiak-scattering-link').addEventListener('click', () => selectSarTarget('kodiak'));
+new MutationObserver(() => {
+  if (sarGallery.hidden && !sarVideo.paused) sarVideo.pause();
+}).observe(sarGallery, {attributes: true, attributeFilter: ['hidden']});
 sarAngleButtons.forEach((button, index) => button.addEventListener('click', () => {
   sarAngleIndex = index;
   renderSarReconstruction();
@@ -337,7 +343,7 @@ function setLanguage(next) {
   renderPapers(); renderCrossmodal(); updateVideos(); renderSarReconstruction();
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
-  all('.sar-examples img').forEach(image => {
+  all('.sar-examples img[data-condition][data-role]').forEach(image => {
     image.alt = describe(image.dataset.condition, t('ui.' + image.dataset.role));
     const button = image.closest('button');
     button.title = describe(t('ui.enlarge'), image.alt);

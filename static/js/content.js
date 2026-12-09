@@ -31,13 +31,18 @@ window.RINGMO_CONTENT = {
     }
   },
   "sarReconstruction": {
+    "group": {"en": "Multi-view 3D reconstruction", "zh": "多视角三维重建"},
+    "buildings": {"en": "Building geometry", "zh": "建筑外形"},
+    "scatterTab": {"en": "Radar scattering field", "zh": "目标雷达散射场"},
+    "observedPair": {"en": "The same Quest Kodiak, measured from two angles", "zh": "同一架大棕熊飞机在两个方位的实测影像"},
+    "followField": {"en": "Explore the aircraft’s 3D scattering field", "zh": "查看这架飞机的三维散射场"},
     "title": {
       "en": "3D radar scattering fields",
       "zh": "目标三维散射场重建"
     },
     "body": {
-      "en": "ASC-GS reconstructs a target’s 3D scattering field from SAR images to predict how it appears to radar from different angles.",
-      "zh": "ASC-GS 用多方位 SAR 影像重建三维散射场，推算目标在不同方位的雷达回波。"
+      "en": "ASC-GS reconstructs a scattering field from multiple SAR views. Choose an angle to compare a rendering from that field with the reference image.",
+      "zh": "ASC-GS 从多方位 SAR 影像重建散射场。切换方位，可比较同一散射场的渲染影像与该方位的参考影像。"
     },
     "target": {
       "en": "Target",
