@@ -302,10 +302,10 @@ function selectSarTarget(target) {
 sarTargetButtons.forEach(button => button.addEventListener('click', () => {
   if (sarTarget !== button.dataset.sarTarget) selectSarTarget(button.dataset.sarTarget);
 }));
-$('#kodiak-scattering-link').addEventListener('click', () => selectSarTarget('kodiak'));
+const sarPanel = $('#sar-conditions');
 new MutationObserver(() => {
-  if (sarGallery.hidden && !sarVideo.paused) sarVideo.pause();
-}).observe(sarGallery, {attributes: true, attributeFilter: ['hidden']});
+  if (sarPanel.hidden && !sarVideo.paused) sarVideo.pause();
+}).observe(sarPanel, {attributes: true, attributeFilter: ['hidden']});
 sarAngleButtons.forEach((button, index) => button.addEventListener('click', () => {
   sarAngleIndex = index;
   renderSarReconstruction();

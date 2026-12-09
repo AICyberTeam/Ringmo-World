@@ -31,18 +31,9 @@ window.RINGMO_CONTENT = {
     }
   },
   "sarReconstruction": {
-    "group": {"en": "Multi-view 3D reconstruction", "zh": "多视角三维重建"},
-    "buildings": {"en": "Building geometry", "zh": "建筑外形"},
-    "scatterTab": {"en": "Radar scattering field", "zh": "目标雷达散射场"},
-    "observedPair": {"en": "The same Quest Kodiak, measured from two angles", "zh": "同一架大棕熊飞机在两个方位的实测影像"},
-    "followField": {"en": "Explore the aircraft’s 3D scattering field", "zh": "查看这架飞机的三维散射场"},
-    "title": {
-      "en": "3D radar scattering fields",
-      "zh": "目标三维散射场重建"
-    },
     "body": {
-      "en": "ASC-GS reconstructs a scattering field from multiple SAR views. Choose an angle to compare a rendering from that field with the reference image.",
-      "zh": "ASC-GS 从多方位 SAR 影像重建散射场。切换方位，可比较同一散射场的渲染影像与该方位的参考影像。"
+      "en": "ASC-GS renders each SAR view from the same 3D scattering field.",
+      "zh": "ASC-GS 从同一目标的三维散射场渲染不同方位的 SAR 影像。"
     },
     "target": {
       "en": "Target",
@@ -61,8 +52,8 @@ window.RINGMO_CONTENT = {
       "zh": "仿真 2S1"
     },
     "spatial": {
-      "en": "3D views",
-      "zh": "同视角三维对照"
+      "en": "3D representation",
+      "zh": "目标三维表征"
     },
     "geometry": {
       "en": "Geometry",
@@ -89,7 +80,7 @@ window.RINGMO_CONTENT = {
       "zh": "打开旋转视频"
     },
     "validation": {
-      "en": "SAR views at matching angles",
+      "en": "SAR comparison by azimuth",
       "zh": "同方位 SAR 影像对照"
     },
     "measured": {

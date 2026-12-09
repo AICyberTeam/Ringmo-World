@@ -107,13 +107,13 @@
   .framework-tasks { display: flex; flex-direction: column; gap: 6px; }
 }
 
-.sar-reconstruction { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-.sar-reconstruction .experiment-intro p { margin: 0; }
+.sar-reconstruction { max-width: var(--figure-width); margin: 0 auto; }
+.sar-view-description { margin: 8px 0 18px; color: var(--muted); font-size: var(--label-size); text-align: center; }
 .sar-targets, .sar-angles { display: flex; flex-wrap: wrap; gap: 4px; }
-.sar-targets { align-self: center; padding: 3px; border-radius: 7px; background: #f1f3f6; }
+.sar-targets { width: fit-content; max-width: 100%; margin: 0 auto; justify-content: center; padding: 3px; border-radius: 7px; background: #f1f3f6; }
 .sar-targets button, .sar-angles button { min-height: 34px; padding: 4px 11px; border: 0; border-radius: 4px; background: transparent; font-size: 15px; }
 .sar-targets button[aria-pressed=true] { color: #fff; background: #363c44; }
-.sar-reconstruction-panels { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; }
+.sar-reconstruction-panels { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; }
 .sar-reconstruction-panel h4 { margin-bottom: 10px; font-size: var(--label-size); }
 .sar-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .sar-figure-pair .zoom-button, .sar-figure-pair video { width: 100%; aspect-ratio: 1; background: #000; border-radius: 6px; }
@@ -127,25 +127,7 @@
 .sar-angles { margin-top: 10px; }
 .sar-angles button { min-width: 39px; padding: 3px 8px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .sar-angles button[aria-pressed=true] { border-color: var(--blue); color: #235fa2; background: #edf4fc; }
-@media (max-width: 800px) {
-  .sar-reconstruction { grid-template-columns: minmax(0, 1fr); }
-  .sar-targets { justify-self: start; }
-}
 @media (max-width: 640px) {
   .sar-reconstruction-panels { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .sar-targets button { padding: 4px 8px; }
-}
-
-.multiview-group { max-width: var(--figure-width); margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--line); }
-.multiview-group > h3 { margin: 0; font-size: var(--card-size); }
-.multiview-tabs { margin: 10px 0 0; }
-.multiview-group > .experiment { padding-top: 16px; border-top: 0; scroll-margin-top: 100px; }
-.sar-related-case { width: fit-content; max-width: 100%; margin: 20px auto 0; display: flex; align-items: center; gap: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.sar-related-case p { margin: 0 0 4px; font-size: var(--label-size); }
-.sar-related-views { display: flex; gap: 5px; flex: none; }
-.sar-related-views img { display: block; width: 66px; height: 66px; border-radius: 4px; }
-.sar-related-views figcaption { color: var(--muted); font-size: 13px; text-align: center; }
-@media (max-width: 520px) {
-  .sar-related-case { gap: 12px; }
-  .sar-related-views img { width: 48px; height: 48px; }
+  .sar-targets button { padding: 4px 6px; font-size: clamp(12px, 3.3vw, 15px); }
 }
