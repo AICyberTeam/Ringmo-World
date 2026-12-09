@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261207-reconstruction-trim">
-<script defer src="static/js/content.js?v=20261208-fair-sar-2m"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261207-cross-sensor"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261210-sar-reconstruction">
+<script defer src="static/js/content.js?v=20261210-sar-reconstruction"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261210-sar-reconstruction"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -339,6 +339,36 @@
 </div>
 <figcaption><button type="button" class="case-zoom-link" data-zoom-target="district-before" aria-label="Enlarge baseline rendering">⤢</button><span data-i18n="applications.districtFigure">IARPA 002 residential district</span><button type="button" class="case-zoom-link" data-zoom-target="district-after" aria-label="Enlarge CityRecast rendering">⤢</button></figcaption>
 </figure>
+</div>
+</article>
+<article class="experiment sar-reconstruction" id="sar-reconstruction" aria-labelledby="sar-reconstruction-heading">
+<div class="experiment-intro">
+<h3 id="sar-reconstruction-heading" data-i18n="sarReconstruction.title">3D radar scattering fields</h3>
+<p data-i18n="sarReconstruction.body">ASC-GS reconstructs a target’s 3D scattering field from SAR images to predict how it appears to radar from different angles.</p>
+</div>
+<div class="sar-targets" role="group" data-label="sarReconstruction.target" aria-label="Target">
+<button type="button" data-sar-target="kodiak" aria-pressed="true" data-i18n="sarReconstruction.kodiak">Quest Kodiak</button>
+<button type="button" data-sar-target="boeing737" aria-pressed="false" data-i18n="sarReconstruction.boeing737">Boeing 737 (simulated)</button>
+<button type="button" data-sar-target="2s1" aria-pressed="false" data-i18n="sarReconstruction.2s1">2S1 (simulated)</button>
+</div>
+<div class="sar-reconstruction-panels">
+<div class="sar-reconstruction-panel">
+<h4 data-i18n="sarReconstruction.spatial">3D views</h4>
+<div class="sar-figure-pair">
+<figure><button type="button" class="zoom-button" data-zoom-target="sar-geometry"><img id="sar-geometry" src="static/images/sar-reconstruction/kodiak/geometry.png" width="1600" height="1600" alt="Quest Kodiak geometry" loading="lazy" decoding="async"></button><figcaption data-i18n="sarReconstruction.geometry">Geometry</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="sar-field"><img id="sar-field" src="static/images/sar-reconstruction/kodiak/field.png" width="1600" height="1600" alt="Quest Kodiak scattering field" loading="lazy" decoding="async"></button><video id="sar-rotation" controls muted loop playsinline preload="none" hidden></video><figcaption data-i18n="sarReconstruction.field">Scattering field</figcaption></figure>
+</div>
+<button type="button" id="sar-rotate" aria-pressed="false" aria-controls="sar-rotation">Play point-cloud rotation</button>
+<a id="sar-rotation-link" hidden data-i18n="sarReconstruction.openVideo">Open rotation video</a>
+</div>
+<div class="sar-reconstruction-panel sar-validation">
+<h4 data-i18n="sarReconstruction.validation">SAR views at matching angles</h4>
+<div class="sar-figure-pair">
+<figure><button type="button" class="zoom-button" data-zoom-target="sar-reference"><img id="sar-reference" src="static/images/sar-reconstruction/kodiak/035-reference.png" width="1024" height="1024" alt="Quest Kodiak SAR measurement at 35°" loading="lazy" decoding="async"></button><figcaption id="sar-reference-label">Measured</figcaption></figure>
+<figure><button type="button" class="zoom-button" data-zoom-target="sar-render"><img id="sar-render" src="static/images/sar-reconstruction/kodiak/035-render.png" width="1024" height="1024" alt="Quest Kodiak SAR rendering at 35°" loading="lazy" decoding="async"></button><figcaption data-i18n="sarReconstruction.render">Rendered</figcaption></figure>
+</div>
+<div class="sar-angles" role="group" data-label="sarReconstruction.angle" aria-label="Viewing angle"><button type="button" aria-pressed="true">35°</button><button type="button" aria-pressed="false">95°</button><button type="button" aria-pressed="false">155°</button><button type="button" aria-pressed="false">215°</button><button type="button" aria-pressed="false">275°</button><button type="button" aria-pressed="false">335°</button></div>
+</div>
 </div>
 </article>
 </div></section>

@@ -30,6 +30,80 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。"
     }
   },
+  "sarReconstruction": {
+    "title": {
+      "en": "3D radar scattering fields",
+      "zh": "目标三维散射场重建"
+    },
+    "body": {
+      "en": "ASC-GS reconstructs a target’s 3D scattering field from SAR images to predict how it appears to radar from different angles.",
+      "zh": "ASC-GS 用多方位 SAR 影像重建三维散射场，推算目标在不同方位的雷达回波。"
+    },
+    "target": {
+      "en": "Target",
+      "zh": "目标"
+    },
+    "kodiak": {
+      "en": "Quest Kodiak",
+      "zh": "大棕熊飞机"
+    },
+    "boeing737": {
+      "en": "Boeing 737 (simulated)",
+      "zh": "仿真 737"
+    },
+    "2s1": {
+      "en": "2S1 (simulated)",
+      "zh": "仿真 2S1"
+    },
+    "spatial": {
+      "en": "3D views",
+      "zh": "同视角三维对照"
+    },
+    "geometry": {
+      "en": "Geometry",
+      "zh": "几何结构"
+    },
+    "field": {
+      "en": "Scattering field",
+      "zh": "三维散射场"
+    },
+    "rotation": {
+      "en": "Point-cloud rotation",
+      "zh": "点云旋转"
+    },
+    "play": {
+      "en": "Play point-cloud rotation",
+      "zh": "播放点云旋转"
+    },
+    "still": {
+      "en": "Back to still view",
+      "zh": "返回静态图"
+    },
+    "openVideo": {
+      "en": "Open rotation video",
+      "zh": "打开旋转视频"
+    },
+    "validation": {
+      "en": "SAR views at matching angles",
+      "zh": "同方位 SAR 影像对照"
+    },
+    "measured": {
+      "en": "Measured",
+      "zh": "实测影像"
+    },
+    "simulated": {
+      "en": "Simulation reference",
+      "zh": "仿真参考"
+    },
+    "render": {
+      "en": "Rendered",
+      "zh": "渲染结果"
+    },
+    "angle": {
+      "en": "Viewing angle",
+      "zh": "观测方位"
+    }
+  },
   "spatial": {
     "title": {
       "en": "Spatial Completion",

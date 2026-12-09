@@ -239,6 +239,86 @@ videos.forEach(config => {
 all('[data-retry]').forEach(button => button.addEventListener('click', () => {
   $('[data-play="' + button.dataset.retry + '"]').click();
 }));
+const sarGallery = $('#sar-reconstruction');
+const sarTargetButtons = all('[data-sar-target]');
+const sarAngleButtons = all('#sar-reconstruction .sar-angles button');
+const sarVideo = $('#sar-rotation');
+const sarRotationButton = $('#sar-rotate');
+const sarRotationLink = $('#sar-rotation-link');
+const simulatedAngles = [30, 90, 150, 210, 270, 330];
+const sarAngles = { kodiak: [35, 95, 155, 215, 275, 335], boeing737: simulatedAngles, '2s1': simulatedAngles };
+let sarTarget = 'kodiak';
+let sarAngleIndex = 0;
+
+function renderSarReconstruction() {
+  const localize = key => t('sarReconstruction.' + key);
+  const targetName = localize(sarTarget);
+  const directory = 'static/images/sar-reconstruction/' + sarTarget + '/';
+  const angles = sarAngles[sarTarget];
+  const angleLabel = angles[sarAngleIndex] + '°';
+  const frame = String(angles[sarAngleIndex]).padStart(3, '0');
+  const referenceType = sarTarget === 'kodiak' ? 'measured' : 'simulated';
+
+  sarGallery.dataset.target = sarTarget;
+  sarTargetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sarTarget === sarTarget)));
+  sarAngleButtons.forEach((button, index) => {
+    button.textContent = angles[index] + '°';
+    button.setAttribute('aria-pressed', String(index === sarAngleIndex));
+  });
+
+  for (const [id, file, description] of [
+    ['geometry', 'geometry.png', localize('geometry')],
+    ['field', 'field.png', localize('field')],
+    ['reference', frame + '-reference.png', describe(angleLabel, localize(referenceType))],
+    ['render', frame + '-render.png', describe(angleLabel, localize('render'))]
+  ]) {
+    const image = $('#sar-' + id);
+    if (image.getAttribute('src') !== directory + file) image.src = directory + file;
+    image.alt = describe(targetName, description);
+    const zoom = image.closest('button');
+    zoom.title = describe(t('ui.enlarge'), image.alt);
+    zoom.setAttribute('aria-label', zoom.title);
+  }
+  $('#sar-reference-label').textContent = localize(referenceType);
+  $('#sar-field').closest('button').hidden = !sarVideo.hidden;
+  sarVideo.setAttribute('aria-label', describe(targetName, localize('rotation')));
+  sarRotationButton.textContent = localize(sarVideo.hidden ? 'play' : 'still');
+  sarRotationButton.setAttribute('aria-pressed', String(!sarVideo.hidden));
+  sarRotationLink.href = directory + 'rotation.mp4';
+}
+
+sarTargetButtons.forEach(button => button.addEventListener('click', () => {
+  if (sarTarget === button.dataset.sarTarget) return;
+  sarTarget = button.dataset.sarTarget;
+  sarAngleIndex = 0;
+  sarVideo.pause();
+  sarVideo.hidden = true;
+  if (sarVideo.hasAttribute('src')) {
+    sarVideo.removeAttribute('src');
+    sarVideo.load();
+  }
+  sarRotationLink.hidden = true;
+  renderSarReconstruction();
+}));
+sarAngleButtons.forEach((button, index) => button.addEventListener('click', () => {
+  sarAngleIndex = index;
+  renderSarReconstruction();
+}));
+sarRotationButton.addEventListener('click', () => {
+  if (sarVideo.hidden) {
+    sarVideo.hidden = false;
+    sarVideo.src = sarRotationLink.href;
+    sarVideo.play().catch(error => {
+      if (error.name !== 'AbortError' && !sarVideo.hidden) sarRotationLink.hidden = false;
+    });
+  } else {
+    sarVideo.pause();
+    sarVideo.hidden = true;
+    sarRotationLink.hidden = true;
+  }
+  renderSarReconstruction();
+});
+
 function setLanguage(next) {
   lang = next; document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
   try { localStorage.setItem('ringmo-world-language-v2', lang); } catch (_) {}
@@ -254,7 +334,7 @@ function setLanguage(next) {
   });
   $('.language-switch').setAttribute('aria-label', t('ui.language'));
   $('.close-dialog').setAttribute('aria-label', t('ui.close'));
-  renderPapers(); renderCrossmodal(); updateVideos();
+  renderPapers(); renderCrossmodal(); updateVideos(); renderSarReconstruction();
   window.renderCaseGalleries?.(lang);
   window.renderTemporalFigures?.(lang);
   all('.sar-examples img').forEach(image => {
