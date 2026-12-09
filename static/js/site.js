@@ -44,7 +44,15 @@ function renderPapers() {
       link.href = paper.resourceUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+      if (paper.resourceId) link.id = paper.resourceId;
       publication.append(link);
+    }
+    if (paper.documentationUrl) {
+      const note = el('a', 'paper-resource', textFor(paper.documentationLabel));
+      note.href = paper.documentationUrl;
+      note.target = '_blank';
+      note.rel = 'noopener noreferrer';
+      publication.append(lang === 'zh' ? '（' : ' (', note, lang === 'zh' ? '）' : ')');
     }
     article.append(heading, publication);
     parent.append(article);

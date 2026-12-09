@@ -311,6 +311,24 @@ window.RINGMO_CONTENT = {
         }
       },
       {
+        "id": "paper-asc-gs",
+        "name": "ASC-GS",
+        "title": "ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR",
+        "url": null,
+        "status": "AAAI Conference on Artificial Intelligence (AAAI)",
+        "resourceId": "paper-fair-sar-2m",
+        "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
+        "resourceLabel": {
+          "en": "Related dataset: FAIR-SAR-2M",
+          "zh": "相关数据集 FAIR-SAR-2M"
+        },
+        "documentationUrl": "https://arxiv.org/abs/2612.09873",
+        "documentationLabel": {
+          "en": "description",
+          "zh": "说明"
+        }
+      },
+      {
         "id": "paper-4",
         "name": "CityRecast",
         "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
@@ -323,18 +341,6 @@ window.RINGMO_CONTENT = {
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
         "url": null,
         "status": "Research manuscript"
-      },
-      {
-        "id": "paper-fair-sar-2m",
-        "name": "FAIR-SAR-2M",
-        "title": "FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition",
-        "url": "https://arxiv.org/abs/2612.09873",
-        "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
-        "resourceLabel": {
-          "en": "Dataset",
-          "zh": "数据集"
-        },
-        "status": "arXiv:2612.09873 (2026), preprint"
       }
     ]
   },
