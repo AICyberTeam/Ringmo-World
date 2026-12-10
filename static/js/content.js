@@ -315,7 +315,7 @@ window.RINGMO_CONTENT = {
         "name": "ASC-GS",
         "title": "ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR",
         "url": null,
-        "status": "AAAI Conference on Artificial Intelligence (AAAI)",
+        "status": "AAAI Conference on Artificial Intelligence (AAAI 2026)",
         "resourceId": "paper-fair-sar-2m",
         "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
         "resourceLabel": {
