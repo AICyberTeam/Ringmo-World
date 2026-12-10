@@ -6,7 +6,7 @@ Aerospace Information Research Institute, Chinese Academy of Sciences
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.
+RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
 
@@ -36,7 +36,7 @@ flowchart TD
 | Spatial Completion | [Cloud Removal](https://aicyberteam.github.io/Ringmo-World/#completion-cloud), [10 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-10m), [0.75 m reconstruction](https://aicyberteam.github.io/Ringmo-World/#completion-submeter) |
 | Temporal Modeling | [Temporal Interpolation](docs/quickstart.md#temporal-interpolation), [Future Prediction](docs/quickstart.md#future-prediction), [Cross-season Generation](docs/quickstart.md#cross-season-generation) |
 | Sensor-Decoupled Generation | [Super-resolution](docs/quickstart.md#super-resolution), [Cross-modal Generation](docs/quickstart.md#cross-modal-generation) |
-| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
+| Multi-condition Generation | [Object Insertion (Optical, SAR)](#object-insertion), [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-reconstruction), [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) |
 
 <a id="image-completion"></a>
 
@@ -160,8 +160,6 @@ An observation in one modality can be used to generate imagery of the same area 
 
 Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions. For SAR imagery, users can specify the viewing angle and polarization.
 
-Estimated capacity on a single server with eight A100 GPUs: **about 1.2 million images in two weeks**.
-
 ### Object Insertion
 
 Place a reference object at a chosen location and orientation. The model adapts its appearance to the scene while preserving its shape.
@@ -222,15 +220,9 @@ Place a reference object at a chosen location and orientation. The model adapts 
 
 ### SAR Viewing Angle
 
-SPhy-DiT generates SAR target images for [FAIR-SAR-2M](docs/fair-sar-2m.md) at a specified viewing angle for each object class.
+ASC-GS reconstructs a 3D radar scattering field from SAR measurements of a Quest Kodiak aircraft taken at multiple azimuths. The left panels compare a measurement at 35° with the view rendered from the field at the same azimuth. The right panels show the aircraft geometry and the rotating scattering field.
 
-**Azimuth**
-
-<table width="800" align="center">
-    <tr><th></th><th align="center">T504N<br>150°</th><th align="center">T504N<br>155°</th><th align="center">DZX<br>300°</th><th align="center">DZX<br>305°</th></tr>
-    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-measured.png" width="128" height="128" alt="T504N, 150°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-measured.png" width="128" height="128" alt="T504N, 155°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-measured.png" width="128" height="128" alt="DZX, 300°, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-measured.png" width="128" height="128" alt="DZX, 305°, Measured"></td></tr>
-    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, Generated"></td></tr>
-</table>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#sar-reconstruction"><img src="static/images/sar-reconstruction/kodiak/azimuth-comparison-en.gif" width="800" alt="Quest Kodiak at 35° azimuth: measured and rendered SAR images, aircraft geometry, and a rotating view of the 3D scattering field"></a></p>
 
 ### SAR Polarization
 
@@ -243,20 +235,29 @@ The FAIR-SAR-MR and FAIR-SAR-LR subsets include observations in different polari
 </table>
 
 
-[SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-azimuth) &nbsp;&nbsp; [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) &nbsp;&nbsp; [Method and dataset](docs/fair-sar-2m.md)
+[SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-reconstruction) &nbsp;&nbsp; [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) &nbsp;&nbsp; [SPhy-DiT and the FAIR-SAR-2M dataset](docs/fair-sar-2m.md)
+
+### On-demand imagery production
+
+In the oil tank detection example, the first evaluation falls short of the target. The platform generates additional training samples, updates the detector and tests it again on the same images.
+
+A single server with eight A100 GPUs has an estimated production capacity of **about 1.2 million images in two weeks**. [Explore on-demand production](https://aicyberteam.github.io/Ringmo-World/#data-production)
 
 ## Downstream Applications
 
 | Application | Result | Evaluation |
 | --- | --- | --- |
-| [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Adding generated training images improved mean mAP50 by **27.8%** | MAR20-11-FewShot (4 detectors) |
+| [Few-shot detection in optical imagery](https://proceedings.mlr.press/v306/hou26a.html) | Mean mAP50 rose by **27.8%** relative to training on measured images alone | MAR20-11-FewShot (4 detectors) |
+| [Few-shot SAR object detection](https://arxiv.org/html/2612.09873v1#S6.F11) | Mean mAP@50 rose from 0.3035 to 0.4306, a **41.9%** gain over training on measured images alone | FAIR-SAR-2M (6 detectors, 1 measured sample per 20 generated samples) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Adding generated training images improved mean accuracy by **38.4%** | FAIR-SAR-2M (72 settings) |
 | [Crop segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
 | [3D building reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
-<tr><th>Few-shot detection</th><th>Few-shot SAR classification</th></tr>
-<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by real-to-generated sample ratio (Figure 5)"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="FAIR-SAR-MR classification with and without generated training samples (Figure 10)"></a></td></tr>
+<tr><th>Few-shot detection in optical imagery</th><th>Few-shot detection in SAR imagery</th></tr>
+<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by measured-to-generated sample ratio on MAR20-11-FewShot (four detectors)"></a></td><td><a href="static/images/cases/downstream/detection-sar-en.png"><img src="static/images/cases/downstream/detection-sar-en.png" width="380" alt="Detection mAP@50 by measured-to-generated sample ratio on FAIR-SAR-2M (six detectors)"></a></td></tr>
+<tr><th colspan="2">Few-shot SAR classification</th></tr>
+<tr><td colspan="2" align="center"><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="570" alt="FAIR-SAR-MR classification under angular interpolation and extrapolation. Open the full Figure 10 for all three subsets."></a></td></tr>
 </table>
 
 <table align="center">
@@ -270,7 +271,11 @@ The FAIR-SAR-MR and FAIR-SAR-LR subsets include observations in different polari
 <tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#district-reveal">IARPA 002 residential district</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 residential district (baseline)"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 residential district (CityRecast)"></td></tr>
 </table>
 
+In Hefei, the team used super-resolved imagery to reconstruct buildings, then used their density and distribution to study the availability of open space in residential areas.
+
 [Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei)
+
+Looking ahead, the team aims to use each new satellite observation to test earlier predictions and update a digital model of the Earth’s surface.
 
 ## Quick Start
 

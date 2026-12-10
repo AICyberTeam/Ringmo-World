@@ -25,7 +25,7 @@ The overview video introduces the project. The framework diagram shows three par
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes few-shot detection results, FAIR-SAR-2M classification results, crop segmentation on m-CashewPlant and 3D building reconstruction with CityRecast. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes optical and SAR few-shot detection results, FAIR-SAR-2M classification results, crop segmentation on m-CashewPlant and 3D building reconstruction with CityRecast. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 
@@ -48,7 +48,7 @@ Completion and seasonal galleries provide case selection, a draggable input/resu
 
 Temporal Interpolation starts automatically after its images load and loops while its panel is visible. A loop lasts 2.9 seconds, including 0.8 seconds for the completed sequence. Animation pauses when the panel or browser tab is hidden and resumes on return.
 
-Optical and SAR object insertion each use four independent sliders, arranged in one desktop row and two columns on narrow screens. Cross-modal generation places SAR and NIR cases side by side, with independent case selection. The SAR angle panel uses measured/generated rows and four angle columns, with horizontal scrolling on narrow screens.
+Optical and SAR object insertion each use four independent sliders, arranged in one desktop row and two columns on narrow screens. Cross-modal generation places SAR and NIR cases side by side, with independent case selection. The SAR viewing-angle panel opens on the Quest Kodiak aircraft at 35°. Each target has six selectable azimuths. Visitors can compare the reference image with the SAR rendering and rotate the reconstructed scattering field.
 
 ## Videos
 
@@ -125,7 +125,7 @@ Repository copies are in `modules/terraworld/docs/figures/`. The archived crop c
 
 ### SAR Angle & Polarization
 
-The current gallery uses supplied measured/generated pairs for two targets at four azimuths and one four-channel polarization example. The [SAR image inventory](../static/images/cases/sar-conditions/README.md) distinguishes these images from the archived manuscript examples.
+The ASC-GS panel compares rendered SAR views with measurements for the Quest Kodiak aircraft and with simulation references for the two simulated targets. The README animation pairs the 35° measurement and rendering with the aircraft geometry and rotating scattering field. The [SAR image inventory](../static/images/cases/sar-conditions/README.md) documents the separate polarization examples.
 
 ### Image reconstruction in Spatial Completion
 
@@ -135,11 +135,12 @@ The Super-resolution tab displays three individual AID scenes at ×2 and ×4. Ea
 
 ## Downstream results
 
-The detection panel reproduces Figure 5 of the ICML object insertion paper (PDF page 8), showing mAP50 against the real-to-synthetic data ratio. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). Opening that preview displays the original six-panel figure. The 38.4% relative gain compares mean accuracy across all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel compares matched views of the building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Both sliders open at a 50/50 split, labeled “Baseline” and “CityRecast”. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
+The detection panel shows optical detection in Figure 5 of the ICML object insertion paper and SAR detection in Figure 11(a) of FAIR-SAR-2M. Both plots show how the ratio of measured to generated training samples affects mAP50. The SAR classification panel reproduces the MR interpolation and extrapolation panels and the shared legend from Figure 10 of the FAIR-SAR-2M manuscript (PDF page 19). The caption links to the original six-panel figure in both languages. The 38.4% relative gain compares mean accuracy across all 72 settings. The expandable tables report the underlying task comparisons. The CityRecast panel compares matched views of the building façade from Figure 1 and the IARPA 002 residential district from Figure 4. Both sliders open at a 50/50 split, labeled “Baseline” and “CityRecast”. Each rendering opens at its original size. The paper link leads to the matched-view comparisons and Table 1.
 
 | Application | Result and evaluation scope | Source |
 | --- | --- | --- |
 | Few-shot object detection | 27.8% relative gain in mean mAP50 across four detectors on MAR20-11-FewShot, compared with measured-only training | [ICML 2026, Table 3](https://proceedings.mlr.press/v306/hou26a.html) |
+| Few-shot SAR object detection | 41.9% relative gain in mean mAP@50 over measured-only training, across six detectors at a 1:20 measured-to-generated ratio | [FAIR-SAR-2M detection results](results.md#few-shot-sar-object-detection) |
 | Few-shot SAR classification | 38.4% relative gain in mean accuracy across 72 settings (12 classifiers × 3 subsets × 2 angle protocols) | [Classification results and protocol](results.md#sar-target-classification) |
 | Crop segmentation | 14.9% relative mIoU gain over the strongest reported baseline on m-CashewPlant | [Segmentation evaluation](results.md#cashew-plantation-segmentation) |
 | 3D building reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |

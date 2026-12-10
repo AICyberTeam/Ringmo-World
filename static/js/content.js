@@ -5,7 +5,7 @@ window.RINGMO_CONTENT = {
   "hero": {
     "subtitle": {
       "en": "From Satellite Observations to Imagery on Demand",
-      "zh": "虚实共生，开启遥感数据生产新模式"
+      "zh": "虚实共生，开启遥感数据生产应用新模式"
     },
     "institute": {
       "en": "Aerospace Information Research Institute, Chinese Academy of Sciences",
@@ -26,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.",
-      "zh": "RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。"
+      "en": "RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.",
+      "zh": "RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏观测中学习地表的变化规律，推演指定时刻的地表状态，并生成同一地物在不同观测条件下的影像。"
     }
   },
   "sarReconstruction": {
@@ -243,8 +243,8 @@ window.RINGMO_CONTENT = {
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions.",
-        "zh": "从参考影像出发，按任务指定目标、场景和观测条件，批量生成所需的遥感样本。"
+        "en": "Reference images can be reused to generate samples for different scenes and imaging conditions. In a storage tank detection trial, the platform generated additional training samples, updated the detector and tested it again on the same images.",
+        "zh": "同一份实测参考可以用于不同场景和观测条件下的样本生产。在油罐检测案例中，平台按需生成训练样本，更新检测模型，再用同一批测试影像复测。"
       },
       "label": {
         "en": "Estimated production capacity",
@@ -274,8 +274,12 @@ window.RINGMO_CONTENT = {
       "zh": "合肥三维重建"
     },
     "body": {
-      "en": "Explore a 3D reconstruction of Hefei, from individual buildings to entire neighborhoods.",
-      "zh": "从卫星影像重建城市空间，呈现建筑细节。"
+      "en": "In Hefei, higher-resolution imagery helps reconstruct individual buildings. Their size and spacing can then be used to study residential density and access to open space.",
+      "zh": "在合肥，超分辨率影像为建筑三维重建补充了细节。建筑的疏密和空间分布可用于分析城市居住环境，识别开放空间不足的街区。"
+    },
+    "outlook": {
+      "en": "The next step is to use new satellite observations to refine predictions of surface change as the team works toward a digital model of the evolving Earth.",
+      "zh": "下一步，团队希望用新的卫星实测持续校正对地表变化的推演，逐步走向全息数智地球。"
     }
   },
   "papers": {
@@ -748,7 +752,7 @@ window.RINGMO_CONTENT = {
     },
     "classificationOpen": {
       "en": "Open full Figure 10 with all three subsets",
-      "zh": "查看图 10 原图，含三个子集"
+      "zh": "放大 FAIR-SAR-MR 分类图"
     },
     "detectionOpen": {
       "en": "Enlarge the original detection figure",
@@ -823,6 +827,34 @@ window.RINGMO_CONTENT = {
         "en": "Ground-truth land cover in the same plantation scene.",
         "zh": "同一种植园区域的地表覆盖标注。"
       }
+    },
+    "detectionModality": {
+      "en": "Detection by modality",
+      "zh": "检测模态"
+    },
+    "sarDetectionGain": {
+      "en": "At a 1:20 ratio of measured to generated samples, mean mAP@50 rose by 41.9% over training on measured data alone.",
+      "zh": "实测与生成样本的数量比为 1∶20 时，平均 mAP@50 较仅用实测样本训练提升 41.9%。"
+    },
+    "sarDetectionCaption": {
+      "en": "FAIR-SAR-2M detection (mean mAP@50 across six detectors)",
+      "zh": "FAIR-SAR-2M 检测结果（六种检测器的平均 mAP@50）"
+    },
+    "sarDetectionPlot": {
+      "en": "Mean average precision of six detectors at different ratios of measured and generated SAR training images.",
+      "zh": "六种检测器在不同实测与生成样本配比下的 mAP@50。"
+    },
+    "sarDetectionFig": {
+      "en": "FAIR-SAR-2M, Fig. 11a",
+      "zh": "FAIR-SAR-2M 图 11(a)"
+    },
+    "sarDetectionSource": {
+      "en": "FAIR-SAR-2M, Fig. 11",
+      "zh": "FAIR-SAR-2M 图 11"
+    },
+    "sarDetectionRatio": {
+      "en": "Measured + generated (1:20)",
+      "zh": "实测＋生成（1∶20）"
     }
   },
   "framework": {

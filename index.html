@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.">
+<meta name="description" content="RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261211-applications">
-<script defer src="static/js/content.js?v=20261211-applications"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261210-asc-gs"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261211-release">
+<script defer src="static/js/content.js?v=20261211-release"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -25,7 +25,7 @@
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMo-World overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
@@ -245,7 +245,7 @@
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
 <h3 id="generation-scale-heading" data-i18n="synthesis.production.title">Generating imagery at scale</h3>
-<p class="section-description" data-i18n="synthesis.production.body">Starting with reference imagery, RingMo-World can generate the same object in different scenes or under different imaging conditions.</p>
+<p class="section-description" data-i18n="synthesis.production.body">Reference images can be reused to generate samples for different scenes and imaging conditions. In a storage tank detection trial, the platform generated additional training samples, updated the detector and tested it again on the same images.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
@@ -262,12 +262,17 @@
 <section class="research-section" id="applications" aria-labelledby="applications-heading"><div class="page-width">
 <h2 id="applications-heading" data-i18n="applications.title">Downstream Applications</h2>
 <div class="paper-results">
-<article class="paper-result" aria-labelledby="detection-heading">
-<h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
+<article class="paper-result detection-result" data-task-group aria-labelledby="detection-heading">
+<div class="detection-header"><h3 id="detection-heading" data-i18n="applications.detectionTitle">Few-shot object detection</h3>
+<nav class="task-tabs insertion-tabs detection-tabs" role="tablist" aria-label="Detection by modality" data-label="applications.detectionModality">
+<a id="tab-detection-optical" role="tab" href="#detection-optical" aria-controls="detection-optical" aria-selected="true" data-i18n="synthesis.opticalInsertion">Optical</a>
+<a id="tab-detection-sar" role="tab" href="#detection-sar" aria-controls="detection-sar" aria-selected="false" tabindex="-1" data-i18n="synthesis.sarInsertion">SAR</a>
+</nav></div>
+<div class="task-panel detection-panel" id="detection-optical" role="tabpanel" aria-labelledby="tab-detection-optical">
 <p class="paper-result-summary" data-i18n="applications.detectionGain">Adding generated training images improved mean mAP50 by 27.8%.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/pda-fig5.webp" target="_blank" rel="noopener noreferrer" data-label="applications.detectionOpen" aria-label="Enlarge the original detection figure">
-<img src="static/images/cases/downstream/pda-fig5.webp" width="1404" height="828" loading="lazy" decoding="async" data-alt="applications.detectionPlot" alt="Four detectors on MAR20-11-FewShot: mAP50 for measured-only training and five measured-to-generated sample ratios."></a>
+<img src="static/images/cases/downstream/pda-fig5.webp" data-zh-src="static/images/cases/downstream/detection-optical-zh.png" width="1404" height="828" loading="lazy" decoding="async" data-alt="applications.detectionPlot" alt="Four detectors on MAR20-11-FewShot: mAP50 for measured-only training and five measured-to-generated sample ratios."></a>
 <figcaption><a href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionFig">MAR20-11-FewShot, Fig. 5</a></figcaption>
 </figure>
 <details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
@@ -282,13 +287,27 @@
 <tr><th scope="row"><span data-i18n="applications.average">Mean</span></th><td>61.46</td><td>78.52</td></tr>
 </tbody></table>
 <a class="experiment-source" href="https://proceedings.mlr.press/v306/hou26a.html" target="_blank" rel="noopener noreferrer" data-i18n="applications.detectionSource">ICML 2026, Tables 3 and 10</a>
-</details></article>
+</details></div>
+<div class="task-panel detection-panel" id="detection-sar" role="tabpanel" aria-labelledby="tab-detection-sar" hidden>
+<p class="paper-result-summary" data-i18n="applications.sarDetectionGain">At a 1:20 ratio of measured to generated samples, mean mAP@50 rose by 41.9% over training on measured data alone.</p>
+<figure>
+<a class="paper-plot" href="static/images/cases/downstream/detection-sar-en.png" target="_blank" rel="noopener noreferrer" data-label="applications.detectionOpen" aria-label="Enlarge the original detection figure">
+<img src="static/images/cases/downstream/detection-sar-en.png" data-zh-src="static/images/cases/downstream/detection-sar-zh.png" loading="lazy" decoding="async" data-alt="applications.sarDetectionPlot" alt="Mean average precision of six detectors at different ratios of measured and generated SAR training images."></a>
+<figcaption><a href="https://arxiv.org/html/2612.09873v1#S6.F11" target="_blank" rel="noopener noreferrer" data-i18n="applications.sarDetectionFig">FAIR-SAR-2M, Fig. 11a</a></figcaption>
+</figure>
+<details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
+<table class="experiment-table">
+<caption data-i18n="applications.sarDetectionCaption">FAIR-SAR-2M detection (mean mAP@50 across six detectors)</caption>
+<thead><tr><th scope="col" data-i18n="applications.measuredOnly">Measured only</th><th scope="col" data-i18n="applications.sarDetectionRatio">Measured + generated (1:20)</th></tr></thead>
+<tbody><tr><td>0.3035</td><td>0.4306</td></tr></tbody></table>
+<a class="experiment-source" href="https://arxiv.org/html/2612.09873v1#S6.F11" target="_blank" rel="noopener noreferrer" data-i18n="applications.sarDetectionSource">FAIR-SAR-2M, Fig. 11</a>
+</details></div></article>
 <article class="paper-result" aria-labelledby="classification-heading">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
 <p class="paper-result-summary" data-i18n="applications.classificationGain">Adding generated training images improved mean accuracy by 38.4% across 72 settings.</p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-label="applications.classificationOpen" aria-label="Open full Figure 10 with all three subsets">
-<img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>
+<img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" data-zh-src="static/images/cases/downstream/classification-mr-zh.png" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>
 <figcaption><a href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-i18n="applications.classificationFig">FAIR-SAR-2M, Fig. 10 (MR subset)</a></figcaption>
 </figure>
 <details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
@@ -360,8 +379,10 @@
 </div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">
 <h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2>
+<p class="section-description" data-i18n="hefei.body">In Hefei, higher-resolution imagery helps reconstruct individual buildings. Their size and spacing can then be used to study residential density and access to open space.</p>
 <div class="video-shell"><video id="hefei-video" class="demo-video" controls playsinline preload="none" poster="static/images/hefei-poster.jpg" aria-label="Hefei 3D reconstruction and spatial analysis"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="hefei-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchHefei">Watch Hefei demo</span></button></div>
 <p class="video-error" id="hefei-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <a id="hefei-video-link" href="static/videos/hefei-en.mp4" data-i18n="ui.openVideo" target="_blank" rel="noopener noreferrer">Open video</a></p>
+<p class="hefei-outlook" data-i18n="hefei.outlook">The next step is to use new satellite observations to refine predictions of surface change as the team works toward a digital model of the evolving Earth.</p>
 </div></section>
 <section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Related Papers</h2><div class="paper-list" id="paper-list"></div></div></section>
 </main>

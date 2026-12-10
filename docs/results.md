@@ -1,6 +1,6 @@
 # Quantitative Results
 
-This page records evaluation settings and quantitative results for image generation and SAR target classification.
+This page records evaluation settings and quantitative results for image generation and downstream tasks.
 
 ## Cross-season Generation
 
@@ -33,6 +33,10 @@ The test-set metrics are **PSNR** and **SSIM**.
 The supplied example figures label their image-specific measurements as **PSNR-Y** and **SSIM-Y**, indicating Y-channel values. Those measurements belong to the corresponding individual examples and are kept separate from the test-set results above. Source-image headers and provenance are documented in [demonstration example sources](../static/images/cases/README.md).
 
 PSNR is reported in decibels. SSIM is an index.
+
+## Few-shot SAR object detection
+
+On FAIR-SAR-2M, six detectors were evaluated on three aircraft classes, starting with 30 measured training images per class. At a measured-to-generated sample ratio of 1:20, mean mAP@50 rose from 0.3035 with measured images alone to 0.4306 with FAIR-SAR-2M augmentation, a relative gain of **41.9%**. The SD3.5 curves show a separate comparison at matched sample ratios. [FAIR-SAR-2M, Figure 11](https://arxiv.org/html/2612.09873v1#S6.F11)
 
 ## SAR Target Classification
 

@@ -1,13 +1,13 @@
 # 时空世界模型RingMo-World
 
-**虚实共生，开启遥感数据生产新模式**
+**虚实共生，开启遥感数据生产应用新模式**
 
 中国科学院空天信息创新研究院<br>
 目标认知与应用技术国家级重点实验室
 
 [项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](#整体框架) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
-RingMo-World时空世界模型，面向多模态遥感数据按需生成高质量样本，实现对地观测从稀疏向连续的能力提升。
+RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏观测中学习地表的变化规律，推演指定时刻的地表状态，并生成同一地物在不同观测条件下的影像。
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMo-World 总览视频"></a></p>
 
@@ -37,7 +37,7 @@ flowchart TD
 | 空间补全 | [去云](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-cloud)、[10 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-10m)、[0.75 米重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#completion-submeter) |
 | 时序建模 | [时序插帧](docs/quickstart.md#temporal-interpolation)、[未来预测](docs/quickstart.md#future-prediction)、[跨季节生成](docs/quickstart.md#cross-season-generation) |
 | 传感器解耦生成 | [超分辨率](docs/quickstart.md#super-resolution)、[跨模态生成](docs/quickstart.md#cross-modal-generation) |
-| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth)、[SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) |
+| 多条件生成 | [目标插入（光学、SAR）](#目标插入)、[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-reconstruction)、[SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) |
 
 <a id="影像补全"></a>
 
@@ -161,8 +161,6 @@ flowchart TD
 
 从参考影像出发，按任务指定目标、场景和观测条件，批量生成所需的遥感样本。 SAR 生成还支持观测角度与极化方式。
 
-按产能估算，**单台 8 卡 A100 服务器约两周可生成 120 万张遥感影像**。
-
 ### 目标插入
 
 指定参考目标的位置与姿态，将其插入场景，在保留目标结构的同时使其外观与周围环境相适应。
@@ -223,19 +221,13 @@ flowchart TD
 
 ### SAR 角度
 
-SPhy-DiT 根据目标类别和角度生成 SAR 影像，用于构建 [FAIR-SAR-2M](docs/fair-sar-2m.md)。
+ASC-GS 利用大棕熊飞机的多方位实测 SAR 影像重建三维散射场，再从指定方位生成影像。左侧是 35° 方位的实测与渲染对照，右侧展示飞机的几何结构和重建的散射场。
 
-**方位角**
-
-<table width="800" align="center">
-    <tr><th></th><th align="center">T504N<br>150°</th><th align="center">T504N<br>155°</th><th align="center">DZX<br>300°</th><th align="center">DZX<br>305°</th></tr>
-    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-measured.png" width="128" height="128" alt="T504N, 150°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-measured.png" width="128" height="128" alt="T504N, 155°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-measured.png" width="128" height="128" alt="DZX, 300°, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-measured.png" width="128" height="128" alt="DZX, 305°, 实测"></td></tr>
-    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/t504n-150-generated.png" width="128" height="128" alt="T504N, 150°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/t504n-155-generated.png" width="128" height="128" alt="T504N, 155°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-300-generated.png" width="128" height="128" alt="DZX, 300°, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/dzx-305-generated.png" width="128" height="128" alt="DZX, 305°, 生成"></td></tr>
-</table>
+<p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-reconstruction"><img src="static/images/sar-reconstruction/kodiak/azimuth-comparison-zh.gif" width="800" alt="大棕熊飞机 35° 方位实测与渲染 SAR 影像对照，以及飞机几何结构和旋转的三维散射场"></a></p>
 
 ### SAR 极化
 
-FAIR-SAR-MR/LR 提供极化条件。
+FAIR-SAR-2M 的 MR 和 LR 子集提供不同极化通道的观测。
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
@@ -244,20 +236,29 @@ FAIR-SAR-MR/LR 提供极化条件。
 </table>
 
 
-[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-azimuth) &nbsp;&nbsp; [SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) &nbsp;&nbsp; [方法与数据](docs/fair-sar-2m.md)
+[SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-reconstruction) &nbsp;&nbsp; [SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) &nbsp;&nbsp; [SPhy-DiT 与 FAIR-SAR-2M 数据集](docs/fair-sar-2m.md)
+
+### 遥感数据按需生产
+
+以油罐检测为例，首轮检测未达标后，平台按需生成训练样本，更新检测模型，再用同一批影像复测。
+
+按产能估算，**单台 8 卡 A100 服务器约两周可生成 120 万张遥感影像**。 [查看按需生产示例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#data-production)
 
 ## 下游应用
 
 | 应用 | 结果 | 评估范围 |
 | --- | --- | --- |
-| [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 类检测器） |
+| [小样本光学目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 相较仅用实测样本训练，平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 种检测器） |
+| [小样本 SAR 目标检测](https://arxiv.org/html/2612.09873v1#S6.F11) | 相较仅用实测样本训练，平均 mAP@50 从 0.3035 升至 0.4306，提升 **41.9%** | FAIR-SAR-2M（6 种检测器，实测与生成样本比为 1∶20） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均准确率提升 **38.4%** | FAIR-SAR-2M（72 组设置） |
 | [农作物分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
 | [建筑三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
-<tr><th>小样本目标检测</th><th>小样本 SAR 分类</th></tr>
-<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="不同实测与生成样本配比下的检测 mAP50（图 5）"></a></td><td><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="380" alt="加入生成训练样本前后的 FAIR-SAR-MR 分类结果（图 10）"></a></td></tr>
+<tr><th>小样本光学目标检测</th><th>小样本 SAR 目标检测</th></tr>
+<tr><td><a href="static/images/cases/downstream/detection-optical-zh.png"><img src="static/images/cases/downstream/detection-optical-zh.png" width="380" alt="MAR20-11-FewShot 上四种检测器在不同实测与生成样本配比下的 mAP50"></a></td><td><a href="static/images/cases/downstream/detection-sar-zh.png"><img src="static/images/cases/downstream/detection-sar-zh.png" width="380" alt="FAIR-SAR-2M 上六种检测器在不同实测与生成样本配比下的 mAP@50"></a></td></tr>
+<tr><th colspan="2">小样本 SAR 分类</th></tr>
+<tr><td colspan="2" align="center"><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/classification-mr-zh.png" width="570" alt="FAIR-SAR-MR 子集的角度内插与外推分类结果。点击查看含三个子集的完整图 10"></a></td></tr>
 </table>
 
 <table align="center">
@@ -271,7 +272,11 @@ FAIR-SAR-MR/LR 提供极化条件。
 <tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#district-reveal">IARPA 002 住宅街区</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 住宅街区（对比方法）"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 住宅街区（CityRecast）"></td></tr>
 </table>
 
+在合肥案例中，团队利用超分辨率影像重建建筑，再根据建筑的疏密和分布分析居住区的开放空间。
+
 [下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)
+
+未来，团队希望用后续卫星实测检验此前的推演，持续更新地表状态，逐步走向全息数智地球。
 
 ## 快速开始
 

@@ -333,12 +333,22 @@ sarRotationButton.addEventListener('click', () => {
   renderSarReconstruction();
 });
 
+const localizedCharts = all('img[data-zh-src]').map(image => {
+  const link = image.closest('a');
+  return {image, link, englishSrc: image.getAttribute('src'), englishHref: link.getAttribute('href')};
+});
+
 function setLanguage(next) {
   lang = next; document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
   try { localStorage.setItem('ringmo-world-language-v2', lang); } catch (_) {}
   all('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
   all('[data-label]').forEach(node => node.setAttribute('aria-label', t(node.dataset.label)));
   all('[data-alt]').forEach(node => { node.alt = t(node.dataset.alt); });
+  for (const {image, link, englishSrc, englishHref} of localizedCharts) {
+    const src = lang === 'zh' ? image.dataset.zhSrc : englishSrc;
+    if (image.getAttribute('src') !== src) image.src = src;
+    link.href = lang === 'zh' ? src : englishHref;
+  }
   all('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
   all('[data-zoom-target]').forEach(button => {
     const source = document.getElementById(button.dataset.zoomTarget);
