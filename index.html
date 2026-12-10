@@ -5,8 +5,8 @@
 <meta name="description" content="RingMo-World is a spatiotemporal world model for Earth observation. It uses sparse satellite observations to reconstruct missing imagery and generate new images for a specified time, resolution or sensor modality.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261210-sar-angle">
-<script defer src="static/js/content.js?v=20261210-aaai-2026"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261210-asc-gs"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261211-applications">
+<script defer src="static/js/content.js?v=20261211-applications"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261207-en-copy"></script><script defer src="static/js/site.js?v=20261210-asc-gs"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -115,6 +115,7 @@
 <div class="generation-example crossmodal-examples task-panel" id="crossmodal" role="tabpanel" aria-labelledby="tab-crossmodal" hidden>
 <h3 class="visually-hidden" id="crossmodal-heading" data-i18n="crossmodal.title">Cross-modal Generation</h3>
 
+<p class="section-description" data-i18n="crossmodal.description">An observation in one modality can be used to generate imagery of the same area in another.</p>
 <div id="crossmodal-panel" class="crossmodal-panel"></div>
 </div>
 </div></section>
@@ -304,32 +305,27 @@
 </tbody></table>
 <a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#sar-target-classification" target="_blank" rel="noopener noreferrer" data-i18n="applications.classSource">Classification protocol and results</a>
 </details></article>
-</div>
-<article class="experiment" id="segmentation" aria-labelledby="segmentation-heading">
-<div class="experiment-intro">
-<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Cashew plantation segmentation</h3>
-<p data-i18n="applications.segmentation.body">mIoU is 14.9% higher than the best baseline.</p>
-<a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#cashew-plantation-segmentation" target="_blank" rel="noopener noreferrer" data-i18n="applications.segmentation.source">Evaluation details</a>
-</div>
+<article class="paper-result paper-result-wide" id="segmentation" aria-labelledby="segmentation-heading">
+<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Crop segmentation</h3>
+<p class="paper-result-summary" data-i18n="applications.segmentation.body">mIoU is 14.9% higher than the best baseline.</p>
 <div class="segmentation-views">
 <figure><button class="zoom-button" type="button" data-zoom-target="cashew-input"><img id="cashew-input" src="static/images/cases/downstream/cashew-input.webp" width="551" height="551" loading="lazy" decoding="async" data-alt="applications.segmentation.inputAlt" alt="Satellite image of the cashew plantation evaluation area."></button><figcaption data-i18n="applications.segmentation.input">Input</figcaption></figure>
 <figure><button class="zoom-button" type="button" data-zoom-target="cashew-prediction"><img id="cashew-prediction" src="static/images/cases/downstream/cashew-prediction.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.predictionAlt" alt="Predicted land cover in the plantation scene."></button><figcaption data-i18n="applications.segmentation.prediction">Prediction</figcaption></figure>
 <figure><button class="zoom-button" type="button" data-zoom-target="cashew-reference"><img id="cashew-reference" src="static/images/cases/downstream/cashew-reference.webp" width="512" height="512" loading="lazy" decoding="async" data-alt="applications.segmentation.referenceAlt" alt="Ground-truth land cover in the same plantation scene."></button><figcaption data-i18n="applications.segmentation.reference">Ground truth</figcaption></figure>
 </div>
-</article>
-<article id="multiview-reconstruction" class="experiment" aria-labelledby="reconstruction-heading">
-<div class="experiment-intro" id="building-geometry">
-<h3 id="reconstruction-heading" data-i18n="applications.reconstructionTitle">3D reconstruction from satellite imagery</h3>
-<p data-i18n="applications.reconstructionBody">CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.</p>
-<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1#page=6" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">Compare views from the same camera position (Fig. 4)</a>
-</div>
-<div class="experiment-data"><table class="experiment-table">
-<caption data-i18n="applications.reconstructionCaption">CityRecast scores for low-elevation views</caption>
-<thead><tr><th scope="col"><span data-i18n="applications.dataset">Dataset</span></th><th scope="col">FID-CLIP ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
+<details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
+<table class="experiment-table">
+<caption data-i18n="applications.segmentation.caption">Crop segmentation on m-CashewPlant</caption>
+<thead><tr><th scope="col" data-i18n="applications.method">Method</th><th scope="col">mIoU (%) ↑</th></tr></thead>
 <tbody>
-<tr><th scope="row">DFC2019</th><td>23.33</td><td>66.86</td></tr>
-<tr><th scope="row">IARPA</th><td>27.91</td><td>68.90</td></tr>
-</tbody></table></div>
+<tr><th scope="row">Prithvi v2</th><td>46.80</td></tr>
+<tr><th scope="row">RingMo-Embedding</th><td>53.78</td></tr>
+</tbody></table>
+<a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#cashew-plantation-segmentation" target="_blank" rel="noopener noreferrer" data-i18n="applications.segmentation.source">RingMo-Embedding, Table II</a>
+</details></article>
+<article id="multiview-reconstruction" class="paper-result paper-result-wide" aria-labelledby="reconstruction-heading">
+<h3 id="reconstruction-heading"><span id="building-geometry" data-i18n="applications.reconstructionTitle">3D building reconstruction</span></h3>
+<p class="paper-result-summary" data-i18n="applications.reconstructionBody">CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.</p>
 <div class="reconstruction-views">
 <figure class="reconstruction-view">
 <div class="comparison" id="facade-reveal">
@@ -350,7 +346,17 @@
 <figcaption><button type="button" class="case-zoom-link" data-zoom-target="district-before" aria-label="Enlarge baseline rendering">⤢</button><span data-i18n="applications.districtFigure">IARPA 002 residential district</span><button type="button" class="case-zoom-link" data-zoom-target="district-after" aria-label="Enlarge CityRecast rendering">⤢</button></figcaption>
 </figure>
 </div>
-</article>
+<details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
+<table class="experiment-table">
+<caption data-i18n="applications.reconstructionCaption">CityRecast scores for low-elevation views</caption>
+<thead><tr><th scope="col"><span data-i18n="applications.dataset">Dataset</span></th><th scope="col">FID-CLIP ↓</th><th scope="col">MUSIQ ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">DFC2019</th><td>23.33</td><td>66.86</td></tr>
+<tr><th scope="row">IARPA</th><td>27.91</td><td>68.90</td></tr>
+</tbody></table>
+<a class="experiment-source" href="https://arxiv.org/pdf/2611.32863v1#page=6" target="_blank" rel="noopener noreferrer" data-i18n="applications.citySource">Compare views from the same camera position (Fig. 4)</a>
+</details></article>
+</div>
 </div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">
 <h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2>

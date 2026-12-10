@@ -572,6 +572,10 @@ window.RINGMO_CONTENT = {
     }
   },
   "crossmodal": {
+    "description": {
+      "en": "An observation in one modality can be used to generate imagery of the same area in another.",
+      "zh": "以一种模态的观测为参照，可按需生成同一地区在目标模态下的影像。"
+    },
     "title": {
       "en": "Cross-modal Generation",
       "zh": "跨模态生成"
@@ -635,8 +639,8 @@ window.RINGMO_CONTENT = {
       "zh": "小样本 SAR 分类"
     },
     "reconstructionTitle": {
-      "en": "3D reconstruction from satellite imagery",
-      "zh": "卫星影像三维重建"
+      "en": "3D building reconstruction",
+      "zh": "建筑三维重建"
     },
     "reconstructionBody": {
       "en": "CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.",
@@ -780,16 +784,20 @@ window.RINGMO_CONTENT = {
     },
     "segmentation": {
       "title": {
-        "en": "Cashew plantation segmentation",
-        "zh": "腰果种植园分割"
+        "en": "Crop segmentation",
+        "zh": "农作物分割"
       },
       "body": {
         "en": "mIoU is 14.9% higher than the best baseline.",
         "zh": "mIoU 相较最优基线提升 14.9%。"
       },
+      "caption": {
+        "en": "Crop segmentation on m-CashewPlant",
+        "zh": "m-CashewPlant 农作物分割结果"
+      },
       "source": {
-        "en": "Evaluation details",
-        "zh": "实验结果"
+        "en": "RingMo-Embedding, Table II",
+        "zh": "RingMo-Embedding 表 II"
       },
       "input": {
         "en": "Input",

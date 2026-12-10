@@ -129,6 +129,8 @@ These examples show how the same location might look in another season, with cha
 
 ### Cross-modal Generation
 
+An observation in one modality can be used to generate imagery of the same area in another.
+
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
@@ -249,8 +251,8 @@ The FAIR-SAR-MR and FAIR-SAR-LR subsets include observations in different polari
 | --- | --- | --- |
 | [Few-shot object detection](https://proceedings.mlr.press/v306/hou26a.html) | Adding generated training images improved mean mAP50 by **27.8%** | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Adding generated training images improved mean accuracy by **38.4%** | FAIR-SAR-2M (72 settings) |
-| [Cashew plantation segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
-| [3D reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
+| [Crop segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
+| [3D building reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
 <tr><th>Few-shot detection</th><th>Few-shot SAR classification</th></tr>
@@ -290,9 +292,9 @@ See [LICENSE](LICENSE) for component licenses and third-party notices.
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [Extended version](https://arxiv.org/abs/2609.18329)
+- [ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR](docs/citations.md#asc-gs). AAAI Conference on Artificial Intelligence (AAAI 2026). [FAIR-SAR-2M full-aspect SAR target dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M) ([dataset description](https://arxiv.org/abs/2612.09873)).
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
 - [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](https://arxiv.org/abs/2612.09873). arXiv:2612.09873 (2026).
 
 [BibTeX](docs/citations.md)
 

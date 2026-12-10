@@ -45,6 +45,10 @@ PMLR 306:44067–44086, 2026.
 
 [Extended version](https://arxiv.org/abs/2609.18329)
 
+## ASC-GS
+
+**ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR**. AAAI Conference on Artificial Intelligence (AAAI 2026). [FAIR-SAR-2M dataset and citation](#fair-sar-2m).
+
 ## CityRecast
 
 Shuo Cui, Yingyan Hou, Wanxuan Lu, Hongfeng Yu, Daobing Zhang, and Xian Sun.

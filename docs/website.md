@@ -25,7 +25,7 @@ The overview video introduces the project. The framework diagram shows three par
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes few-shot detection results, FAIR-SAR-2M classification results, cashew plantation segmentation and CityRecast rendering comparisons. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes few-shot detection results, FAIR-SAR-2M classification results, crop segmentation on m-CashewPlant and 3D building reconstruction with CityRecast. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
 
 ### Source files
 
@@ -141,8 +141,8 @@ The detection panel reproduces Figure 5 of the ICML object insertion paper (PDF 
 | --- | --- | --- |
 | Few-shot object detection | 27.8% relative gain in mean mAP50 across four detectors on MAR20-11-FewShot, compared with measured-only training | [ICML 2026, Table 3](https://proceedings.mlr.press/v306/hou26a.html) |
 | Few-shot SAR classification | 38.4% relative gain in mean accuracy across 72 settings (12 classifiers × 3 subsets × 2 angle protocols) | [Classification results and protocol](results.md#sar-target-classification) |
-| Cashew plantation segmentation | 14.9% relative mIoU gain over the strongest reported baseline on m-CashewPlant | [Segmentation evaluation](results.md#cashew-plantation-segmentation) |
-| 3D reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
+| Crop segmentation | 14.9% relative mIoU gain over the strongest reported baseline on m-CashewPlant | [Segmentation evaluation](results.md#cashew-plantation-segmentation) |
+| 3D building reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
 
 ## Publications
 

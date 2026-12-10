@@ -43,6 +43,7 @@
 .experiment-table tbody th { font-weight: 500; }
 .paper-results { max-width: var(--figure-width); margin: 0 auto; padding: 24px 0 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; }
 .paper-result { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 8px; align-content: start; }
+.paper-result-wide { grid-column: 1 / -1; }
 .paper-result h3 { margin: 0; font-size: var(--card-size); }
 .paper-result-summary { color: var(--ink); font-size: var(--label-size); line-height: 1.5; text-wrap: pretty; }
 .paper-result figure { margin: 6px 0 0; }

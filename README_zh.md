@@ -130,6 +130,8 @@ flowchart TD
 
 ### 跨模态生成
 
+以一种模态的观测为参照，可按需生成同一地区在目标模态下的影像。
+
 <table width="800" align="center">
     <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
     <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>
@@ -250,8 +252,8 @@ FAIR-SAR-MR/LR 提供极化条件。
 | --- | --- | --- |
 | [小样本目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 类检测器） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均准确率提升 **38.4%** | FAIR-SAR-2M（72 组设置） |
-| [腰果种植园分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
-| [三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
+| [农作物分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
+| [建筑三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
 <tr><th>小样本目标检测</th><th>小样本 SAR 分类</th></tr>
@@ -289,9 +291,9 @@ cd Ringmo-World
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](docs/citations.md#ringmo-world). IEEE Transactions on Geoscience and Remote Sensing (accepted). Citation information will be updated after publication.
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [扩展版本](https://arxiv.org/abs/2609.18329)
+- [ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR](docs/citations.md#asc-gs). AAAI Conference on Artificial Intelligence (AAAI 2026). [FAIR-SAR-2M 全方位 SAR 目标数据集](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M)（[数据说明](https://arxiv.org/abs/2612.09873)）
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
 - [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
-- [FAIR-SAR-2M: A Measured-Generated Full-Aspect SAR Dataset for Automatic Target Recognition](https://arxiv.org/abs/2612.09873). arXiv:2612.09873 (2026).
 
 [BibTeX](docs/citations.md)
 
