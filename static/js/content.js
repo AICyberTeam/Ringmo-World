@@ -319,8 +319,8 @@ window.RINGMO_CONTENT = {
         "resourceId": "paper-fair-sar-2m",
         "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
         "resourceLabel": {
-          "en": "Related dataset: FAIR-SAR-2M",
-          "zh": "相关数据集 FAIR-SAR-2M"
+          "en": "FAIR-SAR-2M full-aspect SAR target dataset",
+          "zh": "FAIR-SAR-2M 全方位 SAR 目标数据集"
         },
         "documentationUrl": "https://arxiv.org/abs/2612.09873",
         "documentationLabel": {
