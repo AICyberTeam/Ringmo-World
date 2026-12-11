@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.">
+<meta name="description" content="RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261212-gallery">
-<script defer src="static/js/content.js?v=20261212-case-labels"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261212-en-short"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -25,13 +25,13 @@
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMo-World overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
 <section class="research-section framework-section" id="framework" aria-labelledby="framework-heading"><div class="page-width">
 <h2 data-i18n="framework.title" id="framework-heading">Framework</h2>
-<p class="section-description" data-i18n="framework.body">Surface structure, sensor response and time jointly guide generation. Global and local reference information constrains scene layout and detail, while the requested observation conditions guide how that information is matched and used.</p>
+<p class="section-description" data-i18n="framework.body">RingMo-World generates satellite imagery for a specified time and set of imaging conditions.</p>
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
@@ -39,7 +39,7 @@
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input framework-requirements"><h3 data-i18n="framework.requirements">Requested conditions</h3><p data-i18n="framework.requirementsBody">Acquisition time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input"><h3 data-i18n="framework.representation">Spatiotemporal land-surface representation</h3></div>
+<div class="framework-input"><h3 data-i18n="framework.representation">Spatiotemporal land embedding</h3></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
@@ -202,7 +202,7 @@
 <button type="button" data-sar-target="boeing737" aria-pressed="false" data-i18n="sarReconstruction.boeing737">Boeing 737 (simulated)</button>
 <button type="button" data-sar-target="2s1" aria-pressed="false" data-i18n="sarReconstruction.2s1">2S1 (simulated)</button>
 </div>
-<p class="sar-view-description" id="sar-reconstruction-heading"><span data-i18n="sarReconstruction.body">ASC-GS reconstructs a 3D radar scattering field from SAR observations at multiple viewing angles, then renders the target from a specified azimuth.</span> <a id="paper-asc-gs" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/citations.md#asc-gs" target="_blank" rel="noopener noreferrer" data-i18n="sarReconstruction.researchLink">Research details</a></p>
+<p class="sar-view-description" id="sar-reconstruction-heading"><a id="paper-asc-gs" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/citations.md#asc-gs" target="_blank" rel="noopener noreferrer">ASC-GS</a><span data-i18n="sarReconstruction.body"> renders each SAR view from the same 3D scattering field.</span></p>
 <div class="sar-reconstruction-panels">
 <div class="sar-reconstruction-panel sar-validation">
 <h4 id="sar-azimuth" data-i18n="sarReconstruction.validation">SAR comparison by azimuth</h4>
@@ -245,7 +245,7 @@
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
 <h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand data generation</h3>
-<p class="section-description" data-i18n="synthesis.production.body">The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions.</p>
+<p class="section-description" data-i18n="synthesis.production.body">Reference images can be reused to generate samples for different scenes and imaging conditions.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
@@ -304,7 +304,7 @@
 </details></div></article>
 <article class="paper-result" aria-labelledby="classification-heading">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
-<p class="paper-result-summary"><a href="https://arxiv.org/abs/2612.09873" target="_blank" rel="noopener noreferrer">FAIR-SAR-2M</a><span data-i18n="applications.classificationGain"> experiments cover 12 classifiers and 72 settings. Adding generated samples raises mean accuracy from 61.82% to 85.53%, a relative improvement of 38.4%.</span> <a id="paper-fair-sar-2m" href="https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M" target="_blank" rel="noopener noreferrer" data-i18n="applications.datasetLink">Dataset</a></p>
+<p class="paper-result-summary"><a href="https://arxiv.org/abs/2612.09873" target="_blank" rel="noopener noreferrer">FAIR-SAR-2M</a><span data-i18n="applications.classificationGain"> mean accuracy rose by 38.4% with additional generated training samples (72 settings).</span> <a id="paper-fair-sar-2m" href="https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M" target="_blank" rel="noopener noreferrer" data-i18n="applications.datasetLink">Dataset</a></p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-label="applications.classificationOpen" aria-label="Open full Figure 10 with all three subsets">
 <img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" data-zh-src="static/images/cases/downstream/classification-mr-zh.png" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>

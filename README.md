@@ -6,7 +6,7 @@ Aerospace Information Research Institute, Chinese Academy of Sciences
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.
+RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
 
@@ -129,8 +129,6 @@ These examples show how the same location might look in another season, with cha
 
 ### Cross-modal Generation
 
-An observation in one modality can be used to generate imagery of the same area in another.
-
 <table width="800" align="center">
     <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
     <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
@@ -220,13 +218,13 @@ Place a reference object at a chosen location and orientation. The model adapts 
 
 ### SAR Viewing Angle
 
-ASC-GS reconstructs a 3D radar scattering field from SAR measurements of a Quest Kodiak aircraft taken at multiple azimuths. The left panels compare a measurement at 35° with the view rendered from the field at the same azimuth. The right panels show the aircraft geometry and the rotating scattering field.
+[ASC-GS](docs/citations.md#asc-gs) reconstructs the Quest Kodiak’s 3D scattering field from multi-angle SAR measurements. The measured and rendered views are shown at 35°.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#sar-reconstruction"><img src="static/images/sar-reconstruction/kodiak/azimuth-comparison-en.gif" width="800" alt="Quest Kodiak at 35° azimuth: measured and rendered SAR images, aircraft geometry, and a rotating view of the 3D scattering field"></a></p>
 
 ### SAR Polarization
 
-The model reconstructs the quad-pol coherency matrix from compact-pol input simulated from measurements. The four columns show equivalent HH, HV, VH and VV intensities.
+The model reconstructs the quad-pol coherency matrix from compact-pol input simulated from measurements.
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
@@ -239,7 +237,7 @@ The model reconstructs the quad-pol coherency matrix from compact-pol input simu
 
 ### On-demand imagery production
 
-A single server with eight A100 GPUs has an estimated production capacity of **about 1.2 million images in two weeks**. [Explore on-demand production](https://aicyberteam.github.io/Ringmo-World/#data-production)
+Estimated capacity on a single server with eight A100 GPUs: **about 1.2 million images in two weeks**. [Explore on-demand production](https://aicyberteam.github.io/Ringmo-World/#data-production)
 
 ## Downstream Applications
 

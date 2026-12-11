@@ -26,18 +26,14 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.",
+      "en": "RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.",
       "zh": "RingMo-World 1.0 从多源稀疏实测中学习地表时空谱规律，将地物物理特性与传感器成像机理嵌入生成过程，按所需时相、分辨率和模态生成遥感影像，支撑数据生产、模型训练与应用验证。"
     }
   },
   "sarReconstruction": {
     "body": {
-      "en": "ASC-GS reconstructs a 3D radar scattering field from SAR observations at multiple viewing angles, then renders the target from a specified azimuth.",
-      "zh": "ASC-GS 利用多方位 SAR 观测重建目标三维散射场，再渲染指定方位的 SAR 影像。"
-    },
-    "researchLink": {
-      "en": "Research details",
-      "zh": "研究信息"
+      "en": " renders each SAR view from the same 3D scattering field.",
+      "zh": " 利用多方位 SAR 观测重建目标三维散射场，再渲染指定方位的 SAR 影像。"
     },
     "target": {
       "en": "Target",
@@ -247,7 +243,7 @@ window.RINGMO_CONTENT = {
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions.",
+        "en": "Reference images can be reused to generate samples for different scenes and imaging conditions.",
         "zh": "平台根据任务需求自动组织数据生成与应用验证，让同一份实测参考支持不同场景和观测条件下的样本生产。"
       },
       "label": {
@@ -694,7 +690,7 @@ window.RINGMO_CONTENT = {
       "zh": "加入生成样本后，平均 mAP50 提升 27.8%。"
     },
     "classificationGain": {
-      "en": " experiments cover 12 classifiers and 72 settings. Adding generated samples raises mean accuracy from 61.82% to 85.53%, a relative improvement of 38.4%.",
+      "en": " mean accuracy rose by 38.4% with additional generated training samples (72 settings).",
       "zh": " 实验覆盖 12 种分类器、72 组设置。加入生成样本后，平均准确率由 61.82% 提升至 85.53%，相对提升 38.4%。"
     },
     "datasetLink": {
@@ -898,11 +894,11 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 框架"
     },
     "body": {
-      "en": "Surface structure, sensor response and time jointly guide generation. Global and local reference information constrains scene layout and detail, while the requested observation conditions guide how that information is matched and used.",
+      "en": "RingMo-World generates satellite imagery for a specified time and set of imaging conditions.",
       "zh": "模型将地物结构、传感器响应与时间因子纳入生成过程。全局与局部参考信息共同约束场景布局和细节，目标观测条件进一步引导信息匹配。"
     },
     "representation": {
-      "en": "Spatiotemporal land-surface representation",
+      "en": "Spatiotemporal land embedding",
       "zh": "统一地表时空表征"
     }
   },

@@ -221,7 +221,7 @@ flowchart TD
 
 ### SAR 角度
 
-ASC-GS 利用大棕熊飞机的多方位实测 SAR 影像重建三维散射场，再从指定方位生成影像。左侧是 35° 方位的实测与渲染对照，右侧展示飞机的几何结构和重建的散射场。
+[ASC-GS](docs/citations.md#asc-gs) 利用大棕熊飞机的多方位实测 SAR 影像重建三维散射场，再从指定方位生成影像。左侧是 35° 方位的实测与渲染对照，右侧展示飞机的几何结构和重建的散射场。
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-reconstruction"><img src="static/images/sar-reconstruction/kodiak/azimuth-comparison-zh.gif" width="800" alt="大棕熊飞机 35° 方位实测与渲染 SAR 影像对照，以及飞机几何结构和旋转的三维散射场"></a></p>
 
