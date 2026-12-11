@@ -11,7 +11,7 @@
   const copy = {
     en: {
       examples: 'Examples', case: 'Case', input: 'Input', output: 'Generated', truth: 'Ground truth',
-      enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Cloud illustration', observed: 'Observed image', completed: 'Reconstructed image',
+      enlarge: 'Enlarge image', scale: 'Upscaling factor', cloud: 'Source image', cloudOverlay: 'Illustrated cloud cover over an observed image', observed: 'Observed image', completed: 'Reconstructed image',
       track: 'Running track', village: 'Village', industrial: 'Industrial buildings', fields: 'Fields',
       layout: 'Layout-guided generation', objectLayout: 'Object layout', observedReference: 'Reference image',
       largeTanks: 'Large storage tanks', tankFarm: 'Tank farm', highway: 'Highway vehicles', parkingLot: 'Parking lot',
@@ -20,13 +20,13 @@
       spatial: 'Spatial Completion', seasonal: 'Cross-season Generation', superresolution: 'Super-resolution',
       previous: 'Previous case', next: 'Next case', navigation: 'Browse cases', carousel: 'carousel',
       compare: 'Slider', sideBySide: 'Side by side',
-      cloudDivider: 'Compare the illustrated cloud cover with the reconstructed image',
+      cloudDivider: 'Compare the source image with the reconstruction',
       divider: 'Drag the divider to compare input and generated output',
       showInput: 'Enlarge input', showOutput: 'Enlarge output'
     },
     zh: {
       examples: '案例', case: '案例', input: '输入', output: '生成结果', truth: '实测影像',
-      enlarge: '放大图像', scale: '放大倍率', cloud: '云层示意', observed: '实测影像', completed: '补全结果',
+      enlarge: '放大图像', scale: '放大倍率', cloud: '原图', cloudOverlay: '实测底图叠加示意云层', observed: '实测影像', completed: '补全结果',
       track: '田径场', village: '村庄', industrial: '厂房', fields: '农田',
       layout: '按布局生成', objectLayout: '目标布局', observedReference: '实测参考',
       largeTanks: '大型储罐', tankFarm: '储罐区', highway: '公路车辆', parkingLot: '停车场',
@@ -35,7 +35,7 @@
       spatial: '空间补全', seasonal: '跨季节生成', superresolution: '超分辨率',
       previous: '上一个案例', next: '下一个案例', navigation: '浏览案例', carousel: '轮播',
       compare: '滑动', sideBySide: '并排',
-      cloudDivider: '拖动对比云层示意与原实验的补全结果',
+      cloudDivider: '拖动对比原图与补全结果',
       divider: '拖动分界线，对比输入与生成结果',
       showInput: '放大输入', showOutput: '放大结果'
     }
@@ -59,6 +59,7 @@
     return role === 'input' && type === 'superresolution' ? t('inputEnlarged') : t(role);
   }
   function imageDetails(type, role, item, imageData) {
+    if (type === 'spatial' && role === 'input') return describe(t(item.scene), t('cloudOverlay'));
     if (type === 'seasonal') return t(role === 'input' ? item.from : item.to);
     if (item.scene) return t(item.scene);
     return dimensions(role === 'input' ? imageData.inputSize : 512);

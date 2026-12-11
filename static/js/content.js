@@ -576,10 +576,6 @@ window.RINGMO_CONTENT = {
     }
   },
   "crossmodal": {
-    "description": {
-      "en": "An observation in one modality can be used to generate imagery of the same area in another.",
-      "zh": "以一种模态的观测为参照，可按需生成同一地区在目标模态下的影像。"
-    },
     "title": {
       "en": "Cross-modal Generation",
       "zh": "跨模态生成"

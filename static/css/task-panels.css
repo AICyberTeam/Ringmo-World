@@ -114,7 +114,7 @@
 .sar-targets { width: fit-content; max-width: 100%; margin: 0 auto; justify-content: center; padding: 3px; border-radius: 7px; background: #f1f3f6; }
 .sar-targets button, .sar-angles button { min-height: 34px; padding: 4px 11px; border: 0; border-radius: 4px; background: transparent; font-size: 15px; }
 .sar-targets button[aria-pressed=true] { color: #fff; background: #363c44; }
-.sar-reconstruction-panels { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; }
+.sar-reconstruction-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); align-items: start; }
 .sar-reconstruction-panel h4 { margin-bottom: 10px; font-size: var(--label-size); }
 .sar-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .sar-figure-pair .zoom-button, .sar-figure-pair video { width: 100%; aspect-ratio: 1; background: #000; border-radius: 6px; }
