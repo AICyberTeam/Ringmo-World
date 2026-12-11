@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.">
+<meta name="description" content="RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261212-gallery">
-<script defer src="static/js/content.js?v=20261212-gallery"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261212-outcomes"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -18,19 +18,20 @@
 <div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p><p data-i18n="hero.laboratory"></p></div>
 <div class="publication-links">
 <a class="resource-link" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg><span data-i18n="ui.video">Video</span></a>
-<a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
+<a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Research Outcomes</span></a>
 <a class="resource-link" href="https://github.com/AICyberTeam/Ringmo-World" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><span data-i18n="ui.code">Code</span></a>
 </div>
 <nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#spatial" data-i18n="spatial.title">Spatial Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#sensor-decoupled" data-i18n="sensorDecoupled.title">Sensor-Decoupled Generation</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a></nav>
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMo-World overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
 <section class="research-section framework-section" id="framework" aria-labelledby="framework-heading"><div class="page-width">
 <h2 data-i18n="framework.title" id="framework-heading">Framework</h2>
+<p class="section-description" data-i18n="framework.body">Surface structure, sensor response and time jointly guide generation. Global and local reference information constrains scene layout and detail, while the requested observation conditions guide how that information is matched and used.</p>
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
@@ -38,11 +39,11 @@
 <span class="framework-plus" aria-hidden="true">+</span>
 <div class="framework-input framework-requirements"><h3 data-i18n="framework.requirements">Requested conditions</h3><p data-i18n="framework.requirementsBody">Acquisition time, resolution, modality, objects and scenes</p><p data-i18n="framework.sarRequirements">Viewing angle and polarization</p></div>
 <span class="framework-plus" aria-hidden="true">+</span>
-<div class="framework-input"><h3 data-i18n="framework.representation">Spatiotemporal land embedding</h3></div>
+<div class="framework-input"><h3 data-i18n="framework.representation">Spatiotemporal land-surface representation</h3></div>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
 <div class="framework-model">
-<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Image generation across time, space and spectral bands</p></div>
+<div class="framework-model-heading"><strong data-i18n="framework.name">RingMo-World Framework</strong><p data-i18n="framework.modelLabel">Physics-guided generation across space, time and spectral bands</p></div>
 <ul class="framework-tasks"><li><a data-i18n="spatial.title" href="#spatial">Spatial Completion</a></li><li><a data-i18n="temporal.title" href="#temporal">Temporal Modeling</a></li><li><a href="#sensor-decoupled" data-i18n="sensorDecoupled.title">Sensor-Decoupled Generation</a></li><li><a data-i18n="synthesis.title" href="#synthesis">Multi-condition Generation</a></li></ul>
 </div>
 <div class="framework-connector" aria-hidden="true"><svg class="framework-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24m-5-5 5 5 5-5"/></svg></div>
@@ -201,7 +202,7 @@
 <button type="button" data-sar-target="boeing737" aria-pressed="false" data-i18n="sarReconstruction.boeing737">Boeing 737 (simulated)</button>
 <button type="button" data-sar-target="2s1" aria-pressed="false" data-i18n="sarReconstruction.2s1">2S1 (simulated)</button>
 </div>
-<p class="sar-view-description" id="sar-reconstruction-heading" data-i18n="sarReconstruction.body">ASC-GS renders each SAR view from the same 3D scattering field.</p>
+<p class="sar-view-description" id="sar-reconstruction-heading"><span data-i18n="sarReconstruction.body">ASC-GS reconstructs a 3D radar scattering field from SAR observations at multiple viewing angles, then renders the target from a specified azimuth.</span> <a id="paper-asc-gs" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/citations.md#asc-gs" target="_blank" rel="noopener noreferrer" data-i18n="sarReconstruction.researchLink">Research details</a></p>
 <div class="sar-reconstruction-panels">
 <div class="sar-reconstruction-panel sar-validation">
 <h4 id="sar-azimuth" data-i18n="sarReconstruction.validation">SAR comparison by azimuth</h4>
@@ -243,8 +244,8 @@
 </div></div>
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
-<h3 id="generation-scale-heading" data-i18n="synthesis.production.title">Generating imagery at scale</h3>
-<p class="section-description" data-i18n="synthesis.production.body">Reference images can be reused to generate samples for different scenes and imaging conditions. In a storage tank detection trial, the platform generated additional training samples, updated the detector and tested it again on the same images.</p>
+<h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand data generation</h3>
+<p class="section-description" data-i18n="synthesis.production.body">The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions. In the storage tank detection example, it generates additional training samples, updates the detector and evaluates it again on the same test images.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
@@ -303,7 +304,7 @@
 </details></div></article>
 <article class="paper-result" aria-labelledby="classification-heading">
 <h3 id="classification-heading" data-i18n="applications.classificationTitle">Few-shot SAR classification</h3>
-<p class="paper-result-summary" data-i18n="applications.classificationGain">Adding generated training images improved mean accuracy by 38.4% across 72 settings.</p>
+<p class="paper-result-summary"><a href="https://arxiv.org/abs/2612.09873" target="_blank" rel="noopener noreferrer">FAIR-SAR-2M</a><span data-i18n="applications.classificationGain"> experiments cover 12 classifiers and 72 settings. Adding generated samples raises mean accuracy from 61.82% to 85.53%, a relative improvement of 38.4%.</span> <a id="paper-fair-sar-2m" href="https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M" target="_blank" rel="noopener noreferrer" data-i18n="applications.datasetLink">Dataset</a></p>
 <figure>
 <a class="paper-plot" href="static/images/cases/downstream/fair-sar-fig10.webp" target="_blank" rel="noopener noreferrer" data-label="applications.classificationOpen" aria-label="Open full Figure 10 with all three subsets">
 <img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" data-zh-src="static/images/cases/downstream/classification-mr-zh.png" width="1368" height="672" loading="lazy" decoding="async" data-alt="applications.classificationPlot" alt="Accuracy and Kappa for 12 classifiers on FAIR-SAR-MR, with and without generated samples, under angle interpolation and extrapolation."></a>
@@ -343,7 +344,7 @@
 </details></article>
 <article id="multiview-reconstruction" class="paper-result paper-result-wide" aria-labelledby="reconstruction-heading">
 <h3 id="reconstruction-heading"><span id="building-geometry" data-i18n="applications.reconstructionTitle">3D building reconstruction</span></h3>
-<p class="paper-result-summary" data-i18n="applications.reconstructionBody">CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.</p>
+<p class="paper-result-summary"><a id="paper-4" href="https://arxiv.org/abs/2611.32863" target="_blank" rel="noopener noreferrer">CityRecast</a><span data-i18n="applications.reconstructionBody"> combines satellite observations with generated views to reconstruct building façades and residential blocks.</span></p>
 <div class="reconstruction-views">
 <figure class="reconstruction-view">
 <div class="comparison" id="facade-reveal">
@@ -381,10 +382,11 @@
 <p class="section-description" data-i18n="hefei.body">In Hefei, higher-resolution imagery helps reconstruct individual buildings. Their size and spacing can then be used to study residential density and access to open space.</p>
 <div class="video-shell"><video id="hefei-video" class="demo-video" controls playsinline preload="none" poster="static/images/hefei-poster.jpg" aria-label="Hefei 3D reconstruction and spatial analysis"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="hefei-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchHefei">Watch Hefei demo</span></button></div>
 <p class="video-error" id="hefei-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <a id="hefei-video-link" href="static/videos/hefei-en.mp4" data-i18n="ui.openVideo" target="_blank" rel="noopener noreferrer">Open video</a></p>
-<p class="hefei-outlook" data-i18n="hefei.outlook">The next step is to use new satellite observations to refine predictions of surface change as the team works toward a digital model of the evolving Earth.</p>
+<p class="hefei-outlook" data-i18n="hefei.outlook">The next step is to extend on-demand imagery generation into a digital model of the evolving Earth, using existing observations to infer surface change and new measurements to continually refine the model.</p>
 </div></section>
-<section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Related Papers</h2><div class="paper-list" id="paper-list"></div></div></section>
+<section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Research Outcomes</h2><div class="paper-list" id="paper-list"></div></div></section>
 </main>
 <footer class="site-footer" id="licensing"><p><a href="https://github.com/AICyberTeam/Ringmo-World/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="ui.codeLicense">Code licensing</a></p><p><a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></footer>
 <dialog id="image-dialog" aria-label="Research figure" data-label="ui.figure"><button class="close-dialog" type="button" aria-label="Close figure">×</button><img src="" alt=""></dialog>
 </body></html>
+

@@ -26,14 +26,18 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. Using sparse observations, it models how the land surface changes over time and generates imagery of the same place at a chosen time and under different imaging conditions.",
-      "zh": "RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏观测中学习地表的变化规律，推演指定时刻的地表状态，并生成同一地物在不同观测条件下的影像。"
+      "en": "RingMo-World 1.0 learns how the Earth's surface varies across space, time and spectral bands from sparse observations. Surface physics and sensor imaging characteristics guide the generation of imagery at requested times, resolutions and modalities, supporting data production, model training and application validation.",
+      "zh": "RingMo-World 1.0 从多源稀疏实测中学习地表时空谱规律，将地物物理特性与传感器成像机理嵌入生成过程，按所需时相、分辨率和模态生成遥感影像，支撑数据生产、模型训练与应用验证。"
     }
   },
   "sarReconstruction": {
     "body": {
-      "en": "ASC-GS renders each SAR view from the same 3D scattering field.",
-      "zh": "ASC-GS 从同一目标的三维散射场渲染不同方位的 SAR 影像。"
+      "en": "ASC-GS reconstructs a 3D radar scattering field from SAR observations at multiple viewing angles, then renders the target from a specified azimuth.",
+      "zh": "ASC-GS 利用多方位 SAR 观测重建目标三维散射场，再渲染指定方位的 SAR 影像。"
+    },
+    "researchLink": {
+      "en": "Research details",
+      "zh": "研究信息"
     },
     "target": {
       "en": "Target",
@@ -239,12 +243,12 @@ window.RINGMO_CONTENT = {
     },
     "production": {
       "title": {
-        "en": "Generating imagery at scale",
+        "en": "On-demand data generation",
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "Reference images can be reused to generate samples for different scenes and imaging conditions. In a storage tank detection trial, the platform generated additional training samples, updated the detector and tested it again on the same images.",
-        "zh": "同一份实测参考可以用于不同场景和观测条件下的样本生产。在油罐检测案例中，平台按需生成训练样本，更新检测模型，再用同一批测试影像复测。"
+        "en": "The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions. In the storage tank detection example, it generates additional training samples, updates the detector and evaluates it again on the same test images.",
+        "zh": "平台根据任务需求自动组织数据生成与应用验证，让同一份实测参考支持不同场景和观测条件下的样本生产。油罐检测案例展示了生成训练样本、更新检测模型，并在同一批测试影像上复测的流程。"
       },
       "label": {
         "en": "Estimated production capacity",
@@ -278,14 +282,14 @@ window.RINGMO_CONTENT = {
       "zh": "在合肥，超分辨率影像为建筑三维重建补充了细节。建筑的疏密和空间分布可用于分析城市居住环境，识别开放空间不足的街区。"
     },
     "outlook": {
-      "en": "The next step is to use new satellite observations to refine predictions of surface change as the team works toward a digital model of the evolving Earth.",
-      "zh": "下一步，团队希望用新的卫星实测持续校正对地表变化的推演，逐步走向全息数智地球。"
+      "en": "The next step is to extend on-demand imagery generation into a digital model of the evolving Earth, using existing observations to infer surface change and new measurements to continually refine the model.",
+      "zh": "下一步，团队将从遥感数据按需生成出发，以算辅看，利用已有实测推演地表变化，再以新的观测持续校正模型，逐步构建自主可控的全息数智地球系统。"
     }
   },
   "papers": {
     "title": {
-      "en": "Related Papers",
-      "zh": "相关论文"
+      "en": "Research Outcomes",
+      "zh": "研究成果"
     },
     "items": [
       {
@@ -315,31 +319,6 @@ window.RINGMO_CONTENT = {
         }
       },
       {
-        "id": "paper-asc-gs",
-        "name": "ASC-GS",
-        "title": "ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR",
-        "url": null,
-        "status": "AAAI Conference on Artificial Intelligence (AAAI 2026)",
-        "resourceId": "paper-fair-sar-2m",
-        "resourceUrl": "https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M",
-        "resourceLabel": {
-          "en": "FAIR-SAR-2M full-aspect SAR target dataset",
-          "zh": "FAIR-SAR-2M 全方位 SAR 目标数据集"
-        },
-        "documentationUrl": "https://arxiv.org/abs/2612.09873",
-        "documentationLabel": {
-          "en": "description",
-          "zh": "说明"
-        }
-      },
-      {
-        "id": "paper-4",
-        "name": "CityRecast",
-        "title": "CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction",
-        "status": "arXiv:2611.32863 (2026), preprint",
-        "url": "https://arxiv.org/abs/2611.32863"
-      },
-      {
         "id": "paper-embedding",
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
@@ -358,8 +337,8 @@ window.RINGMO_CONTENT = {
       "zh": "视频"
     },
     "papers": {
-      "en": "Papers",
-      "zh": "论文"
+      "en": "Research Outcomes",
+      "zh": "研究成果"
     },
     "github": {
       "en": "GitHub",
@@ -643,8 +622,8 @@ window.RINGMO_CONTENT = {
       "zh": "建筑三维重建"
     },
     "reconstructionBody": {
-      "en": "CityRecast combines satellite observations with generated views to reconstruct building façades and residential blocks.",
-      "zh": "CityRecast 结合卫星观测与生成的多视角影像，重建建筑立面和住宅街区。"
+      "en": " combines satellite observations with generated views to reconstruct building façades and residential blocks.",
+      "zh": " 结合卫星观测与生成的多视角影像，重建建筑立面和住宅街区。"
     },
     "detectionCaption": {
       "en": "Detection on MAR20-11-FewShot (mAP50, %)",
@@ -723,8 +702,12 @@ window.RINGMO_CONTENT = {
       "zh": "加入生成样本后，平均 mAP50 提升 27.8%。"
     },
     "classificationGain": {
-      "en": "Adding generated training images improved mean accuracy by 38.4% across 72 settings.",
-      "zh": "加入生成样本后，72 组设置的平均准确率提升 38.4%。"
+      "en": " experiments cover 12 classifiers and 72 settings. Adding generated samples raises mean accuracy from 61.82% to 85.53%, a relative improvement of 38.4%.",
+      "zh": " 实验覆盖 12 种分类器、72 组设置。加入生成样本后，平均准确率由 61.82% 提升至 85.53%，相对提升 38.4%。"
+    },
+    "datasetLink": {
+      "en": "Dataset",
+      "zh": "数据集"
     },
     "resultsTable": {
       "en": "View results table",
@@ -875,8 +858,8 @@ window.RINGMO_CONTENT = {
       "zh": "观测角度、极化方式"
     },
     "modelLabel": {
-      "en": "Image generation across time, space and spectral bands",
-      "zh": "时空谱联合生成"
+      "en": "Physics-guided generation across space, time and spectral bands",
+      "zh": "物理嵌入的时空谱联合生成"
     },
     "completion": {
       "en": "Spatial Completion",
@@ -923,11 +906,11 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 框架"
     },
     "body": {
-      "en": "RingMo-World generates satellite imagery for a specified time and set of imaging conditions.",
-      "zh": "RingMo-World 以统一时空谱生成为核心，实现遥感数据按需生成。"
+      "en": "Surface structure, sensor response and time jointly guide generation. Global and local reference information constrains scene layout and detail, while the requested observation conditions guide how that information is matched and used.",
+      "zh": "模型将地物结构、传感器响应与时间因子纳入生成过程。全局与局部参考信息共同约束场景布局和细节，目标观测条件进一步引导信息匹配。"
     },
     "representation": {
-      "en": "Spatiotemporal land embedding",
+      "en": "Spatiotemporal land-surface representation",
       "zh": "统一地表时空表征"
     }
   },
@@ -1022,3 +1005,4 @@ window.RINGMO_CONTENT = {
     }
   }
 };
+

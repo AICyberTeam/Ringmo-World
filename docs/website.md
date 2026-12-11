@@ -25,7 +25,7 @@ The overview video introduces the project. The framework diagram shows three par
 
 Each task group opens at its first tab. Object Insertion has Optical and SAR sub-tabs. Task anchors select the matching panel and modality, including on initial load. The `#capabilities` anchor leads into the generation sections.
 
-The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes optical and SAR few-shot detection results, FAIR-SAR-2M classification results, crop segmentation on m-CashewPlant and 3D building reconstruction with CityRecast. The Hefei video and publication list complete the page. Each paper has its own title, publication information and anchor.
+The on-demand production section illustrates five generation conditions and gives the estimated capacity for one server with eight A100 GPUs. Downstream Applications includes optical and SAR few-shot detection results, FAIR-SAR-2M classification results, crop segmentation on m-CashewPlant and 3D building reconstruction with CityRecast. The Hefei video and Research Outcomes section complete the page. The overview and framework explain how surface physics, sensor imaging characteristics and spatiotemporal-spectral information guide generation.
 
 ### Source files
 
@@ -145,12 +145,15 @@ The detection panel shows optical detection in Figure 5 of the ICML object inser
 | Crop segmentation | 14.9% relative mIoU gain over the strongest reported baseline on m-CashewPlant | [Segmentation evaluation](results.md#cashew-plantation-segmentation) |
 | 3D building reconstruction | CityRecast low-elevation FID-CLIP: 23.33 on DFC2019 and 27.91 on IARPA | [CityRecast, Table 1](https://arxiv.org/html/2611.32863v1#S3.T1) |
 
-## Publications
+## Research Outcomes
 
-The object insertion paper links to the ICML proceedings and its extended version on arXiv.
+The closing list follows the 12 December 2026 press release: RingMo-World (TGRS, accepted), TerraWorld (GRSM, accepted), PDA (ICML 2026) and RingMo-Embedding (research manuscript). The object insertion paper links to the ICML proceedings and its extended version on arXiv.
+
+Supporting research links appear in their corresponding descriptions: CityRecast in building reconstruction, and the FAIR-SAR-2M paper and dataset in SAR classification. The ASC-GS description links to the existing citation record under “Research details”; no public paper or code URL has been verified. The existing `#papers`, `#paper-asc-gs`, `#paper-fair-sar-2m` and `#paper-4` anchors remain valid.
 
 ## Publishing and attribution
 
 GitHub Pages serves the repository root on `main`; `.nojekyll` enables static asset delivery. The footer links to [LICENSE](../LICENSE) for component licenses and to the Nerfies template attribution.
 
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [third-party/](../third-party/) contain template and asset notices. Research media remain the property of their respective rights holders.
+
