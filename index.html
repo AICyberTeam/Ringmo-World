@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261212-gallery">
-<script defer src="static/js/content.js?v=20261212-outcomes"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261212-case-labels"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -225,18 +225,18 @@
 </section>
 </div>
 <div class="generation-example task-panel sar-examples" id="sar-polarization" role="tabpanel" aria-labelledby="tab-sar-polarization" hidden>
-<h3 class="sar-grid-title" id="sar-polarization-heading" data-i18n="sar.polarization">Polarization channels</h3>
+<h3 class="sar-grid-title" id="sar-polarization-heading" data-i18n="sar.polarization">Compact-pol input → quad-pol reconstruction</h3>
 <div class="sar-grid-scroll" role="region" aria-labelledby="sar-polarization-heading" tabindex="0"><div class="sar-grid"><span></span>
 <span class="sar-angle">HH</span>
 <span class="sar-angle">HV</span>
 <span class="sar-angle">VH</span>
 <span class="sar-angle">VV</span>
-<span class="sar-row-label" data-i18n="ui.measured">Measured</span>
+<span class="sar-row-label" data-i18n="sar.polReference">Measured reference</span>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-hh-measured"><img id="jac-junling-hh-measured" src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, HH" data-role="measured" alt="JAC Junling, HH, measured"></button>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-hv-measured"><img id="jac-junling-hv-measured" src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, HV" data-role="measured" alt="JAC Junling, HV, measured"></button>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-vh-measured"><img id="jac-junling-vh-measured" src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, VH" data-role="measured" alt="JAC Junling, VH, measured"></button>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-vv-measured"><img id="jac-junling-vv-measured" src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, VV" data-role="measured" alt="JAC Junling, VV, measured"></button>
-<span class="sar-row-label" data-i18n="ui.generated">Generated</span>
+<span class="sar-row-label" data-i18n="sar.polResult">Reconstruction</span>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-hh-generated"><img id="jac-junling-hh-generated" src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, HH" data-role="generated" alt="JAC Junling, HH, generated"></button>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-hv-generated"><img id="jac-junling-hv-generated" src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, HV" data-role="generated" alt="JAC Junling, HV, generated"></button>
 <button class="zoom-button" type="button" data-zoom-target="jac-junling-vh-generated"><img id="jac-junling-vh-generated" src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="1200" height="1200" loading="lazy" data-condition="JAC Junling, VH" data-role="generated" alt="JAC Junling, VH, generated"></button>
@@ -245,7 +245,7 @@
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
 <h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand data generation</h3>
-<p class="section-description" data-i18n="synthesis.production.body">The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions. In the storage tank detection example, it generates additional training samples, updates the detector and evaluates it again on the same test images.</p>
+<p class="section-description" data-i18n="synthesis.production.body">The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
@@ -325,7 +325,7 @@
 <a class="experiment-source" href="https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/results.md#sar-target-classification" target="_blank" rel="noopener noreferrer" data-i18n="applications.classSource">Classification protocol and results</a>
 </details></article>
 <article class="paper-result paper-result-wide" id="segmentation" aria-labelledby="segmentation-heading">
-<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Crop segmentation</h3>
+<h3 id="segmentation-heading" data-i18n="applications.segmentation.title">Crop classification</h3>
 <p class="paper-result-summary" data-i18n="applications.segmentation.body">mIoU is 14.9% higher than the best baseline.</p>
 <div class="segmentation-views">
 <figure><button class="zoom-button" type="button" data-zoom-target="cashew-input"><img id="cashew-input" src="static/images/cases/downstream/cashew-input.webp" width="551" height="551" loading="lazy" decoding="async" data-alt="applications.segmentation.inputAlt" alt="Satellite image of the cashew plantation evaluation area."></button><figcaption data-i18n="applications.segmentation.input">Input</figcaption></figure>
@@ -334,7 +334,7 @@
 </div>
 <details class="result-values"><summary data-i18n="applications.resultsTable">View results table</summary>
 <table class="experiment-table">
-<caption data-i18n="applications.segmentation.caption">Crop segmentation on m-CashewPlant</caption>
+<caption data-i18n="applications.segmentation.caption">Plantation segmentation on m-CashewPlant</caption>
 <thead><tr><th scope="col" data-i18n="applications.method">Method</th><th scope="col">mIoU (%) ↑</th></tr></thead>
 <tbody>
 <tr><th scope="row">Prithvi v2</th><td>46.80</td></tr>
@@ -379,10 +379,8 @@
 </div></section>
 <section class="research-section" id="hefei" aria-labelledby="hefei-heading"><div class="page-width">
 <h2 id="hefei-heading" data-i18n="hefei.title">Hefei in 3D</h2>
-<p class="section-description" data-i18n="hefei.body">In Hefei, higher-resolution imagery helps reconstruct individual buildings. Their size and spacing can then be used to study residential density and access to open space.</p>
 <div class="video-shell"><video id="hefei-video" class="demo-video" controls playsinline preload="none" poster="static/images/hefei-poster.jpg" aria-label="Hefei 3D reconstruction and spatial analysis"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="hefei-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchHefei">Watch Hefei demo</span></button></div>
 <p class="video-error" id="hefei-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <a id="hefei-video-link" href="static/videos/hefei-en.mp4" data-i18n="ui.openVideo" target="_blank" rel="noopener noreferrer">Open video</a></p>
-<p class="hefei-outlook" data-i18n="hefei.outlook">The next step is to extend on-demand imagery generation into a digital model of the evolving Earth, using existing observations to infer surface change and new measurements to continually refine the model.</p>
 </div></section>
 <section class="research-section" id="papers" aria-labelledby="papers-heading"><div class="page-width"><h2 id="papers-heading" data-i18n="papers.title">Research Outcomes</h2><div class="paper-list" id="paper-list"></div></div></section>
 </main>

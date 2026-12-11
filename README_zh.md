@@ -227,20 +227,18 @@ ASC-GS 利用大棕熊飞机的多方位实测 SAR 影像重建三维散射场�
 
 ### SAR 极化
 
-FAIR-SAR-2M 的 MR 和 LR 子集提供不同极化通道的观测。
+由实测数据模拟紧缩极化输入，重建全极化相干矩阵。四列依次展示 HH、HV、VH 和 VV 的等效强度。
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
-    <tr><th align="center">实测</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, 实测"></td></tr>
-    <tr><th align="center">生成</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
+    <tr><th align="center">实测参考</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, 实测"></td></tr>
+    <tr><th align="center">重建结果</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
 </table>
 
 
 [SAR 角度](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-reconstruction) &nbsp;&nbsp; [SAR 极化](https://aicyberteam.github.io/Ringmo-World/?lang=zh#sar-polarization) &nbsp;&nbsp; [SPhy-DiT 与 FAIR-SAR-2M 数据集](docs/fair-sar-2m.md)
 
 ### 遥感数据按需生产
-
-以油罐检测为例，首轮检测未达标后，平台按需生成训练样本，更新检测模型，再用同一批影像复测。
 
 按产能估算，**单台 8 卡 A100 服务器约两周可生成 120 万张遥感影像**。 [查看按需生产示例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#data-production)
 
@@ -251,7 +249,7 @@ FAIR-SAR-2M 的 MR 和 LR 子集提供不同极化通道的观测。
 | [小样本光学目标检测](https://proceedings.mlr.press/v306/hou26a.html) | 相较仅用实测样本训练，平均 mAP50 提升 **27.8%** | MAR20-11-FewShot（4 种检测器） |
 | [小样本 SAR 目标检测](https://arxiv.org/html/2612.09873v1#S6.F11) | 相较仅用实测样本训练，平均 mAP@50 从 0.3035 升至 0.4306，提升 **41.9%** | FAIR-SAR-2M（6 种检测器，实测与生成样本比为 1∶20） |
 | [小样本 SAR 分类](docs/results.md#sar-target-classification) | 平均准确率提升 **38.4%** | FAIR-SAR-2M（72 组设置） |
-| [农作物分割](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
+| [农作物分类](https://aicyberteam.github.io/Ringmo-World/?lang=zh#segmentation) | mIoU 相较最优基线提升 **14.9%** | m-CashewPlant |
 | [建筑三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
@@ -272,11 +270,7 @@ FAIR-SAR-2M 的 MR 和 LR 子集提供不同极化通道的观测。
 <tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#district-reveal">IARPA 002 住宅街区</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 住宅街区（对比方法）"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 住宅街区（CityRecast）"></td></tr>
 </table>
 
-在合肥案例中，团队利用超分辨率影像重建建筑，再根据建筑的疏密和分布分析居住区的开放空间。
-
 [下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)
-
-未来，团队希望用后续卫星实测检验此前的推演，持续更新地表状态，逐步走向全息数智地球。
 
 ## 快速开始
 

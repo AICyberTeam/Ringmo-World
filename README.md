@@ -226,20 +226,18 @@ ASC-GS reconstructs a 3D radar scattering field from SAR measurements of a Quest
 
 ### SAR Polarization
 
-The FAIR-SAR-MR and FAIR-SAR-LR subsets include observations in different polarization channels.
+The model reconstructs the quad-pol coherency matrix from compact-pol input simulated from measurements. The four columns show equivalent HH, HV, VH and VV intensities.
 
 <table width="800" align="center">
     <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
-    <tr><th align="center">Measured</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, Measured"></td></tr>
-    <tr><th align="center">Generated</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
+    <tr><th align="center">Measured reference</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, Measured"></td></tr>
+    <tr><th align="center">Reconstruction</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
 </table>
 
 
 [SAR Viewing Angle](https://aicyberteam.github.io/Ringmo-World/#sar-reconstruction) &nbsp;&nbsp; [SAR Polarization](https://aicyberteam.github.io/Ringmo-World/#sar-polarization) &nbsp;&nbsp; [SPhy-DiT and the FAIR-SAR-2M dataset](docs/fair-sar-2m.md)
 
 ### On-demand imagery production
-
-In the oil tank detection example, the first evaluation falls short of the target. The platform generates additional training samples, updates the detector and tests it again on the same images.
 
 A single server with eight A100 GPUs has an estimated production capacity of **about 1.2 million images in two weeks**. [Explore on-demand production](https://aicyberteam.github.io/Ringmo-World/#data-production)
 
@@ -250,7 +248,7 @@ A single server with eight A100 GPUs has an estimated production capacity of **a
 | [Few-shot detection in optical imagery](https://proceedings.mlr.press/v306/hou26a.html) | Mean mAP50 rose by **27.8%** relative to training on measured images alone | MAR20-11-FewShot (4 detectors) |
 | [Few-shot SAR object detection](https://arxiv.org/html/2612.09873v1#S6.F11) | Mean mAP@50 rose from 0.3035 to 0.4306, a **41.9%** gain over training on measured images alone | FAIR-SAR-2M (6 detectors, 1 measured sample per 20 generated samples) |
 | [Few-shot SAR classification](docs/results.md#sar-target-classification) | Adding generated training images improved mean accuracy by **38.4%** | FAIR-SAR-2M (72 settings) |
-| [Crop segmentation](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
+| [Crop classification](https://aicyberteam.github.io/Ringmo-World/#segmentation) | mIoU was **14.9% higher** than the best baseline | m-CashewPlant |
 | [3D building reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
@@ -271,11 +269,7 @@ A single server with eight A100 GPUs has an estimated production capacity of **a
 <tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#district-reveal">IARPA 002 residential district</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 residential district (baseline)"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 residential district (CityRecast)"></td></tr>
 </table>
 
-In Hefei, the team used super-resolved imagery to reconstruct buildings, then used their density and distribution to study the availability of open space in residential areas.
-
 [Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei)
-
-Looking ahead, the team aims to use each new satellite observation to test earlier predictions and update a digital model of the Earth’s surface.
 
 ## Quick Start
 

@@ -247,8 +247,8 @@ window.RINGMO_CONTENT = {
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions. In the storage tank detection example, it generates additional training samples, updates the detector and evaluates it again on the same test images.",
-        "zh": "平台根据任务需求自动组织数据生成与应用验证，让同一份实测参考支持不同场景和观测条件下的样本生产。油罐检测案例展示了生成训练样本、更新检测模型，并在同一批测试影像上复测的流程。"
+        "en": "The platform coordinates data generation and application validation around the user's task, reusing observations across scenes and imaging conditions.",
+        "zh": "平台根据任务需求自动组织数据生成与应用验证，让同一份实测参考支持不同场景和观测条件下的样本生产。"
       },
       "label": {
         "en": "Estimated production capacity",
@@ -276,14 +276,6 @@ window.RINGMO_CONTENT = {
     "title": {
       "en": "Hefei in 3D",
       "zh": "合肥三维重建"
-    },
-    "body": {
-      "en": "In Hefei, higher-resolution imagery helps reconstruct individual buildings. Their size and spacing can then be used to study residential density and access to open space.",
-      "zh": "在合肥，超分辨率影像为建筑三维重建补充了细节。建筑的疏密和空间分布可用于分析城市居住环境，识别开放空间不足的街区。"
-    },
-    "outlook": {
-      "en": "The next step is to extend on-demand imagery generation into a digital model of the evolving Earth, using existing observations to infer surface change and new measurements to continually refine the model.",
-      "zh": "下一步，团队将从遥感数据按需生成出发，以算辅看，利用已有实测推演地表变化，再以新的观测持续校正模型，逐步构建自主可控的全息数智地球系统。"
     }
   },
   "papers": {
@@ -767,16 +759,16 @@ window.RINGMO_CONTENT = {
     },
     "segmentation": {
       "title": {
-        "en": "Crop segmentation",
-        "zh": "农作物分割"
+        "en": "Crop classification",
+        "zh": "农作物分类"
       },
       "body": {
         "en": "mIoU is 14.9% higher than the best baseline.",
         "zh": "mIoU 相较最优基线提升 14.9%。"
       },
       "caption": {
-        "en": "Crop segmentation on m-CashewPlant",
-        "zh": "m-CashewPlant 农作物分割结果"
+        "en": "Plantation segmentation on m-CashewPlant",
+        "zh": "m-CashewPlant 种植园分割结果"
       },
       "source": {
         "en": "RingMo-Embedding, Table II",
@@ -936,8 +928,16 @@ window.RINGMO_CONTENT = {
       "zh": "方位角"
     },
     "polarization": {
-      "en": "Polarization channels",
-      "zh": "全极化"
+      "en": "Compact-pol input → quad-pol reconstruction",
+      "zh": "紧缩极化输入 → 全极化重建"
+    },
+    "polReference": {
+      "en": "Measured reference",
+      "zh": "实测参考"
+    },
+    "polResult": {
+      "en": "Reconstruction",
+      "zh": "重建结果"
     },
     "angleTab": {
       "en": "SAR Viewing Angle",
