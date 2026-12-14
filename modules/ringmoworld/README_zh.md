@@ -2,9 +2,9 @@
 
 [**English README**](README.md)
 
-**RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation**
+**[RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](https://ieeexplore.ieee.org/document/11841882)**
 
-*IEEE Transactions on Geoscience and Remote Sensing*，已接收。
+*IEEE Transactions on Geoscience and Remote Sensing*, Early Access, 2026. DOI: [10.1109/TGRS.2026.3762890](https://doi.org/10.1109/TGRS.2026.3762890).
 
 Yingyan Hou, Yi Jiang, Wanxuan Lu, Liangyu Xu, Yilong Zhang, Chao Ren, Hongfeng Yu, Yixiao Wang, Xian Sun†
 
@@ -261,7 +261,18 @@ I-JEPA 条件注入路径、三专家 LoRA 与五个启动脚本见
 
 ## 引用
 
-IEEE TGRS 已接收，引用信息待正式发表后更新。
+```bibtex
+@article{hou2026ringmoworld,
+  author  = {Hou, Yingyan and Jiang, Yi and Lu, Wanxuan and Xu, Liangyu and
+             Zhang, Yilong and Ren, Chao and Yu, Hongfeng and Wang, Yixiao and Sun, Xian},
+  title   = {{RingMo-World}: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year    = {2026},
+  note    = {Early Access},
+  doi     = {10.1109/TGRS.2026.3762890},
+  url     = {https://ieeexplore.ieee.org/document/11841882}
+}
+```
 
 ---
 

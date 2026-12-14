@@ -147,7 +147,7 @@ The detection panel shows optical detection in Figure 5 of the ICML object inser
 
 ## Research Outcomes
 
-The closing list follows the 12 December 2026 press release: RingMo-World (TGRS, accepted), TerraWorld (GRSM, accepted), PDA (ICML 2026) and RingMo-Embedding (research manuscript). The object insertion paper links to the ICML proceedings and its extended version on arXiv.
+The closing list follows the 12 December 2026 press release: [RingMo-World](https://doi.org/10.1109/TGRS.2026.3762890) (TGRS, Early Access), TerraWorld (GRSM, accepted), PDA (ICML 2026) and RingMo-Embedding (research manuscript). The object insertion paper links to the ICML proceedings and its extended version on arXiv.
 
 Supporting research links appear in their corresponding descriptions: CityRecast in building reconstruction, and the FAIR-SAR-2M paper and dataset in SAR classification. The ASC-GS description links to the existing citation record under “Research details”; no public paper or code URL has been verified. The existing `#papers`, `#paper-asc-gs`, `#paper-fair-sar-2m` and `#paper-4` anchors remain valid.
 

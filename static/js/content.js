@@ -283,9 +283,11 @@ window.RINGMO_CONTENT = {
       {
         "id": "paper-2",
         "title": "RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation",
-        "url": null,
+        "url": "https://ieeexplore.ieee.org/document/11841882",
         "name": "RingMo-World",
-        "status": "IEEE Transactions on Geoscience and Remote Sensing (accepted)"
+        "status": "IEEE Transactions on Geoscience and Remote Sensing, Early Access, 2026",
+        "resourceUrl": "https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/citations.md#ringmo-world",
+        "resourceLabel": "BibTeX"
       },
       {
         "id": "paper-1",
