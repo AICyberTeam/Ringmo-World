@@ -6,13 +6,13 @@ Aerospace Information Research Institute, Chinese Academy of Sciences
 
 [Project page](https://aicyberteam.github.io/Ringmo-World/) &nbsp;&nbsp; [Overview video](https://aicyberteam.github.io/Ringmo-World/#overview) &nbsp;&nbsp; [Framework](#framework) &nbsp;&nbsp; [Quick Start](docs/quickstart.md) &nbsp;&nbsp; [简体中文](README_zh.md)
 
-RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.
+RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse observations to predict surface changes and generate imagery for a given time, resolution and sensor modality.
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/#overview"><img src="static/images/overview-earth.jpg" width="800" alt="Earth from space: watch the RingMo-World overview video"></a></p>
 
 ## Framework
 
-RingMo-World combines three inputs: sparse satellite observations, the requested imaging conditions, and a shared spatiotemporal land embedding.
+RingMo-World uses separate spatial and temporal attention to model object motion and background changes. It draws on reference images to preserve scene geometry across sensors and viewing conditions.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
 ## Spatial Completion
 
 <table width="800" align="center">
-    <tr><th align="center">Cloud illustration</th><th align="center">Reconstructed image</th><th align="center">Observed image</th></tr>
+    <tr><th align="center">Source image</th><th align="center">Reconstructed image</th><th align="center">Observed image</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="Cloud illustration over a running track"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Result of the original mask-based completion"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Cloud-free running track reference"></td></tr>
 </table>
 
@@ -237,6 +237,8 @@ The model reconstructs the quad-pol coherency matrix from compact-pol input simu
 
 ### On-demand imagery production
 
+The platform uses a single observation to generate batches of images for different scenes and imaging conditions.
+
 Estimated capacity on a single server with eight A100 GPUs: **about 1.2 million images in two weeks**. [Explore on-demand production](https://aicyberteam.github.io/Ringmo-World/#data-production)
 
 ## Downstream Applications
@@ -287,11 +289,14 @@ See [LICENSE](LICENSE) for component licenses and third-party notices.
 ## Papers and Citations
 
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](https://ieeexplore.ieee.org/document/11841882). *IEEE Transactions on Geoscience and Remote Sensing*, Early Access, 2026. DOI: [10.1109/TGRS.2026.3762890](https://doi.org/10.1109/TGRS.2026.3762890).
-- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
+- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](https://arxiv.org/abs/2612.20684). *IEEE Geoscience and Remote Sensing Magazine*, accepted, 2026. [BibTeX](docs/citations.md#terraworld)
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [Extended version](https://arxiv.org/abs/2609.18329)
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). arXiv preprint.
+
+**Related research and datasets**
+
 - [ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR](docs/citations.md#asc-gs). AAAI Conference on Artificial Intelligence (AAAI 2026). [FAIR-SAR-2M full-aspect SAR target dataset](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M) ([dataset description](https://arxiv.org/abs/2612.09873)).
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
 
 [BibTeX](docs/citations.md)
 

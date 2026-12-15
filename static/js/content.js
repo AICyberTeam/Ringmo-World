@@ -26,8 +26,8 @@ window.RINGMO_CONTENT = {
       "zh": "研究概述"
     },
     "body": {
-      "en": "RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.",
-      "zh": "RingMo-World 1.0 从多源稀疏实测中学习地表时空谱规律，将地物物理特性与传感器成像机理嵌入生成过程，按所需时相、分辨率和模态生成遥感影像，支撑数据生产、模型训练与应用验证。"
+      "en": "RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse observations to predict surface changes and generate imagery for a given time, resolution and sensor modality.",
+      "zh": "RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏的多源观测中学习地表的时空谱规律，推演指定时刻的地表状态，按所需分辨率和模态生成遥感影像。"
     }
   },
   "sarReconstruction": {
@@ -243,8 +243,8 @@ window.RINGMO_CONTENT = {
         "zh": "遥感数据按需生产"
       },
       "body": {
-        "en": "Reference images can be reused to generate samples for different scenes and imaging conditions.",
-        "zh": "平台根据任务需求自动组织数据生成与应用验证，让同一份实测参考支持不同场景和观测条件下的样本生产。"
+        "en": "The platform uses a single observation to generate batches of images for different scenes and imaging conditions.",
+        "zh": "平台根据用户需求自动编排任务，利用一次实测批量生成不同场景和观测条件下的遥感样本。"
       },
       "label": {
         "en": "Estimated production capacity",
@@ -292,9 +292,11 @@ window.RINGMO_CONTENT = {
       {
         "id": "paper-1",
         "title": "TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation",
-        "url": null,
+        "url": "https://arxiv.org/abs/2612.20684",
         "name": "TerraWorld",
-        "status": "IEEE Geoscience and Remote Sensing Magazine (accepted)"
+        "status": "IEEE Geoscience and Remote Sensing Magazine, accepted, 2026",
+        "resourceUrl": "https://github.com/AICyberTeam/Ringmo-World/blob/main/docs/citations.md#terraworld",
+        "resourceLabel": "BibTeX"
       },
       {
         "id": "paper-3",
@@ -313,7 +315,7 @@ window.RINGMO_CONTENT = {
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
         "url": null,
-        "status": "Research manuscript"
+        "status": "arXiv preprint"
       }
     ]
   },
@@ -327,7 +329,7 @@ window.RINGMO_CONTENT = {
       "zh": "视频"
     },
     "papers": {
-      "en": "Research Outcomes",
+      "en": "Papers",
       "zh": "研究成果"
     },
     "github": {
@@ -896,8 +898,8 @@ window.RINGMO_CONTENT = {
       "zh": "RingMo-World 框架"
     },
     "body": {
-      "en": "RingMo-World generates satellite imagery for a specified time and set of imaging conditions.",
-      "zh": "模型将地物结构、传感器响应与时间因子纳入生成过程。全局与局部参考信息共同约束场景布局和细节，目标观测条件进一步引导信息匹配。"
+      "en": "RingMo-World uses separate spatial and temporal attention to model object motion and background changes. It draws on reference images to preserve scene geometry across sensors and viewing conditions.",
+      "zh": "模型通过时空解耦注意力刻画目标运动与背景变化。生成影像时，模型结合传感器的成像特性，从参考影像中检索与观测条件相符的特征，保留地物的空间结构。"
     },
     "representation": {
       "en": "Spatiotemporal land embedding",

@@ -26,11 +26,24 @@ Understanding, Prediction, and Generation](https://ieeexplore.ieee.org/document/
 
 Yingyan Hou, Xianchi Dong, Fangjie Tan, Boqian Lin, Jinzhao Zhu, Wanxuan Lu,
 Chao Ren, Yixiao Wang, Hongfeng Yu, Peijin Wang, and Xian Sun.
-**TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous
-Earth Observation.**
+**[TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous
+Earth Observation](https://arxiv.org/abs/2612.20684).**
 
-Accepted by *IEEE Geoscience and Remote Sensing Magazine*.
-Citation information will be updated after publication.
+*IEEE Geoscience and Remote Sensing Magazine*, accepted, 2026. [arXiv:2612.20684](https://arxiv.org/abs/2612.20684).
+
+```bibtex
+@misc{hou2026terraworld,
+  author        = {Yingyan Hou and Xianchi Dong and Fangjie Tan and Boqian Lin and
+                   Jinzhao Zhu and Wanxuan Lu and Chao Ren and Yixiao Wang and
+                   Hongfeng Yu and Peijin Wang and Xian Sun},
+  title         = {{TerraWorld}: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation},
+  year          = {2026},
+  eprint        = {2612.20684},
+  archivePrefix = {arXiv},
+  note          = {Accepted by IEEE Geoscience and Remote Sensing Magazine},
+  url           = {https://arxiv.org/abs/2612.20684}
+}
+```
 
 ## PDA
 
@@ -83,7 +96,7 @@ arXiv:2611.32863, 2026.
 
 **RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation.**
 
-Citation information will be updated after publication.
+arXiv preprint.
 
 ## FAIR-SAR-2M
 

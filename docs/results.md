@@ -86,4 +86,4 @@ A 1 × 1 convolutional readout maps the land-surface representation to crop type
 
 ## Crop segmentation on m-CashewPlant
 
-On m-CashewPlant, mIoU reaches 53.78% against 46.80% for the strongest reported baseline (Prithvi v2), a **14.9% relative gain** across the benchmark. The scores come from [Table II](citations.md#ringmo-embedding). The [project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the first row of Figure 7. The input is cropped to the marked evaluation area. The prediction and ground truth are the original masks from that row.
+On m-CashewPlant, mIoU reaches 53.78% against 46.80% for the strongest reported baseline (Prithvi v2), a **14.9% relative gain** across the benchmark. The scores come from [Table II](citations.md#ringmo-embedding). The [project page](https://aicyberteam.github.io/Ringmo-World/#segmentation) shows the m-CashewPlant example from the paper’s segmentation comparison. The input is cropped to the marked evaluation area. The prediction and ground truth are the original masks for that scene.

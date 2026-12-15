@@ -7,13 +7,13 @@
 
 [项目主页](https://aicyberteam.github.io/Ringmo-World/?lang=zh) &nbsp;&nbsp; [总览视频](https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview) &nbsp;&nbsp; [整体框架](#整体框架) &nbsp;&nbsp; [快速开始](docs/quickstart.md) &nbsp;&nbsp; [English](README.md)
 
-RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏观测中学习地表的变化规律，推演指定时刻的地表状态，并生成同一地物在不同观测条件下的影像。
+RingMo-World 1.0 是面向对地观测的生成式时空世界模型。模型从稀疏的多源观测中学习地表的时空谱规律，推演指定时刻的地表状态，按所需分辨率和模态生成遥感影像。
 
 <p align="center"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#overview"><img src="static/images/overview-earth.jpg" width="800" alt="地球画面：点击播放 RingMo-World 总览视频"></a></p>
 
 ## 整体框架
 
-RingMo-World 以稀疏遥感观测、生成需求和统一地表时空表征为三项并行输入，按需生成影像。
+模型通过时空解耦注意力刻画目标运动与背景变化。生成影像时，模型结合传感器的成像特性，从参考影像中检索与观测条件相符的特征，保留地物的空间结构。
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ flowchart TD
 ## 空间补全
 
 <table width="800" align="center">
-    <tr><th align="center">云层示意</th><th align="center">补全结果</th><th align="center">实测影像</th></tr>
+    <tr><th align="center">原图</th><th align="center">补全结果</th><th align="center">实测影像</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="田径场的云层遮挡示意"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="原掩膜实验的补全结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="田径场的实测影像"></td></tr>
 </table>
 
@@ -240,6 +240,8 @@ flowchart TD
 
 ### 遥感数据按需生产
 
+平台根据用户需求自动编排任务，利用一次实测批量生成不同场景和观测条件下的遥感样本。
+
 按产能估算，**单台 8 卡 A100 服务器约两周可生成 120 万张遥感影像**。 [查看按需生产示例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#data-production)
 
 ## 下游应用
@@ -288,11 +290,14 @@ cd Ringmo-World
 ## 论文与引用
 
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](https://ieeexplore.ieee.org/document/11841882). *IEEE Transactions on Geoscience and Remote Sensing*, Early Access, 2026. DOI: [10.1109/TGRS.2026.3762890](https://doi.org/10.1109/TGRS.2026.3762890).
-- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](docs/citations.md#terraworld). IEEE Geoscience and Remote Sensing Magazine (accepted). Citation information will be updated after publication.
+- [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](https://arxiv.org/abs/2612.20684). *IEEE Geoscience and Remote Sensing Magazine*, accepted, 2026. [BibTeX](docs/citations.md#terraworld)
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [扩展版本](https://arxiv.org/abs/2609.18329)
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). arXiv preprint.
+
+**相关研究与数据集**
+
 - [ASC-GS: Physics-Informed Gaussian Splatting for 3D Radar Backscattering Field Reconstruction from Multi-Aspect SAR](docs/citations.md#asc-gs). AAAI Conference on Artificial Intelligence (AAAI 2026). [FAIR-SAR-2M 全方位 SAR 目标数据集](https://huggingface.co/datasets/SolrenLenira/FAIR_SAR_2M)（[数据说明](https://arxiv.org/abs/2612.09873)）
 - [CityRecast: Suppressing Persistent Artifacts in Generative Satellite 3D Reconstruction](https://arxiv.org/abs/2611.32863). arXiv:2611.32863 (2026), preprint.
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). Research manuscript.
 
 [BibTeX](docs/citations.md)
 

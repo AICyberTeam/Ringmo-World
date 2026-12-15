@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.">
+<meta name="description" content="RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse observations to predict surface changes and generate imagery for a given time, resolution and sensor modality.">
 <meta name="theme-color" content="#ffffff"><title>RingMo-World</title>
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css?v=20261206-results"><link rel="stylesheet" href="static/css/case-galleries.css?v=20261206-observed"><link rel="stylesheet" href="static/css/framework.css?v=20261207-input-order"><link rel="stylesheet" href="static/css/temporal-figures.css?v=20261206d"><link rel="stylesheet" href="static/css/task-panels.css?v=20261212-gallery">
-<script defer src="static/js/content.js?v=20261215-tgrs"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
+<script defer src="static/js/content.js?v=20261215-press"></script><script defer src="static/js/temporal-figures.js?v=20261208-frame-order"></script><script defer src="static/js/case-data.js?v=20261207-layout-city"></script><script defer src="static/js/case-galleries.js?v=20261212-gallery"></script><script defer src="static/js/site.js?v=20261211-release"></script><script defer src="static/js/task-panels.js?v=20261206d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -18,20 +18,20 @@
 <div class="affiliation"><p data-i18n="hero.institute">Aerospace Information Research Institute, Chinese Academy of Sciences</p><p data-i18n="hero.laboratory"></p></div>
 <div class="publication-links">
 <a class="resource-link" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg><span data-i18n="ui.video">Video</span></a>
-<a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Research Outcomes</span></a>
+<a class="resource-link" href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm7 1v5h4M9 12h6M9 16h6"/></svg><span data-i18n="ui.papers">Papers</span></a>
 <a class="resource-link" href="https://github.com/AICyberTeam/Ringmo-World" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><span data-i18n="ui.code">Code</span></a>
 </div>
 <nav class="topic-nav" aria-label="Project sections" data-label="ui.sections"><a href="#spatial" data-i18n="spatial.title">Spatial Completion</a><a href="#temporal" data-i18n="temporal.title">Temporal Modeling</a><a href="#sensor-decoupled" data-i18n="sensorDecoupled.title">Sensor-Decoupled Generation</a><a href="#synthesis" data-i18n="synthesis.title">Multi-condition Generation</a><a href="#applications" data-i18n="applications.title">Downstream Applications</a></nav>
 </div></header>
 <main id="main">
 <section class="research-section overview-section" id="overview" aria-labelledby="overview-heading"><div class="page-width">
-<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse satellite observations to model surface change and generate imagery on demand.</p>
+<h2 id="overview-heading" data-i18n="overview.title">Overview</h2><p class="section-description" data-i18n="overview.body">RingMo-World 1.0 is a generative spatiotemporal world model for Earth observation. It uses sparse observations to predict surface changes and generate imagery for a given time, resolution and sensor modality.</p>
 <div class="video-shell"><video id="overview-video" class="demo-video" controls playsinline preload="none" poster="static/images/overview-earth.jpg" aria-label="RingMo-World overview"><p data-i18n="ui.videoFallback">Your browser does not support this video.</p></video><button class="video-start" type="button" data-play="overview-video"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><span data-i18n="ui.watchOverview">Watch overview</span></button></div>
 <p class="video-error" id="overview-error" role="status" hidden><span data-i18n="ui.videoError">Video playback failed.</span> <button type="button" class="video-retry" data-retry="overview-video" data-i18n="ui.retryVideo">Retry playback</button></p>
 </div></section>
 <section class="research-section framework-section" id="framework" aria-labelledby="framework-heading"><div class="page-width">
 <h2 data-i18n="framework.title" id="framework-heading">Framework</h2>
-<p class="section-description" data-i18n="framework.body">RingMo-World generates satellite imagery for a specified time and set of imaging conditions.</p>
+<p class="section-description" data-i18n="framework.body">RingMo-World uses separate spatial and temporal attention to model object motion and background changes. It draws on reference images to preserve scene geometry across sensors and viewing conditions.</p>
 
 <figure class="framework-figure" aria-labelledby="framework-heading">
 <div class="framework-inputs">
@@ -245,7 +245,7 @@
 </div>
 <section class="generation-scale" id="data-production" aria-labelledby="generation-scale-heading">
 <h3 id="generation-scale-heading" data-i18n="synthesis.production.title">On-demand data generation</h3>
-<p class="section-description" data-i18n="synthesis.production.body">Reference images can be reused to generate samples for different scenes and imaging conditions.</p>
+<p class="section-description" data-i18n="synthesis.production.body">The platform uses a single observation to generate batches of images for different scenes and imaging conditions.</p>
 <div class="condition-panel">
 <div class="condition-rows">
 <figure class="condition-row"><figcaption data-i18n="synthesis.objects">Objects</figcaption><img src="static/images/condition-objects.png" alt="" width="674" height="62" loading="lazy"></figure>
