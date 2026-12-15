@@ -897,10 +897,6 @@ window.RINGMO_CONTENT = {
       "en": "RingMo-World Framework",
       "zh": "RingMo-World 框架"
     },
-    "body": {
-      "en": "RingMo-World uses separate spatial and temporal attention to model object motion and background changes. It draws on reference images to preserve scene geometry across sensors and viewing conditions.",
-      "zh": "模型通过时空解耦注意力刻画目标运动与背景变化。生成影像时，模型结合传感器的成像特性，从参考影像中检索与观测条件相符的特征，保留地物的空间结构。"
-    },
     "representation": {
       "en": "Spatiotemporal land embedding",
       "zh": "统一地表时空表征"

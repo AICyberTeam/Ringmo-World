@@ -12,8 +12,6 @@ RingMo-World 1.0 is a generative spatiotemporal world model for Earth observatio
 
 ## Framework
 
-RingMo-World uses separate spatial and temporal attention to model object motion and background changes. It draws on reference images to preserve scene geometry across sensors and viewing conditions.
-
 ```mermaid
 flowchart TD
     observations["Sparse Earth observations"] --> model["RingMo-World"]
