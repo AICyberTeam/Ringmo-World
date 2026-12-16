@@ -42,7 +42,7 @@ flowchart TD
 ## 空间补全
 
 <table width="800" align="center">
-    <tr><th align="center">原图</th><th align="center">补全结果</th><th align="center">实测影像</th></tr>
+    <tr><th align="center" width="266">原图</th><th align="center" width="266">补全结果</th><th align="center" width="266">实测影像</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="田径场的云层遮挡示意"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="原掩膜实验的补全结果"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="田径场的实测影像"></td></tr>
 </table>
 
@@ -68,11 +68,11 @@ flowchart TD
 利用 t₁、t₅ 的观测生成中间三个时刻的影像。
 
 <table width="800" align="center">
-    <tr><th align="center">t₁<br>观测</th><th align="center">t₂<br>生成</th><th align="center">t₃<br>生成</th><th align="center">t₄<br>生成</th><th align="center">t₅<br>观测</th></tr>
+    <tr><th align="center" width="157">t₁<br>观测</th><th align="center" width="157">t₂<br>生成</th><th align="center" width="157">t₃<br>生成</th><th align="center" width="157">t₄<br>生成</th><th align="center" width="157">t₅<br>观测</th></tr>
     <tr><th colspan="5" align="center">短期视频插帧</th></tr>
-    <tr><td align="center"><img src="assets/interpolation-t1.png" width="130" alt="短期视频插帧, t1, 观测"></td><td align="center"><img src="assets/interpolation-t2.png" width="130" alt="短期视频插帧, t2, 生成"></td><td align="center"><img src="assets/interpolation-t3.png" width="130" alt="短期视频插帧, t3, 生成"></td><td align="center"><img src="assets/interpolation-t4.png" width="130" alt="短期视频插帧, t4, 生成"></td><td align="center"><img src="assets/interpolation-t5.png" width="130" alt="短期视频插帧, t5, 观测"></td></tr>
+    <tr><td align="center" width="157"><img src="assets/interpolation-t1.png" width="130" alt="短期视频插帧, t1, 观测"></td><td align="center" width="157"><img src="assets/interpolation-t2.png" width="130" alt="短期视频插帧, t2, 生成"></td><td align="center" width="157"><img src="assets/interpolation-t3.png" width="130" alt="短期视频插帧, t3, 生成"></td><td align="center" width="157"><img src="assets/interpolation-t4.png" width="130" alt="短期视频插帧, t4, 生成"></td><td align="center" width="157"><img src="assets/interpolation-t5.png" width="130" alt="短期视频插帧, t5, 观测"></td></tr>
     <tr><th colspan="5" align="center">长期城市扩张</th></tr>
-    <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
+    <tr><td align="center" width="157"><img src="assets/urban-expansion-t1.png" width="130" alt="长期城市扩张, t1, 观测"></td><td align="center" width="157"><img src="assets/urban-expansion-t2.png" width="130" alt="长期城市扩张, t2, 生成"></td><td align="center" width="157"><img src="assets/urban-expansion-t3.png" width="130" alt="长期城市扩张, t3, 生成"></td><td align="center" width="157"><img src="assets/urban-expansion-t4.png" width="130" alt="长期城市扩张, t4, 生成"></td><td align="center" width="157"><img src="assets/urban-expansion-t5.png" width="130" alt="长期城市扩张, t5, 观测"></td></tr>
 </table>
 
 [查看时序插帧](https://aicyberteam.github.io/Ringmo-World/?lang=zh#temporal-completion) &nbsp;&nbsp; [运行时序插帧](docs/quickstart.md#temporal-interpolation)
@@ -96,13 +96,13 @@ flowchart TD
 从同一地点的观测影像生成目标季节的地表外观，以下展示夏季植被与冬季积雪。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像<br>冬季</th><th align="center">生成结果<br>夏季</th><th align="center">参考影像<br>夏季</th></tr>
+    <tr><th align="center" width="266">输入影像<br>冬季</th><th align="center" width="266">生成结果<br>夏季</th><th align="center" width="266">参考影像<br>夏季</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="冬季输入观测"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="生成的夏季影像"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="夏季实测影像"></td></tr>
 </table>
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像<br>春季</th><th align="center">生成结果<br>冬季</th><th align="center">参考影像<br>冬季</th></tr>
-    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="春季输入影像"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="生成的冬季积雪"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="冬季参考影像"></td></tr>
+    <tr><th align="center" width="267">输入影像<br>春季</th><th align="center" width="267">生成结果<br>冬季</th><th align="center" width="267">参考影像<br>冬季</th></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="春季输入影像"></td><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="生成的冬季积雪"></td><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="冬季参考影像"></td></tr>
 </table>
 
 [查看跨季节案例](https://aicyberteam.github.io/Ringmo-World/?lang=zh#seasonal) &nbsp;&nbsp; [运行跨季节生成](docs/quickstart.md#cross-season-generation)
@@ -117,7 +117,7 @@ flowchart TD
 ### 超分辨率
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th align="center" width="266">输入影像</th><th align="center" width="266">生成结果</th><th align="center" width="266">实测影像</th></tr>
     <tr><td colspan="3" align="center">×2（256 × 256 → 512 × 512）</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 低分辨率输入"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 超分辨率结果"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="高分辨率实测影像"></td></tr>
     <tr><td colspan="3" align="center">×4（128 × 128 → 512 × 512）</td></tr>
@@ -131,22 +131,22 @@ flowchart TD
 以一种模态的观测为参照，可按需生成同一地区在目标模态下的影像。
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th align="center" width="267">输入影像</th><th align="center" width="267">生成结果</th><th align="center" width="267">实测影像</th></tr>
     <tr><th colspan="3" align="center">游艇码头，SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="游艇码头，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="游艇码头，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="游艇码头，实测影像"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="游艇码头，输入影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="游艇码头，生成影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="游艇码头，实测影像"></td></tr>
     <tr><th colspan="3" align="center">河谷，近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="河谷，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="河谷，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="河谷，实测影像"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="河谷，输入影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="河谷，生成影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="河谷，实测影像"></td></tr>
 </table>
 
 <details>
 <summary>更多案例与完整对比图</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">输入影像</th><th align="center">生成结果</th><th align="center">实测影像</th></tr>
+    <tr><th align="center" width="267">输入影像</th><th align="center" width="267">生成结果</th><th align="center" width="267">实测影像</th></tr>
     <tr><th colspan="3" align="center">村镇道路，SAR → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="村镇道路，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="村镇道路，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="村镇道路，实测影像"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="村镇道路，输入影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="村镇道路，生成影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="村镇道路，实测影像"></td></tr>
     <tr><th colspan="3" align="center">农田，近红外 → 光学</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="农田，输入影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="农田，生成影像"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="农田，实测影像"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="农田，输入影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="农田，生成影像"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="农田，实测影像"></td></tr>
 </table>
 
 [SAR 完整对比图](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [近红外完整对比图](modules/terraworld/docs/figures/nir-to-optical.png)
@@ -166,22 +166,22 @@ flowchart TD
 #### 光学目标插入
 
 <table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th align="center" width="387">插入前</th><th align="center" width="387">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="案例 1，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="案例 1，插入后"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="案例 1，插入前"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="案例 1，插入后"></td></tr>
 </table>
 
 <details>
 <summary>更多光学目标插入案例（2–4）</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th align="center" width="387">插入前</th><th align="center" width="387">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="案例 2，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="案例 2，插入后"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="案例 2，插入前"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="案例 2，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="案例 3，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="案例 3，插入后"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="案例 3，插入前"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="案例 3，插入后"></td></tr>
     <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="案例 4，插入前"></td><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="案例 4，插入后"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="案例 4，插入前"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="案例 4，插入后"></td></tr>
 </table>
 
 </details>
@@ -191,22 +191,22 @@ flowchart TD
 #### SAR 舰船插入
 
 <table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th align="center" width="387">插入前</th><th align="center" width="387">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 1</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR 舰船插入案例 1，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR 舰船插入案例 1，插入后"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR 舰船插入案例 1，插入前"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR 舰船插入案例 1，插入后"></a></td></tr>
 </table>
 
 <details>
 <summary>更多 SAR 目标插入案例（2–4）</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">插入前</th><th align="center">插入后</th></tr>
+    <tr><th align="center" width="387">插入前</th><th align="center" width="387">插入后</th></tr>
     <tr><th colspan="2" align="center">案例 2</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR 舰船插入案例 2，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR 舰船插入案例 2，插入后"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR 舰船插入案例 2，插入前"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR 舰船插入案例 2，插入后"></a></td></tr>
     <tr><th colspan="2" align="center">案例 3</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR 舰船插入案例 3，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR 舰船插入案例 3，插入后"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR 舰船插入案例 3，插入前"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR 舰船插入案例 3，插入后"></a></td></tr>
     <tr><th colspan="2" align="center">案例 4</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR 舰船插入案例 4，插入前"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR 舰船插入案例 4，插入后"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR 舰船插入案例 4，插入前"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR 舰船插入案例 4，插入后"></a></td></tr>
 </table>
 
 </details>
@@ -228,9 +228,9 @@ flowchart TD
 由实测数据模拟紧缩极化输入，重建全极化相干矩阵。四列依次展示 HH、HV、VH 和 VV 的等效强度。
 
 <table width="800" align="center">
-    <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
-    <tr><th align="center">实测参考</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, 实测"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, 实测"></td></tr>
-    <tr><th align="center">重建结果</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
+    <tr><th width="187"></th><th align="center" width="155">HH</th><th align="center" width="155">HV</th><th align="center" width="155">VH</th><th align="center" width="155">VV</th></tr>
+    <tr><th align="center" width="187">实测参考</th><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, 实测"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, 实测"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, 实测"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, 实测"></td></tr>
+    <tr><th align="center" width="187">重建结果</th><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, 生成"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, 生成"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, 生成"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, 生成"></td></tr>
 </table>
 
 
@@ -253,21 +253,21 @@ flowchart TD
 | [建筑三维重建](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast 的 FID-CLIP 为 **23.33（DFC2019）、27.91（IARPA）** | 低视角渲染 |
 
 <table align="center">
-<tr><th>小样本光学目标检测</th><th>小样本 SAR 目标检测</th></tr>
-<tr><td><a href="static/images/cases/downstream/detection-optical-zh.png"><img src="static/images/cases/downstream/detection-optical-zh.png" width="380" alt="MAR20-11-FewShot 上四种检测器在不同实测与生成样本配比下的 mAP50"></a></td><td><a href="static/images/cases/downstream/detection-sar-zh.png"><img src="static/images/cases/downstream/detection-sar-zh.png" width="380" alt="FAIR-SAR-2M 上六种检测器在不同实测与生成样本配比下的 mAP@50"></a></td></tr>
+<tr><th width="407">小样本光学目标检测</th><th width="407">小样本 SAR 目标检测</th></tr>
+<tr><td width="407"><a href="static/images/cases/downstream/detection-optical-zh.png"><img src="static/images/cases/downstream/detection-optical-zh.png" width="380" alt="MAR20-11-FewShot 上四种检测器在不同实测与生成样本配比下的 mAP50"></a></td><td width="407"><a href="static/images/cases/downstream/detection-sar-zh.png"><img src="static/images/cases/downstream/detection-sar-zh.png" width="380" alt="FAIR-SAR-2M 上六种检测器在不同实测与生成样本配比下的 mAP@50"></a></td></tr>
 <tr><th colspan="2">小样本 SAR 分类</th></tr>
 <tr><td colspan="2" align="center"><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/classification-mr-zh.png" width="570" alt="FAIR-SAR-MR 子集的角度内插与外推分类结果。点击查看含三个子集的完整图 10"></a></td></tr>
 </table>
 
 <table align="center">
-<tr><th>输入影像</th><th>分割结果</th><th>真实标注</th></tr>
-<tr><td><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="输入影像"></td><td><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="分割结果"></td><td><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="真实标注"></td></tr>
+<tr><th width="247">输入影像</th><th width="247">分割结果</th><th width="247">真实标注</th></tr>
+<tr><td width="247"><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="输入影像"></td><td width="247"><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="分割结果"></td><td width="247"><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="真实标注"></td></tr>
 </table>
 
 <table align="center">
-<tr><th>同视角重建</th><th>对比方法</th><th>CityRecast</th></tr>
-<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#facade-reveal">建筑立面</a></th><td><img src="static/images/skyfall-gs-facade.webp" width="320" alt="建筑立面（对比方法）"></td><td><img src="static/images/cityrecast-facade.webp" width="320" alt="建筑立面（CityRecast）"></td></tr>
-<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#district-reveal">IARPA 002 住宅街区</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 住宅街区（对比方法）"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 住宅街区（CityRecast）"></td></tr>
+<tr><th width="143">同视角重建</th><th width="347">对比方法</th><th width="347">CityRecast</th></tr>
+<tr><th width="143"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#facade-reveal">建筑立面</a></th><td width="347"><img src="static/images/skyfall-gs-facade.webp" width="320" alt="建筑立面（对比方法）"></td><td width="347"><img src="static/images/cityrecast-facade.webp" width="320" alt="建筑立面（CityRecast）"></td></tr>
+<tr><th width="143"><a href="https://aicyberteam.github.io/Ringmo-World/?lang=zh#district-reveal">IARPA 002 住宅街区</a></th><td width="347"><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 住宅街区（对比方法）"></td><td width="347"><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 住宅街区（CityRecast）"></td></tr>
 </table>
 
 [下游应用](https://aicyberteam.github.io/Ringmo-World/?lang=zh#applications) &nbsp;&nbsp; [合肥三维重建](https://aicyberteam.github.io/Ringmo-World/?lang=zh#hefei)

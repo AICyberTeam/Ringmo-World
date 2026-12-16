@@ -41,7 +41,7 @@ flowchart TD
 ## Spatial Completion
 
 <table width="800" align="center">
-    <tr><th align="center">Source image</th><th align="center">Reconstructed image</th><th align="center">Observed image</th></tr>
+    <tr><th align="center" width="266">Source image</th><th align="center" width="266">Reconstructed image</th><th align="center" width="266">Observed image</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/cloud.png" width="240" alt="Cloud illustration over a running track"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/output.png" width="240" alt="Result of the original mask-based completion"></td><td align="center" width="266"><img src="static/images/cases/spatial/12_0010627_0_rgb/truth.png" width="240" alt="Cloud-free running track reference"></td></tr>
 </table>
 
@@ -67,11 +67,11 @@ The model fills gaps between satellite acquisitions and predicts what comes next
 Given the first and last frames (t₁ and t₅), RingMo-World generates the three frames in between.
 
 <table width="800" align="center">
-    <tr><th align="center">t₁<br>Observed</th><th align="center">t₂<br>Generated</th><th align="center">t₃<br>Generated</th><th align="center">t₄<br>Generated</th><th align="center">t₅<br>Observed</th></tr>
+    <tr><th align="center" width="157">t₁<br>Observed</th><th align="center" width="157">t₂<br>Generated</th><th align="center" width="157">t₃<br>Generated</th><th align="center" width="157">t₄<br>Generated</th><th align="center" width="157">t₅<br>Observed</th></tr>
     <tr><th colspan="5" align="center">Short-term video interpolation</th></tr>
-    <tr><td align="center"><img src="assets/interpolation-t1.png" width="130" alt="Short-term video interpolation, t1, Observed"></td><td align="center"><img src="assets/interpolation-t2.png" width="130" alt="Short-term video interpolation, t2, Generated"></td><td align="center"><img src="assets/interpolation-t3.png" width="130" alt="Short-term video interpolation, t3, Generated"></td><td align="center"><img src="assets/interpolation-t4.png" width="130" alt="Short-term video interpolation, t4, Generated"></td><td align="center"><img src="assets/interpolation-t5.png" width="130" alt="Short-term video interpolation, t5, Observed"></td></tr>
+    <tr><td align="center" width="157"><img src="assets/interpolation-t1.png" width="130" alt="Short-term video interpolation, t1, Observed"></td><td align="center" width="157"><img src="assets/interpolation-t2.png" width="130" alt="Short-term video interpolation, t2, Generated"></td><td align="center" width="157"><img src="assets/interpolation-t3.png" width="130" alt="Short-term video interpolation, t3, Generated"></td><td align="center" width="157"><img src="assets/interpolation-t4.png" width="130" alt="Short-term video interpolation, t4, Generated"></td><td align="center" width="157"><img src="assets/interpolation-t5.png" width="130" alt="Short-term video interpolation, t5, Observed"></td></tr>
     <tr><th colspan="5" align="center">Long-term urban expansion</th></tr>
-    <tr><td align="center"><img src="assets/urban-expansion-t1.png" width="130" alt="Long-term urban expansion, t1, Observed"></td><td align="center"><img src="assets/urban-expansion-t2.png" width="130" alt="Long-term urban expansion, t2, Generated"></td><td align="center"><img src="assets/urban-expansion-t3.png" width="130" alt="Long-term urban expansion, t3, Generated"></td><td align="center"><img src="assets/urban-expansion-t4.png" width="130" alt="Long-term urban expansion, t4, Generated"></td><td align="center"><img src="assets/urban-expansion-t5.png" width="130" alt="Long-term urban expansion, t5, Observed"></td></tr>
+    <tr><td align="center" width="157"><img src="assets/urban-expansion-t1.png" width="130" alt="Long-term urban expansion, t1, Observed"></td><td align="center" width="157"><img src="assets/urban-expansion-t2.png" width="130" alt="Long-term urban expansion, t2, Generated"></td><td align="center" width="157"><img src="assets/urban-expansion-t3.png" width="130" alt="Long-term urban expansion, t3, Generated"></td><td align="center" width="157"><img src="assets/urban-expansion-t4.png" width="130" alt="Long-term urban expansion, t4, Generated"></td><td align="center" width="157"><img src="assets/urban-expansion-t5.png" width="130" alt="Long-term urban expansion, t5, Observed"></td></tr>
 </table>
 
 [View Temporal Interpolation](https://aicyberteam.github.io/Ringmo-World/#temporal-completion) &nbsp;&nbsp; [Run Temporal Interpolation](docs/quickstart.md#temporal-interpolation)
@@ -95,13 +95,13 @@ The models use four observed frames (t₀–t₃) to predict the next four (t₄
 These examples show how the same location might look in another season, with changes such as summer greening or winter snow cover.
 
 <table width="800" align="center">
-    <tr><th align="center">Input<br>Winter</th><th align="center">Generated<br>Summer</th><th align="center">Reference image<br>Summer</th></tr>
+    <tr><th align="center" width="266">Input<br>Winter</th><th align="center" width="266">Generated<br>Summer</th><th align="center" width="266">Reference image<br>Summer</th></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/input.png" width="240" alt="Winter input observation"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/output.png" width="240" alt="Generated summer image"></td><td align="center" width="266"><img src="static/images/cases/seasonal/SEQ4120059202/truth.png" width="240" alt="Observed summer image"></td></tr>
 </table>
 
 <table width="800" align="center">
-    <tr><th align="center">Input<br>Spring</th><th align="center">Generated<br>Winter</th><th align="center">Reference image<br>Winter</th></tr>
-    <tr><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="Spring input observation"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="Generated winter snow cover"></td><td align="center"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="Winter reference"></td></tr>
+    <tr><th align="center" width="267">Input<br>Spring</th><th align="center" width="267">Generated<br>Winter</th><th align="center" width="267">Reference image<br>Winter</th></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/input.png" width="240" alt="Spring input observation"></td><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/output.png" width="240" alt="Generated winter snow cover"></td><td align="center" width="267"><img src="static/images/cases/seasonal/SEQ26144_t0/truth.png" width="240" alt="Winter reference"></td></tr>
 </table>
 
 [View seasonal examples](https://aicyberteam.github.io/Ringmo-World/#seasonal) &nbsp;&nbsp; [Run Cross-season Generation](docs/quickstart.md#cross-season-generation)
@@ -116,7 +116,7 @@ These examples show how the same location might look in another season, with cha
 ### Super-resolution
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center" width="266">Input</th><th align="center" width="266">Generated</th><th align="center" width="266">Ground truth</th></tr>
     <tr><td colspan="3" align="center">×2 (256 × 256 → 512 × 512)</td></tr>
     <tr><td align="center" width="266"><img src="static/images/cases/superresolution/008031/input-x2.png" width="240" alt="×2 low-resolution input"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/output-x2.png" width="240" alt="×2 super-resolution result"></td><td align="center" width="266"><img src="static/images/cases/superresolution/008031/truth.png" width="240" alt="High-resolution ground truth"></td></tr>
     <tr><td colspan="3" align="center">×4 (128 × 128 → 512 × 512)</td></tr>
@@ -128,22 +128,22 @@ These examples show how the same location might look in another season, with cha
 ### Cross-modal Generation
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center" width="267">Input</th><th align="center" width="267">Generated</th><th align="center" width="267">Ground truth</th></tr>
     <tr><th colspan="3" align="center">Marina: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="Marina, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="Marina, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="Marina, ground truth"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-input.png" width="240" alt="Marina, input"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-generated.png" width="240" alt="Marina, generated"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-marina-truth.png" width="240" alt="Marina, ground truth"></td></tr>
     <tr><th colspan="3" align="center">River valley: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="River valley, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="River valley, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="River valley, ground truth"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-input.png" width="240" alt="River valley, input"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-generated.png" width="240" alt="River valley, generated"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-river-truth.png" width="240" alt="River valley, ground truth"></td></tr>
 </table>
 
 <details>
 <summary>More examples and full comparison figures</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">Input</th><th align="center">Generated</th><th align="center">Ground truth</th></tr>
+    <tr><th align="center" width="267">Input</th><th align="center" width="267">Generated</th><th align="center" width="267">Ground truth</th></tr>
     <tr><th colspan="3" align="center">Village roads: SAR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="Village roads, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="Village roads, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="Village roads, ground truth"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-input.png" width="240" alt="Village roads, input"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-generated.png" width="240" alt="Village roads, generated"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-sar-village-truth.png" width="240" alt="Village roads, ground truth"></td></tr>
     <tr><th colspan="3" align="center">Farmland: NIR → Optical</th></tr>
-    <tr><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="Farmland, input"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="Farmland, generated"></td><td align="center"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="Farmland, ground truth"></td></tr>
+    <tr><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-input.png" width="240" alt="Farmland, input"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-generated.png" width="240" alt="Farmland, generated"></td><td align="center" width="267"><img src="static/images/cases/crossmodal/crossmodal-nir-farmland-truth.png" width="240" alt="Farmland, ground truth"></td></tr>
 </table>
 
 [Full SAR figure](modules/terraworld/docs/figures/sar-to-optical.png) &nbsp;&nbsp; [Full NIR figure](modules/terraworld/docs/figures/nir-to-optical.png)
@@ -163,22 +163,22 @@ Place a reference object at a chosen location and orientation. The model adapts 
 #### Optical object insertion
 
 <table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th align="center" width="387">Before</th><th align="center" width="387">After</th></tr>
     <tr><th colspan="2" align="center">Case 1</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="Case 1, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="Case 1, after insertion"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/park-diamond-before.webp" width="360" alt="Case 1, before insertion"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/park-diamond-after.webp" width="360" alt="Case 1, after insertion"></td></tr>
 </table>
 
 <details>
 <summary>More optical Object Insertion cases (2–4)</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th align="center" width="387">Before</th><th align="center" width="387">After</th></tr>
     <tr><th colspan="2" align="center">Case 2</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="Case 2, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="Case 2, after insertion"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/terminal-before.webp" width="360" alt="Case 2, before insertion"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/terminal-after.webp" width="360" alt="Case 2, after insertion"></td></tr>
     <tr><th colspan="2" align="center">Case 3</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="Case 3, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="Case 3, after insertion"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/apron-before.webp" width="360" alt="Case 3, before insertion"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/apron-after.webp" width="360" alt="Case 3, after insertion"></td></tr>
     <tr><th colspan="2" align="center">Case 4</th></tr>
-    <tr><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="Case 4, before insertion"></td><td align="center"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="Case 4, after insertion"></td></tr>
+    <tr><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/second-diamond-before.webp" width="360" alt="Case 4, before insertion"></td><td align="center" width="387"><img src="static/images/cases/object-insertion-optical/second-diamond-after.webp" width="360" alt="Case 4, after insertion"></td></tr>
 </table>
 
 </details>
@@ -188,22 +188,22 @@ Place a reference object at a chosen location and orientation. The model adapts 
 #### Ship insertion in SAR imagery
 
 <table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th align="center" width="387">Before</th><th align="center" width="387">After</th></tr>
     <tr><th colspan="2" align="center">Case 1</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR ship insertion case 1, before insertion"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR ship insertion case 1, after insertion"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-01-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-before.png" width="360" alt="SAR ship insertion case 1, before insertion"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-01-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-01-after.png" width="360" alt="SAR ship insertion case 1, after insertion"></a></td></tr>
 </table>
 
 <details>
 <summary>More SAR ship insertion examples (2–4)</summary>
 
 <table width="800" align="center">
-    <tr><th align="center">Before</th><th align="center">After</th></tr>
+    <tr><th align="center" width="387">Before</th><th align="center" width="387">After</th></tr>
     <tr><th colspan="2" align="center">Case 2</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR ship insertion case 2, before insertion"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR ship insertion case 2, after insertion"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-02-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-before.png" width="360" alt="SAR ship insertion case 2, before insertion"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-02-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-02-after.png" width="360" alt="SAR ship insertion case 2, after insertion"></a></td></tr>
     <tr><th colspan="2" align="center">Case 3</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR ship insertion case 3, before insertion"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR ship insertion case 3, after insertion"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-03-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-before.png" width="360" alt="SAR ship insertion case 3, before insertion"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-03-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-03-after.png" width="360" alt="SAR ship insertion case 3, after insertion"></a></td></tr>
     <tr><th colspan="2" align="center">Case 4</th></tr>
-    <tr><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR ship insertion case 4, before insertion"></a></td><td align="center"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR ship insertion case 4, after insertion"></a></td></tr>
+    <tr><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-04-before.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-before.png" width="360" alt="SAR ship insertion case 4, before insertion"></a></td><td align="center" width="387"><a href="static/images/cases/object-insertion-sar/sar-ship-04-after.png"><img src="static/images/cases/object-insertion-sar/sar-ship-04-after.png" width="360" alt="SAR ship insertion case 4, after insertion"></a></td></tr>
 </table>
 
 </details>
@@ -225,9 +225,9 @@ Place a reference object at a chosen location and orientation. The model adapts 
 The model reconstructs the quad-pol coherency matrix from compact-pol input simulated from measurements.
 
 <table width="800" align="center">
-    <tr><th></th><th align="center">HH</th><th align="center">HV</th><th align="center">VH</th><th align="center">VV</th></tr>
-    <tr><th align="center">Measured reference</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, Measured"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, Measured"></td></tr>
-    <tr><th align="center">Reconstruction</th><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
+    <tr><th width="187"></th><th align="center" width="155">HH</th><th align="center" width="155">HV</th><th align="center" width="155">VH</th><th align="center" width="155">VV</th></tr>
+    <tr><th align="center" width="187">Measured reference</th><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hh-measured.png" width="128" height="128" alt="JAC Junling, HH, Measured"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hv-measured.png" width="128" height="128" alt="JAC Junling, HV, Measured"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vh-measured.png" width="128" height="128" alt="JAC Junling, VH, Measured"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vv-measured.png" width="128" height="128" alt="JAC Junling, VV, Measured"></td></tr>
+    <tr><th align="center" width="187">Reconstruction</th><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hh-generated.png" width="128" height="128" alt="JAC Junling, HH, Generated"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-hv-generated.png" width="128" height="128" alt="JAC Junling, HV, Generated"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vh-generated.png" width="128" height="128" alt="JAC Junling, VH, Generated"></td><td align="center" width="155"><img src="static/images/cases/sar-conditions/jac-junling-vv-generated.png" width="128" height="128" alt="JAC Junling, VV, Generated"></td></tr>
 </table>
 
 
@@ -250,21 +250,21 @@ Estimated capacity on a single server with eight A100 GPUs: **about 1.2 million 
 | [3D building reconstruction](https://arxiv.org/html/2611.32863v1#S3.T1) | CityRecast FID-CLIP: **23.33 (DFC2019), 27.91 (IARPA)** | Low-elevation rendering |
 
 <table align="center">
-<tr><th>Few-shot detection in optical imagery</th><th>Few-shot detection in SAR imagery</th></tr>
-<tr><td><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by measured-to-generated sample ratio on MAR20-11-FewShot (four detectors)"></a></td><td><a href="static/images/cases/downstream/detection-sar-en.png"><img src="static/images/cases/downstream/detection-sar-en.png" width="380" alt="Detection mAP@50 by measured-to-generated sample ratio on FAIR-SAR-2M (six detectors)"></a></td></tr>
+<tr><th width="407">Few-shot detection in optical imagery</th><th width="407">Few-shot detection in SAR imagery</th></tr>
+<tr><td width="407"><a href="static/images/cases/downstream/pda-fig5.webp"><img src="static/images/cases/downstream/pda-fig5.webp" width="380" alt="Detection mAP50 by measured-to-generated sample ratio on MAR20-11-FewShot (four detectors)"></a></td><td width="407"><a href="static/images/cases/downstream/detection-sar-en.png"><img src="static/images/cases/downstream/detection-sar-en.png" width="380" alt="Detection mAP@50 by measured-to-generated sample ratio on FAIR-SAR-2M (six detectors)"></a></td></tr>
 <tr><th colspan="2">Few-shot SAR classification</th></tr>
 <tr><td colspan="2" align="center"><a href="static/images/cases/downstream/fair-sar-fig10.webp"><img src="static/images/cases/downstream/fair-sar-fig10-mr.webp" width="570" alt="FAIR-SAR-MR classification under angular interpolation and extrapolation. Open the full Figure 10 for all three subsets."></a></td></tr>
 </table>
 
 <table align="center">
-<tr><th>Input</th><th>Prediction</th><th>Ground truth</th></tr>
-<tr><td><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="Input"></td><td><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="Prediction"></td><td><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="Ground truth"></td></tr>
+<tr><th width="247">Input</th><th width="247">Prediction</th><th width="247">Ground truth</th></tr>
+<tr><td width="247"><img src="static/images/cases/downstream/cashew-input.webp" width="220" alt="Input"></td><td width="247"><img src="static/images/cases/downstream/cashew-prediction.webp" width="220" alt="Prediction"></td><td width="247"><img src="static/images/cases/downstream/cashew-reference.webp" width="220" alt="Ground truth"></td></tr>
 </table>
 
 <table align="center">
-<tr><th>Matched view</th><th>Baseline</th><th>CityRecast</th></tr>
-<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#facade-reveal">Building façade</a></th><td><img src="static/images/skyfall-gs-facade.webp" width="320" alt="Building façade (baseline)"></td><td><img src="static/images/cityrecast-facade.webp" width="320" alt="Building façade (CityRecast)"></td></tr>
-<tr><th><a href="https://aicyberteam.github.io/Ringmo-World/#district-reveal">IARPA 002 residential district</a></th><td><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 residential district (baseline)"></td><td><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 residential district (CityRecast)"></td></tr>
+<tr><th width="230">Matched view</th><th width="303">Baseline</th><th width="303">CityRecast</th></tr>
+<tr><th width="230"><a href="https://aicyberteam.github.io/Ringmo-World/#facade-reveal">Building façade</a></th><td width="303"><img src="static/images/skyfall-gs-facade.webp" width="320" alt="Building façade (baseline)"></td><td width="303"><img src="static/images/cityrecast-facade.webp" width="320" alt="Building façade (CityRecast)"></td></tr>
+<tr><th width="230"><a href="https://aicyberteam.github.io/Ringmo-World/#district-reveal">IARPA 002 residential district</a></th><td width="303"><img src="static/images/cases/downstream/iarpa-002-skyfall-gs.jpg" width="320" alt="IARPA 002 residential district (baseline)"></td><td width="303"><img src="static/images/cases/downstream/iarpa-002-cityrecast.jpg" width="320" alt="IARPA 002 residential district (CityRecast)"></td></tr>
 </table>
 
 [Downstream applications](https://aicyberteam.github.io/Ringmo-World/#applications) &nbsp;&nbsp; [Hefei 3D reconstruction](https://aicyberteam.github.io/Ringmo-World/#hefei)
