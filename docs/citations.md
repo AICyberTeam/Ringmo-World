@@ -94,9 +94,9 @@ arXiv:2611.32863, 2026.
 
 ## RingMo-Embedding
 
-**RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation.**
+**[RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](https://arxiv.org/abs/2612.25836).**
 
-arXiv preprint.
+arXiv:2612.25836 (2026), preprint.
 
 ## FAIR-SAR-2M
 
