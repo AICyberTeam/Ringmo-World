@@ -314,8 +314,8 @@ window.RINGMO_CONTENT = {
         "id": "paper-embedding",
         "name": "RingMo-Embedding",
         "title": "RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation",
-        "url": null,
-        "status": "arXiv preprint"
+        "url": "https://arxiv.org/abs/2612.25836",
+        "status": "arXiv:2612.25836 (2026), preprint"
       }
     ]
   },
