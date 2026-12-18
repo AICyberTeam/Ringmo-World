@@ -290,7 +290,7 @@ cd Ringmo-World
 - [RingMo-World: A World Modeling Framework for Dynamic Remote Sensing Perception, Understanding, Prediction, and Generation](https://ieeexplore.ieee.org/document/11841882). *IEEE Transactions on Geoscience and Remote Sensing*, Early Access, 2026. DOI: [10.1109/TGRS.2026.3762890](https://doi.org/10.1109/TGRS.2026.3762890).
 - [TerraWorld: A Conditional Generative Foundation Model for Sparse-to-Continuous Earth Observation](https://arxiv.org/abs/2612.20684). *IEEE Geoscience and Remote Sensing Magazine*, accepted, 2026. [BibTeX](docs/citations.md#terraworld)
 - [Plan, Decouple, Assimilate: Physics-Aware Object Insertion in Remote Sensing Imagery](https://proceedings.mlr.press/v306/hou26a.html). Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, pp. 44067–44086. [扩展版本](https://arxiv.org/abs/2609.18329)
-- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](docs/citations.md#ringmo-embedding). arXiv preprint.
+- [RingMo-Embedding: Structured Spatiotemporal Representation Learning for Earth Observation](https://arxiv.org/abs/2612.25836). arXiv:2612.25836 (2026), preprint.
 
 **相关研究与数据集**
 
